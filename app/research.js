@@ -33,7 +33,7 @@ const fmtDate = (d) => {
 export function renderResearch(pane, project, styles) {
   const r = project.research;
   const base = `/projects/${project.slug}/research/`;
-  const img = (file, alt, cls) => (file ? el('img', { src: base + file, alt: alt || '', loading: 'lazy', class: cls }) : null);
+  const img = (file, alt, cls, style) => (file ? el('img', { src: base + file, alt: alt || '', loading: 'lazy', class: cls, style }) : null);
   const competitors = r.competitors || [];
   const byId = Object.fromEntries(competitors.map((c) => [c.id, c]));
   const sourceIndex = Object.fromEntries((r.sources || []).map((s, i) => [s.id, i + 1]));
@@ -46,19 +46,37 @@ export function renderResearch(pane, project, styles) {
   const sections = [];
   const section = (id, title, intro, ...body) => {
     sections.push({ id, title });
-    return el('section', { id: `r-${id}`, class: 'r-section' }, el('h2', {}, title), intro ? el('p', { class: 'r-intro' }, intro) : null, body);
+    return el('section', { id: `r-${id}`, class: 'r-section' }, el('h2', {}, el('span', { class: 'r-num' }, String(sections.length).padStart(2, '0')), title), intro ? el('p', { class: 'r-intro' }, intro) : null, body);
   };
 
   // ---------- header ----------
+  // A spread of each product's first app screen, fanned out behind the title.
+  const heroShots = competitors.map((c) => (c.screenshots || []).find((x) => x.source !== 'site')).filter(Boolean).slice(0, 7);
   const header = el(
     'header',
-    { class: 'r-header' },
-    el('p', { class: 'r-eyebrow' }, `Research · ${fmtDate(r.created)}`),
-    el('h1', {}, r.topic),
-    r.question ? el('p', { class: 'r-question' }, r.question) : null,
-    r.summary ? el('p', { class: 'r-summary' }, r.summary) : null,
-    el('p', { class: 'r-counts' }, `${competitors.length} competitors · ${shots.length} screenshots · ${(r.sources || []).length} sources`),
+    { class: 'r-hero' },
+    el(
+      'div',
+      { class: 'r-hero-text' },
+      el('p', { class: 'r-eyebrow' }, `Research · ${fmtDate(r.created)}`),
+      el('h1', {}, r.topic),
+      r.question ? el('p', { class: 'r-question' }, r.question) : null,
+      el(
+        'div',
+        { class: 'r-hero-logos' },
+        competitors.map((c) => (c.brand?.logo ? img(c.brand.logo, c.name, 'r-logo') : el('span', { class: 'r-logo r-logo-text' }, c.name.slice(0, 2)))),
+      ),
+      el('p', { class: 'r-counts' }, `${competitors.length} products · ${shots.length} screenshots · ${(r.sources || []).length} sources`),
+    ),
+    heroShots.length
+      ? el(
+          'div',
+          { class: 'r-fan', 'aria-hidden': 'true' },
+          heroShots.map((x, i) => img(x.file, '', '', { '--i': i - (heroShots.length - 1) / 2 })),
+        )
+      : null,
   );
+  const summary = r.summary ? el('p', { class: 'r-summary' }, r.summary) : null;
 
   // ---------- positioning map ----------
   const placed = competitors.filter((c) => c.position && Number.isFinite(c.position.x) && Number.isFinite(c.position.y));
@@ -80,12 +98,12 @@ export function renderResearch(pane, project, styles) {
                 el(
                   'a',
                   {
-                    class: `r-dot kind-${c.kind}`,
+                    class: `r-dot kind-${c.kind}${c.position.x > 0.55 ? ' flip' : ''}`,
                     href: `#competitor-${c.id}`,
-                    style: { left: `${c.position.x * 100}%`, bottom: `${c.position.y * 100}%` },
+                    style: { left: `${6 + c.position.x * 88}%`, bottom: `${6 + c.position.y * 88}%` },
                   },
-                  el('i', {}),
-                  c.name,
+                  c.brand?.logo ? img(c.brand.logo, '', 'r-dot-logo') : el('i', {}),
+                  el('span', {}, c.name),
                 ),
               ),
             ),
@@ -197,19 +215,22 @@ export function renderResearch(pane, project, styles) {
     vl.summary,
     el(
       'div',
-      { class: 'r-brands' },
+      { class: 'r-wall' },
       competitors.map((c) =>
         el(
           'div',
-          { class: 'r-brand' },
-          c.brand?.logo ? img(c.brand.logo, `${c.name} logo`, 'r-logo') : el('span', { class: 'r-logo r-logo-text' }, c.name.slice(0, 2)),
-          el('strong', {}, c.name),
+          { class: 'r-wall-col' },
           el(
             'div',
-            { class: 'r-swatches' },
-            (c.brand?.colors || []).map((col) => el('span', {}, el('i', { style: { background: col } }), col)),
+            { class: 'r-chips-col' },
+            (c.brand?.colors || []).map((col) => el('span', { style: { background: col } }, el('code', {}, col))),
           ),
-          (c.brand?.fonts || []).length ? el('p', { class: 'r-muted' }, c.brand.fonts.join(', ')) : null,
+          el(
+            'div',
+            { class: 'r-wall-name' },
+            c.brand?.logo ? img(c.brand.logo, '', 'r-logo') : null,
+            el('div', {}, el('strong', {}, c.name), (c.brand?.fonts || []).length ? el('span', { class: 'r-muted' }, c.brand.fonts.slice(0, 2).join(', ')) : null),
+          ),
         ),
       ),
     ),
@@ -356,5 +377,5 @@ export function renderResearch(pane, project, styles) {
     { class: 'r-chips', 'aria-label': 'Sections' },
     sections.map((s) => el('a', { href: `#r-${s.id}` }, s.title)),
   );
-  pane.replaceChildren(el('div', { class: 'r-page' }, body[0], chips, body.slice(1)), dialog);
+  pane.replaceChildren(header, el('div', { class: 'r-page' }, summary, chips, body.slice(1)), dialog);
 }
