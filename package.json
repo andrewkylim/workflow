@@ -13,7 +13,8 @@
     "thumbs": "node scripts/thumbs.mjs",
     "build": "node scripts/build.mjs",
     "deploy": "npm run build && wrangler pages deploy dist --project-name workflow --branch main",
-    "capture": "node scripts/capture.mjs"
+    "capture": "node scripts/capture.mjs",
+    "palette": "node scripts/palette.mjs"
   },
   "devDependencies": {
     "playwright": "1.65.2"

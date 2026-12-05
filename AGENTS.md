@@ -10,9 +10,24 @@ npm run check             # validate every project
 npm run check -- <slug>   # validate one project
 npm run thumbs -- <slug>  # draw preview images for one project
 npm run capture -- <slug> # screenshot competitors' websites and measure their brand colours and fonts
+npm run palette -- <slug> # propose accent colours that stand apart from every competitor
 ```
 
 Node 18 or newer. Viewing needs nothing installed. Previews need `npm install` once (Playwright) and either Google Chrome or `npx playwright install chromium`.
+
+## Which steps need the most capable model
+
+Any model can follow this file, and scripts do everything that can be measured. Some steps are judgement, though, and the result is only as good as the model doing them. If you can choose, or if you are handing work to other agents:
+
+| Step | Needs |
+|---|---|
+| Research: gathering facts, prices, review quotes, store images | Any model that can browse. Small models are fine. |
+| Capture, palette, check, previews | Scripts. No model needed. |
+| Research: teardown (step 5) | Your **most capable model that can read images**. Follow `docs/guides/teardown.md`. If you can't read images, stop and say so. |
+| Research: direction and project styles (step 6) | Your most capable model. Follow `docs/guides/direction.md`. |
+| Writing screens | A mid-sized model is enough when the style has component snippets; review the result with a stronger one. |
+
+The guides break the judgement steps into forms, recipes and worked examples so a smaller model can still do them, and `npm run check` warns when the result looks shallow. Read every warning, not only the errors.
 
 ## The procedure
 
@@ -103,6 +118,15 @@ Rules for screen files (the checker enforces the first five):
 8. **Use the brief's content exactly**, so all styles stay comparable.
 9. **Follow the style's `style.md`.** Make each style feel committed and distinct. The point is to give the person genuinely different directions, not five recolours of one layout. Layout, hierarchy and components should change between styles, not just tokens.
 10. **Spacing, radii and shadows** should come from the tokens (`--space-*`, `--radius-*`, `--shadow-*`, `--border-width`) wherever one fits.
+
+Before you finish a style, check each screen against this list:
+
+- [ ] Every heading, label, name and number in the brief for this screen is on it, word for word.
+- [ ] The most important content and the primary action are inside the first 844px (phone) and 900px (desktop).
+- [ ] Desktop is a real desktop layout: navigation at the side or top and more than one column.
+- [ ] If the project has research: every design note for this screen is visible, and the style's Components were used (start from its snippets).
+- [ ] It looks like this style's `style.md` and not like another style: compare it with the style's "Avoid" list.
+- [ ] `npm run check -- <slug>` passes for your files.
 
 ### 4. Check and preview
 
@@ -239,6 +263,8 @@ Across all competitors, write:
 
 ### 5. Teardown: what works and what doesn't
 
+**Follow `docs/guides/teardown.md`.** It turns this step into a 12-question form per screenshot, then findings from patterns across the forms, with good and weak examples and a checklist.
+
 Copying the market is not the point. Judge it. Look at every screenshot and site capture, moment by moment, and record the design decisions you see: what is biggest and first (`layout`), buttons, set rows, timers, cards, navigation and charts (`component`), the steps of a journey and where price and paywalls appear (`flow`), palette, type, imagery and density (`visual`), and tone of voice (`copy`).
 
 ```json
@@ -269,12 +295,14 @@ Copying the market is not the point. Judge it. Look at every screenshot and site
 
 ### 6. Direction and project styles
 
+**Follow `docs/guides/direction.md`.** It gives recipes for principles, colour (from `npm run palette`), type (a font table by feeling), tokens and `style.md` with component snippets, and a checklist.
+
 Turn the teardown into decisions.
 
 - `direction`: `{ "summary", "principles": [{ "id", "title", "detail", "basis": [teardown or pattern ids] }] }`. 4 to 6 principles, each a design rule the screens must follow, resting on the findings.
 - **Project styles** in `projects/<slug>/styles/`: two **directions** that answer the principles in different ways, and one **control** built from the market's own measured palettes and fonts (what the product would look like if it looked like everyone else). For each, write `styles/<id>/tokens.css` with exactly the token names in `styles/README.md` (fonts via the `@import` at the top, any Google Font) and `styles/<id>/style.md`:
   - the usual layout, type and colour rules, written as in the shared styles;
-  - a **Components** section: the primary button, cards, navigation and the product's key components (for a training app: set row, timer, coach note), each rule citing the teardown id it comes from;
+  - a **Components** section: the primary button, cards, navigation and the product's key components (for a training app: set row, timer, coach note), each rule citing the teardown id it comes from, with an HTML and CSS snippet (tokens only) that screen agents start from;
   - a **Why** line naming the principles it serves.
 - List them in `projects/<slug>/styles/index.json`: `{ "styles": [{ "id", "name", "summary", "swatches": [5 hex], "fonts": ["Display", "Body"], "role": "direction" | "control", "why", "basis": [ids] }] }`. Ids must not clash with shared styles.
 - A direction's `--color-accent` must stay clear of every competitor's accent, and its display font must not be one a competitor uses. The checker enforces both. Choose fonts and colours for what the principles need (warmth, trust, energy, calm), not from habit.
