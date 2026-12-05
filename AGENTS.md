@@ -5,12 +5,13 @@ This repo is a local mockup canvas. A person gives you an idea and you generate 
 ## Running it
 
 ```bash
-npm run dev            # canvas at http://localhost:4321, reloads as files change
-npm run check          # validate every project
-npm run check -- <slug>  # validate one project
+npm run dev               # canvas at http://localhost:4321, reloads as files change
+npm run check             # validate every project
+npm run check -- <slug>   # validate one project
+npm run thumbs -- <slug>  # draw preview images for one project
 ```
 
-Node 18 or newer, no install step, no dependencies.
+Node 18 or newer. Viewing needs nothing installed. Previews need `npm install` once (Playwright) and either Google Chrome or `npx playwright install chromium`.
 
 ## The procedure
 
@@ -100,9 +101,11 @@ Rules for screen files (the checker enforces the first five):
 9. **Follow the style's `style.md`.** Make each style feel committed and distinct. The point is to give the person genuinely different directions, not five recolours of one layout. Layout, hierarchy and components should change between styles, not just tokens.
 10. **Spacing, radii and shadows** should come from the tokens (`--space-*`, `--radius-*`, `--shadow-*`, `--border-width`) wherever one fits.
 
-### 4. Check
+### 4. Check and preview
 
 Run `npm run check -- <slug>` and fix every problem it reports until it passes.
+
+Then run `npm run thumbs -- <slug>`. It draws a small preview image of every screen (`<screen-id>.phone.jpg` and `<screen-id>.desktop.jpg` beside each HTML file), which the canvas shows when zoomed out. Without previews the canvas still works, but phones show plain placeholders until you zoom in. Commit the previews with the screens. If the command fails because Playwright or a browser is missing, tell the person how to install it (see above) rather than skipping silently.
 
 ### 5. Hand over
 
@@ -112,7 +115,7 @@ Tell the person to run `npm run dev` (if it isn't already running) and open `htt
 
 - **More screens:** add them to `brief.md` and `manifest.json`, then generate them for every style in the manifest.
 - **Fewer or different styles:** edit the manifest's `styles`. Generate any style that has no files yet.
-- **Revise one screen in one style:** edit just that file, then run the checker.
+- **Revise one screen in one style:** edit just that file, then run the checker and `npm run thumbs -- <slug>` (it only redraws previews that are out of date).
 
 ## Changing the system itself
 

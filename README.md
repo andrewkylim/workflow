@@ -13,7 +13,7 @@ Swiss         [phone][desk]  [phone][desk]  [phone][desk]
 
 ## Quick start
 
-Needs Node 18 or newer. There is nothing to install.
+Needs Node 18 or newer. Viewing needs nothing installed; making preview images needs `npm install` (see below).
 
 ```bash
 git clone https://github.com/andrewkylim/workflow.git
@@ -43,6 +43,17 @@ The screens themselves differ from run to run, because a model writes them fresh
 ## Controls
 
 Drag or scroll to pan. Pinch, or hold ⌘/Ctrl and scroll, to zoom. Click a frame to zoom into it, press `0` to fit everything, and use "open ↗" to view a screen on its own.
+
+## Preview images
+
+When zoomed out, the canvas shows a small preview image of each screen and only loads the live page once you zoom in. That keeps it fast and stops phones running out of memory. Previews are committed next to each screen, so viewing and deploying never need a browser. To draw them after generating or editing screens:
+
+```bash
+npm install          # once: installs Playwright
+npm run thumbs
+```
+
+It uses Playwright's Chromium if it's installed, otherwise your Google Chrome, and only redraws previews older than their screen. `npm run thumbs -- --all` redraws everything.
 
 ## Sharing mockups
 

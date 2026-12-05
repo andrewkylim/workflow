@@ -21,6 +21,7 @@ const slugs = only
 
 let problems = 0;
 let screensChecked = 0;
+let stalePreviews = 0;
 const fail = (where, msg) => {
   problems++;
   console.log(`  ✗ ${where}: ${msg}`);
@@ -100,10 +101,19 @@ for (const slug of slugs) {
       }
       screensChecked++;
       checkScreen(rel, html, st, others);
+      // Previews are optional (they need a browser to draw), so only warn.
+      const htmlTime = (await fs.stat(path.join(dir, st, `${s.id}.html`))).mtimeMs;
+      for (const device of ['phone', 'desktop']) {
+        const t = (await fs.stat(path.join(dir, st, `${s.id}.${device}.jpg`)).catch(() => null))?.mtimeMs;
+        if (!t || t < htmlTime) stalePreviews++;
+      }
     }
   }
 }
 
+if (stalePreviews) {
+  console.log(`\n! ${stalePreviews} preview image(s) missing or older than their screen. Run: npm run thumbs${only ? ` -- ${only}` : ''}`);
+}
 if (problems) {
   console.log(`\n${problems} problem(s) across ${screensChecked} screen file(s).`);
   process.exit(1);

@@ -35,12 +35,13 @@ export async function readProjects() {
     if (!e.isDirectory()) continue;
     try {
       const raw = await fs.readFile(path.join(dir, e.name, 'manifest.json'), 'utf8');
-      // Which screen files exist, as "<style>/<screen>.html", so the canvas can show placeholders.
+      // Which screens and preview images exist, as "<style>/<file>", so the canvas knows
+      // what to load and what to show as a placeholder.
       const files = [];
       for (const sub of await fs.readdir(path.join(dir, e.name), { withFileTypes: true })) {
         if (!sub.isDirectory()) continue;
         for (const f of await fs.readdir(path.join(dir, e.name, sub.name))) {
-          if (f.endsWith('.html')) files.push(`${sub.name}/${f}`);
+          if (f.endsWith('.html') || f.endsWith('.jpg')) files.push(`${sub.name}/${f}`);
         }
       }
       projects.push({ slug: e.name, ...JSON.parse(raw), files });

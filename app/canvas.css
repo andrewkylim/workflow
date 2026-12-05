@@ -92,6 +92,7 @@ button:hover, select:hover { border-color: var(--ui-muted); }
   background-position: 12px 0, 36px 0, 60px 0;
 }
 .device iframe { display: block; border: 0; pointer-events: none; background: #fff; }
+.preview { display: block; object-fit: cover; object-position: top; user-select: none; }
 .slot {
   display: flex; flex-direction: column; justify-content: center; gap: 16px;
   padding: 0 12%; font-family: var(--ui-font);
