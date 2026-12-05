@@ -383,9 +383,10 @@ function renderFlow(project, dive) {
   requestAnimationFrame(() => drawLinks(dive.links || []));
 }
 
-// Arrows between screens, drawn in world coordinates on top of the frames.
+// Arrows between screens, drawn in world coordinates behind the frames (see .links in
+// canvas.css for why), with their labels as small pills on top.
 function drawLinks(links) {
-  world.querySelector('.links')?.remove();
+  world.querySelectorAll('.links, .link-label').forEach((n) => n.remove());
   const box = (id) => {
     const node = world.querySelector(`.cell[data-screen="${CSS.escape(id)}"] .device`);
     if (!node) return null;
@@ -401,6 +402,7 @@ function drawLinks(links) {
       svg('marker', { id: 'arrow', viewBox: '0 0 10 10', refX: '8', refY: '5', markerWidth: '5', markerHeight: '5', orient: 'auto-start-reverse' }, svg('path', { d: 'M0,0 L10,5 L0,10 z' })),
     ),
   );
+  const labels = [];
   for (const link of links) {
     const a = box(link.from);
     const b = box(link.to);
@@ -438,21 +440,11 @@ function drawLinks(links) {
       // Label at the curve's midpoint.
       const t = 0.5;
       const bez = (i) => (1 - t) ** 3 * p1[i] + 3 * (1 - t) ** 2 * t * c1[i] + 3 * (1 - t) * t ** 2 * c2[i] + t ** 3 * p2[i];
-      const g = svg('g', { class: 'link-label', transform: `translate(${bez(0)}, ${bez(1)})` });
-      const text = svg('text', { 'text-anchor': 'middle', 'dominant-baseline': 'central' });
-      text.textContent = link.label;
-      g.append(svg('rect', { x: -10, y: -22, width: 20, height: 44, rx: 22 }), text);
-      layer.append(g);
+      labels.push(el('div', { class: 'link-label', style: { left: `${bez(0)}px`, top: `${bez(1)}px` } }, link.label));
     }
   }
-  world.append(layer);
-  // Size each label's pill to its text once it's in the document.
-  for (const g of layer.querySelectorAll('.link-label')) {
-    const t = g.querySelector('text').getBBox();
-    const rect = g.querySelector('rect');
-    rect.setAttribute('x', t.x - 18);
-    rect.setAttribute('width', t.width + 36);
-  }
+  world.prepend(layer);
+  world.append(...labels);
 }
 
 function showDesktop() {
