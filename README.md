@@ -33,12 +33,20 @@ Other agents (Codex, Cursor and so on) read `AGENTS.md`, so "mock up a fitness a
 
 Only the mockups are generated. Everything else is fixed code in the repo:
 
-- `app/`: the canvas (pan, zoom, grid layout, device frames).
+- `app/`: the canvas (pan, zoom, grid layout, device frames) and the Research page.
 - `styles/`: the style library. Each style is a set of design tokens with the same names, plus written rules. "Dark Athletic" looks the same on every machine because it's a file, not a prompt.
 - `scripts/check.mjs`: rejects screens that use colours or fonts outside their style's tokens, or that break the file format.
 - `AGENTS.md`: the exact procedure every agent follows.
 
 The screens themselves differ from run to run, because a model writes them fresh each time. The layout, styles and process don't.
+
+## Research
+
+Before designing, ask your agent to research the market: `/research a personal training app` in Claude Code, or "research the market for…" with any agent that reads `AGENTS.md`. It finds 6 competitors, collects their screenshots, branding and reviews, runs `npm run capture` to screenshot their websites and measure their real colours and fonts, and shows it all on the project's **Research** view: a positioning map, competitor cards, screens compared by moment, what users say, the visual landscape and what it means for the idea.
+
+Mockups made afterwards start from that research: their screens answer its gaps, Explore leads with the styles it recommends, and a note above the grid links each design back to the finding behind it.
+
+Have screenshots of your own (from your phone, Mobbin, anywhere)? Drop them into `projects/<slug>/research/inbox/` and ask the agent to file them.
 
 ## Deep dives
 
@@ -52,7 +60,7 @@ The agent first writes a flow map (sections, screens and the actions that link t
 
 ## Controls
 
-Drag or scroll to pan. Pinch, or hold ⌘/Ctrl and scroll, to zoom. Click a frame to zoom into it, press `0` to fit everything, and use "open ↗" to view a screen on its own.
+Switch views (Research, Explore, deep dives) from the bar, or the view menu on phones. Zoom controls sit in the bottom-right corner of the canvas. Drag or scroll to pan. Pinch, or hold ⌘/Ctrl and scroll, to zoom. Click a frame to zoom into it, press `0` to fit everything, and use "open ↗" to view a screen on its own.
 
 ## Preview images
 

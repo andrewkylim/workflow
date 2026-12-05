@@ -1,3 +1,5 @@
+import { renderResearch } from './research.js';
+
 // The mockup canvas. Two layouts on one pan/zoom surface:
 //   Explore: styles as rows, screens as columns, each screen at phone and desktop size.
 //   Deep dive: one style's full UI as a flow map, sections as rows, with arrows between screens.
@@ -13,6 +15,7 @@ const $ = (id) => document.getElementById(id);
 const viewport = $('viewport');
 const world = $('world');
 const projectSelect = $('project');
+const researchPane = $('research');
 
 let projects = [];
 let styles = {};
@@ -180,7 +183,7 @@ for (const type of ['gesturestart', 'gesturechange', 'gestureend']) {
 }
 
 window.addEventListener('keydown', (e) => {
-  if (e.target.closest('select, input, textarea')) return;
+  if (e.target.closest('select, input, textarea') || tab === 'research') return;
   const cx = viewport.clientWidth / 2;
   const cy = viewport.clientHeight / 2;
   if (e.key === '0') fitAll();
@@ -346,6 +349,20 @@ function renderExplore(project) {
   world.className = 'world explore';
   world.style.gridTemplateColumns = `auto repeat(${screens.length}, auto)`;
 
+  // With research: what these designs set out to answer, linking back to each finding.
+  const patterns = Object.fromEntries((project.research?.patterns || []).map((x) => [x.id, x]));
+  const answers = (project.answers || []).filter((id) => patterns[id]);
+  if (answers.length) {
+    world.append(
+      el(
+        'div',
+        { class: 'explore-note' },
+        el('span', {}, 'Designed to answer'),
+        answers.map((id) => el('button', { 'data-tab': 'research', 'data-anchor': `pattern-${id}` }, patterns[id].title)),
+      ),
+    );
+  }
+
   world.append(el('div'));
   for (const s of screens) world.append(el('div', { class: 'col-head' }, s.name));
 
@@ -354,7 +371,8 @@ function renderExplore(project) {
     const files = new Set((project.files || []).filter((f) => f.startsWith(`${styleId}/`)).map((f) => f.slice(styleId.length + 1)));
     const dive = (project.deepDives || []).find((d) => d.fromStyle === styleId);
     const link = dive ? el('button', { class: 'dive-link', 'data-tab': dive.id }, 'Open deep dive →') : null;
-    world.append(styleHead(st, link));
+    const why = project.styleNotes?.[styleId];
+    world.append(styleHead(st, [why ? el('p', { class: 'style-why' }, why) : null, link]));
     for (const screen of screens) {
       world.append(el('div', { class: 'cell' }, DEVICES.map((d) => renderFrame(`/projects/${project.slug}/${styleId}`, files, st, screen, d))));
     }
@@ -463,16 +481,28 @@ function showDesktop() {
   }
 }
 
+// The views of a project, in the order you'd use them: Research, Explore, then each deep dive.
+function viewsOf(project) {
+  if (!project) return [];
+  const views = [];
+  if (project.research) views.push({ id: 'research', name: 'Research' });
+  if ((project.styles || []).length) views.push({ id: 'explore', name: 'Explore' });
+  for (const d of project.deepDives || []) views.push({ id: d.id, name: d.name.replace(/ deep dive$/i, '') });
+  return views;
+}
+
 function renderTabs(project) {
-  const dives = project?.deepDives || [];
+  const views = viewsOf(project);
   const nav = $('tabs');
-  nav.hidden = dives.length === 0;
-  nav.replaceChildren(
-    el('button', { 'data-tab': 'explore', class: tab === 'explore' ? 'on' : '' }, 'Explore'),
-    ...dives.map((d) => el('button', { 'data-tab': d.id, class: tab === d.id ? 'on' : '' }, d.name.replace(/ deep dive$/i, ''))),
-  );
+  nav.hidden = views.length < 2;
+  nav.replaceChildren(...views.map((v) => el('button', { 'data-tab': v.id, class: tab === v.id ? 'on' : '' }, v.name)));
+  // Phones get the same views as a menu.
+  const menu = $('view');
+  menu.hidden = views.length < 2;
+  menu.replaceChildren(...views.map((v) => el('option', { value: v.id }, v.name)));
+  menu.value = tab;
   const toggle = $('desktop-toggle');
-  toggle.hidden = tab === 'explore';
+  toggle.hidden = tab === 'explore' || tab === 'research';
   toggle.textContent = showDesktop() ? 'Phone + desktop' : 'Phone only';
 }
 
@@ -480,10 +510,20 @@ async function render() {
   const project = current;
   world.replaceChildren();
   slots = [];
-  $('empty').hidden = !!project;
   renderTabs(project);
+  const onResearch = !!project && tab === 'research';
+  viewport.hidden = onResearch;
+  $('controls').hidden = onResearch || !project;
+  $('hint').hidden = onResearch;
+  researchPane.hidden = !onResearch;
+  $('empty').hidden = !!project;
   if (!project) {
     $('meta').textContent = '';
+    return;
+  }
+  if (onResearch) {
+    $('meta').textContent = `${project.research.topic || 'Research'} · ${(project.research.competitors || []).length} competitors`;
+    renderResearch(researchPane, project, styles);
     return;
   }
   const dive = (project.deepDives || []).find((d) => d.id === tab);
@@ -510,18 +550,24 @@ function fillSelect() {
 
 async function selectProject(slug, { keepView = false, tabId = tab } = {}) {
   current = projects.find((p) => p.slug === slug) || projects[0] || null;
-  tab = current && (current.deepDives || []).some((d) => d.id === tabId) ? tabId : 'explore';
+  const views = viewsOf(current).map((v) => v.id);
+  tab = views.includes(tabId) ? tabId : views.includes('explore') ? 'explore' : views[0] || 'explore';
   if (current) {
     const url = new URL(location.href);
     url.searchParams.set('p', current.slug);
-    if (tab === 'explore') url.searchParams.delete('d');
-    else url.searchParams.set('d', tab);
+    url.searchParams.delete('d');
+    url.searchParams.delete('v');
+    if (tab === 'research') url.searchParams.set('v', 'research');
+    else if (tab !== 'explore') url.searchParams.set('d', tab);
     history.replaceState(null, '', url);
   }
   fillSelect();
   const saved = keepView ? view : loadView();
+  const scroll = keepView ? researchPane.scrollTop : 0;
   await render();
-  if (saved) {
+  if (tab === 'research') {
+    researchPane.scrollTop = scroll;
+  } else if (saved) {
     view = saved;
     apply();
   } else {
@@ -530,11 +576,16 @@ async function selectProject(slug, { keepView = false, tabId = tab } = {}) {
 }
 
 projectSelect.onchange = () => selectProject(projectSelect.value, { tabId: 'explore' });
+$('view').onchange = (e) => selectProject(current?.slug, { tabId: e.target.value });
 
 // Tabs in the bar, and the "Open deep dive" buttons on the explore grid.
 document.addEventListener('click', (e) => {
   const button = e.target.closest('[data-tab]');
-  if (button) selectProject(current?.slug, { tabId: button.dataset.tab });
+  if (!button) return;
+  const anchor = button.dataset.anchor;
+  selectProject(current?.slug, { tabId: button.dataset.tab }).then(() => {
+    if (anchor) document.getElementById(anchor)?.scrollIntoView({ block: 'start' });
+  });
 });
 $('desktop-toggle').onclick = () => {
   try {
@@ -559,5 +610,5 @@ async function poll() {
 
 await loadData();
 const params = new URL(location.href).searchParams;
-await selectProject(params.get('p'), { tabId: params.get('d') || 'explore' });
+await selectProject(params.get('p'), { tabId: params.get('d') || params.get('v') || 'explore' });
 poll();

@@ -10,7 +10,7 @@ Follow the procedure in `AGENTS.md` exactly:
 
 1. Read `AGENTS.md` and `styles/index.json`.
 2. Start the canvas if it isn't running: `npm run dev` in the background.
-3. Write `projects/<slug>/brief.md` and `projects/<slug>/manifest.json` (steps 1 and 2).
+3. Write `projects/<slug>/brief.md` and `projects/<slug>/manifest.json` (steps 1 and 2). If the project already has `research/research.json`, read it first and follow "When a project has research" in `AGENTS.md`: screens that answer the research, its styles first, and `answers` and `styleNotes` in the manifest.
 4. Launch one subagent per style in a single message. Give each one:
    - the path to `AGENTS.md`, the brief and the manifest,
    - its style id, and the instruction to read `styles/<style>/style.md` and `tokens.css`,
