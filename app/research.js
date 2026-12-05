@@ -24,6 +24,15 @@ const PATTERN_KINDS = [
   ['trend', 'Trends', 'Where the market is moving.'],
 ];
 const SOURCE_LABEL = { store: 'Store image', site: 'Website', 'in-app': 'In app' };
+const ASPECTS = [
+  ['layout', 'Layout'],
+  ['component', 'Components'],
+  ['flow', 'Flows'],
+  ['visual', 'Visual'],
+  ['copy', 'Copy'],
+];
+const VERDICT = { works: 'Works', fails: 'Fails', mixed: 'Mixed' };
+const EVIDENCE = { review: 'Review', article: 'Expert review', convergence: 'Most of the market', judgement: 'Judgement', 'in-app': 'In app' };
 
 const fmtDate = (d) => {
   const t = Date.parse(d);
@@ -35,6 +44,7 @@ export function renderResearch(pane, project, styles) {
   const base = `/projects/${project.slug}/research/`;
   const img = (file, alt, cls, style) => (file ? el('img', { src: base + file, alt: alt || '', loading: 'lazy', class: cls, style }) : null);
   const competitors = r.competitors || [];
+  const styleFor = (id) => (project.projectStyles || []).find((x) => x.id === id) || styles[id];
   const byId = Object.fromEntries(competitors.map((c) => [c.id, c]));
   const sourceIndex = Object.fromEntries((r.sources || []).map((s, i) => [s.id, i + 1]));
   const cite = (ids) =>
@@ -207,6 +217,83 @@ export function renderResearch(pane, project, styles) {
       )
     : null;
 
+  // ---------- design teardown ----------
+  // Design decisions seen in the market, judged works / fails / mixed, with the evidence behind each.
+  const findings = r.teardown || [];
+  const logo = (id) => (byId[id]?.brand?.logo ? img(byId[id].brand.logo, byId[id].name, 'r-logo r-logo-sm') : null);
+  const finding = (t) =>
+    el(
+      'article',
+      { class: `r-finding verdict-${t.verdict}`, id: `finding-${t.id}`, 'data-aspect': t.aspect },
+      (t.shots || []).length ? el('div', { class: 'r-finding-shots' }, t.shots.slice(0, 2).map((f) => img(f, ''))) : null,
+      el(
+        'div',
+        { class: 'r-finding-body' },
+        el('p', { class: 'r-finding-meta' }, el('span', { class: 'r-verdict' }, VERDICT[t.verdict] || t.verdict), ASPECTS.find(([k]) => k === t.aspect)?.[1] || t.aspect, el('span', { class: 'r-finding-logos' }, (t.seenIn || []).map(logo))),
+        el('h4', {}, t.title),
+        el('p', { class: 'r-muted' }, t.observed),
+        el(
+          'ul',
+          { class: 'r-evidence' },
+          (t.evidence || []).map((e) =>
+            el('li', {}, el('span', { class: 'r-evidence-kind' }, EVIDENCE[e.kind] || e.kind), e.quote ? `“${e.quote}”` : e.note, e.quote && e.note ? el('span', { class: 'r-muted' }, ` ${e.note}`) : null, e.source ? cite([e.source]) : null),
+          ),
+        ),
+        el('p', { class: 'r-takeaway' }, t.takeaway),
+      ),
+    );
+  const teardownBody = el(
+    'div',
+    { class: 'r-teardown' },
+    (r.moments || []).map((m) => {
+      const here = findings.filter((t) => t.moment === m.id);
+      return here.length ? el('div', { class: 'r-group' }, el('h3', {}, m.name), el('div', { class: 'r-findings' }, here.map(finding))) : null;
+    }),
+  );
+  const filterBy = (aspect) => {
+    teardownBody.dataset.aspect = aspect;
+    // Hide moments with nothing left to show.
+    for (const g of teardownBody.children) g.hidden = aspect !== 'all' && !g.querySelector(`.r-finding[data-aspect="${aspect}"]`);
+    for (const b of filters.children) b.classList.toggle('on', b.dataset.aspect === aspect);
+  };
+  const filters = el(
+    'div',
+    { class: 'r-filters' },
+    [['all', 'All'], ...ASPECTS.filter(([k]) => findings.some((t) => t.aspect === k))].map(([k, label]) =>
+      el('button', { 'data-aspect': k, class: k === 'all' ? 'on' : null, onclick: () => filterBy(k) }, label),
+    ),
+  );
+  const counts = Object.keys(VERDICT).map((v) => `${findings.filter((t) => t.verdict === v).length} ${VERDICT[v].toLowerCase()}`).join(' · ');
+  const teardown = findings.length
+    ? section('teardown', 'Design teardown', `What competitors' designs do, and whether it works. ${counts}. Store images are marketing shots, so treat findings from them as what a product chooses to show off.`, filters, teardownBody)
+    : null;
+
+  // ---------- journeys ----------
+  const journeys = (r.journeys || []).length
+    ? section(
+        'journeys',
+        'Journeys',
+        'The steps each product takes a person through. Marked steps are where people drop off or complain.',
+        el(
+          'div',
+          { class: 'r-journeys' },
+          r.journeys.map((j) =>
+            el(
+              'div',
+              { class: 'r-journey' },
+              el('div', { class: 'r-journey-who' }, logo(j.competitor), el('div', {}, el('strong', {}, byId[j.competitor]?.name || j.competitor), el('span', { class: 'r-muted' }, `${j.name} · ${j.steps.length} steps`))),
+              el(
+                'ol',
+                { class: 'r-steps' },
+                j.steps.map((step, i) => el('li', { class: (j.friction || []).includes(i) ? 'friction' : null }, step)),
+              ),
+              j.notes || (j.sources || []).length ? el('p', { class: 'r-muted r-journey-notes' }, j.notes || '', ' ', cite(j.sources)) : null,
+            ),
+          ),
+        ),
+      )
+    : null;
+
   // ---------- visual landscape ----------
   const vl = r.visualLandscape || {};
   const visual = section(
@@ -243,7 +330,7 @@ export function renderResearch(pane, project, styles) {
             'div',
             { class: 'r-style-chips' },
             vl.recommendStyles.map((id) => {
-              const st = styles[id] || { name: id, swatches: [] };
+              const st = styleFor(id) || { name: id, swatches: [] };
               return el('span', { class: 'r-style' }, el('span', { class: 'r-mini' }, (st.swatches || []).slice(0, 4).map((c) => el('i', { style: { background: c } }))), st.name);
             }),
           ),
@@ -305,6 +392,77 @@ export function renderResearch(pane, project, styles) {
         ),
       )
     : null;
+
+  // ---------- direction ----------
+  // The design principles, then the project's own styles, each drawn in its own tokens.
+  const principles = r.direction?.principles || [];
+  const own = project.projectStyles || [];
+  // A basis id can be a teardown finding, a pattern or a principle; link to whichever it is.
+  const basisOf = (id) =>
+    [
+      ['finding', findings.find((t) => t.id === id)],
+      ['pattern', (r.patterns || []).find((p) => p.id === id)],
+      ['principle', principles.find((p) => p.id === id)],
+    ].find(([, x]) => x) || ['pattern', { title: id }];
+  const basisLinks = (ids) =>
+    (ids || []).map((id) => {
+      const [kind, x] = basisOf(id);
+      return el('a', { class: 'r-basis', href: `#${kind}-${id}` }, x.title);
+    });
+  const specimen = (st) => `<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="/styles/base.css"><link rel="stylesheet" href="/projects/${project.slug}/styles/${st.id}/tokens.css">
+<style>
+body{margin:0;padding:var(--space-5);background:var(--color-bg);color:var(--color-text);font:var(--weight-body) var(--text-sm)/var(--leading-body) var(--font-body)}
+.aa{font-family:var(--font-display);font-weight:var(--weight-display);text-transform:var(--case-display);letter-spacing:var(--tracking-display);line-height:var(--leading-tight);font-size:var(--text-3xl);margin:0}
+.lbl{font:var(--text-xs) var(--font-mono);text-transform:uppercase;letter-spacing:.06em;color:var(--color-text-muted);margin:0 0 var(--space-2)}
+.sw{display:flex;gap:var(--space-1);margin:var(--space-4) 0}.sw i{flex:1;height:28px;border-radius:var(--radius-sm);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--color-text) 15%,transparent)}
+.card{background:var(--color-surface);border:var(--border-width) solid var(--color-border);border-radius:var(--radius-md);box-shadow:var(--shadow-sm);padding:var(--space-4);margin-bottom:var(--space-4)}
+.num{font-family:var(--font-display);font-weight:var(--weight-display);font-size:var(--text-2xl);color:var(--color-accent)}
+.btn{display:block;width:100%;padding:var(--space-3);border:0;border-radius:var(--radius-md);background:var(--color-accent);color:var(--color-accent-text);font:var(--weight-strong) var(--text-md) var(--font-body)}
+.link{display:block;text-align:center;margin-top:var(--space-2);color:var(--color-text-muted)}
+</style></head><body>
+<p class="lbl">Display · ${(st.fonts || []).join(' / ')}</p><p class="aa">${st.name}</p>
+<div class="sw"><i style="background:var(--color-bg)"></i><i style="background:var(--color-surface)"></i><i style="background:var(--color-text)"></i><i style="background:var(--color-accent)"></i><i style="background:var(--color-accent-soft)"></i></div>
+<div class="card"><p class="lbl">Sample card</p><span class="num">26</span> <span>kg, up from 24</span></div>
+<button class="btn">Primary action</button><span class="link">Secondary action</span>
+</body></html>`;
+  const direction =
+    principles.length || own.length
+      ? section(
+          'direction',
+          'Direction',
+          r.direction?.summary || 'What the research says the design should do, and the styles made to do it.',
+          principles.length
+            ? el(
+                'ol',
+                { class: 'r-principles' },
+                principles.map((p) => el('li', { id: `principle-${p.id}` }, el('strong', {}, p.title), p.detail ? el('p', {}, p.detail) : null, el('div', { class: 'r-basis-list' }, basisLinks(p.basis)))),
+              )
+            : null,
+          own.length
+            ? el(
+                'div',
+                { class: 'r-own-styles' },
+                own.map((st) =>
+                  el(
+                    'article',
+                    { class: `r-own role-${st.role}` },
+                    el('iframe', { srcdoc: specimen(st), title: `${st.name} specimen`, loading: 'lazy', tabindex: '-1' }),
+                    el(
+                      'div',
+                      { class: 'r-own-body' },
+                      el('p', { class: 'r-finding-meta' }, el('span', { class: 'r-verdict' }, st.role === 'control' ? 'Control' : 'Direction')),
+                      el('h4', {}, st.name),
+                      el('p', {}, st.summary),
+                      st.why ? el('p', { class: 'r-muted' }, st.why) : null,
+                      el('div', { class: 'r-basis-list' }, basisLinks(st.basis)),
+                    ),
+                  ),
+                ),
+              )
+            : null,
+        )
+      : null;
 
   // ---------- implications ----------
   const implications = (r.implications || []).length
@@ -371,7 +529,7 @@ export function renderResearch(pane, project, styles) {
     if (e.target === dialog) dialog.close();
   });
 
-  const body = [header, map, landscape, compare, voices, visual, patterns, references, implications, sources].filter(Boolean);
+  const body = [header, map, landscape, compare, voices, teardown, journeys, visual, patterns, references, direction, implications, sources].filter(Boolean);
   const chips = el(
     'nav',
     { class: 'r-chips', 'aria-label': 'Sections' },

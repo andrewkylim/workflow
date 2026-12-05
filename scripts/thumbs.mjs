@@ -76,7 +76,8 @@ for (const slug of slugs) {
     continue;
   }
   for (const style of manifest.styles || []) {
-    const tokens = await mtime(path.join(ROOT, 'styles', style, 'tokens.css'));
+    // A project's own style (projects/<slug>/styles/<id>/) or a shared one.
+    const tokens = (await mtime(path.join(ROOT, 'projects', slug, 'styles', style, 'tokens.css'))) || (await mtime(path.join(ROOT, 'styles', style, 'tokens.css')));
     for (const screen of manifest.screens || []) {
       const html = path.join(ROOT, 'projects', slug, style, `${screen.id}.html`);
       const source = await mtime(html);

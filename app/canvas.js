@@ -19,6 +19,8 @@ const researchPane = $('research');
 
 let projects = [];
 let styles = {};
+// A project's own style (made from its research) wins over a shared one with the same id.
+const styleOf = (project, id) => (project.projectStyles || []).find((x) => x.id === id) || styles[id];
 let current = null;
 let tab = 'explore'; // 'explore' or a deep dive id
 let view = { x: 0, y: 0, k: 1 };
@@ -367,7 +369,7 @@ function renderExplore(project) {
   for (const s of screens) world.append(el('div', { class: 'col-head' }, s.name));
 
   for (const styleId of styleIds) {
-    const st = styles[styleId] || { name: styleId, summary: '', swatches: [] };
+    const st = styleOf(project, styleId) || { name: styleId, summary: '', swatches: [] };
     const files = new Set((project.files || []).filter((f) => f.startsWith(`${styleId}/`)).map((f) => f.slice(styleId.length + 1)));
     const dive = (project.deepDives || []).find((d) => d.fromStyle === styleId);
     const link = dive ? el('button', { class: 'dive-link', 'data-tab': dive.id }, 'Open deep dive →') : null;
@@ -381,7 +383,7 @@ function renderExplore(project) {
 
 // Deep dive: sections as rows, screens left to right, arrows for the links in flow.json.
 function renderFlow(project, dive) {
-  const st = { ...(styles[dive.fromStyle] || { name: dive.fromStyle, swatches: [] }), name: dive.name };
+  const st = { ...(styleOf(project, dive.fromStyle) || { name: dive.fromStyle, swatches: [] }), name: dive.name };
   const files = new Set(dive.files || []);
   const all = (dive.sections || []).flatMap((s) => s.screens || []);
   const done = all.filter((s) => files.has(`${s.id}.html`)).length;

@@ -65,7 +65,7 @@ If the project has research, also add `answers` (the ids of the research pattern
 
 ### 3. Generate each style
 
-For each style id, read `styles/<style>/style.md` and `styles/<style>/tokens.css`, then write one file per screen at `projects/<slug>/<style>/<screen-id>.html`.
+For each style id, read `styles/<style>/style.md` and `styles/<style>/tokens.css` (for a project style, `projects/<slug>/styles/<style>/`, and link its tokens as `../styles/<style>/tokens.css`), then write one file per screen at `projects/<slug>/<style>/<screen-id>.html`.
 
 Styles are independent, so if you can run subagents, give each style to its own subagent (pass it this file, the brief and the style id, plus the style's `styleNotes` line if there is one, so it knows what the style is there to show).
 
@@ -144,6 +144,7 @@ Do not design anything yet. Create the folder and write two files.
 - Sections are the product's areas in journey order (for example onboarding, the core loop, results, settings). Aim for **12 to 25 screens**.
 - Include the explore screens (same ids) and key states that change the design, such as a first-run empty state, an error or a celebration.
 - Screen ids are unique across the whole flow.
+- If the project has research, read its `journeys` and `direction.principles` first: the map should fix the friction the journeys show (for example, show the price before sign-up if a principle says so).
 - Links are the actions that move a person forward, labelled with the button or gesture. **Don't link global navigation** (tab bars, sidebars): it reaches everything and would bury the real flow in arrows.
 
 `brief.md`: the content for every new screen, written the same way as the project brief and consistent with it (same people, numbers and dates). Describe navigation once at the top: which screens have the tab bar or rail, and which are full screen.
@@ -152,7 +153,7 @@ Then stop and show the person the map: the canvas already draws it, with "not ge
 
 ### 2. Fork the style
 
-Copy `styles/<style-id>/tokens.css` and `style.md` into the deep-dive folder. The dive's screens use this copy, so refining the dive ("make the lime softer") changes only this file and never the shared style. Keep every token name.
+Copy `styles/<style-id>/tokens.css` and `style.md` (or the project style's, from `projects/<slug>/styles/<style-id>/`) into the deep-dive folder. The dive's screens use this copy, so refining the dive ("make the lime softer") changes only this file and never the shared style. Keep every token name.
 
 ### 3. Bring in the explore screens
 
@@ -231,14 +232,57 @@ Across all competitors, write:
 
 - `summary`: two or three sentences on the shape of the market.
 - `patterns`: each `{ "id", "kind", "title", "detail", "seenIn": [competitor ids], "sources": [] }`, with `kind` one of `table-stakes` (nearly everyone does it), `gap` (nobody does it well) or `trend`. Ground gaps in review complaints where you can.
-- `visualLandscape`: `{ "summary", "recommendStyles": [style ids], "why" }`. Look at the palettes, fonts and screenshots together: is the market all one look? Recommend the styles from `styles/index.json` that would stand out, and say why.
+- `visualLandscape`: `{ "summary", "recommendStyles": [style ids], "why" }`. Look at the palettes, fonts and screenshots together: is the market all one look? Once step 6 has made the project's styles, `recommendStyles` names them.
 - `references`: `{ "title", "url", "image"?, "note" }` for design inspiration.
 - `implications`: one sentence each on what this means for the idea. These are the hand-off to the brief.
 - `sources`: `{ "id", "title", "url", "checked"? }`, ids `s1`, `s2`…
 
-### 5. Check and hand over
+### 5. Teardown: what works and what doesn't
 
-Run `npm run check -- <slug>` and fix every problem. It validates the format, every image path and every id. Then link `http://localhost:4321/?p=<slug>&v=research` and summarise the market in two lines.
+Copying the market is not the point. Judge it. Look at every screenshot and site capture, moment by moment, and record the design decisions you see: what is biggest and first (`layout`), buttons, set rows, timers, cards, navigation and charts (`component`), the steps of a journey and where price and paywalls appear (`flow`), palette, type, imagery and density (`visual`), and tone of voice (`copy`).
+
+```json
+"teardown": [{
+  "id": "set-row-last-vs-today", "moment": "workout", "aspect": "component",
+  "title": "Last time beside today on every set",
+  "observed": "What the competitors do, concretely.",
+  "seenIn": ["fitbod", "caliber"], "shots": ["images/fitbod-2.jpg"],
+  "verdict": "works",
+  "evidence": [
+    { "kind": "review", "quote": "short verbatim quote", "source": "fitbod-s3" },
+    { "kind": "convergence", "note": "Both loggers do it" },
+    { "kind": "judgement", "note": "One-handed between sets, so confirming beats typing" }
+  ],
+  "takeaway": "A concrete instruction for our design."
+}],
+"journeys": [{
+  "id": "caliber-start", "competitor": "caliber", "name": "Download to first workout",
+  "steps": ["Questionnaire", "Book a call", "Price revealed on the call", "Plan within 12 hours"],
+  "friction": [2], "notes": "Why the marked steps cost people.", "sources": ["caliber-s2"]
+}]
+```
+
+- `verdict` is `works`, `fails` or `mixed`, and needs evidence: `review` (a verbatim user review about the UI, with its source), `article` (an expert review article, paraphrased in `note`, with its source), `convergence` (most of the market does it, so users expect it), `judgement` (a design principle such as thumb reach, contrast or one-handed use, labelled as opinion) or `in-app` (seen in real screens from the inbox).
+- Store images are marketing shots: findings from them describe what a product shows off, not how it behaves. Say so where it matters.
+- Aim for 15 to 25 findings across the moments, with both verdicts that work and that fail, and one journey per competitor where public sources allow.
+- If you can run subagents, split the moments between two of them; each writes its findings to `research/parts/` and you merge them.
+
+### 6. Direction and project styles
+
+Turn the teardown into decisions.
+
+- `direction`: `{ "summary", "principles": [{ "id", "title", "detail", "basis": [teardown or pattern ids] }] }`. 4 to 6 principles, each a design rule the screens must follow, resting on the findings.
+- **Project styles** in `projects/<slug>/styles/`: two **directions** that answer the principles in different ways, and one **control** built from the market's own measured palettes and fonts (what the product would look like if it looked like everyone else). For each, write `styles/<id>/tokens.css` with exactly the token names in `styles/README.md` (fonts via the `@import` at the top, any Google Font) and `styles/<id>/style.md`:
+  - the usual layout, type and colour rules, written as in the shared styles;
+  - a **Components** section: the primary button, cards, navigation and the product's key components (for a training app: set row, timer, coach note), each rule citing the teardown id it comes from;
+  - a **Why** line naming the principles it serves.
+- List them in `projects/<slug>/styles/index.json`: `{ "styles": [{ "id", "name", "summary", "swatches": [5 hex], "fonts": ["Display", "Body"], "role": "direction" | "control", "why", "basis": [ids] }] }`. Ids must not clash with shared styles.
+- A direction's `--color-accent` must stay clear of every competitor's accent, and its display font must not be one a competitor uses. The checker enforces both. Choose fonts and colours for what the principles need (warmth, trust, energy, calm), not from habit.
+- Set `visualLandscape.recommendStyles` to the two directions.
+
+### 7. Check and hand over
+
+Run `npm run check -- <slug>` and fix every problem. It validates the format, every image path and every id. Then link `http://localhost:4321/?p=<slug>&v=research` and summarise the market and the direction in a few lines.
 
 ### Updating research
 
@@ -250,8 +294,10 @@ Research is updated in pieces. "Add Caliber", "refresh Fitbod's pricing" or "fil
 
 1. **Screens:** pick screens that show the opportunity. If the biggest gap is "nobody explains a suggested weight", one screen should be the one that does. Add a **From research** section to the brief naming which pattern each screen answers.
 2. **Content:** realistic prices, the table-stakes features users expect, and the language users use in reviews.
-3. **Styles:** put `visualLandscape.recommendStyles` first in the manifest, plus one style that matches the market as a control. Write `styleNotes` saying which is which, e.g. `"soft": "Recommended: stands out from 9 dark competitors"`, `"dark-athletic": "Control: matches the market"`. If no style fits, suggest a new one to the person; don't create it unasked.
-4. **Links back:** set `answers` in the manifest to the pattern ids the screens answer.
+3. **Design:** copy the `direction.principles` into the brief as **Design principles**, and give each screen **Design notes** naming the teardown findings it follows (for example "set row per `set-row-last-vs-today`"). A finding that `fails` is something the screen must do differently.
+4. **Styles:** use the project styles: the two directions first, then the control. Write `styleNotes` saying which is which and why. If the research has no project styles yet, do step 6 of Research first; fall back to shared styles only if the person asks.
+5. **Style agents** get the project style's `style.md` (with its Components), the principles, and the takeaways of the findings their screens use, not only the tokens. Project style screens link their tokens as `../styles/<id>/tokens.css`.
+6. **Links back:** set `answers` in the manifest to the pattern ids the screens answer.
 
 ## Changing an existing project
 

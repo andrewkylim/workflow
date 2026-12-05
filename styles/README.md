@@ -18,3 +18,7 @@ Each style is a folder with two files:
 | Shape | `--radius-sm` `--radius-md` `--radius-lg` `--radius-pill` `--border-width` `--shadow-sm` `--shadow-md` |
 
 `--color-accent-text` is the text colour that sits on `--color-accent`. For tints, use `color-mix(in srgb, var(--color-accent) 20%, transparent)` rather than a new colour.
+
+## Project styles
+
+A project with research can have its own styles in `projects/<slug>/styles/<id>/`, made from its design teardown (see "Research" in `AGENTS.md`). They follow the same token contract, are listed in `projects/<slug>/styles/index.json`, and are used only by that project. The checker makes sure a project's direction styles don't reuse a competitor's accent colour or display font.

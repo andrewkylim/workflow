@@ -58,6 +58,15 @@ async function readResearch(dir) {
   }
 }
 
+// projects/<slug>/styles/index.json: the project's own styles, made from its research.
+async function readProjectStyles(dir) {
+  try {
+    return JSON.parse(await fs.readFile(path.join(dir, 'styles', 'index.json'), 'utf8')).styles || [];
+  } catch {
+    return [];
+  }
+}
+
 export async function readProjects() {
   const dir = path.join(ROOT, 'projects');
   const entries = await fs.readdir(dir, { withFileTypes: true }).catch(() => []);
@@ -70,11 +79,12 @@ export async function readProjects() {
       // what to load and what to show as a placeholder.
       const files = [];
       for (const sub of await fs.readdir(path.join(dir, e.name), { withFileTypes: true })) {
-        if (!sub.isDirectory() || sub.name === 'deep-dives' || sub.name === 'research') continue;
+        if (!sub.isDirectory() || ['deep-dives', 'research', 'styles'].includes(sub.name)) continue;
         files.push(...(await screenFiles(path.join(dir, e.name, sub.name))).map((f) => `${sub.name}/${f}`));
       }
       projects.push({ slug: e.name, ...JSON.parse(raw), files, deepDives: await readDeepDives(path.join(dir, e.name, 'deep-dives')),
         research: await readResearch(path.join(dir, e.name)),
+        projectStyles: await readProjectStyles(path.join(dir, e.name)),
       });
     } catch {
       // No manifest yet, or it is mid-write: skip it until it parses.
