@@ -14,6 +14,7 @@ Follow the procedure in `AGENTS.md` exactly:
 4. Launch one subagent per style in a single message. Give each one:
    - the path to `AGENTS.md`, the brief and the manifest,
    - its style id, and the instruction to read `styles/<style>/style.md` and `tokens.css`,
+   - its line from the manifest's `styleNotes`, if any, and what that means for the screens (for example, a style recommended for warmth should make the coach's words feel personal),
    - the instruction to write only `projects/<slug>/<style>/*.html` and to run `npm run check -- <slug>` before finishing, fixing only problems in its own files.
 5. When they finish, run `npm run check -- <slug>` yourself and fix anything left, then `npm run thumbs -- <slug>` to draw the preview images (run `npm install` first if Playwright is missing).
 6. Give the person the link `http://localhost:4321/?p=<slug>` and a short note on how the styles differ.

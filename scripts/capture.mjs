@@ -1,10 +1,11 @@
 // Fills in the visual side of a project's research, so agents don't have to guess it.
 // For each competitor in projects/<slug>/research/research.json:
 //   - screenshots its website at phone and desktop size into research/images/
-//   - measures the website's colours and fonts from its real CSS
+//   - measures the website's colours, its accent (the colour of its buttons) and fonts from its real CSS
 //   - samples the dominant colours of its app screenshots (store or in-app images)
 // Measurements go in brand.measured. brand.colors and brand.fonts are filled from them only
-// when empty (app colours first, website second), so an agent's own choices are never overwritten.
+// when empty (website first, since it carries the real accent; app colours if there's no website),
+// so an agent's own choices are never overwritten.
 //   npm run capture -- <slug>          -> competitors without a website screenshot yet
 //   npm run capture -- <slug> --all    -> every competitor again
 import fs from 'node:fs/promises';
@@ -67,7 +68,13 @@ function measurePage() {
     return '#' + [m[1], m[2], m[3]].map((n) => Math.round(Number(n)).toString(16).padStart(2, '0')).join('');
   };
   const colors = new Map();
+  const accents = new Map();
   const fonts = new Map();
+  // How colourful a colour is: greys and near-blacks score low, brand accents high.
+  const chroma = (h) => {
+    const v = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+    return Math.max(...v) - Math.min(...v);
+  };
   const add = (map, key, weight) => key && map.set(key, (map.get(key) || 0) + weight);
   const nodes = [...document.querySelectorAll('body, body *')].slice(0, 4000);
   for (const node of nodes) {
@@ -75,7 +82,9 @@ function measurePage() {
     if (!r.width || !r.height || r.top > 3000) continue;
     const cs = getComputedStyle(node);
     if (cs.visibility === 'hidden' || cs.display === 'none') continue;
-    add(colors, hex(cs.backgroundColor), Math.min(r.width * r.height, 1440 * 900));
+    const bg = hex(cs.backgroundColor);
+    add(colors, bg, Math.min(r.width * r.height, 1440 * 900));
+    if (bg && chroma(bg) > 80 && node.matches('a, button, [role="button"], input[type="submit"]')) add(accents, bg, r.width * r.height);
     const text = [...node.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent.trim()).join('');
     if (text) {
       add(colors, hex(cs.color), text.length * 400);
@@ -84,7 +93,7 @@ function measurePage() {
     }
   }
   const top = (map) => [...map.entries()].sort((a, b) => b[1] - a[1]).map(([k]) => k);
-  return { colors: top(colors), fonts: top(fonts).slice(0, 3) };
+  return { colors: top(colors), accent: top(accents)[0] || null, fonts: top(fonts).slice(0, 3) };
 }
 
 // The most common colours in an image, bucketed so near-identical shades count together.
@@ -157,7 +166,10 @@ for (const c of research.competitors || []) {
       }
     }
     if (measured) {
-      c.brand.measured = { ...c.brand.measured, site: distinct(measured.colors), fonts: measured.fonts };
+      // Main background first, then the accent, then the rest by area.
+      const [first, ...rest] = measured.colors;
+      const site = distinct(measured.accent ? [first, measured.accent, ...rest] : measured.colors);
+      c.brand.measured = { ...c.brand.measured, site, accent: measured.accent, fonts: measured.fonts };
     }
   }
 
@@ -180,7 +192,7 @@ for (const c of research.competitors || []) {
     }
   }
 
-  if (!c.brand.colors?.length) c.brand.colors = c.brand.measured?.app || c.brand.measured?.site || [];
+  if (!c.brand.colors?.length) c.brand.colors = c.brand.measured?.site || c.brand.measured?.app || [];
   if (!c.brand.fonts?.length && c.brand.measured?.fonts?.length) c.brand.fonts = c.brand.measured.fonts;
 }
 
