@@ -2,6 +2,8 @@
 
 This repo is a local research and mockup canvas. A person gives you an idea and you can research its market (see "Research" below), then generate the same set of screens in several visual styles, as phone and desktop layouts. The canvas (`app/`), the styles (`styles/`) and the checker (`scripts/`) are fixed so that everyone gets the same system. **Your job is only to write files under `projects/`.** Do not edit `app/`, `styles/` or `scripts/` unless the person explicitly asks you to change the system itself.
 
+**Never commit, push or deploy while `npm run check` reports problems.** Every error is something the canvas will show as blank or broken. `npm run build` refuses to run until the check passes. Commit everything under `projects/<slug>/`, images included: the research page draws logos, screenshots and teardown shots from `research/images/`, and a project without them shows no evidence.
+
 ## Running it
 
 ```bash
@@ -242,6 +244,7 @@ If you can run subagents, give each two or three competitors. For each, find and
 - `position` is 0 to 1 on each axis, judged from the facts you found.
 - **Screenshots:** download app-store images and anything else public into `research/images/`, named `<competitor>-<n>.jpg`. Tag each with a `moment` where it fits and a `source`: `store` (store listing images, which are marketing shots), `site` (the website) or `in-app` (real app screens). Never label a store image `in-app`.
 - **Logos:** save to `images/<competitor>-logo.png` (an app icon is fine).
+- Open every saved image and look at it before you reference it. If you can't download images (no network, no tool), stop and tell the person: the teardown and the styles both depend on them.
 - Galleries behind a login (Mobbin and similar) go in `references` as links only.
 
 ### 3. Capture
@@ -249,6 +252,8 @@ If you can run subagents, give each two or three competitors. For each, find and
 Run `npm run capture -- <slug>`. For every competitor it saves website screenshots at phone and desktop size, measures the website's colours, accent (its button colour) and fonts, and samples the colours of the app screenshots. It fills `brand.colors` and `brand.fonts` only where you left them empty (website colours first, app colours if there's no website), and keeps all measurements in `brand.measured`.
 
 Then look at each competitor's screenshots beside its `brand.colors`. Measurement can miss: a site whose buttons are white has no accent, and app sampling picks up photos and dark backgrounds. If the palette doesn't look like the brand, set `brand.colors` yourself from colours in `brand.measured` or sampled from the screenshots, never from memory.
+
+If capture fails (no browser, a site blocks it), fix that or tell the person. Don't fill `brand.colors` and `brand.fonts` by hand instead: the checker compares your styles against them, and colours from memory make that check meaningless. `npm run check` warns about every competitor whose website wasn't captured.
 
 ### 4. Synthesise
 

@@ -2,6 +2,8 @@
 
 For Research step 6 in `AGENTS.md`. You turn the teardown into design rules and into the product's own styles. Each part below is a recipe: follow it in order and you will end up with styles that come from the research, not from habit.
 
+**The examples on this page come from one past project, Steady (a coached strength app for adults).** They show the shape of an answer. Don't reuse their feeling words, fonts, colours or style names: a product for 11 year olds or for accountants needs different ones. `npm run check` warns when a direction uses the same pair of fonts as another project's.
+
 ## 1. Principles
 
 Read every teardown finding's takeaway and group the ones that ask for the same thing. Each group becomes a principle. Write 4 to 6.
@@ -22,7 +24,7 @@ You make three styles: two **directions** and one **control**.
 
 1. Read the teardown's `visual` findings and `visualLandscape.summary`. Write one sentence on how the market looks (e.g. "4 of 6 are near-black with one neon accent; the two human-coached apps are light and face-led").
 2. Pick two principles that pull in different directions, and give each direction one of them as its lead. Write each direction's purpose as a sentence: "Coach's Notebook makes the coach the most visible thing on every screen" and "Clear Ledger makes prices, saved sets and changes impossible to miss".
-3. Give each direction a feeling in three words, chosen from what its lead principle needs: *warm, personal, unhurried* or *calm, exact, honest*. The two must not share a word.
+3. Give each direction a feeling in three words, chosen from what its lead principle needs for this audience. Steady's were *warm, personal, unhurried* and *calm, exact, honest*; yours should only match by accident. The two must not share a word.
 
 ## 3. Colour
 
@@ -43,7 +45,7 @@ The control does the opposite: copy the market. Use the most common background, 
 
 ## 4. Type
 
-Pick from this table by feeling. All are Google Fonts. The checker rejects a direction whose display font a competitor uses, so check `brand.fonts` first.
+Pick by feeling. The table is a starting point, not a menu: any Google Font that fits the feeling and the audience is fine, and a font outside the table is often the more specific choice. The checker rejects a direction whose display font a competitor uses, so check `brand.fonts` first, and it warns when both fonts match another project's direction.
 
 | Feeling | Display | Body |
 |---|---|---|
