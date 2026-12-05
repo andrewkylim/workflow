@@ -1,0 +1,58 @@
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap");
+
+:root {
+  --color-bg: #ffffff;
+  --color-surface: #ffffff;
+  --color-surface-2: #f2f2f2;
+  --color-text: #000000;
+  --color-text-muted: #555555;
+  --color-border: #000000;
+  --color-accent: #ffe14d;
+  --color-accent-text: #000000;
+  --color-accent-soft: #fff6c2;
+  --color-positive: #1fd17a;
+  --color-negative: #ff3b30;
+  --color-chart-1: #000000;
+  --color-chart-2: #ff4fa3;
+  --color-chart-3: #2f6bff;
+  --color-chart-4: #ffe14d;
+
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Space Mono", ui-monospace, monospace;
+  --weight-body: 500;
+  --weight-strong: 700;
+  --weight-display: 700;
+  --case-display: uppercase;
+  --tracking-display: -0.03em;
+  --leading-tight: 0.95;
+  --leading-body: 1.45;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.75rem;
+  --text-2xl: 2.5rem;
+  --text-3xl: 3.5rem;
+  --text-4xl: 5rem;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --space-10: 128px;
+
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+  --radius-pill: 0;
+  --border-width: 3px;
+  --shadow-sm: 3px 3px 0 var(--color-border);
+  --shadow-md: 6px 6px 0 var(--color-border);
+}

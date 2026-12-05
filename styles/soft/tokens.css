@@ -1,0 +1,58 @@
+@import url("https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=DM+Mono:wght@400;500&display=swap");
+
+:root {
+  --color-bg: #f7f3fb;
+  --color-surface: #ffffff;
+  --color-surface-2: #efe8fa;
+  --color-text: #2a2540;
+  --color-text-muted: #847d9c;
+  --color-border: #e6def3;
+  --color-accent: #7c5cff;
+  --color-accent-text: #ffffff;
+  --color-accent-soft: #e9e2ff;
+  --color-positive: #2fb380;
+  --color-negative: #f06a6a;
+  --color-chart-1: #7c5cff;
+  --color-chart-2: #ffb4a2;
+  --color-chart-3: #7fd6c2;
+  --color-chart-4: #ffd27a;
+
+  --font-display: "Nunito", ui-rounded, system-ui, sans-serif;
+  --font-body: "Nunito", ui-rounded, system-ui, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, monospace;
+  --weight-body: 600;
+  --weight-strong: 700;
+  --weight-display: 800;
+  --case-display: none;
+  --tracking-display: -0.01em;
+  --leading-tight: 1.15;
+  --leading-body: 1.55;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.1875rem;
+  --text-xl: 1.5rem;
+  --text-2xl: 2rem;
+  --text-3xl: 2.75rem;
+  --text-4xl: 3.75rem;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 44px;
+  --space-8: 60px;
+  --space-9: 88px;
+  --space-10: 120px;
+
+  --radius-sm: 12px;
+  --radius-md: 20px;
+  --radius-lg: 32px;
+  --radius-pill: 999px;
+  --border-width: 1px;
+  --shadow-sm: 0 2px 8px color-mix(in srgb, var(--color-accent) 8%, transparent);
+  --shadow-md: 0 12px 32px color-mix(in srgb, var(--color-accent) 14%, transparent);
+}

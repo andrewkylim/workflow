@@ -1,0 +1,14 @@
+{
+  "name": "workflow",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A local mockup canvas: one idea, many styles, phone and desktop side by side.",
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "dev": "node scripts/serve.mjs",
+    "check": "node scripts/check.mjs"
+  }
+}

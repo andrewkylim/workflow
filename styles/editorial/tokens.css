@@ -1,0 +1,58 @@
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap");
+
+:root {
+  --color-bg: #f4efe6;
+  --color-surface: #fbf8f2;
+  --color-surface-2: #ebe4d8;
+  --color-text: #1c1a17;
+  --color-text-muted: #7a7266;
+  --color-border: #d6cdbd;
+  --color-accent: #d8382a;
+  --color-accent-text: #fbf8f2;
+  --color-accent-soft: #f3d6cf;
+  --color-positive: #2f6b3a;
+  --color-negative: #b3261e;
+  --color-chart-1: #1c1a17;
+  --color-chart-2: #d8382a;
+  --color-chart-3: #a89a83;
+  --color-chart-4: #4f6d7a;
+
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --weight-body: 400;
+  --weight-strong: 600;
+  --weight-display: 600;
+  --case-display: none;
+  --tracking-display: -0.02em;
+  --leading-tight: 1.05;
+  --leading-body: 1.55;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.625rem;
+  --text-2xl: 2.25rem;
+  --text-3xl: 3.25rem;
+  --text-4xl: 4.75rem;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --space-10: 128px;
+
+  --radius-sm: 0;
+  --radius-md: 2px;
+  --radius-lg: 4px;
+  --radius-pill: 999px;
+  --border-width: 1px;
+  --shadow-sm: none;
+  --shadow-md: 0 1px 0 var(--color-border);
+}
