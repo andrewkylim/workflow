@@ -330,6 +330,27 @@ async function checkResearch(slug, rd, projectStyles) {
       if (e?.source) cites([e.source], who);
     }
   }
+  // Quality: the checker can't judge insight, but it can spot the signs of a shallow teardown.
+  const findings = list(r.teardown, 'teardown');
+  if (findings.length) {
+    const guide = ' (see docs/guides/teardown.md)';
+    if (findings.length < 15) warn(`only ${findings.length} teardown findings; aim for 15 to 25${guide}`);
+    if (!findings.some((t) => t.verdict === 'fails' || t.verdict === 'mixed')) warn(`no teardown finding fails or is mixed: look for screens that don't serve their moment and for complaints that point at a screen${guide}`);
+    const weak = findings.filter((t) => (t.evidence || []).every((e) => e.kind === 'judgement'));
+    if (weak.length > findings.length / 3) warn(`${weak.length} of ${findings.length} findings rest only on judgement; back more with review, article or convergence evidence${guide}`);
+    for (const t of findings) {
+      if (/^\s*(consider|ensure|make sure|try to|think about)\b/i.test(t.takeaway || '')) warn(`teardown "${t.id}": the takeaway should be an instruction (what the screen does), not "${t.takeaway.split(' ').slice(0, 2).join(' ')}…"`);
+      if ((t.observed || '').length < 60) warn(`teardown "${t.id}": "observed" is very short; name the elements, sizes and labels you saw`);
+    }
+    for (const m of momentIds) {
+      const shotsHere = competitors.some((c) => (c.screenshots || []).some((s) => s.moment === m));
+      if (shotsHere && !findings.some((t) => t.moment === m)) warn(`no teardown findings for the "${m}" moment, though it has screenshots`);
+    }
+  }
+  for (const p of list(r.direction?.principles, 'direction.principles')) {
+    if ((p?.basis || []).length === 1) warn(`principle "${p.id}" rests on one finding; a principle should draw on two or more (see docs/guides/direction.md)`);
+  }
+
   for (const j of list(r.journeys, 'journeys')) {
     const who = `journey "${j?.id || '?'}"`;
     if (!ID.test(j?.id || '')) fail(where, `${who} needs a kebab-case "id"`);
@@ -388,7 +409,12 @@ async function checkProjectStyles(slug, dir) {
     } catch {
       fail(`${who}/tokens.css`, 'missing');
     }
-    await fs.access(path.join(sd, st.id, 'style.md')).catch(() => fail(`${who}/style.md`, 'missing'));
+    const md = await fs.readFile(path.join(sd, st.id, 'style.md'), 'utf8').catch(() => null);
+    if (md === null) fail(`${who}/style.md`, 'missing');
+    else if (st.role === 'direction') {
+      if (!/^## Components/m.test(md)) console.log(`  · ${who}/style.md has no "## Components" section (see docs/guides/direction.md)`);
+      else if (!/```html/.test(md)) console.log(`  · ${who}/style.md: components have no HTML snippets for screen agents to start from`);
+    }
     const accent = css.match(/--color-accent\s*:\s*(#[0-9a-f]{6})/i)?.[1];
     const display = css.match(/--font-display\s*:\s*["']?([^"',;]+)/)?.[1]?.trim();
     out.set(st.id, { ...st, accent, display });

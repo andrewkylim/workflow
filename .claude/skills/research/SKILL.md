@@ -14,8 +14,8 @@ Follow "Research" in `AGENTS.md` exactly:
 4. Launch one subagent per two or three competitors in a single message. Give each one the path to `AGENTS.md`, the slug and its competitor ids, and the instruction to research them as step 2 describes, saving images into `projects/<slug>/research/images/` and returning each competitor as JSON. Merge their results into `research.json` yourself so only one agent writes the file.
 5. Run `npm run capture -- <slug>` (run `npm install` first if Playwright is missing).
 6. Synthesise: summary, patterns, visual landscape, references, implications, sources.
-7. Teardown (step 5 in `AGENTS.md`): launch two subagents in one message, splitting the moments between them. Each looks at the actual screenshots, judges design decisions as works, fails or mixed with evidence, and writes `research/parts/teardown-<n>.json`; one of them also writes the journeys. Merge their findings and new sources into `research.json`.
-8. Direction (step 6): write the principles, then the two direction styles and the control in `projects/<slug>/styles/`, each with a `style.md` that has a Components section citing findings.
+7. Teardown (step 5 in `AGENTS.md`): launch two subagents in one message, splitting the moments between them, on the most capable model available. Each follows `docs/guides/teardown.md`, looks at the actual screenshots, judges design decisions as works, fails or mixed with evidence, and writes `research/parts/teardown-<n>.json`; one of them also writes the journeys. Merge their findings and new sources into `research.json`.
+8. Direction (step 6), following `docs/guides/direction.md` and `npm run palette -- <slug>`: write the principles, then the two direction styles and the control in `projects/<slug>/styles/`, each with a `style.md` that has a Components section citing findings.
 9. Run `npm run check -- <slug>` and fix every problem.
 10. Link `http://localhost:4321/?p=<slug>&v=research` and summarise the market and the direction in a few lines. Mention that mockups made next will use the project styles and principles.
 
