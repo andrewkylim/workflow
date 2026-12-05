@@ -81,12 +81,34 @@ for (const slug of slugs) {
       const html = path.join(ROOT, 'projects', slug, style, `${screen.id}.html`);
       const source = await mtime(html);
       if (!source) continue;
-      for (const d of DEVICES) {
-        const out = path.join(ROOT, 'projects', slug, style, `${screen.id}.${d.id}.jpg`);
-        if (!force && (await mtime(out)) > Math.max(source, tokens, baseCss)) continue;
-        jobs.push({ url: `${base}/projects/${slug}/${style}/${screen.id}.html`, out, d });
-      }
+      await addJobs(`projects/${slug}/${style}`, screen.id, Math.max(source, tokens, baseCss));
     }
+  }
+
+  // Deep dives: every screen in each flow, against the dive's own forked tokens.
+  const divesDir = path.join(ROOT, 'projects', slug, 'deep-dives');
+  for (const e of await fs.readdir(divesDir, { withFileTypes: true }).catch(() => [])) {
+    if (!e.isDirectory()) continue;
+    const folder = `projects/${slug}/deep-dives/${e.name}`;
+    let flow;
+    try {
+      flow = JSON.parse(await fs.readFile(path.join(ROOT, folder, 'flow.json'), 'utf8'));
+    } catch {
+      continue;
+    }
+    const tokens = await mtime(path.join(ROOT, folder, 'tokens.css'));
+    for (const screen of (flow.sections || []).flatMap((s) => s.screens || [])) {
+      const source = await mtime(path.join(ROOT, folder, `${screen.id}.html`));
+      if (source) await addJobs(folder, screen.id, Math.max(source, tokens, baseCss));
+    }
+  }
+}
+
+async function addJobs(folder, id, newestInput) {
+  for (const d of DEVICES) {
+    const out = path.join(ROOT, folder, `${id}.${d.id}.jpg`);
+    if (!force && (await mtime(out)) > newestInput) continue;
+    jobs.push({ url: `${base}/${folder}/${id}.html`, out, d });
   }
 }
 

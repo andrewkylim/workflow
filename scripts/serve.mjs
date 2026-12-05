@@ -27,6 +27,26 @@ const MIME = {
   '.md': 'text/markdown; charset=utf-8',
 };
 
+async function screenFiles(dir) {
+  const names = await fs.readdir(dir).catch(() => []);
+  return names.filter((f) => f.endsWith('.html') || f.endsWith('.jpg'));
+}
+
+// projects/<slug>/deep-dives/<id>/flow.json plus the screens and previews in that folder.
+async function readDeepDives(dir) {
+  const dives = [];
+  for (const e of await fs.readdir(dir, { withFileTypes: true }).catch(() => [])) {
+    if (!e.isDirectory()) continue;
+    try {
+      const flow = JSON.parse(await fs.readFile(path.join(dir, e.name, 'flow.json'), 'utf8'));
+      dives.push({ id: e.name, ...flow, files: await screenFiles(path.join(dir, e.name)) });
+    } catch {
+      // No flow.json yet, or mid-write.
+    }
+  }
+  return dives.sort((a, b) => a.id.localeCompare(b.id));
+}
+
 export async function readProjects() {
   const dir = path.join(ROOT, 'projects');
   const entries = await fs.readdir(dir, { withFileTypes: true }).catch(() => []);
@@ -39,12 +59,10 @@ export async function readProjects() {
       // what to load and what to show as a placeholder.
       const files = [];
       for (const sub of await fs.readdir(path.join(dir, e.name), { withFileTypes: true })) {
-        if (!sub.isDirectory()) continue;
-        for (const f of await fs.readdir(path.join(dir, e.name, sub.name))) {
-          if (f.endsWith('.html') || f.endsWith('.jpg')) files.push(`${sub.name}/${f}`);
-        }
+        if (!sub.isDirectory() || sub.name === 'deep-dives') continue;
+        files.push(...(await screenFiles(path.join(dir, e.name, sub.name))).map((f) => `${sub.name}/${f}`));
       }
-      projects.push({ slug: e.name, ...JSON.parse(raw), files });
+      projects.push({ slug: e.name, ...JSON.parse(raw), files, deepDives: await readDeepDives(path.join(dir, e.name, 'deep-dives')) });
     } catch {
       // No manifest yet, or it is mid-write: skip it until it parses.
     }

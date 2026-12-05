@@ -40,6 +40,16 @@ Only the mockups are generated. Everything else is fixed code in the repo:
 
 The screens themselves differ from run to run, because a model writes them fresh each time. The layout, styles and process don't.
 
+## Deep dives
+
+Once a style stands out, map the whole product in it:
+
+```
+/deep-dive lifting-tracker dark-athletic
+```
+
+The agent first writes a flow map (sections, screens and the actions that link them), which appears straight away as its own tab with placeholders, so you can adjust the map before anything is designed. It then forks the style's tokens into the deep dive, so refining it never changes the shared style, and generates the remaining screens section by section. On the canvas, sections are rows and arrows show the flow; "Phone only" switches to showing desktop layouts too.
+
 ## Controls
 
 Drag or scroll to pan. Pinch, or hold ⌘/Ctrl and scroll, to zoom. Click a frame to zoom into it, press `0` to fit everything, and use "open ↗" to view a screen on its own.
