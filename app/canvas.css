@@ -9,6 +9,7 @@
   --ui-accent: #3b5bfd;
   --ui-font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --ui-mono: ui-monospace, "SF Mono", Menlo, monospace;
+  --bar-h: 48px;
 }
 
 * { box-sizing: border-box; }
@@ -24,7 +25,7 @@ body {
 
 .bar {
   position: fixed; inset: 0 0 auto 0; z-index: 10;
-  height: 48px; padding: 0 12px;
+  height: var(--bar-h); padding: 0 12px;
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
   background: var(--ui-panel); border-bottom: 1px solid var(--ui-line);
 }
@@ -42,7 +43,7 @@ button:hover, select:hover { border-color: var(--ui-muted); }
 #zoom-level { min-width: 58px; font-variant-numeric: tabular-nums; }
 
 .viewport {
-  position: fixed; inset: 48px 0 0 0;
+  position: fixed; inset: var(--bar-h) 0 0 0;
   overflow: hidden; cursor: grab; outline: none;
   background-color: var(--ui-bg);
   background-image: radial-gradient(var(--ui-dot) 1px, transparent 1px);
@@ -59,6 +60,25 @@ button:hover, select:hover { border-color: var(--ui-muted); }
   gap: 160px 200px;
   align-items: start;
 }
+
+/* View tabs: Explore and one per deep dive */
+.tabs { display: flex; gap: 2px; padding: 2px; background: var(--ui-bg); border-radius: 8px; flex-shrink: 0; }
+.tabs button { height: 26px; border: 0; background: none; border-radius: 6px; color: var(--ui-muted); white-space: nowrap; }
+.tabs button.on { background: var(--ui-panel); color: var(--ui-text); box-shadow: 0 1px 2px rgb(0 0 0 / 0.1); }
+
+/* Deep-dive flow map: sections as rows, screens left to right, arrows on top */
+.flow-row { display: flex; gap: 280px; align-items: flex-start; }
+.section-head { width: 360px; }
+.links { position: absolute; top: 0; left: 0; overflow: visible; pointer-events: none; z-index: 2; }
+.links path { fill: none; stroke: var(--ui-accent); stroke-width: 10; stroke-linecap: round; opacity: 0.75; }
+.links marker path { fill: var(--ui-accent); stroke: none; opacity: 1; }
+.link-label rect { fill: var(--ui-panel); stroke: var(--ui-accent); stroke-width: 4; }
+.link-label text { font: 600 26px var(--ui-font); fill: var(--ui-accent); }
+.dive-link {
+  margin-top: 28px; height: auto; padding: 14px 22px; font-size: 24px; font-weight: 600;
+  color: #fff; background: var(--ui-accent); border: 0; border-radius: 12px;
+}
+.dive-link:hover { filter: brightness(1.1); }
 
 /* Column headers (screens) and row headers (styles) */
 .col-head {
@@ -102,8 +122,10 @@ button:hover, select:hover { border-color: var(--ui-muted); }
 .slot-bar { width: 96px; height: 12px; border-radius: 6px; }
 .slot strong { font-size: 64px; line-height: 1.05; letter-spacing: -0.02em; }
 .slot span:last-child { font-size: 28px; opacity: 0.55; }
+.missing strong { font: 600 44px/1.1 var(--ui-font); color: var(--ui-text); }
 .missing {
-  display: grid; place-items: center; text-align: center; color: var(--ui-muted);
+  display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 14px;
+  text-align: center; color: var(--ui-muted); padding: 0 24px;
   font: 24px var(--ui-mono); background: repeating-linear-gradient(45deg, #f6f6f8, #f6f6f8 16px, #efeff2 16px, #efeff2 32px);
 }
 
@@ -120,12 +142,17 @@ button:hover, select:hover { border-color: var(--ui-muted); }
   pointer-events: none;
 }
 @media (max-width: 640px) {
+  /* Two rows: project and tabs on top, view controls below. */
+  :root { --bar-h: 84px; }
   .hint { display: none; }
   .meta { display: none; }
   .logo { display: none; }
-  .bar { padding: 0 8px; gap: 6px; }
-  .bar-left, .bar-right { gap: 4px; }
-  select { max-width: 150px; min-width: 0; }
+  .bar { flex-wrap: wrap; align-content: center; padding: 4px 8px; gap: 4px 6px; }
+  .bar-left, .bar-right { gap: 4px; width: 100%; }
+  .bar-right { justify-content: flex-end; }
+  #desktop-toggle { margin-right: auto; }
+  select { flex: 1; max-width: 160px; min-width: 0; }
+  .tabs { overflow-x: auto; }
   #zoom-level { min-width: 48px; }
   select, button { padding: 0 8px; }
 }

@@ -35,13 +35,15 @@ function authoredCss(html) {
   return parts.join('\n');
 }
 
-function checkScreen(where, html, styleId, otherStyles) {
+// baseHref and tokensHref are the exact stylesheet links the screen must use; any other
+// style's tokens.css is forbidden.
+function checkScreen(where, html, baseHref, tokensHref) {
   if (!/^\s*<!doctype html>/i.test(html)) fail(where, 'must start with <!doctype html>');
   if (!/<meta[^>]+name="viewport"/i.test(html)) fail(where, 'missing <meta name="viewport">');
-  if (!html.includes('href="../../../styles/base.css"')) fail(where, 'must link ../../../styles/base.css');
-  if (!html.includes(`href="../../../styles/${styleId}/tokens.css"`)) fail(where, `must link ../../../styles/${styleId}/tokens.css`);
-  for (const other of otherStyles) {
-    if (html.includes(`styles/${other}/tokens.css`)) fail(where, `links another style's tokens (${other})`);
+  if (!html.includes(`href="${baseHref}"`)) fail(where, `must link ${baseHref}`);
+  if (!html.includes(`href="${tokensHref}"`)) fail(where, `must link ${tokensHref}`);
+  for (const m of html.matchAll(/href="([^"]*tokens\.css)"/g)) {
+    if (m[1] !== tokensHref) fail(where, `links other tokens (${m[1]}); use only ${tokensHref}`);
   }
   if (/<link[^>]+fonts\.googleapis/i.test(html)) fail(where, 'loads its own fonts; fonts come from the style tokens only');
   if (/<script[^>]+src=/i.test(html)) fail(where, 'loads an external script; screens are static HTML and CSS');
@@ -88,26 +90,98 @@ for (const slug of slugs) {
 
   for (const st of styles) {
     if (!styleIds.has(st)) continue;
-    const others = [...styleIds].filter((x) => x !== st);
     for (const s of screens) {
       if (!s || !ID.test(s.id || '')) continue;
-      const rel = `${st}/${s.id}.html`;
-      let html;
-      try {
-        html = await fs.readFile(path.join(dir, st, `${s.id}.html`), 'utf8');
-      } catch {
-        fail(rel, 'file missing');
+      const ok = await checkScreenFile(path.join(dir, st), s.id, `${st}/${s.id}.html`, '../../../styles/base.css', `../../../styles/${st}/tokens.css`);
+      if (!ok) fail(`${st}/${s.id}.html`, 'file missing');
+    }
+  }
+
+  await checkDeepDives(slug, path.join(dir, 'deep-dives'));
+}
+
+// Reads and checks one screen; returns false if the file doesn't exist.
+async function checkScreenFile(folder, id, rel, baseHref, tokensHref) {
+  let html;
+  try {
+    html = await fs.readFile(path.join(folder, `${id}.html`), 'utf8');
+  } catch {
+    return false;
+  }
+  screensChecked++;
+  checkScreen(rel, html, baseHref, tokensHref);
+  // Previews are optional (they need a browser to draw), so only warn.
+  const htmlTime = (await fs.stat(path.join(folder, `${id}.html`))).mtimeMs;
+  for (const device of ['phone', 'desktop']) {
+    const t = (await fs.stat(path.join(folder, `${id}.${device}.jpg`)).catch(() => null))?.mtimeMs;
+    if (!t || t < htmlTime) stalePreviews++;
+  }
+  return true;
+}
+
+function tokenNames(css) {
+  return new Set([...css.matchAll(/(--[a-z0-9-]+)\s*:/g)].map((m) => m[1]));
+}
+
+// projects/<slug>/deep-dives/<id>/: flow.json, brief.md, a forked tokens.css and the screens.
+async function checkDeepDives(slug, divesDir) {
+  for (const e of await fs.readdir(divesDir, { withFileTypes: true }).catch(() => [])) {
+    if (!e.isDirectory()) continue;
+    const dd = path.join(divesDir, e.name);
+    const at = (f) => `deep-dives/${e.name}/${f}`;
+    console.log(`projects/${slug}/deep-dives/${e.name}`);
+    if (!ID.test(e.name)) fail(at(''), 'folder name must be lowercase-kebab-case');
+
+    let flow;
+    try {
+      flow = JSON.parse(await fs.readFile(path.join(dd, 'flow.json'), 'utf8'));
+    } catch (err) {
+      fail(at('flow.json'), `missing or not valid JSON (${err.message})`);
+      continue;
+    }
+    if (typeof flow.name !== 'string' || !flow.name) fail(at('flow.json'), '"name" must be a non-empty string');
+    if (!styleIds.has(flow.fromStyle)) fail(at('flow.json'), `"fromStyle" must be a style in styles/index.json`);
+    if (!Array.isArray(flow.sections) || flow.sections.length === 0) fail(at('flow.json'), '"sections" must be a non-empty array');
+    try {
+      await fs.access(path.join(dd, 'brief.md'));
+    } catch {
+      fail(at(''), 'missing brief.md');
+    }
+
+    // The forked tokens must keep every token name of the style they came from.
+    try {
+      const fork = tokenNames(await fs.readFile(path.join(dd, 'tokens.css'), 'utf8'));
+      if (styleIds.has(flow.fromStyle)) {
+        const source = tokenNames(await fs.readFile(path.join(ROOT, 'styles', flow.fromStyle, 'tokens.css'), 'utf8'));
+        const missing = [...source].filter((t) => !fork.has(t));
+        if (missing.length) fail(at('tokens.css'), `missing tokens ${missing.join(', ')}`);
+      }
+    } catch {
+      fail(at('tokens.css'), `missing; copy styles/${flow.fromStyle}/tokens.css here`);
+    }
+
+    const ids = new Set();
+    let notGenerated = 0;
+    for (const section of Array.isArray(flow.sections) ? flow.sections : []) {
+      if (!section || typeof section.name !== 'string' || !Array.isArray(section.screens)) {
+        fail(at('flow.json'), `bad section ${JSON.stringify(section)}; needs { "id", "name", "screens": [] }`);
         continue;
       }
-      screensChecked++;
-      checkScreen(rel, html, st, others);
-      // Previews are optional (they need a browser to draw), so only warn.
-      const htmlTime = (await fs.stat(path.join(dir, st, `${s.id}.html`))).mtimeMs;
-      for (const device of ['phone', 'desktop']) {
-        const t = (await fs.stat(path.join(dir, st, `${s.id}.${device}.jpg`)).catch(() => null))?.mtimeMs;
-        if (!t || t < htmlTime) stalePreviews++;
+      for (const s of section.screens) {
+        if (!s || !ID.test(s.id || '') || typeof s.name !== 'string') {
+          fail(at('flow.json'), `bad screen entry ${JSON.stringify(s)}`);
+          continue;
+        }
+        if (ids.has(s.id)) fail(at('flow.json'), `screen id "${s.id}" is used twice`);
+        ids.add(s.id);
+        const ok = await checkScreenFile(dd, s.id, at(`${s.id}.html`), '../../../../styles/base.css', 'tokens.css');
+        if (!ok) notGenerated++;
       }
     }
+    for (const link of Array.isArray(flow.links) ? flow.links : []) {
+      if (!ids.has(link?.from) || !ids.has(link?.to)) fail(at('flow.json'), `link ${JSON.stringify(link)} must join two screen ids in this flow`);
+    }
+    if (notGenerated) console.log(`  · ${notGenerated} of ${ids.size} screen(s) not generated yet`);
   }
 }
 

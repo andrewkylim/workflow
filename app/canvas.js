@@ -1,5 +1,6 @@
-// The mockup canvas: a pan/zoom grid with styles as rows and screens as columns.
-// Each cell shows one screen file at phone and desktop size.
+// The mockup canvas. Two layouts on one pan/zoom surface:
+//   Explore: styles as rows, screens as columns, each screen at phone and desktop size.
+//   Deep dive: one style's full UI as a flow map, sections as rows, with arrows between screens.
 
 const DEVICES = [
   { id: 'phone', label: 'Phone', width: 390, height: 844 },
@@ -16,6 +17,7 @@ const projectSelect = $('project');
 let projects = [];
 let styles = {};
 let current = null;
+let tab = 'explore'; // 'explore' or a deep dive id
 let view = { x: 0, y: 0, k: 1 };
 let version = 0;
 
@@ -58,7 +60,7 @@ function zoomToElement(el) {
 }
 
 function viewKey() {
-  return current ? `workflow:view:${current.slug}` : null;
+  return current ? `workflow:view:${current.slug}:${tab}` : null;
 }
 function saveView() {
   try {
@@ -111,7 +113,7 @@ function pinchState() {
 }
 
 viewport.addEventListener('pointerdown', (e) => {
-  if (e.button !== 0 || e.target.closest('a')) return;
+  if (e.button !== 0 || e.target.closest('a, button')) return;
   // The primary pointer is the first finger of a new gesture, so no other finger can still be
   // down: forget any that never reported lifting.
   if (e.isPrimary) {
@@ -204,6 +206,14 @@ function el(tag, attrs = {}, ...children) {
   return node;
 }
 
+const SVG = 'http://www.w3.org/2000/svg';
+function svg(tag, attrs = {}, ...children) {
+  const node = document.createElementNS(SVG, tag);
+  for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
+  for (const c of children) node.append(c);
+  return node;
+}
+
 // ---------- live frames ----------
 // Each screen is a full web page, and phones run out of memory with dozens loaded at once
 // (Safari reloads, then shows "A problem repeatedly occurred"). So frames start as a preview
@@ -253,20 +263,24 @@ function isDark(hex) {
   return 0.299 * r + 0.587 * g + 0.114 * b < 128;
 }
 
-function renderFrame(project, styleId, st, screen, device) {
-  const url = `/projects/${project.slug}/${styleId}/${screen.id}.html`;
+// One screen at one device size.
+//   folder: URL of the folder holding the screen, e.g. /projects/x/soft
+//   files:  Set of file names that exist in that folder
+//   st:     the style entry (for name and placeholder colours)
+function renderFrame(folder, files, st, screen, device) {
+  const url = `${folder}/${screen.id}.html`;
+  const size = { width: `${device.width}px`, height: `${device.height}px` };
   const box = el('div', {
     class: `device ${device.id}`,
     style: { width: `${device.width + (device.id === 'phone' ? 24 : 2)}px` },
   });
-  if ((project.files || []).includes(`${styleId}/${screen.id}.html`)) {
-    const size = { width: `${device.width}px`, height: `${device.height}px` };
-    const preview = `${styleId}/${screen.id}.${device.id}.jpg`;
+  if (files.has(`${screen.id}.html`)) {
+    const preview = `${screen.id}.${device.id}.jpg`;
     let placeholder;
-    if ((project.files || []).includes(preview)) {
+    if (files.has(preview)) {
       placeholder = el('img', {
         class: 'preview',
-        src: `/projects/${project.slug}/${preview}?v=${version}`,
+        src: `${folder}/${preview}?v=${version}`,
         alt: `${screen.name}, ${st.name}, ${device.label}`,
         draggable: 'false',
         style: size,
@@ -296,7 +310,7 @@ function renderFrame(project, styleId, st, screen, device) {
       previewPx: placeholder.tagName === 'IMG' ? (device.id === 'phone' ? 195 : 360) : 0,
     });
   } else {
-    box.append(el('div', { class: 'missing', style: { width: `${device.width}px`, height: `${device.height}px` } }, 'not generated yet'));
+    box.append(el('div', { class: 'missing', style: size }, el('strong', {}, screen.name), el('span', {}, 'not generated yet')));
   }
   return el(
     'div',
@@ -306,18 +320,22 @@ function renderFrame(project, styleId, st, screen, device) {
   );
 }
 
-async function render() {
-  const project = current;
-  world.replaceChildren();
-  slots = [];
-  $('empty').hidden = !!project;
-  if (!project) {
-    $('meta').textContent = '';
-    return;
-  }
+function styleHead(st, extra) {
+  return el(
+    'div',
+    { class: 'row-head' },
+    el('h2', {}, st.name),
+    el('p', {}, st.summary),
+    el('div', { class: 'swatches' }, (st.swatches || []).map((c) => el('span', { style: { background: c } }))),
+    extra,
+  );
+}
+
+function renderExplore(project) {
   const screens = project.screens || [];
   const styleIds = project.styles || [];
   $('meta').textContent = `${project.idea || ''} · ${styleIds.length} styles × ${screens.length} screens`;
+  world.className = 'world explore';
   world.style.gridTemplateColumns = `auto repeat(${screens.length}, auto)`;
 
   world.append(el('div'));
@@ -325,19 +343,152 @@ async function render() {
 
   for (const styleId of styleIds) {
     const st = styles[styleId] || { name: styleId, summary: '', swatches: [] };
+    const files = new Set((project.files || []).filter((f) => f.startsWith(`${styleId}/`)).map((f) => f.slice(styleId.length + 1)));
+    const dive = (project.deepDives || []).find((d) => d.fromStyle === styleId);
+    const link = dive ? el('button', { class: 'dive-link', 'data-tab': dive.id }, 'Open deep dive →') : null;
+    world.append(styleHead(st, link));
+    for (const screen of screens) {
+      world.append(el('div', { class: 'cell' }, DEVICES.map((d) => renderFrame(`/projects/${project.slug}/${styleId}`, files, st, screen, d))));
+    }
+  }
+}
+
+// Deep dive: sections as rows, screens left to right, arrows for the links in flow.json.
+function renderFlow(project, dive) {
+  const st = { ...(styles[dive.fromStyle] || { name: dive.fromStyle, swatches: [] }), name: dive.name };
+  const files = new Set(dive.files || []);
+  const all = (dive.sections || []).flatMap((s) => s.screens || []);
+  const done = all.filter((s) => files.has(`${s.id}.html`)).length;
+  $('meta').textContent = `${dive.name} · ${done} of ${all.length} screens generated`;
+  world.className = 'world flow';
+  world.style.gridTemplateColumns = 'auto auto';
+  const devices = showDesktop() ? DEVICES : DEVICES.filter((d) => d.id === 'phone');
+  const folder = `/projects/${project.slug}/deep-dives/${dive.id}`;
+
+  for (const section of dive.sections || []) {
+    const screens = section.screens || [];
+    world.append(
+      el('div', { class: 'row-head section-head' }, el('h2', {}, section.name), el('p', {}, `${screens.length} screen${screens.length === 1 ? '' : 's'}`)),
+    );
     world.append(
       el(
         'div',
-        { class: 'row-head' },
-        el('h2', {}, st.name),
-        el('p', {}, st.summary),
-        el('div', { class: 'swatches' }, (st.swatches || []).map((c) => el('span', { style: { background: c } }))),
+        { class: 'flow-row' },
+        screens.map((screen) =>
+          el('div', { class: 'cell', 'data-screen': screen.id }, devices.map((d) => renderFrame(folder, files, st, screen, d))),
+        ),
       ),
     );
-    for (const screen of screens) {
-      world.append(el('div', { class: 'cell' }, DEVICES.map((d) => renderFrame(project, styleId, st, screen, d))));
+  }
+  requestAnimationFrame(() => drawLinks(dive.links || []));
+}
+
+// Arrows between screens, drawn in world coordinates on top of the frames.
+function drawLinks(links) {
+  world.querySelector('.links')?.remove();
+  const box = (id) => {
+    const node = world.querySelector(`.cell[data-screen="${CSS.escape(id)}"] .device`);
+    if (!node) return null;
+    const w = world.getBoundingClientRect();
+    const r = node.getBoundingClientRect();
+    return { x: (r.left - w.left) / view.k, y: (r.top - w.top) / view.k, w: r.width / view.k, h: r.height / view.k };
+  };
+  const layer = svg('svg', { class: 'links', width: world.offsetWidth, height: world.offsetHeight });
+  layer.append(
+    svg(
+      'defs',
+      {},
+      svg('marker', { id: 'arrow', viewBox: '0 0 10 10', refX: '8', refY: '5', markerWidth: '5', markerHeight: '5', orient: 'auto-start-reverse' }, svg('path', { d: 'M0,0 L10,5 L0,10 z' })),
+    ),
+  );
+  for (const link of links) {
+    const a = box(link.from);
+    const b = box(link.to);
+    if (!a || !b) continue;
+    let p1, p2, c1, c2;
+    const sameRow = Math.abs(a.y - b.y) < a.h / 2;
+    const skipsFrames = b.x - (a.x + a.w) > a.w; // another frame sits between them
+    if (sameRow && skipsFrames) {
+      // Arc over the top so the arrow doesn't run through the frames in between.
+      p1 = [a.x + a.w / 2, a.y];
+      p2 = [b.x + b.w / 2, b.y];
+      const lift = Math.min(260, a.h / 3);
+      c1 = [p1[0], p1[1] - lift];
+      c2 = [p2[0], p2[1] - lift];
+    } else if (b.x >= a.x + a.w) {
+      // Target to the right: leave from the right edge, arrive at the left edge.
+      p1 = [a.x + a.w, a.y + a.h / 2];
+      p2 = [b.x, b.y + b.h / 2];
+      const dx = Math.max(80, (p2[0] - p1[0]) / 2);
+      c1 = [p1[0] + dx, p1[1]];
+      c2 = [p2[0] - dx, p2[1]];
+    } else {
+      // Target below or above: leave from the bottom or top, arrive at the other.
+      const down = b.y > a.y;
+      p1 = [a.x + a.w / 2, down ? a.y + a.h : a.y];
+      p2 = [b.x + b.w / 2, down ? b.y : b.y + b.h];
+      const dy = Math.max(120, Math.abs(p2[1] - p1[1]) / 2) * (down ? 1 : -1);
+      c1 = [p1[0], p1[1] + dy];
+      c2 = [p2[0], p2[1] - dy];
+    }
+    const d = `M${p1} C${c1} ${c2} ${p2}`;
+    const path = svg('path', { d, 'marker-end': 'url(#arrow)' });
+    layer.append(path);
+    if (link.label) {
+      // Label at the curve's midpoint.
+      const t = 0.5;
+      const bez = (i) => (1 - t) ** 3 * p1[i] + 3 * (1 - t) ** 2 * t * c1[i] + 3 * (1 - t) * t ** 2 * c2[i] + t ** 3 * p2[i];
+      const g = svg('g', { class: 'link-label', transform: `translate(${bez(0)}, ${bez(1)})` });
+      const text = svg('text', { 'text-anchor': 'middle', 'dominant-baseline': 'central' });
+      text.textContent = link.label;
+      g.append(svg('rect', { x: -10, y: -22, width: 20, height: 44, rx: 22 }), text);
+      layer.append(g);
     }
   }
+  world.append(layer);
+  // Size each label's pill to its text once it's in the document.
+  for (const g of layer.querySelectorAll('.link-label')) {
+    const t = g.querySelector('text').getBBox();
+    const rect = g.querySelector('rect');
+    rect.setAttribute('x', t.x - 18);
+    rect.setAttribute('width', t.width + 36);
+  }
+}
+
+function showDesktop() {
+  try {
+    return localStorage.getItem('workflow:flow-desktop') === '1';
+  } catch {
+    return false;
+  }
+}
+
+function renderTabs(project) {
+  const dives = project?.deepDives || [];
+  const nav = $('tabs');
+  nav.hidden = dives.length === 0;
+  nav.replaceChildren(
+    el('button', { 'data-tab': 'explore', class: tab === 'explore' ? 'on' : '' }, 'Explore'),
+    ...dives.map((d) => el('button', { 'data-tab': d.id, class: tab === d.id ? 'on' : '' }, d.name.replace(/ deep dive$/i, ''))),
+  );
+  const toggle = $('desktop-toggle');
+  toggle.hidden = tab === 'explore';
+  toggle.textContent = showDesktop() ? 'Phone + desktop' : 'Phone only';
+}
+
+async function render() {
+  const project = current;
+  world.replaceChildren();
+  slots = [];
+  $('empty').hidden = !!project;
+  renderTabs(project);
+  if (!project) {
+    $('meta').textContent = '';
+    return;
+  }
+  const dive = (project.deepDives || []).find((d) => d.id === tab);
+  if (dive) renderFlow(project, dive);
+  else renderExplore(project);
 }
 
 // ---------- data ----------
@@ -357,11 +508,14 @@ function fillSelect() {
   if (current) projectSelect.value = current.slug;
 }
 
-async function selectProject(slug, { keepView = false } = {}) {
+async function selectProject(slug, { keepView = false, tabId = tab } = {}) {
   current = projects.find((p) => p.slug === slug) || projects[0] || null;
+  tab = current && (current.deepDives || []).some((d) => d.id === tabId) ? tabId : 'explore';
   if (current) {
     const url = new URL(location.href);
     url.searchParams.set('p', current.slug);
+    if (tab === 'explore') url.searchParams.delete('d');
+    else url.searchParams.set('d', tab);
     history.replaceState(null, '', url);
   }
   fillSelect();
@@ -375,7 +529,19 @@ async function selectProject(slug, { keepView = false } = {}) {
   }
 }
 
-projectSelect.onchange = () => selectProject(projectSelect.value);
+projectSelect.onchange = () => selectProject(projectSelect.value, { tabId: 'explore' });
+
+// Tabs in the bar, and the "Open deep dive" buttons on the explore grid.
+document.addEventListener('click', (e) => {
+  const button = e.target.closest('[data-tab]');
+  if (button) selectProject(current?.slug, { tabId: button.dataset.tab });
+});
+$('desktop-toggle').onclick = () => {
+  try {
+    localStorage.setItem('workflow:flow-desktop', showDesktop() ? '0' : '1');
+  } catch {}
+  selectProject(current?.slug, { keepView: true });
+};
 
 // Reload when an agent writes new files, keeping the current view.
 async function poll() {
@@ -392,5 +558,6 @@ async function poll() {
 }
 
 await loadData();
-await selectProject(new URL(location.href).searchParams.get('p'));
+const params = new URL(location.href).searchParams;
+await selectProject(params.get('p'), { tabId: params.get('d') || 'explore' });
 poll();

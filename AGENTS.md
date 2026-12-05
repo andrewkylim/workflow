@@ -111,6 +111,65 @@ Then run `npm run thumbs -- <slug>`. It draws a small preview image of every scr
 
 Tell the person to run `npm run dev` (if it isn't already running) and open `http://localhost:4321/?p=<slug>`. Summarise in a line or two how the styles differ.
 
+## Deep dives
+
+Once the person picks a style from the explore grid, a deep dive maps that style's **full UI**: every screen of the product, as a flow, in that one style. It lives in `projects/<slug>/deep-dives/<style-id>/` and shows as its own tab on the canvas, with sections as rows and arrows between screens.
+
+### 1. Map first
+
+Do not design anything yet. Create the folder and write two files.
+
+`flow.json`, the map:
+
+```json
+{
+  "name": "<Style name> deep dive",
+  "fromStyle": "<style-id>",
+  "created": "YYYY-MM-DD",
+  "sections": [
+    { "id": "onboarding", "name": "Onboarding", "screens": [
+      { "id": "welcome", "name": "Welcome" },
+      { "id": "goals", "name": "Goals" }
+    ] }
+  ],
+  "links": [
+    { "from": "welcome", "to": "goals", "label": "Get started" }
+  ]
+}
+```
+
+- Sections are the product's areas in journey order (for example onboarding, the core loop, results, settings). Aim for **12 to 25 screens**.
+- Include the explore screens (same ids) and key states that change the design, such as a first-run empty state, an error or a celebration.
+- Screen ids are unique across the whole flow.
+- Links are the actions that move a person forward, labelled with the button or gesture. **Don't link global navigation** (tab bars, sidebars): it reaches everything and would bury the real flow in arrows.
+
+`brief.md`: the content for every new screen, written the same way as the project brief and consistent with it (same people, numbers and dates). Describe navigation once at the top: which screens have the tab bar or rail, and which are full screen.
+
+Then stop and show the person the map: the canvas already draws it, with "not generated yet" placeholders. Generate only once they agree to it, or if they asked you to go straight through.
+
+### 2. Fork the style
+
+Copy `styles/<style-id>/tokens.css` and `style.md` into the deep-dive folder. The dive's screens use this copy, so refining the dive ("make the lime softer") changes only this file and never the shared style. Keep every token name.
+
+### 3. Bring in the explore screens
+
+Copy each explore screen in `projects/<slug>/<style-id>/` into the dive folder, along with its two preview images, and change its two stylesheet links to:
+
+```html
+<link rel="stylesheet" href="../../../../styles/base.css">
+<link rel="stylesheet" href="tokens.css">
+```
+
+These screens are the reference for the rest: new screens must match their components, spacing, navigation and tone.
+
+### 4. Generate by section
+
+Write `<screen-id>.html` in the dive folder for every screen not yet there, with the same rules as explore screens (template, tokens only, phone first with the desktop layout inside `@media (min-width: 900px)`), but linking the two stylesheets above. Sections are independent, so if you can run subagents, split the missing screens into 3 or 4 groups and give each its own. Each one gets this file, the dive's `brief.md`, `flow.json` and `style.md`, and reads the existing screens first.
+
+### 5. Check and preview
+
+`npm run check -- <slug>` (it reports screens not generated yet without failing), then `npm run thumbs -- <slug>`. Link the person to `http://localhost:4321/?p=<slug>&d=<style-id>`.
+
 ## Changing an existing project
 
 - **More screens:** add them to `brief.md` and `manifest.json`, then generate them for every style in the manifest.
