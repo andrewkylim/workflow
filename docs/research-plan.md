@@ -125,7 +125,7 @@ And at the top level:
 - `kind` is `direct`, `adjacent` (same audience, different job) or `inspiration` (different market, worth learning from).
 - `moments` let the page compare every competitor's screen for the same moment side by side.
 - Screenshots carry `"source": "store" | "site" | "in-app"`. App Store images are marketing shots, not real flows, so the page labels them and never presents them as in-app.
-- `brand.colors` come from sampling the app screenshots first, the website's CSS second.
+- `brand.colors` come from the website's CSS first (it carries the real accent), app screenshot sampling second, and the agent checks them against the screenshots.
 - Every fact traces to `sources`, and each competitor has a `checked` date the page shows ("checked 5 Dec").
 - Gaps in `patterns` should cite review complaints where possible, not the agent's opinion.
 

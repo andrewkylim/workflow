@@ -67,7 +67,7 @@ If the project has research, also add `answers` (the ids of the research pattern
 
 For each style id, read `styles/<style>/style.md` and `styles/<style>/tokens.css`, then write one file per screen at `projects/<slug>/<style>/<screen-id>.html`.
 
-Styles are independent, so if you can run subagents, give each style to its own subagent (pass it this file, the brief and the style id).
+Styles are independent, so if you can run subagents, give each style to its own subagent (pass it this file, the brief and the style id, plus the style's `styleNotes` line if there is one, so it knows what the style is there to show).
 
 Every screen file starts from this template:
 
@@ -221,7 +221,9 @@ If you can run subagents, give each two or three competitors. For each, find and
 
 ### 3. Capture
 
-Run `npm run capture -- <slug>`. For every competitor it saves website screenshots at phone and desktop size, measures the website's colours and fonts, and samples the colours of the app screenshots. It fills `brand.colors` and `brand.fonts` only where you left them empty (app colours first), and keeps all measurements in `brand.measured`.
+Run `npm run capture -- <slug>`. For every competitor it saves website screenshots at phone and desktop size, measures the website's colours, accent (its button colour) and fonts, and samples the colours of the app screenshots. It fills `brand.colors` and `brand.fonts` only where you left them empty (website colours first, app colours if there's no website), and keeps all measurements in `brand.measured`.
+
+Then look at each competitor's screenshots beside its `brand.colors`. Measurement can miss: a site whose buttons are white has no accent, and app sampling picks up photos and dark backgrounds. If the palette doesn't look like the brand, set `brand.colors` yourself from colours in `brand.measured` or sampled from the screenshots, never from memory.
 
 ### 4. Synthesise
 

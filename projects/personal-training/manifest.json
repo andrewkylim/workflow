@@ -1,5 +1,17 @@
 {
   "title": "Personal Training",
   "idea": "A personal training app: coaching that adapts to you, without needing a gym membership or a trainer in the room",
-  "created": "2026-12-05"
+  "created": "2026-12-05",
+  "screens": [
+    { "id": "home", "name": "Today" },
+    { "id": "workout", "name": "Workout" },
+    { "id": "plan", "name": "Plan" }
+  ],
+  "styles": ["editorial", "swiss", "dark-athletic"],
+  "answers": ["middle-price", "coach-continuity", "same-workouts", "billing-trust", "fragile-logging"],
+  "styleNotes": {
+    "editorial": "Recommended: a serif and warm paper read as a person writing your plan; no competitor looks like this",
+    "swiss": "Recommended: plain prices and clear progression answer the trust complaints",
+    "dark-athletic": "Control: matches the market, where 4 of 6 are near-black with one loud accent"
+  }
 }
