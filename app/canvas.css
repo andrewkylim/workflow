@@ -92,6 +92,13 @@ button:hover, select:hover { border-color: var(--ui-muted); }
   background-position: 12px 0, 36px 0, 60px 0;
 }
 .device iframe { display: block; border: 0; pointer-events: none; background: #fff; }
+.slot {
+  display: flex; flex-direction: column; justify-content: center; gap: 16px;
+  padding: 0 12%; font-family: var(--ui-font);
+}
+.slot-bar { width: 96px; height: 12px; border-radius: 6px; }
+.slot strong { font-size: 64px; line-height: 1.05; letter-spacing: -0.02em; }
+.slot span:last-child { font-size: 28px; opacity: 0.55; }
 .missing {
   display: grid; place-items: center; text-align: center; color: var(--ui-muted);
   font: 24px var(--ui-mono); background: repeating-linear-gradient(45deg, #f6f6f8, #f6f6f8 16px, #efeff2 16px, #efeff2 32px);
@@ -112,4 +119,10 @@ button:hover, select:hover { border-color: var(--ui-muted); }
 @media (max-width: 640px) {
   .hint { display: none; }
   .meta { display: none; }
+  .logo { display: none; }
+  .bar { padding: 0 8px; gap: 6px; }
+  .bar-left, .bar-right { gap: 4px; }
+  select { max-width: 150px; min-width: 0; }
+  #zoom-level { min-width: 48px; }
+  select, button { padding: 0 8px; }
 }
