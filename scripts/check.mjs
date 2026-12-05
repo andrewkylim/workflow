@@ -109,7 +109,7 @@ for (const slug of slugs) {
 
   await checkDeepDives(slug, path.join(dir, 'deep-dives'), projectStyles);
   const research = hasResearch ? await checkResearch(slug, path.join(dir, 'research'), projectStyles) : null;
-  if (projectStyles.size) checkStylesAgainstResearch(projectStyles, research);
+  if (projectStyles.size) checkStylesAgainstResearch(projectStyles, research, await otherProjectFonts(slug));
 
   // Explore's links back to the research: "answers" are pattern ids, "styleNotes" say why each style is shown.
   if (manifest.answers !== undefined) {
@@ -139,6 +139,26 @@ async function checkScreenFile(folder, id, rel, baseHref, tokensHref) {
     if (!t || t < htmlTime) stalePreviews++;
   }
   return true;
+}
+
+function fontOf(css, role) {
+  return css.match(new RegExp(`--font-${role}\\s*:\\s*["']?([^"',;]+)`))?.[1]?.trim();
+}
+
+// The display and body fonts of every other project's direction styles, to spot a style copied across projects.
+async function otherProjectFonts(slug) {
+  const out = [];
+  for (const other of await fs.readdir(path.join(ROOT, 'projects')).catch(() => [])) {
+    if (other === slug) continue;
+    const sd = path.join(ROOT, 'projects', other, 'styles');
+    const index = JSON.parse(await fs.readFile(path.join(sd, 'index.json'), 'utf8').catch(() => '{}'));
+    for (const st of index.styles || []) {
+      if (st.role !== 'direction') continue;
+      const css = await fs.readFile(path.join(sd, st.id, 'tokens.css'), 'utf8').catch(() => '');
+      out.push({ at: `${other}/${st.id}`, display: fontOf(css, 'display'), body: fontOf(css, 'body') });
+    }
+  }
+  return out;
 }
 
 function tokenNames(css) {
@@ -416,22 +436,32 @@ async function checkProjectStyles(slug, dir) {
       else if (!/```html/.test(md)) console.log(`  · ${who}/style.md: components have no HTML snippets for screen agents to start from`);
     }
     const accent = css.match(/--color-accent\s*:\s*(#[0-9a-f]{6})/i)?.[1];
-    const display = css.match(/--font-display\s*:\s*["']?([^"',;]+)/)?.[1]?.trim();
-    out.set(st.id, { ...st, accent, display });
+    const display = fontOf(css, 'display');
+    out.set(st.id, { ...st, accent, display, body: fontOf(css, 'body') });
   }
   return out;
 }
 
 // Directions must not look like a competitor: no accent close to a competitor's, no shared display font.
-function checkStylesAgainstResearch(projectStyles, research) {
+function checkStylesAgainstResearch(projectStyles, research, otherFonts) {
   const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
   const dist = (a, b) => Math.hypot(...rgb(a).map((v, i) => v - rgb(b)[i]));
   const chroma = (h) => Math.max(...rgb(h)) - Math.min(...rgb(h));
+  const warn = (msg) => console.log(`  · ${msg}`);
+  // The colour and font rules below are only as good as the measurements they compare against.
+  if (research && [...projectStyles.values()].some((s) => s.role === 'direction')) {
+    const unmeasured = (research.competitors || []).filter((c) => c.url && !c.brand?.measured?.site).map((c) => c.name);
+    if (unmeasured.length) warn(`websites not captured for ${unmeasured.join(', ')}: run npm run capture, so brand colours and fonts come from measurements, not memory`);
+    if (!(research.competitors || []).some((c) => c.brand?.fonts?.length)) warn('no competitor has brand.fonts, so the display font rule had nothing to check against');
+  }
   const knownIds = new Set([...(research?.teardown || []), ...(research?.patterns || []), ...(research?.direction?.principles || [])].map((x) => x.id));
   for (const st of projectStyles.values()) {
     const where = `styles/${st.id}`;
     for (const id of st.basis || []) if (!knownIds.has(id)) fail('styles/index.json', `"${st.id}": basis "${id}" is not a teardown, pattern or principle id`);
-    if (st.role !== 'direction' || !research) continue;
+    if (st.role !== 'direction') continue;
+    const same = otherFonts.find((o) => o.display && o.display === st.display && o.body === st.body);
+    if (same) warn(`${where}: same fonts as ${same.at} (${st.display} and ${st.body}); choose type for this product's principles, not a past project's`);
+    if (!research) continue;
     for (const c of research.competitors || []) {
       const accents = [...(c.brand?.colors || []), c.brand?.measured?.accent].filter((h) => /^#[0-9a-f]{6}$/i.test(h || '') && chroma(h) > 80);
       for (const h of accents) {
@@ -448,7 +478,7 @@ if (stalePreviews) {
   console.log(`\n! ${stalePreviews} preview image(s) missing or older than their screen. Run: npm run thumbs${only ? ` -- ${only}` : ''}`);
 }
 if (problems) {
-  console.log(`\n${problems} problem(s) across ${screensChecked} screen file(s).`);
+  console.log(`\n${problems} problem(s). Fix every one before committing or deploying: the canvas shows broken or missing content until you do.`);
   process.exit(1);
 }
 console.log(`\nAll good: ${screensChecked} screen file(s) in ${slugs.length} project(s).`);
