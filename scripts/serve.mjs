@@ -23,6 +23,8 @@ const MIME = {
   '.jpg': 'image/jpeg',
   '.jpeg': 'image/jpeg',
   '.webp': 'image/webp',
+  '.gif': 'image/gif',
+  '.avif': 'image/avif',
   '.woff2': 'font/woff2',
   '.md': 'text/markdown; charset=utf-8',
 };
@@ -47,6 +49,15 @@ async function readDeepDives(dir) {
   return dives.sort((a, b) => a.id.localeCompare(b.id));
 }
 
+// projects/<slug>/research/research.json, if the project has research.
+async function readResearch(dir) {
+  try {
+    return JSON.parse(await fs.readFile(path.join(dir, 'research', 'research.json'), 'utf8'));
+  } catch {
+    return null; // none yet, or mid-write
+  }
+}
+
 export async function readProjects() {
   const dir = path.join(ROOT, 'projects');
   const entries = await fs.readdir(dir, { withFileTypes: true }).catch(() => []);
@@ -59,10 +70,12 @@ export async function readProjects() {
       // what to load and what to show as a placeholder.
       const files = [];
       for (const sub of await fs.readdir(path.join(dir, e.name), { withFileTypes: true })) {
-        if (!sub.isDirectory() || sub.name === 'deep-dives') continue;
+        if (!sub.isDirectory() || sub.name === 'deep-dives' || sub.name === 'research') continue;
         files.push(...(await screenFiles(path.join(dir, e.name, sub.name))).map((f) => `${sub.name}/${f}`));
       }
-      projects.push({ slug: e.name, ...JSON.parse(raw), files, deepDives: await readDeepDives(path.join(dir, e.name, 'deep-dives')) });
+      projects.push({ slug: e.name, ...JSON.parse(raw), files, deepDives: await readDeepDives(path.join(dir, e.name, 'deep-dives')),
+        research: await readResearch(path.join(dir, e.name)),
+      });
     } catch {
       // No manifest yet, or it is mid-write: skip it until it parses.
     }

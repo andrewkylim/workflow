@@ -12,7 +12,8 @@
     "check": "node scripts/check.mjs",
     "thumbs": "node scripts/thumbs.mjs",
     "build": "node scripts/build.mjs",
-    "deploy": "npm run build && wrangler pages deploy dist --project-name workflow --branch main"
+    "deploy": "npm run build && wrangler pages deploy dist --project-name workflow --branch main",
+    "capture": "node scripts/capture.mjs"
   },
   "devDependencies": {
     "playwright": "1.65.2"

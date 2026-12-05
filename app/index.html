@@ -8,19 +8,11 @@
 </head>
 <body>
   <header class="bar">
-    <div class="bar-left">
-      <span class="logo">workflow</span>
-      <select id="project" aria-label="Project"></select>
-      <nav id="tabs" class="tabs" aria-label="View" hidden></nav>
-      <span id="meta" class="meta"></span>
-    </div>
-    <div class="bar-right">
-      <button id="desktop-toggle" title="Show desktop layouts beside phones" hidden>Phone only</button>
-      <button id="zoom-out" title="Zoom out (−)">−</button>
-      <button id="zoom-level" title="Fit to screen (0)">100%</button>
-      <button id="zoom-in" title="Zoom in (+)">+</button>
-      <button id="fit" title="Fit to screen (0)">Fit</button>
-    </div>
+    <span class="logo">workflow</span>
+    <select id="project" aria-label="Project"></select>
+    <nav id="tabs" class="tabs" aria-label="View" hidden></nav>
+    <select id="view" class="view-menu" aria-label="View" hidden></select>
+    <span id="meta" class="meta"></span>
   </header>
 
   <main id="viewport" class="viewport" tabindex="0">
@@ -31,7 +23,17 @@
     </div>
   </main>
 
-  <footer class="hint">Drag or scroll to pan · ⌘/Ctrl + scroll or pinch to zoom · click a frame to zoom in · 0 to fit</footer>
+  <main id="research" class="research" hidden></main>
+
+  <div id="controls" class="controls">
+    <button id="desktop-toggle" title="Show desktop layouts beside phones" hidden>Phone only</button>
+    <button id="zoom-out" title="Zoom out (−)" aria-label="Zoom out">−</button>
+    <button id="zoom-level" title="Fit to screen (0)">100%</button>
+    <button id="zoom-in" title="Zoom in (+)" aria-label="Zoom in">+</button>
+    <button id="fit" title="Fit to screen (0)">Fit</button>
+  </div>
+
+  <footer id="hint" class="hint">Drag or scroll to pan · ⌘/Ctrl + scroll or pinch to zoom · click a frame to zoom in · 0 to fit</footer>
 
   <script type="module" src="/app/canvas.js"></script>
 </body>

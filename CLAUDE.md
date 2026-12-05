@@ -2,6 +2,7 @@
 
 ## Claude Code notes
 
+- `/research <idea>` researches the market for an idea (see "Research" in AGENTS.md and `.claude/skills/research/SKILL.md`).
 - `/mockup <idea>` runs the procedure in AGENTS.md (see `.claude/skills/mockup/SKILL.md`).
 - `/deep-dive <slug> <style>` maps and designs one style's full UI (see "Deep dives" in AGENTS.md).
 - In step 3, use one subagent per style, all launched in a single message so they run in parallel.

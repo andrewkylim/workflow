@@ -71,8 +71,13 @@ for (const slug of slugs) {
   if (typeof manifest.title !== 'string' || !manifest.title) fail('manifest.json', '"title" must be a non-empty string');
   if (typeof manifest.idea !== 'string' || !manifest.idea) fail('manifest.json', '"idea" must be a non-empty string');
   if (!/^\d{4}-\d{2}-\d{2}$/.test(manifest.created || '')) fail('manifest.json', '"created" must be YYYY-MM-DD');
-  if (!Array.isArray(manifest.screens) || manifest.screens.length === 0) fail('manifest.json', '"screens" must be a non-empty array');
-  if (!Array.isArray(manifest.styles) || manifest.styles.length === 0) fail('manifest.json', '"styles" must be a non-empty array');
+  // A project can start with research alone; screens and styles come with the mockups.
+  const hasResearch = await fs.access(path.join(dir, 'research', 'research.json')).then(() => true, () => false);
+  const noMockups = !manifest.screens?.length && !manifest.styles?.length;
+  if (!(hasResearch && noMockups)) {
+    if (!Array.isArray(manifest.screens) || manifest.screens.length === 0) fail('manifest.json', '"screens" must be a non-empty array');
+    if (!Array.isArray(manifest.styles) || manifest.styles.length === 0) fail('manifest.json', '"styles" must be a non-empty array');
+  }
   try {
     await fs.access(path.join(dir, 'brief.md'));
   } catch {
@@ -98,6 +103,17 @@ for (const slug of slugs) {
   }
 
   await checkDeepDives(slug, path.join(dir, 'deep-dives'));
+  const research = hasResearch ? await checkResearch(slug, path.join(dir, 'research')) : null;
+
+  // Explore's links back to the research: "answers" are pattern ids, "styleNotes" say why each style is shown.
+  if (manifest.answers !== undefined) {
+    const ids = new Set((research?.patterns || []).map((p) => p.id));
+    if (!Array.isArray(manifest.answers)) fail('manifest.json', '"answers" must be an array of research pattern ids');
+    else for (const id of manifest.answers) if (!ids.has(id)) fail('manifest.json', `"answers" names "${id}", which is not a pattern id in research/research.json`);
+  }
+  for (const st of Object.keys(manifest.styleNotes || {})) {
+    if (!styles.includes(st)) fail('manifest.json', `"styleNotes" has "${st}", which is not in "styles"`);
+  }
 }
 
 // Reads and checks one screen; returns false if the file doesn't exist.
@@ -183,6 +199,112 @@ async function checkDeepDives(slug, divesDir) {
     }
     if (notGenerated) console.log(`  · ${notGenerated} of ${ids.size} screen(s) not generated yet`);
   }
+}
+
+// projects/<slug>/research/: research.json plus the images it uses. Returns the parsed research.
+async function checkResearch(slug, rd) {
+  console.log(`projects/${slug}/research`);
+  const at = (f) => `research/${f}`;
+  let r;
+  try {
+    r = JSON.parse(await fs.readFile(path.join(rd, 'research.json'), 'utf8'));
+  } catch (err) {
+    fail(at('research.json'), `not valid JSON (${err.message})`);
+    return null;
+  }
+  const where = at('research.json');
+  const str = (v) => typeof v === 'string' && v.trim() !== '';
+  const DATE = /^\d{4}-\d{2}-\d{2}$/;
+  const HEX = /^#[0-9a-f]{6}$/i;
+  const list = (v, name) => {
+    if (v === undefined) return [];
+    if (!Array.isArray(v)) fail(where, `"${name}" must be an array`);
+    return Array.isArray(v) ? v : [];
+  };
+  const warn = (msg) => console.log(`  · ${msg}`);
+  const fileExists = async (rel, what) => {
+    if (!str(rel)) return fail(where, `${what}: missing file path`);
+    if (rel.startsWith('/') || rel.includes('..')) return fail(where, `${what}: "${rel}" must be a path inside research/, e.g. images/x.jpg`);
+    try {
+      await fs.access(path.join(rd, rel));
+    } catch {
+      fail(where, `${what}: file research/${rel} does not exist`);
+    }
+  };
+
+  for (const k of ['topic', 'question', 'summary']) if (!str(r[k])) fail(where, `"${k}" must be a non-empty string`);
+  if (!DATE.test(r.created || '')) fail(where, '"created" must be YYYY-MM-DD');
+
+  const sourceIds = new Set();
+  for (const s of list(r.sources, 'sources')) {
+    if (!ID.test(s?.id || '')) fail(where, `source ${JSON.stringify(s)} needs a kebab-case "id"`);
+    else if (sourceIds.has(s.id)) fail(where, `source id "${s.id}" is used twice`);
+    sourceIds.add(s?.id);
+    if (!/^https?:\/\//.test(s?.url || '')) fail(where, `source "${s?.id}" needs an http(s) "url"`);
+  }
+  const cites = (ids, what) => {
+    for (const id of list(ids, `${what}.sources`)) if (!sourceIds.has(id)) fail(where, `${what} cites "${id}", which is not in "sources"`);
+  };
+
+  const momentIds = new Set();
+  for (const m of list(r.moments, 'moments')) {
+    if (!ID.test(m?.id || '') || !str(m?.name)) fail(where, `bad moment ${JSON.stringify(m)}; needs { "id", "name" }`);
+    momentIds.add(m?.id);
+  }
+
+  const competitorIds = new Set();
+  const competitors = list(r.competitors, 'competitors');
+  if (competitors.length === 0) fail(where, '"competitors" must list at least one product');
+  for (const c of competitors) {
+    const who = `competitor "${c?.id || c?.name || '?'}"`;
+    if (!ID.test(c?.id || '')) fail(where, `${who} needs a kebab-case "id"`);
+    else if (competitorIds.has(c.id)) fail(where, `${who}: id used twice`);
+    competitorIds.add(c?.id);
+    for (const k of ['name', 'oneLiner']) if (!str(c?.[k])) fail(where, `${who}: "${k}" must be a non-empty string`);
+    if (!/^https?:\/\//.test(c?.url || '')) fail(where, `${who}: needs an http(s) "url"`);
+    if (!['direct', 'adjacent', 'inspiration'].includes(c?.kind)) fail(where, `${who}: "kind" must be direct, adjacent or inspiration`);
+    if (!DATE.test(c?.checked || '')) fail(where, `${who}: "checked" must be the YYYY-MM-DD date its facts were checked`);
+    if (c?.position && !(c.position.x >= 0 && c.position.x <= 1 && c.position.y >= 0 && c.position.y <= 1)) fail(where, `${who}: "position" x and y must be between 0 and 1`);
+    if (c?.brand?.logo) await fileExists(c.brand.logo, `${who} logo`);
+    for (const col of list(c?.brand?.colors, `${who} brand.colors`)) if (!HEX.test(col)) fail(where, `${who}: brand colour "${col}" must be #rrggbb`);
+    const shots = list(c?.screenshots, `${who} screenshots`);
+    for (const s of shots) {
+      await fileExists(s?.file, `${who} screenshot`);
+      if (!['store', 'site', 'in-app'].includes(s?.source)) fail(where, `${who}: screenshot "${s?.file}" needs "source": store, site or in-app`);
+      if (s?.moment !== undefined && !momentIds.has(s.moment)) fail(where, `${who}: screenshot "${s?.file}" has moment "${s.moment}", which is not in "moments"`);
+    }
+    cites(c?.sources, who);
+    for (const q of [...list(c?.reviews?.praise, `${who} praise`), ...list(c?.reviews?.complaints, `${who} complaints`)]) {
+      if (!str(q?.quote)) fail(where, `${who}: every review needs a "quote"`);
+      cites([q?.source].filter(Boolean), `${who} review`);
+    }
+    if (!shots.length) warn(`${c?.name || c?.id} has no screenshots yet`);
+    if (!(c?.sources || []).length) warn(`${c?.name || c?.id} cites no sources`);
+  }
+  if (r.axes && !(str(r.axes.x) && str(r.axes.y))) fail(where, '"axes" needs "x" and "y" labels');
+
+  const patternIds = new Set();
+  for (const p of list(r.patterns, 'patterns')) {
+    if (!ID.test(p?.id || '')) fail(where, `pattern "${p?.title || '?'}" needs a kebab-case "id"`);
+    else if (patternIds.has(p.id)) fail(where, `pattern id "${p.id}" is used twice`);
+    patternIds.add(p?.id);
+    if (!['table-stakes', 'gap', 'trend'].includes(p?.kind)) fail(where, `pattern "${p?.id}": "kind" must be table-stakes, gap or trend`);
+    if (!str(p?.title)) fail(where, `pattern "${p?.id}" needs a "title"`);
+    for (const id of list(p?.seenIn, `pattern ${p?.id} seenIn`)) if (!competitorIds.has(id)) fail(where, `pattern "${p?.id}" names competitor "${id}", which is not in "competitors"`);
+    cites(p?.sources, `pattern "${p?.id}"`);
+  }
+  for (const x of list(r.references, 'references')) {
+    if (!str(x?.title) || !/^https?:\/\//.test(x?.url || '')) fail(where, `reference ${JSON.stringify(x?.title)} needs a "title" and an http(s) "url"`);
+    if (x?.image) await fileExists(x.image, `reference "${x.title}"`);
+  }
+  for (const id of r.visualLandscape?.recommendStyles || []) {
+    if (!styleIds.has(id)) fail(where, `visualLandscape.recommendStyles has "${id}", which is not in styles/index.json`);
+  }
+  if (!list(r.implications, 'implications').length) warn('no implications yet: the hand-off to the mockups is empty');
+
+  const inbox = (await fs.readdir(path.join(rd, 'inbox')).catch(() => [])).filter((f) => !f.startsWith('.'));
+  if (inbox.length) console.log(`  · ${inbox.length} file(s) waiting in research/inbox/. Ask the agent to file them.`);
+  return r;
 }
 
 if (stalePreviews) {

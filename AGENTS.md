@@ -1,6 +1,6 @@
-# Agent instructions: generating mockups
+# Agent instructions: research and mockups
 
-This repo is a local mockup canvas. A person gives you an idea and you generate the same set of screens in several visual styles, as phone and desktop layouts. The canvas (`app/`), the styles (`styles/`) and the checker (`scripts/`) are fixed so that everyone gets the same system. **Your job is only to write files under `projects/`.** Do not edit `app/`, `styles/` or `scripts/` unless the person explicitly asks you to change the system itself.
+This repo is a local research and mockup canvas. A person gives you an idea and you can research its market (see "Research" below), then generate the same set of screens in several visual styles, as phone and desktop layouts. The canvas (`app/`), the styles (`styles/`) and the checker (`scripts/`) are fixed so that everyone gets the same system. **Your job is only to write files under `projects/`.** Do not edit `app/`, `styles/` or `scripts/` unless the person explicitly asks you to change the system itself.
 
 ## Running it
 
@@ -9,6 +9,7 @@ npm run dev               # canvas at http://localhost:4321, reloads as files ch
 npm run check             # validate every project
 npm run check -- <slug>   # validate one project
 npm run thumbs -- <slug>  # draw preview images for one project
+npm run capture -- <slug> # screenshot competitors' websites and measure their brand colours and fonts
 ```
 
 Node 18 or newer. Viewing needs nothing installed. Previews need `npm install` once (Playwright) and either Google Chrome or `npx playwright install chromium`.
@@ -59,6 +60,8 @@ When generating a style, if the brief is missing something you need, do not inve
 ```
 
 Use **every style in `styles/index.json`** unless the person names specific ones. Screen ids are kebab-case and become file names.
+
+If the project has research, also add `answers` (the ids of the research patterns the screens answer) and `styleNotes` (one line per style saying why it is shown). Explore displays both. See "When a project has research".
 
 ### 3. Generate each style
 
@@ -169,6 +172,84 @@ Write `<screen-id>.html` in the dive folder for every screen not yet there, with
 ### 5. Check and preview
 
 `npm run check -- <slug>` (it reports screens not generated yet without failing), then `npm run thumbs -- <slug>`. Link the person to `http://localhost:4321/?p=<slug>&d=<style-id>`.
+
+## Research
+
+Research is the stage before mockups: what is already on the market for this idea, what it looks like, what users say about it, and what that means for the design. It lives in `projects/<slug>/research/` and shows as the **Research** view (`?p=<slug>&v=research`), a scrolling page drawn from one data file. The page design is fixed: you only write data and images.
+
+A project can start with research alone. Write `manifest.json` with `title`, `idea` and `created`; `screens` and `styles` come later with the mockups.
+
+### 1. Scope
+
+Decide, and write into `research/research.json`:
+
+- `topic`, `question` (what the research should answer) and `created`.
+- `axes`: the two dimensions for the positioning map, labelled low → high, e.g. `{ "x": "Price (low → high)", "y": "Human coaching (none → full)" }`. Pick the two that separate the market most for this idea.
+- `moments`: 3 to 5 moments that matter for this idea, e.g. onboarding, during a workout, progress.
+- **6 competitors** to start, across three kinds: `direct`, `adjacent` (same people, different job) and `inspiration` (another market worth learning from). More can be added later.
+
+### 2. Research each competitor
+
+If you can run subagents, give each two or three competitors. For each, find and record (every fact with a source in `sources`, and the date in `checked`):
+
+```json
+{
+  "id": "fitbod", "name": "Fitbod", "url": "https://fitbod.me", "kind": "direct",
+  "oneLiner": "What it is in one sentence.",
+  "audience": "Who it is for", "pricing": "Prices as published", "platforms": ["iOS", "Android"],
+  "strengths": ["..."], "weaknesses": ["..."],
+  "reviews": {
+    "rating": 4.8, "count": "190k", "store": "App Store",
+    "praise": [{ "quote": "short quote from a real review", "source": "s5" }],
+    "complaints": [{ "quote": "short quote from a real review", "source": "s6" }]
+  },
+  "position": { "x": 0.7, "y": 0.2 },
+  "brand": { "logo": "images/fitbod-logo.png", "colors": [], "fonts": [] },
+  "screenshots": [
+    { "file": "images/fitbod-1.jpg", "source": "store", "moment": "workout", "device": "phone", "caption": "Set logging" }
+  ],
+  "sources": ["s1", "s2"],
+  "checked": "YYYY-MM-DD"
+}
+```
+
+- Never invent facts, prices, ratings or quotes. If you can't find something, leave it out.
+- `position` is 0 to 1 on each axis, judged from the facts you found.
+- **Screenshots:** download app-store images and anything else public into `research/images/`, named `<competitor>-<n>.jpg`. Tag each with a `moment` where it fits and a `source`: `store` (store listing images, which are marketing shots), `site` (the website) or `in-app` (real app screens). Never label a store image `in-app`.
+- **Logos:** save to `images/<competitor>-logo.png` (an app icon is fine).
+- Galleries behind a login (Mobbin and similar) go in `references` as links only.
+
+### 3. Capture
+
+Run `npm run capture -- <slug>`. For every competitor it saves website screenshots at phone and desktop size, measures the website's colours and fonts, and samples the colours of the app screenshots. It fills `brand.colors` and `brand.fonts` only where you left them empty (app colours first), and keeps all measurements in `brand.measured`.
+
+### 4. Synthesise
+
+Across all competitors, write:
+
+- `summary`: two or three sentences on the shape of the market.
+- `patterns`: each `{ "id", "kind", "title", "detail", "seenIn": [competitor ids], "sources": [] }`, with `kind` one of `table-stakes` (nearly everyone does it), `gap` (nobody does it well) or `trend`. Ground gaps in review complaints where you can.
+- `visualLandscape`: `{ "summary", "recommendStyles": [style ids], "why" }`. Look at the palettes, fonts and screenshots together: is the market all one look? Recommend the styles from `styles/index.json` that would stand out, and say why.
+- `references`: `{ "title", "url", "image"?, "note" }` for design inspiration.
+- `implications`: one sentence each on what this means for the idea. These are the hand-off to the brief.
+- `sources`: `{ "id", "title", "url", "checked"? }`, ids `s1`, `s2`…
+
+### 5. Check and hand over
+
+Run `npm run check -- <slug>` and fix every problem. It validates the format, every image path and every id. Then link `http://localhost:4321/?p=<slug>&v=research` and summarise the market in two lines.
+
+### Updating research
+
+Research is updated in pieces. "Add Caliber", "refresh Fitbod's pricing" or "file the inbox" each change only their part and its `checked` date. For the inbox: the person drops screenshots into `research/inbox/`; identify the app and moment of each, move it into `images/` with `"source": "in-app"` (unless it's clearly a store image), add it to the right competitor, and delete it from the inbox.
+
+### When a project has research
+
+`/mockup` on a project with research reads `research.json` first:
+
+1. **Screens:** pick screens that show the opportunity. If the biggest gap is "nobody explains a suggested weight", one screen should be the one that does. Add a **From research** section to the brief naming which pattern each screen answers.
+2. **Content:** realistic prices, the table-stakes features users expect, and the language users use in reviews.
+3. **Styles:** put `visualLandscape.recommendStyles` first in the manifest, plus one style that matches the market as a control. Write `styleNotes` saying which is which, e.g. `"soft": "Recommended: stands out from 9 dark competitors"`, `"dark-athletic": "Control: matches the market"`. If no style fits, suggest a new one to the person; don't create it unasked.
+4. **Links back:** set `answers` in the manifest to the pattern ids the screens answer.
 
 ## Changing an existing project
 
