@@ -120,6 +120,8 @@ button:hover, select:hover { border-color: var(--ui-muted); }
   background-position: 12px 0, 36px 0, 60px 0;
 }
 .device iframe { display: block; border: 0; pointer-events: none; background: #fff; }
+/* A live frame still loading sits invisibly over its preview (see updateLive in canvas.js). */
+.device iframe.loading { position: absolute; left: 0; bottom: 0; opacity: 0; }
 .preview { display: block; object-fit: cover; object-position: top; user-select: none; }
 .slot {
   display: flex; flex-direction: column; justify-content: center; gap: 16px;
