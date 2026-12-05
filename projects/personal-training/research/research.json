@@ -1,0 +1,1341 @@
+{
+  "topic": "Personal training apps",
+  "question": "What do people get today when they want a personal trainer in their pocket, and where is the opening?",
+  "created": "2026-12-05",
+  "summary": "The market splits in two. App-only trainers (Fitbod, Ladder, Strava) cost $12 to $30 a month and adapt by algorithm or by team plan, while human-coached services (Future, Trainwell, Caliber Premium) cost $99 to $200 or more and earn the warmest reviews for accountability. Nothing in between adapts to one person at a mid price, and the loudest complaints in both tiers are about billing, coaches leaving and plans that stop progressing.",
+  "axes": {
+    "x": "Price (low → high)",
+    "y": "Human coaching (none → full)"
+  },
+  "moments": [
+    {
+      "id": "onboarding",
+      "name": "Onboarding"
+    },
+    {
+      "id": "workout",
+      "name": "During a workout"
+    },
+    {
+      "id": "coach",
+      "name": "Talking to the coach"
+    },
+    {
+      "id": "progress",
+      "name": "Progress"
+    }
+  ],
+  "competitors": [
+    {
+      "id": "future",
+      "name": "Future",
+      "url": "https://www.future.co",
+      "kind": "direct",
+      "oneLiner": "A health coaching app that pairs you with a dedicated human coach for fitness, nutrition and sleep, with bloodwork and a DEXA scan in the plan.",
+      "audience": "Busy adults who want a personalised plan and accountability from a human coach without in-person training",
+      "pricing": "Starts at $99/month on an annual plan, with monthly plans available (App Store). Google Play lists membership at USD $199/month. Reviewers report older $149-$200 pricing and promotional first months.",
+      "platforms": [
+        "iOS",
+        "Android",
+        "Apple Watch"
+      ],
+      "strengths": [
+        "Dedicated human coach who adjusts the plan and replies to messages",
+        "Syncs with Apple Watch so workouts and health data feed the coach",
+        "Plan extends beyond workouts to nutrition, sleep, bloodwork and body scan"
+      ],
+      "weaknesses": [
+        "High monthly price compared with app-only competitors",
+        "No real-time coaching during workouts and no automatic form checking",
+        "Weekly workout batches are fixed until the next week, and coach continuity can break when trainers leave"
+      ],
+      "reviews": {
+        "rating": 4.9,
+        "count": "10.8k",
+        "store": "App Store",
+        "praise": [
+          {
+            "quote": "Having a coach that you actually meet with face-to-face (FaceTime) & can reach out to about workouts is game changing.",
+            "source": "future-s1"
+          },
+          {
+            "quote": "I haven’t missed a workout yet, and I don’t want to either. I don’t want to let my trainer down!",
+            "source": "future-s1"
+          }
+        ],
+        "complaints": [
+          {
+            "quote": "I was ok with the monthly subscription going from $150 to $200",
+            "source": "future-s1"
+          },
+          {
+            "quote": "I was given a new trainer about every two weeks because everybody kept leaving the app!",
+            "source": "future-s1"
+          },
+          {
+            "quote": "the remote trainer was not able to provide the level of expertise, including modifications and alternatives",
+            "source": "future-s1"
+          }
+        ]
+      },
+      "position": {
+        "x": 0.85,
+        "y": 0.85
+      },
+      "brand": {
+        "logo": "images/future-logo.jpg",
+        "colors": [
+          "#0b0f14",
+          "#ffffff",
+          "#e7e6e3",
+          "#2a2f36",
+          "#a8c0d8"
+        ],
+        "fonts": [
+          "seasonSans",
+          "seasonMix"
+        ],
+        "measured": {
+          "site": [
+            "#ffffff",
+            "#e7e6e3",
+            "#2a2f36",
+            "#0b0f14",
+            "#6b7280"
+          ],
+          "fonts": [
+            "seasonSans",
+            "seasonMix"
+          ],
+          "app": [
+            "#d8d8d8",
+            "#a8c0d8",
+            "#90a8c0",
+            "#f0f0f0",
+            "#181818"
+          ]
+        }
+      },
+      "screenshots": [
+        {
+          "file": "images/future-1.jpg",
+          "source": "store",
+          "device": "phone",
+          "caption": "Brand splash with press logos and Apps We Love badge"
+        },
+        {
+          "file": "images/future-2.jpg",
+          "source": "store",
+          "device": "phone",
+          "caption": "Lab review of bloodwork results that shape the plan",
+          "moment": "onboarding"
+        },
+        {
+          "file": "images/future-3.jpg",
+          "source": "store",
+          "device": "phone",
+          "caption": "In-app chat with the Health Coach about sleep and swapping a workout",
+          "moment": "coach"
+        },
+        {
+          "file": "images/future-4.jpg",
+          "source": "store",
+          "device": "phone",
+          "caption": "Daily habits checklist from the plan",
+          "moment": "progress"
+        },
+        {
+          "file": "images/future-5.jpg",
+          "source": "store",
+          "device": "phone",
+          "caption": "Nutrition log with macro rings and coach feedback",
+          "moment": "progress"
+        },
+        {
+          "file": "images/future-6.jpg",
+          "source": "store",
+          "device": "phone",
+          "caption": "Workout schedule with a video-led strength session",
+          "moment": "workout"
+        },
+        {
+          "file": "images/future-site-phone.jpg",
+          "source": "site",
+          "device": "phone",
+          "caption": "Website"
+        },
+        {
+          "file": "images/future-site-desktop.jpg",
+          "source": "site",
+          "device": "desktop",
+          "caption": "Website"
+        }
+      ],
+      "sources": [
+        "future-s1",
+        "future-s2",
+        "future-s3",
+        "future-s4",
+        "future-s5"
+      ],
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "trainwell",
+      "name": "Trainwell",
+      "url": "https://www.trainwell.net",
+      "kind": "direct",
+      "oneLiner": "A personal training app that matches you with a 1-on-1 certified human trainer who builds and adapts your workouts and chats daily.",
+      "audience": "Beginners and busy people, including women in perimenopause and postpartum, who want an accountable trainer and flexible home or gym workouts",
+      "pricing": "Free 14-day trial per the App Store listing. Trainwell's blog lists $149/month billed quarterly; reviewers cite $99 to $129/month, so figures vary by plan and promotion.",
+      "platforms": [
+        "iOS",
+        "Android",
+        "Apple Watch",
+        "Wear OS"
+      ],
+      "strengths": [
+        "Unlimited messaging, video form checks and live video calls with a dedicated trainer",
+        "Voice-guided in-app workouts with exercise videos and Apple Watch tracking",
+        "Trainer matching with free switching and a 40-minute onboarding call"
+      ],
+      "weaknesses": [
+        "No free version, and published prices differ across sources",
+        "Trustpilot reviewers report difficulty cancelling and extra charges after closing an account",
+        "Some users found trainers slow to progress workout difficulty and variety"
+      ],
+      "reviews": {
+        "rating": 4.9,
+        "count": "5.7k",
+        "store": "App Store",
+        "praise": [
+          {
+            "quote": "It has truly transformed my relationship with exercise and the coaches are excellent.",
+            "source": "trainwell-s3"
+          },
+          {
+            "quote": "Trainwell has made getting into working out super simple and my trainer through them is the best!",
+            "source": "trainwell-s3"
+          }
+        ],
+        "complaints": [
+          {
+            "quote": "I have tried to cancel my subscription twice and have been unable.",
+            "source": "trainwell-s3"
+          },
+          {
+            "quote": "With my account closed, I was charged an additional 2 times.",
+            "source": "trainwell-s3"
+          },
+          {
+            "quote": "I felt both coaches I tried were kind of slack-y with advancing my workout difficulty and variety.",
+            "source": "trainwell-s3"
+          }
+        ]
+      },
+      "position": {
+        "x": 0.6,
+        "y": 0.9
+      },
+      "brand": {
+        "logo": "images/trainwell-logo.jpg",
+        "colors": [
+          "#362a50",
+          "#c3d7ff",
+          "#f4f2f8",
+          "#32284a"
+        ],
+        "fonts": [
+          "Circular",
+          "Proxima Nova"
+        ],
+        "measured": {
+          "site": [
+            "#f4f2f8",
+            "#362a50",
+            "#c3d7ff"
+          ],
+          "fonts": [
+            "Circular",
+            "Proxima Nova"
+          ],
+          "app": [
+            "#f0f0f0",
+            "#303030",
+            "#d8d8d8",
+            "#c0c0c0",
+            "#a8a8a8"
+          ]
+        }
+      },
+      "screenshots": [
+        {
+          "file": "images/trainwell-1.jpg",
+          "source": "store",
+          "device": "phone",
+          "caption": "Brand splash with 4.9 App Store rating badge"
+        },
+        {
+          "file": "images/trainwell-2.jpg",
+          "source": "store",
+          "device": "phone",
+          "caption": "Exercise screen with timer, reps and Apple Watch companion",
+          "moment": "workout"
+        },
+        {
+          "file": "images/trainwell-3.jpg",
+          "source": "store",
+          "device": "phone",
+          "caption": "Trainer match grid with a Find My Trainer button",
+          "moment": "onboarding"
+        },
+        {
+          "file": "images/trainwell-4.jpg",
+          "source": "store",
+          "device": "phone",
+          "caption": "Chat thread with trainer feedback and a form-check video request",
+          "moment": "coach"
+        },
+        {
+          "file": "images/trainwell-5.jpg",
+          "source": "store",
+          "device": "phone",
+          "caption": "Voice-guided workout with trainer cue and heart rate",
+          "moment": "workout"
+        },
+        {
+          "file": "images/trainwell-6.jpg",
+          "source": "store",
+          "device": "phone",
+          "caption": "Weekly workout plan list with duration and calories",
+          "moment": "progress"
+        },
+        {
+          "file": "images/trainwell-site-phone.jpg",
+          "source": "site",
+          "device": "phone",
+          "caption": "Website"
+        },
+        {
+          "file": "images/trainwell-site-desktop.jpg",
+          "source": "site",
+          "device": "desktop",
+          "caption": "Website"
+        }
+      ],
+      "sources": [
+        "trainwell-s1",
+        "trainwell-s2",
+        "trainwell-s3",
+        "trainwell-s4",
+        "trainwell-s5",
+        "trainwell-s6"
+      ],
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "caliber",
+      "name": "Caliber",
+      "url": "https://caliberstrong.com",
+      "kind": "direct",
+      "oneLiner": "Strength training app with a free workout tracker and paid tiers that add group or one-on-one human coaching.",
+      "audience": "Lifters from beginners to advanced who want structured strength plans, from free self-tracking up to a dedicated coach",
+      "pricing": "Free tier. Pro $19/month, $49/3 months or $169/year (App Store, USD). Premium one-on-one coaching from $200/month, billed every three months. 7-day trial on Pro, 30-day money-back guarantee.",
+      "platforms": [
+        "iOS",
+        "Android",
+        "Web"
+      ],
+      "strengths": [
+        "Free tier includes full workout logging and a library of 500+ exercise demos with no ads",
+        "Premium coaches message in-app, record weekly video check-ins and review form videos",
+        "Coaching extends to nutrition, with Cronometer macro tracking integration"
+      ],
+      "weaknesses": [
+        "Premium price is hidden in sign-up; packages are only shown after a phone consultation",
+        "Form-check uploads are limited to one video at a time and demo videos sometimes fail to load",
+        "Some users find the app overly complicated and the exercise selection limited"
+      ],
+      "reviews": {
+        "rating": 4.8,
+        "count": "7.3k",
+        "store": "App Store",
+        "praise": [
+          {
+            "quote": "The free version is so good it feels like a premium version.",
+            "source": "caliber-s4"
+          },
+          {
+            "quote": "The coaches are fantastic!",
+            "source": "caliber-s4"
+          }
+        ],
+        "complaints": [
+          {
+            "quote": "There are extremely limited exercise exercises for each body part.",
+            "source": "caliber-s4"
+          },
+          {
+            "quote": "Per the add it’s free when I download it was actually only a free trial.",
+            "source": "caliber-s4"
+          },
+          {
+            "quote": "It’s so overly complicated.",
+            "source": "caliber-s4"
+          }
+        ]
+      },
+      "position": {
+        "x": 0.4,
+        "y": 0.7
+      },
+      "brand": {
+        "logo": "images/caliber-logo.jpg",
+        "colors": [
+          "#000632",
+          "#ff1400",
+          "#ffffff",
+          "#333333"
+        ],
+        "fonts": [
+          "benton-sans",
+          "Calibri",
+          "benton-sans-wide"
+        ],
+        "measured": {
+          "site": [
+            "#ffffff",
+            "#000632",
+            "#ff1400",
+            "#333333",
+            "#999999"
+          ],
+          "fonts": [
+            "benton-sans",
+            "benton-sans-wide"
+          ],
+          "app": [
+            "#ffffff",
+            "#181830",
+            "#d8d8d8",
+            "#000018",
+            "#c0c0c0"
+          ]
+        }
+      },
+      "screenshots": [
+        {
+          "file": "images/caliber-1.jpg",
+          "source": "store",
+          "device": "phone",
+          "caption": "Store hero: science-based strength training, with Trustpilot and Garage Gym Reviews badges"
+        },
+        {
+          "file": "images/caliber-2.jpg",
+          "source": "store",
+          "device": "phone",
+          "caption": "Home with Strength Score gauge, weekly calendar and muscles-involved view",
+          "moment": "progress"
+        },
+        {
+          "file": "images/caliber-3.jpg",
+          "source": "store",
+          "device": "phone",
+          "caption": "Coach-designed plan card (Created by Coach Regi) above an exercise list",
+          "moment": "coach"
+        },
+        {
+          "file": "images/caliber-4.jpg",
+          "source": "store",
+          "device": "phone",
+          "caption": "Set-by-set logging with last reps and weight shown beside each set",
+          "moment": "workout"
+        },
+        {
+          "file": "images/caliber-5.jpg",
+          "source": "store",
+          "device": "phone",
+          "caption": "Exercise overview with step-by-step video and key takeaways",
+          "moment": "workout"
+        },
+        {
+          "file": "images/caliber-6.jpg",
+          "source": "store",
+          "device": "phone",
+          "caption": "Calendar with energy breakdown and macronutrient targets",
+          "moment": "progress"
+        },
+        {
+          "file": "images/caliber-site-phone.jpg",
+          "source": "site",
+          "device": "phone",
+          "caption": "Website"
+        },
+        {
+          "file": "images/caliber-site-desktop.jpg",
+          "source": "site",
+          "device": "desktop",
+          "caption": "Website"
+        }
+      ],
+      "sources": [
+        "caliber-s1",
+        "caliber-s2",
+        "caliber-s3",
+        "caliber-s4"
+      ],
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "ladder",
+      "name": "Ladder",
+      "url": "https://www.joinladder.com",
+      "kind": "adjacent",
+      "oneLiner": "iPhone strength app where members join a coach-led team and follow a new weekly plan with in-workout audio coaching.",
+      "audience": "Busy, already-motivated people who want a ready-made plan to follow at the gym, at home or while travelling",
+      "pricing": "7-day free trial. Pro $29.99/month or $179.99/year; Pro+ $34.99/month or $329.99/year; Elite $44.99/month or $449.99/year; Elite+ $49.99/month or $479.99/year (App Store, USD).",
+      "platforms": [
+        "iOS",
+        "Apple Watch",
+        "Web"
+      ],
+      "strengths": [
+        "Coach designs a new 7-day plan each week for the whole team, with audio cues before each set",
+        "Team group chat, streak badges and cheers give accountability",
+        "Built-in nutrition logging by photo, text or barcode, plus Apple Watch and Spotify sync"
+      ],
+      "weaknesses": [
+        "iOS only; no Android app",
+        "Team-level coaching only, so plans are not personalised and 1:1 access sat in a discontinued tier",
+        "Reviewers report glitchy timers, battery drain and an interface that is hard to navigate"
+      ],
+      "reviews": {
+        "rating": 5,
+        "count": "231k",
+        "store": "App Store",
+        "praise": [
+          {
+            "quote": "The programming is top notch and the cueing is spot on.",
+            "source": "ladder-s4"
+          },
+          {
+            "quote": "Love the structure of it all. Helps keep me on track!",
+            "source": "ladder-s4"
+          }
+        ],
+        "complaints": [
+          {
+            "quote": "the monthly rate of 29.99 is more than the cost of a gym membership",
+            "source": "ladder-s4"
+          },
+          {
+            "quote": "I love the potential but it’s so glitchy every single time you open the journal to record your sets.",
+            "source": "ladder-s4"
+          },
+          {
+            "quote": "The interface is not friendly for doing the basics.",
+            "source": "ladder-s4"
+          }
+        ]
+      },
+      "position": {
+        "x": 0.15,
+        "y": 0.4
+      },
+      "brand": {
+        "logo": "images/ladder-logo.jpg",
+        "colors": [
+          "#0e0e0e",
+          "#e6ff00",
+          "#fafafa",
+          "#242424"
+        ],
+        "fonts": [
+          "SFProDisplayMedium",
+          "SFProDisplayHeavy",
+          "SFProDisplayBold"
+        ],
+        "measured": {
+          "site": [
+            "#0e0e0e",
+            "#fafafa",
+            "#e6ff00",
+            "#c4c4c4",
+            "#242424"
+          ],
+          "fonts": [
+            "SFProDisplayMedium",
+            "SFProDisplayHeavy",
+            "SFProDisplayBold"
+          ],
+          "app": [
+            "#181818",
+            "#ffffff",
+            "#000000",
+            "#303030",
+            "#484848"
+          ]
+        }
+      },
+      "screenshots": [
+        {
+          "file": "images/ladder-1.jpg",
+          "source": "store",
+          "device": "phone",
+          "caption": "Store hero: Get stronger, with a plan, with App of the Year finalist badge"
+        },
+        {
+          "file": "images/ladder-2.jpg",
+          "source": "store",
+          "device": "phone",
+          "caption": "Home plan card beside a live workout showing timer, heart rate and weight",
+          "moment": "workout"
+        },
+        {
+          "file": "images/ladder-3.jpg",
+          "source": "store",
+          "device": "phone",
+          "caption": "Weekly home: day streak, today's workout card, teammate avatars and tab bar (Workout, Chat, Teams, Nutrition)"
+        },
+        {
+          "file": "images/ladder-4.jpg",
+          "source": "store",
+          "device": "phone",
+          "caption": "Nutrition tab with camera food scan, calories and protein left, macro journal",
+          "moment": "progress"
+        },
+        {
+          "file": "images/ladder-5.jpg",
+          "source": "store",
+          "device": "phone",
+          "caption": "Coach and plan picker with Limitless programme detail",
+          "moment": "onboarding"
+        },
+        {
+          "file": "images/ladder-6.jpg",
+          "source": "store",
+          "device": "phone",
+          "caption": "Workout start screen with coach video, equipment tags and Start Workout button",
+          "moment": "workout"
+        },
+        {
+          "file": "images/ladder-site-phone.jpg",
+          "source": "site",
+          "device": "phone",
+          "caption": "Website"
+        },
+        {
+          "file": "images/ladder-site-desktop.jpg",
+          "source": "site",
+          "device": "desktop",
+          "caption": "Website"
+        }
+      ],
+      "sources": [
+        "ladder-s1",
+        "ladder-s2",
+        "ladder-s3",
+        "ladder-s4"
+      ],
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "fitbod",
+      "name": "Fitbod",
+      "url": "https://fitbod.me",
+      "kind": "adjacent",
+      "oneLiner": "A strength training app that generates each workout from your equipment, goals and logged history, with no human coach.",
+      "audience": "Gym-goers and home lifters, especially beginners and people who want structure without hiring a trainer",
+      "pricing": "US$15.99 per month or US$95.99 per year (App Store), with a 7-day free trial and no free tier; older subscribers are on legacy prices from US$9.99 per month",
+      "platforms": [
+        "iOS",
+        "Android"
+      ],
+      "strengths": [
+        "Workouts are matched to the equipment you have, including home and bodyweight setups",
+        "Large exercise library with video how-tos and progress tracking",
+        "Cheaper than the average workout app, at about US$8 per month on the annual plan"
+      ],
+      "weaknesses": [
+        "No free version, only a 7-day trial",
+        "Reviewers found the AI-generated programming off for some goals, such as Olympic lifting",
+        "Strength only: no cardio programs or nutrition coaching, plus reports of glitches on Android"
+      ],
+      "reviews": {
+        "rating": 4.8,
+        "count": "292k",
+        "store": "App Store",
+        "praise": [
+          {
+            "quote": "Next best thing to a personal trainer. I have been using the App for 2 years. Love it",
+            "source": "fitbod-s3"
+          },
+          {
+            "quote": "I love the way it suggests workouts without me thinking about it. Keeping score of 1MR is also great",
+            "source": "fitbod-s3"
+          }
+        ],
+        "complaints": [
+          {
+            "quote": "Same exercises month after month year after year",
+            "source": "fitbod-s3"
+          },
+          {
+            "quote": "Tried to cancel and it’s literally impossible!",
+            "source": "fitbod-s3"
+          },
+          {
+            "quote": "There is an annoying bug where you log sets and the app completely forgets during a workout.",
+            "source": "fitbod-s3"
+          }
+        ]
+      },
+      "position": {
+        "x": 0.14,
+        "y": 0.05
+      },
+      "brand": {
+        "logo": "images/fitbod-logo.jpg",
+        "colors": [
+          "#191923",
+          "#ef3356",
+          "#343542",
+          "#ffffff",
+          "#9999ac"
+        ],
+        "fonts": [
+          "Akkurat",
+          "Roobert",
+          "Montserrat"
+        ],
+        "measured": {
+          "site": [
+            "#191923",
+            "#9999ac",
+            "#343542",
+            "#ffffff",
+            "#b2b3c0"
+          ],
+          "fonts": [
+            "Akkurat",
+            "Roobert",
+            "Montserrat"
+          ],
+          "app": [
+            "#181818",
+            "#303030",
+            "#a83048",
+            "#f0f0f0",
+            "#606078"
+          ]
+        }
+      },
+      "screenshots": [
+        {
+          "file": "images/fitbod-1.jpg",
+          "source": "store",
+          "moment": "onboarding",
+          "device": "phone",
+          "caption": "Generated workout with target muscle recovery percentages, gym, time and equipment filters"
+        },
+        {
+          "file": "images/fitbod-2.jpg",
+          "source": "store",
+          "moment": "workout",
+          "device": "phone",
+          "caption": "Set logging with reps and weight fields, rest timer, History and Replace, beside an estimated strength chart"
+        },
+        {
+          "file": "images/fitbod-3.jpg",
+          "source": "store",
+          "moment": "progress",
+          "device": "phone",
+          "caption": "Body map showing days since last workout and fresh muscle groups"
+        },
+        {
+          "file": "images/fitbod-4.jpg",
+          "source": "store",
+          "moment": "workout",
+          "device": "phone",
+          "caption": "Dumbbell Bench Press with four pre-filled sets of reps and weight, and Add Set"
+        },
+        {
+          "file": "images/fitbod-5.jpg",
+          "source": "store",
+          "moment": "onboarding",
+          "device": "phone",
+          "caption": "Workout builder: target muscles with recovery percentages and a list of 8 exercises"
+        },
+        {
+          "file": "images/fitbod-6.jpg",
+          "source": "store",
+          "moment": "workout",
+          "device": "phone",
+          "caption": "Active workout with elapsed timer and ticked-off supersets"
+        },
+        {
+          "file": "images/fitbod-site-phone.jpg",
+          "source": "site",
+          "device": "phone",
+          "caption": "Website"
+        },
+        {
+          "file": "images/fitbod-site-desktop.jpg",
+          "source": "site",
+          "device": "desktop",
+          "caption": "Website"
+        }
+      ],
+      "sources": [
+        "fitbod-s1",
+        "fitbod-s2",
+        "fitbod-s3",
+        "fitbod-s4"
+      ],
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "strava",
+      "name": "Strava",
+      "url": "https://www.strava.com",
+      "kind": "inspiration",
+      "oneLiner": "A social fitness tracker where athletes record activities, share them with friends and compete on segments and challenges.",
+      "audience": "Runners, cyclists and other active people who want to track activity and stay motivated by a community; strength logging added more recently",
+      "pricing": "Free tier; Strava subscription US$11.99 per month or US$79.99 per year (App Store), with a 30-day free trial; Strava + Runna bundle US$149.99 per year",
+      "platforms": [
+        "iOS",
+        "Android",
+        "Web"
+      ],
+      "strengths": [
+        "Built-in social layer of friends, kudos and comments keeps people recording",
+        "Tracks 50+ sport types and syncs with thousands of devices",
+        "Rich data and free live-safety tracking (Beacon) on the free tier"
+      ],
+      "weaknesses": [
+        "Many popular features, including maps, routes and detailed analysis, sit behind the paywall",
+        "Some features only work on desktop web",
+        "Location sharing raises privacy concerns"
+      ],
+      "reviews": {
+        "rating": 4.8,
+        "count": "383k",
+        "store": "App Store",
+        "praise": [
+          {
+            "quote": "great for what i do run it’s basically my social media but for running super fun",
+            "source": "strava-s3"
+          },
+          {
+            "quote": "Very good app for you to log your workouts and to show your friend what you’re up to.",
+            "source": "strava-s3"
+          }
+        ],
+        "complaints": [
+          {
+            "quote": "I can’t seem to tap anything on the map without being prompted to subscribe",
+            "source": "strava-s3"
+          },
+          {
+            "quote": "Can’t look at app without my music turning off.",
+            "source": "strava-s3"
+          },
+          {
+            "quote": "Fun, but elevation loss is never shown and there’s no way to contact an actual human.",
+            "source": "strava-s3"
+          }
+        ]
+      },
+      "position": {
+        "x": 0.03,
+        "y": 0.2
+      },
+      "brand": {
+        "logo": "images/strava-logo.jpg",
+        "colors": [
+          "#fc5200",
+          "#ffffff",
+          "#000000",
+          "#43423f"
+        ],
+        "fonts": [
+          "Boathouse"
+        ],
+        "measured": {
+          "site": [
+            "#ffffff",
+            "#43423f",
+            "#000000",
+            "#fc5200",
+            "#21211f"
+          ],
+          "fonts": [
+            "Boathouse"
+          ],
+          "app": [
+            "#181818",
+            "#300000",
+            "#303030",
+            "#901800",
+            "#484848"
+          ]
+        }
+      },
+      "screenshots": [
+        {
+          "file": "images/strava-1.jpg",
+          "source": "store",
+          "device": "phone",
+          "caption": "Home feed with a friend's Squad Run photo post, plus Apple Watch segment pacing"
+        },
+        {
+          "file": "images/strava-2.jpg",
+          "source": "store",
+          "device": "phone",
+          "caption": "Activity discussion with kudos count, avatars and comments"
+        },
+        {
+          "file": "images/strava-3.jpg",
+          "source": "store",
+          "moment": "workout",
+          "device": "phone",
+          "caption": "Recording screen with sport picker over a route map"
+        },
+        {
+          "file": "images/strava-4.jpg",
+          "source": "store",
+          "moment": "progress",
+          "device": "phone",
+          "caption": "Strength workout summary with muscle map, total volume, sets and heart rate"
+        },
+        {
+          "file": "images/strava-5.jpg",
+          "source": "store",
+          "device": "phone",
+          "caption": "Hiking route discovery map with filters and a saved route card"
+        },
+        {
+          "file": "images/strava-6.jpg",
+          "source": "store",
+          "device": "phone",
+          "caption": "Home feed activity with distance, time, elevation, achievements, kudos and comments"
+        },
+        {
+          "file": "images/strava-site-phone.jpg",
+          "source": "site",
+          "device": "phone",
+          "caption": "Website"
+        },
+        {
+          "file": "images/strava-site-desktop.jpg",
+          "source": "site",
+          "device": "desktop",
+          "caption": "Website"
+        }
+      ],
+      "sources": [
+        "strava-s1",
+        "strava-s2",
+        "strava-s3",
+        "strava-s4"
+      ],
+      "checked": "2026-12-05"
+    }
+  ],
+  "patterns": [
+    {
+      "id": "coach-chat",
+      "kind": "table-stakes",
+      "title": "A coach you can message in the app",
+      "detail": "Every coached product puts chat at the centre: Future moves a workout inside the thread, Trainwell asks for form videos there, Ladder runs a team chat.",
+      "seenIn": [
+        "future",
+        "trainwell",
+        "caliber",
+        "ladder"
+      ],
+      "sources": [
+        "future-s1",
+        "trainwell-s1",
+        "caliber-s2",
+        "ladder-s3"
+      ]
+    },
+    {
+      "id": "prefilled-sets",
+      "kind": "table-stakes",
+      "title": "Last time’s numbers are already in the set",
+      "detail": "Logging is mostly confirming: reps and weight come from history, so the person only types when something changes.",
+      "seenIn": [
+        "fitbod",
+        "caliber"
+      ],
+      "sources": [
+        "fitbod-s1",
+        "caliber-s1"
+      ]
+    },
+    {
+      "id": "watch-sync",
+      "kind": "table-stakes",
+      "title": "Apple Watch during the workout",
+      "detail": "Timers, heart rate and set progress on the wrist, feeding the coach or the summary afterwards.",
+      "seenIn": [
+        "future",
+        "trainwell",
+        "ladder",
+        "strava"
+      ],
+      "sources": [
+        "future-s1",
+        "trainwell-s1",
+        "ladder-s1",
+        "strava-s1"
+      ]
+    },
+    {
+      "id": "trial-first",
+      "kind": "table-stakes",
+      "title": "Try it before paying",
+      "detail": "Every product opens with a free trial (7 to 30 days) or a free tier. Strava and Caliber keep a useful free tier for good.",
+      "seenIn": [
+        "trainwell",
+        "caliber",
+        "ladder",
+        "fitbod",
+        "strava"
+      ],
+      "sources": [
+        "trainwell-s1",
+        "caliber-s1",
+        "ladder-s1",
+        "fitbod-s1",
+        "strava-s1"
+      ]
+    },
+    {
+      "id": "middle-price",
+      "kind": "gap",
+      "title": "Nothing between $30 and $99 that adapts to one person",
+      "detail": "Below $30 the plan is an algorithm or a team programme; above $99 it is a human. Reviewers on both sides complain about price: Ladder is “more than the cost of a gym membership”, Future went from $150 to $200.",
+      "seenIn": [
+        "ladder",
+        "future"
+      ],
+      "sources": [
+        "ladder-s4",
+        "future-s1"
+      ]
+    },
+    {
+      "id": "coach-continuity",
+      "kind": "gap",
+      "title": "Coaches leave and progress stalls",
+      "detail": "Future reviewers describe a new trainer every two weeks; Trainwell reviewers say coaches were slow to advance difficulty. The plan lives with the coach, so a change of coach resets it.",
+      "seenIn": [
+        "future",
+        "trainwell"
+      ],
+      "sources": [
+        "future-s1",
+        "trainwell-s3"
+      ]
+    },
+    {
+      "id": "same-workouts",
+      "kind": "gap",
+      "title": "Plans repeat without saying why",
+      "detail": "“Same exercises month after month” (Fitbod) and “extremely limited exercises” (Caliber). Nobody shows why today’s plan is what it is or how it moved on from last week.",
+      "seenIn": [
+        "fitbod",
+        "caliber"
+      ],
+      "sources": [
+        "fitbod-s3",
+        "caliber-s4"
+      ]
+    },
+    {
+      "id": "billing-trust",
+      "kind": "gap",
+      "title": "Cancelling is hard and trials surprise people",
+      "detail": "The most repeated complaint across the market: Trainwell users unable to cancel and charged after closing, Fitbod “literally impossible” to cancel, Caliber’s “free” turning out to be a trial.",
+      "seenIn": [
+        "trainwell",
+        "fitbod",
+        "caliber"
+      ],
+      "sources": [
+        "trainwell-s3",
+        "fitbod-s3",
+        "caliber-s4"
+      ]
+    },
+    {
+      "id": "fragile-logging",
+      "kind": "gap",
+      "title": "Logging breaks mid-set",
+      "detail": "Ladder’s journal is “so glitchy” when recording sets and Fitbod “forgets” logged sets during a workout: the one moment the app must not fail.",
+      "seenIn": [
+        "ladder",
+        "fitbod"
+      ],
+      "sources": [
+        "ladder-s4",
+        "fitbod-s3"
+      ]
+    },
+    {
+      "id": "beyond-training",
+      "kind": "trend",
+      "title": "Coaching grows into health",
+      "detail": "Future now sells bloodwork and DEXA scans, Caliber coaches macros through Cronometer, and Ladder puts nutrition logging in its main tab bar.",
+      "seenIn": [
+        "future",
+        "caliber",
+        "ladder"
+      ],
+      "sources": [
+        "future-s1",
+        "caliber-s2",
+        "ladder-s2"
+      ]
+    },
+    {
+      "id": "one-coach-many",
+      "kind": "trend",
+      "title": "One coach, many people",
+      "detail": "Ladder coaches whole teams with one weekly plan, Caliber sells a $19 group tier under its one-on-one coaching, and Strava bundles Runna’s plans into its community.",
+      "seenIn": [
+        "ladder",
+        "caliber",
+        "strava"
+      ],
+      "sources": [
+        "ladder-s3",
+        "caliber-s1",
+        "strava-s1"
+      ]
+    },
+    {
+      "id": "video-form-checks",
+      "kind": "trend",
+      "title": "Form checks by video",
+      "detail": "People record a set and the coach replies in chat. Trainwell builds it into the loop; Caliber allows one video at a time.",
+      "seenIn": [
+        "trainwell",
+        "caliber"
+      ],
+      "sources": [
+        "trainwell-s1",
+        "caliber-s2"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "Strava strength summary",
+      "url": "https://apps.apple.com/us/app/strava-run-bike-hike/id426826309",
+      "image": "images/strava-4.jpg",
+      "note": "A lifting session gets the same shareable summary as a run: muscle map, volume, sets."
+    },
+    {
+      "title": "Trainwell trainer match",
+      "url": "https://apps.apple.com/us/app/id1466445684",
+      "image": "images/trainwell-3.jpg",
+      "note": "Faces first: you pick a person before you see a plan."
+    },
+    {
+      "title": "Future coach chat",
+      "url": "https://apps.apple.com/us/app/id1288178982",
+      "image": "images/future-3.jpg",
+      "note": "The coach reads your sleep and moves a workout inside the conversation."
+    },
+    {
+      "title": "Fitbod muscle recovery",
+      "url": "https://apps.apple.com/us/app/fitbod-workout-gym-planner/id1041517543",
+      "image": "images/fitbod-3.jpg",
+      "note": "A body map that explains today’s workout from what is fresh."
+    }
+  ],
+  "implications": [
+    "Price it in the empty middle, around $30 to $60 a month, for a plan that adapts to one person, and show the price before sign-up.",
+    "Make the plan and its history belong to the person, so a coach change never resets their progress.",
+    "Say why: every change to the plan carries a one-line reason, and the week shows how it moved on from last week.",
+    "Treat the set screen as the product: prefilled numbers, one tap to confirm, and nothing lost if the app closes.",
+    "Make billing a selling point: trial end date on the home screen and cancelling in two taps.",
+    "Offer form checks by short video, since anyone claiming to be a trainer is now expected to."
+  ],
+  "sources": [
+    {
+      "id": "future-s1",
+      "title": "Future: Health Coaching App, App Store listing",
+      "url": "https://apps.apple.com/us/app/id1288178982",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "future-s2",
+      "title": "Future Pro: Personal Training, Google Play listing",
+      "url": "https://play.google.com/store/apps/details?id=co.future.future",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "future-s3",
+      "title": "Future app review, Garage Gym Reviews",
+      "url": "https://www.garagegymreviews.com/future-app-review",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "future-s4",
+      "title": "Future app review, Active",
+      "url": "https://www.active.com/fitness/articles/future-app-review",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "future-s5",
+      "title": "Future website",
+      "url": "https://www.future.co",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "trainwell-s1",
+      "title": "Trainwell: Personal Training App, App Store listing",
+      "url": "https://apps.apple.com/us/app/id1466445684",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "trainwell-s2",
+      "title": "Trainwell review, Garage Gym Reviews",
+      "url": "https://www.garagegymreviews.com/trainwell-fitness-review",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "trainwell-s3",
+      "title": "Trainwell reviews, Trustpilot",
+      "url": "https://www.trustpilot.com/review/trainwell.net",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "trainwell-s4",
+      "title": "Trainwell FAQ",
+      "url": "https://trainwell.net/faq",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "trainwell-s5",
+      "title": "Trainwell Review: Personal Trainers, TopConsumerReviews",
+      "url": "https://www.topconsumerreviews.com/best-personal-trainers/reviews/trainwell.php",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "trainwell-s6",
+      "title": "Best Future App Alternatives in 2026, Trainwell blog",
+      "url": "https://www.trainwell.net/blog/best-future-app-alternatives-in-2026-apps-with-real-human-coaches",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "caliber-s1",
+      "title": "Caliber: Strength Training, App Store listing",
+      "url": "https://apps.apple.com/us/app/caliber/id1482405410",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "caliber-s2",
+      "title": "Garage Gym Reviews: Caliber app review",
+      "url": "https://www.garagegymreviews.com/caliber-app-review",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "caliber-s3",
+      "title": "BarBend: Caliber fitness app review",
+      "url": "https://barbend.com/caliber-fitness-app-review/",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "caliber-s4",
+      "title": "Apple customer reviews feed, Caliber (US)",
+      "url": "https://itunes.apple.com/us/rss/customerreviews/id=1482405410/sortby=mostrecent/json",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "ladder-s1",
+      "title": "LADDER Strength Training Plans, App Store listing",
+      "url": "https://apps.apple.com/us/app/ladder-strength-training-plans/id1502936453",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "ladder-s2",
+      "title": "Ladder website",
+      "url": "https://www.joinladder.com",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "ladder-s3",
+      "title": "Garage Gym Reviews: Ladder app review",
+      "url": "https://www.garagegymreviews.com/ladder-app-review",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "ladder-s4",
+      "title": "Apple customer reviews feed, Ladder (US)",
+      "url": "https://itunes.apple.com/us/rss/customerreviews/id=1502936453/sortby=mostrecent/json",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "fitbod-s1",
+      "title": "Fitbod on the App Store (US)",
+      "url": "https://apps.apple.com/us/app/fitbod-workout-gym-planner/id1041517543",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "fitbod-s2",
+      "title": "iTunes Lookup API: Fitbod listing data",
+      "url": "https://itunes.apple.com/lookup?id=1041517543&country=us",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "fitbod-s3",
+      "title": "Fitbod App Store customer reviews (RSS)",
+      "url": "https://itunes.apple.com/us/rss/customerreviews/id=1041517543/sortby=mostrecent/json",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "fitbod-s4",
+      "title": "Garage Gym Reviews: Fitbod review",
+      "url": "https://www.garagegymreviews.com/fitbod-review",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "strava-s1",
+      "title": "Strava on the App Store (US)",
+      "url": "https://apps.apple.com/us/app/strava-run-bike-hike/id426826309",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "strava-s2",
+      "title": "iTunes Lookup API: Strava listing data",
+      "url": "https://itunes.apple.com/lookup?id=426826309&country=us",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "strava-s3",
+      "title": "Strava App Store customer reviews (RSS)",
+      "url": "https://itunes.apple.com/us/rss/customerreviews/id=426826309/sortby=mostrecent/json",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "strava-s4",
+      "title": "Garage Gym Reviews: Strava fitness app review",
+      "url": "https://garagegymreviews.com/strava-fitness-app-review",
+      "checked": "2026-12-05"
+    }
+  ],
+  "visualLandscape": {
+    "summary": "Four of six sell training as intensity: near-black screens with one loud accent (Ladder’s neon yellow, Fitbod’s pink, Caliber’s red on navy, Strava’s orange) and gym photography. The two premium coaching services soften into lifestyle photos and lavender. Nobody uses a serif, warm paper or a calm, strict grid.",
+    "recommendStyles": [
+      "editorial",
+      "swiss"
+    ],
+    "why": "Editorial’s serif and warm paper read as a person writing your plan, which is the promise of a coach at a mid price, and no competitor looks like it. Swiss answers the trust gaps with plain prices, clear progression and nothing hidden. Dark Athletic is the control that matches the market."
+  }
+}
