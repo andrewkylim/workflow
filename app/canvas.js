@@ -25,6 +25,7 @@ function apply() {
   world.style.transform = `translate(${view.x}px, ${view.y}px) scale(${view.k})`;
   $('zoom-level').textContent = `${Math.round(view.k * 100)}%`;
   saveView();
+  scheduleLive();
 }
 
 function zoomAt(px, py, factor) {
@@ -90,16 +91,47 @@ viewport.addEventListener(
   { passive: false },
 );
 
+// One pointer drags (or taps to zoom into a frame); two pointers pinch-zoom.
+const pointers = new Map();
 let drag = null;
+let pinch = null;
+
+function local(e) {
+  const r = viewport.getBoundingClientRect();
+  return { x: e.clientX - r.left, y: e.clientY - r.top };
+}
+function pinchState() {
+  const [a, b] = [...pointers.values()];
+  return { dist: Math.hypot(a.x - b.x, a.y - b.y) || 1, mx: (a.x + b.x) / 2, my: (a.y + b.y) / 2 };
+}
+
 viewport.addEventListener('pointerdown', (e) => {
   if (e.button !== 0 || e.target.closest('a')) return;
-  drag = { id: e.pointerId, sx: e.clientX, sy: e.clientY, x: view.x, y: view.y, moved: false, target: e.target };
+  pointers.set(e.pointerId, local(e));
+  if (pointers.size === 1) {
+    drag = { id: e.pointerId, sx: e.clientX, sy: e.clientY, x: view.x, y: view.y, moved: false, target: e.target };
+  } else if (pointers.size === 2) {
+    drag = null;
+    pinch = { ...pinchState(), view: { ...view } };
+    for (const id of pointers.keys()) viewport.setPointerCapture(id);
+  }
 });
 viewport.addEventListener('pointermove', (e) => {
+  if (!pointers.has(e.pointerId)) return;
+  pointers.set(e.pointerId, local(e));
+  if (pinch && pointers.size === 2) {
+    const now = pinchState();
+    const v0 = pinch.view;
+    const k = Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, (v0.k * now.dist) / pinch.dist));
+    // Keep the world point under the starting midpoint under the current midpoint.
+    view = { k, x: now.mx - ((pinch.mx - v0.x) / v0.k) * k, y: now.my - ((pinch.my - v0.y) / v0.k) * k };
+    apply();
+    return;
+  }
   if (!drag || e.pointerId !== drag.id) return;
   const dx = e.clientX - drag.sx;
   const dy = e.clientY - drag.sy;
-  if (!drag.moved && Math.hypot(dx, dy) > 4) {
+  if (!drag.moved && Math.hypot(dx, dy) > 6) {
     drag.moved = true;
     viewport.classList.add('dragging');
     viewport.setPointerCapture(e.pointerId);
@@ -110,17 +142,19 @@ viewport.addEventListener('pointermove', (e) => {
     apply();
   }
 });
-const endDrag = (e) => {
-  if (!drag || e.pointerId !== drag.id) return;
-  if (!drag.moved) {
+const endPointer = (e) => {
+  if (!pointers.delete(e.pointerId)) return;
+  if (drag && e.pointerId === drag.id && !drag.moved && e.type === 'pointerup') {
     const device = drag.target.closest('.device');
     if (device) zoomToElement(device);
   }
-  viewport.classList.remove('dragging');
-  drag = null;
+  if (pointers.size < 2) pinch = null;
+  // Lifting one finger of a pinch leaves a drag-free state until all fingers are up.
+  if (pointers.size === 0 || (drag && e.pointerId === drag.id)) drag = null;
+  if (pointers.size === 0) viewport.classList.remove('dragging');
 };
-viewport.addEventListener('pointerup', endDrag);
-viewport.addEventListener('pointercancel', endDrag);
+viewport.addEventListener('pointerup', endPointer);
+viewport.addEventListener('pointercancel', endPointer);
 
 window.addEventListener('keydown', (e) => {
   if (e.target.closest('select, input, textarea')) return;
@@ -149,23 +183,77 @@ function el(tag, attrs = {}, ...children) {
   return node;
 }
 
-function renderFrame(project, styleId, screen, device) {
+// ---------- live frames ----------
+// Each screen is a full web page, and phones run out of memory with dozens loaded at once
+// (Safari reloads, then shows "A problem repeatedly occurred"). So frames start as light
+// placeholders and only the ones in view become real iframes, up to a per-device budget.
+const isPhone = Math.min(screen.width, screen.height) < 600;
+const isTouch = matchMedia('(pointer: coarse)').matches;
+const LIVE_BUDGET = isPhone ? 4 : isTouch ? 10 : 40;
+let slots = [];
+let liveTimer = 0;
+
+function scheduleLive() {
+  clearTimeout(liveTimer);
+  liveTimer = setTimeout(updateLive, 150);
+}
+
+function updateLive() {
+  const v = viewport.getBoundingClientRect();
+  const visible = [];
+  for (const slot of slots) {
+    const r = slot.box.getBoundingClientRect();
+    const w = Math.min(r.right, v.right) - Math.max(r.left, v.left);
+    const h = Math.min(r.bottom, v.bottom) - Math.max(r.top, v.top);
+    if (w > 0 && h > 0) visible.push({ slot, area: w * h });
+  }
+  // Biggest on screen first: those are the frames the viewer is looking at.
+  visible.sort((a, b) => b.area - a.area);
+  const keep = new Set(visible.slice(0, LIVE_BUDGET).map((x) => x.slot));
+  for (const slot of slots) {
+    if (keep.has(slot) && !slot.iframe) {
+      slot.iframe = el('iframe', { src: slot.src, width: slot.width, height: slot.height, title: slot.title, tabindex: '-1' });
+      slot.box.replaceChildren(slot.iframe);
+    } else if (!keep.has(slot) && slot.iframe) {
+      slot.iframe = null;
+      slot.box.replaceChildren(slot.placeholder);
+    }
+  }
+}
+
+function isDark(hex) {
+  const n = parseInt(String(hex).replace('#', '').slice(0, 6).padEnd(6, 'f'), 16);
+  const [r, g, b] = [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  return 0.299 * r + 0.587 * g + 0.114 * b < 128;
+}
+
+function renderFrame(project, styleId, st, screen, device) {
   const url = `/projects/${project.slug}/${styleId}/${screen.id}.html`;
   const box = el('div', {
     class: `device ${device.id}`,
     style: { width: `${device.width + (device.id === 'phone' ? 24 : 2)}px` },
   });
   if ((project.files || []).includes(`${styleId}/${screen.id}.html`)) {
-    box.append(
-      el('iframe', {
-        src: `${url}?v=${version}`,
-        width: device.width,
-        height: device.height,
-        loading: 'lazy',
-        title: `${screen.name}, ${styleId}, ${device.label}`,
-        tabindex: '-1',
-      }),
+    // Swatches are [background, …, accent, …]; pick readable text from the background's brightness.
+    const bg = (st.swatches || [])[0] || '#ffffff';
+    const accent = (st.swatches || [])[2];
+    const placeholder = el(
+      'div',
+      { class: 'slot', style: { width: `${device.width}px`, height: `${device.height}px`, background: bg, color: isDark(bg) ? '#f5f5f5' : '#111111' } },
+      el('span', { class: 'slot-bar', style: { background: accent || 'currentColor' } }),
+      el('strong', {}, screen.name),
+      el('span', {}, 'zoom in to load'),
     );
+    box.append(placeholder);
+    slots.push({
+      box,
+      placeholder,
+      iframe: null,
+      src: `${url}?v=${version}`,
+      width: device.width,
+      height: device.height,
+      title: `${screen.name}, ${st.name}, ${device.label}`,
+    });
   } else {
     box.append(el('div', { class: 'missing', style: { width: `${device.width}px`, height: `${device.height}px` } }, 'not generated yet'));
   }
@@ -180,6 +268,7 @@ function renderFrame(project, styleId, screen, device) {
 async function render() {
   const project = current;
   world.replaceChildren();
+  slots = [];
   $('empty').hidden = !!project;
   if (!project) {
     $('meta').textContent = '';
@@ -205,7 +294,7 @@ async function render() {
       ),
     );
     for (const screen of screens) {
-      world.append(el('div', { class: 'cell' }, DEVICES.map((d) => renderFrame(project, styleId, screen, d))));
+      world.append(el('div', { class: 'cell' }, DEVICES.map((d) => renderFrame(project, styleId, st, screen, d))));
     }
   }
 }
