@@ -248,8 +248,16 @@ function updateLive() {
   const keep = new Set(visible.slice(0, LIVE_BUDGET).map((x) => x.slot));
   for (const slot of slots) {
     if (keep.has(slot) && !slot.iframe) {
-      slot.iframe = el('iframe', { src: slot.src, width: slot.width, height: slot.height, title: slot.title, tabindex: '-1' });
-      slot.box.replaceChildren(slot.iframe);
+      // Load the page hidden on top of the preview and swap only once it has rendered,
+      // so the frame goes from soft to sharp instead of flashing white.
+      const iframe = el('iframe', { src: slot.src, width: slot.width, height: slot.height, title: slot.title, tabindex: '-1', class: 'loading' });
+      iframe.addEventListener('load', () => requestAnimationFrame(() => {
+        if (slot.iframe !== iframe) return;
+        iframe.classList.remove('loading');
+        slot.placeholder.remove();
+      }), { once: true });
+      slot.iframe = iframe;
+      slot.box.append(iframe);
     } else if (!keep.has(slot) && slot.iframe) {
       slot.iframe = null;
       slot.box.replaceChildren(slot.placeholder);
