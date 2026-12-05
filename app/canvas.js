@@ -185,8 +185,10 @@ function el(tag, attrs = {}, ...children) {
 
 // ---------- live frames ----------
 // Each screen is a full web page, and phones run out of memory with dozens loaded at once
-// (Safari reloads, then shows "A problem repeatedly occurred"). So frames start as light
-// placeholders and only the ones in view become real iframes, up to a per-device budget.
+// (Safari reloads, then shows "A problem repeatedly occurred"). So frames start as a preview
+// image (from `npm run thumbs`) or a coloured placeholder, and only frames in view become
+// real iframes, up to a per-device budget. A frame with a preview stays an image until it's
+// shown bigger than the image's own resolution, so the zoomed-out overview is all images.
 const isPhone = Math.min(screen.width, screen.height) < 600;
 const isTouch = matchMedia('(pointer: coarse)').matches;
 const LIVE_BUDGET = isPhone ? 4 : isTouch ? 10 : 40;
@@ -205,7 +207,8 @@ function updateLive() {
     const r = slot.box.getBoundingClientRect();
     const w = Math.min(r.right, v.right) - Math.max(r.left, v.left);
     const h = Math.min(r.bottom, v.bottom) - Math.max(r.top, v.top);
-    if (w > 0 && h > 0) visible.push({ slot, area: w * h });
+    const sharpEnough = slot.previewPx && r.width * devicePixelRatio <= slot.previewPx;
+    if (w > 0 && h > 0 && !sharpEnough) visible.push({ slot, area: w * h });
   }
   // Biggest on screen first: those are the frames the viewer is looking at.
   visible.sort((a, b) => b.area - a.area);
@@ -234,16 +237,29 @@ function renderFrame(project, styleId, st, screen, device) {
     style: { width: `${device.width + (device.id === 'phone' ? 24 : 2)}px` },
   });
   if ((project.files || []).includes(`${styleId}/${screen.id}.html`)) {
-    // Swatches are [background, …, accent, …]; pick readable text from the background's brightness.
-    const bg = (st.swatches || [])[0] || '#ffffff';
-    const accent = (st.swatches || [])[2];
-    const placeholder = el(
-      'div',
-      { class: 'slot', style: { width: `${device.width}px`, height: `${device.height}px`, background: bg, color: isDark(bg) ? '#f5f5f5' : '#111111' } },
-      el('span', { class: 'slot-bar', style: { background: accent || 'currentColor' } }),
-      el('strong', {}, screen.name),
-      el('span', {}, 'zoom in to load'),
-    );
+    const size = { width: `${device.width}px`, height: `${device.height}px` };
+    const preview = `${styleId}/${screen.id}.${device.id}.jpg`;
+    let placeholder;
+    if ((project.files || []).includes(preview)) {
+      placeholder = el('img', {
+        class: 'preview',
+        src: `/projects/${project.slug}/${preview}?v=${version}`,
+        alt: `${screen.name}, ${st.name}, ${device.label}`,
+        draggable: 'false',
+        style: size,
+      });
+    } else {
+      // No preview yet: a coloured card. Swatches are [background, …, accent, …].
+      const bg = (st.swatches || [])[0] || '#ffffff';
+      const accent = (st.swatches || [])[2];
+      placeholder = el(
+        'div',
+        { class: 'slot', style: { ...size, background: bg, color: isDark(bg) ? '#f5f5f5' : '#111111' } },
+        el('span', { class: 'slot-bar', style: { background: accent || 'currentColor' } }),
+        el('strong', {}, screen.name),
+        el('span', {}, 'zoom in to load'),
+      );
+    }
     box.append(placeholder);
     slots.push({
       box,
@@ -253,6 +269,8 @@ function renderFrame(project, styleId, st, screen, device) {
       width: device.width,
       height: device.height,
       title: `${screen.name}, ${st.name}, ${device.label}`,
+      // Width in pixels of the preview image (see DEVICES in scripts/thumbs.mjs), if there is one.
+      previewPx: placeholder.tagName === 'IMG' ? (device.id === 'phone' ? 195 : 360) : 0,
     });
   } else {
     box.append(el('div', { class: 'missing', style: { width: `${device.width}px`, height: `${device.height}px` } }, 'not generated yet'));

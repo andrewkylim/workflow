@@ -9,8 +9,12 @@
   },
   "scripts": {
     "dev": "node scripts/serve.mjs",
-    "build": "node scripts/build.mjs",
     "check": "node scripts/check.mjs",
+    "thumbs": "node scripts/thumbs.mjs",
+    "build": "node scripts/build.mjs",
     "deploy": "npm run build && wrangler pages deploy dist --project-name workflow --branch main"
+  },
+  "devDependencies": {
+    "playwright": "1.65.2"
   }
 }
