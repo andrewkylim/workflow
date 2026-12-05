@@ -1,0 +1,101 @@
+// Zero-dependency local server for the mockup canvas.
+// Serves the repo as static files, plus two small JSON endpoints:
+//   GET /api/projects  -> every projects/<slug>/manifest.json, with its slug
+//   GET /api/styles    -> styles/index.json
+//   GET /api/version   -> a number that changes whenever a project or style file changes
+import http from 'node:http';
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const PORT = Number(process.env.PORT) || 4321;
+
+const MIME = {
+  '.html': 'text/html; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.js': 'text/javascript; charset=utf-8',
+  '.mjs': 'text/javascript; charset=utf-8',
+  '.json': 'application/json; charset=utf-8',
+  '.svg': 'image/svg+xml',
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.webp': 'image/webp',
+  '.woff2': 'font/woff2',
+  '.md': 'text/markdown; charset=utf-8',
+};
+
+export async function readProjects() {
+  const dir = path.join(ROOT, 'projects');
+  const entries = await fs.readdir(dir, { withFileTypes: true }).catch(() => []);
+  const projects = [];
+  for (const e of entries) {
+    if (!e.isDirectory()) continue;
+    try {
+      const raw = await fs.readFile(path.join(dir, e.name, 'manifest.json'), 'utf8');
+      // Which screen files exist, as "<style>/<screen>.html", so the canvas can show placeholders.
+      const files = [];
+      for (const sub of await fs.readdir(path.join(dir, e.name), { withFileTypes: true })) {
+        if (!sub.isDirectory()) continue;
+        for (const f of await fs.readdir(path.join(dir, e.name, sub.name))) {
+          if (f.endsWith('.html')) files.push(`${sub.name}/${f}`);
+        }
+      }
+      projects.push({ slug: e.name, ...JSON.parse(raw), files });
+    } catch {
+      // No manifest yet, or it is mid-write: skip it until it parses.
+    }
+  }
+  projects.sort((a, b) => String(b.created || '').localeCompare(String(a.created || '')) || a.slug.localeCompare(b.slug));
+  return projects;
+}
+
+async function latestMtime(dir) {
+  let latest = 0;
+  const entries = await fs.readdir(dir, { withFileTypes: true }).catch(() => []);
+  for (const e of entries) {
+    const p = path.join(dir, e.name);
+    if (e.isDirectory()) latest = Math.max(latest, await latestMtime(p));
+    else latest = Math.max(latest, (await fs.stat(p).catch(() => ({ mtimeMs: 0 }))).mtimeMs);
+  }
+  return latest;
+}
+
+function send(res, status, body, type) {
+  res.writeHead(status, { 'Content-Type': type, 'Cache-Control': 'no-store' });
+  res.end(body);
+}
+
+const server = http.createServer(async (req, res) => {
+  const url = new URL(req.url, 'http://localhost');
+  try {
+    if (url.pathname === '/api/projects') {
+      return send(res, 200, JSON.stringify(await readProjects()), MIME['.json']);
+    }
+    if (url.pathname === '/api/styles') {
+      const raw = await fs.readFile(path.join(ROOT, 'styles', 'index.json'), 'utf8');
+      return send(res, 200, raw, MIME['.json']);
+    }
+    if (url.pathname === '/api/version') {
+      const v = Math.max(await latestMtime(path.join(ROOT, 'projects')), await latestMtime(path.join(ROOT, 'styles')));
+      return send(res, 200, JSON.stringify({ version: v }), MIME['.json']);
+    }
+
+    let rel = decodeURIComponent(url.pathname);
+    if (rel === '/') rel = '/app/index.html';
+    const file = path.resolve(ROOT, '.' + rel);
+    if (!file.startsWith(ROOT + path.sep)) return send(res, 403, 'Forbidden', 'text/plain');
+    const stat = await fs.stat(file).catch(() => null);
+    if (!stat || !stat.isFile()) return send(res, 404, 'Not found', 'text/plain');
+    send(res, 200, await fs.readFile(file), MIME[path.extname(file).toLowerCase()] || 'application/octet-stream');
+  } catch (err) {
+    send(res, 500, String(err), 'text/plain');
+  }
+});
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  server.listen(PORT, '127.0.0.1', () => {
+    console.log(`Mockup canvas running at http://localhost:${PORT}`);
+  });
+}

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Workflow canvas</title>
+  <link rel="stylesheet" href="/app/canvas.css">
+</head>
+<body>
+  <header class="bar">
+    <div class="bar-left">
+      <span class="logo">workflow</span>
+      <select id="project" aria-label="Project"></select>
+      <span id="meta" class="meta"></span>
+    </div>
+    <div class="bar-right">
+      <button id="zoom-out" title="Zoom out (−)">−</button>
+      <button id="zoom-level" title="Fit to screen (0)">100%</button>
+      <button id="zoom-in" title="Zoom in (+)">+</button>
+      <button id="fit" title="Fit to screen (0)">Fit</button>
+    </div>
+  </header>
+
+  <main id="viewport" class="viewport" tabindex="0">
+    <div id="world" class="world"></div>
+    <div id="empty" class="empty" hidden>
+      <h1>No mockups yet</h1>
+      <p>Ask your coding agent: <code>/mockup a fitness app for tracking lifts</code>, or follow <code>AGENTS.md</code>.</p>
+    </div>
+  </main>
+
+  <footer class="hint">Drag or scroll to pan · ⌘/Ctrl + scroll or pinch to zoom · click a frame to zoom in · 0 to fit</footer>
+
+  <script type="module" src="/app/canvas.js"></script>
+</body>
+</html>

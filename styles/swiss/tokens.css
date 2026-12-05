@@ -1,0 +1,58 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Roboto+Mono:wght@400;500&display=swap");
+
+:root {
+  --color-bg: #ffffff;
+  --color-surface: #ffffff;
+  --color-surface-2: #f3f4f6;
+  --color-text: #111111;
+  --color-text-muted: #6b7280;
+  --color-border: #e5e7eb;
+  --color-accent: #1446ff;
+  --color-accent-text: #ffffff;
+  --color-accent-soft: #e6ecff;
+  --color-positive: #0a8f4e;
+  --color-negative: #e5372b;
+  --color-chart-1: #1446ff;
+  --color-chart-2: #111111;
+  --color-chart-3: #9ca3af;
+  --color-chart-4: #d1d5db;
+
+  --font-display: "Inter Tight", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-body: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-mono: "Roboto Mono", ui-monospace, monospace;
+  --weight-body: 400;
+  --weight-strong: 600;
+  --weight-display: 600;
+  --case-display: none;
+  --tracking-display: -0.035em;
+  --leading-tight: 1.05;
+  --leading-body: 1.5;
+
+  --text-xs: 0.6875rem;
+  --text-sm: 0.8125rem;
+  --text-md: 0.9375rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.5rem;
+  --text-2xl: 2.125rem;
+  --text-3xl: 3rem;
+  --text-4xl: 4.5rem;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --space-10: 128px;
+
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-pill: 999px;
+  --border-width: 1px;
+  --shadow-sm: none;
+  --shadow-md: 0 1px 2px color-mix(in srgb, var(--color-text) 6%, transparent);
+}

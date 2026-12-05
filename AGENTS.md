@@ -1,0 +1,119 @@
+# Agent instructions: generating mockups
+
+This repo is a local mockup canvas. A person gives you an idea and you generate the same set of screens in several visual styles, as phone and desktop layouts. The canvas (`app/`), the styles (`styles/`) and the checker (`scripts/`) are fixed so that everyone gets the same system. **Your job is only to write files under `projects/`.** Do not edit `app/`, `styles/` or `scripts/` unless the person explicitly asks you to change the system itself.
+
+## Running it
+
+```bash
+npm run dev            # canvas at http://localhost:4321, reloads as files change
+npm run check          # validate every project
+npm run check -- <slug>  # validate one project
+```
+
+Node 18 or newer, no install step, no dependencies.
+
+## The procedure
+
+When asked for mockups of an idea, follow these steps in order.
+
+### 1. Plan the project
+
+Pick a short kebab-case slug (`lifting-tracker`, `neighbourhood-cafe`). Create `projects/<slug>/` and write `brief.md`:
+
+```markdown
+# <Title>
+
+**Idea:** one or two sentences, in the person's own words where possible.
+**Audience:** who uses it and in what moment.
+
+## Screens
+
+### <Screen name> (`<screen-id>`)
+Purpose: what the person is doing here.
+Content: the exact headings, labels, numbers, names and list items to show.
+```
+
+Choose **3 screens** unless the person asks for a different number (maximum 6). Pick the screens that best show the idea: usually a home or overview, the core action, and a detail or results view.
+
+Write the content once, concretely, in the brief: real-sounding names, dates, numbers and copy. **Every style uses the same content**, so the person compares styles, not data. Name every item a screen could list: if you say "5 exercises", name all five. Include extra content a desktop layout will need (sidebars, full lists), since desktop shows more than phone.
+
+When generating a style, if the brief is missing something you need, do not invent it differently per style: use the most obvious value and report the gap.
+
+### 2. Write the manifest
+
+`projects/<slug>/manifest.json`:
+
+```json
+{
+  "title": "Lifting Tracker",
+  "idea": "A strength training log that shows progress at a glance",
+  "created": "YYYY-MM-DD",
+  "screens": [
+    { "id": "home", "name": "Home" },
+    { "id": "log-workout", "name": "Log workout" },
+    { "id": "progress", "name": "Progress" }
+  ],
+  "styles": ["editorial", "dark-athletic", "soft", "brutalist", "swiss"]
+}
+```
+
+Use **every style in `styles/index.json`** unless the person names specific ones. Screen ids are kebab-case and become file names.
+
+### 3. Generate each style
+
+For each style id, read `styles/<style>/style.md` and `styles/<style>/tokens.css`, then write one file per screen at `projects/<slug>/<style>/<screen-id>.html`.
+
+Styles are independent, so if you can run subagents, give each style to its own subagent (pass it this file, the brief and the style id).
+
+Every screen file starts from this template:
+
+```html
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><Screen name> · <Style name></title>
+  <link rel="stylesheet" href="../../../styles/base.css">
+  <link rel="stylesheet" href="../../../styles/<style>/tokens.css">
+  <style>
+    /* Phone first. Desktop layout inside the 900px media query. */
+    @media (min-width: 900px) { }
+  </style>
+</head>
+<body>
+  <!-- screen content -->
+</body>
+</html>
+```
+
+Rules for screen files (the checker enforces the first five):
+
+1. **Colours only from tokens:** `var(--color-*)`, `currentColor`, `transparent`, or `color-mix()` of tokens. No hex, `rgb()`, `hsl()` or `oklch()` values anywhere you write CSS or SVG paint.
+2. **Fonts only from tokens:** `var(--font-display)`, `var(--font-body)`, `var(--font-mono)`. No font `<link>` tags.
+3. **Link exactly `base.css` and your own style's `tokens.css`**, with the relative paths shown above.
+4. **No scripts.** Screens are static HTML and CSS. Draw icons and charts as inline SVG.
+5. **One file serves both devices.** The canvas shows it in a 390×844 phone frame and a 1440×900 desktop frame. Design phone first, then put the desktop layout in `@media (min-width: 900px)`. Desktop should be a real desktop layout (sidebar or top nav, multi-column), not a stretched phone.
+6. **Design the first viewport.** What fits in 844px (phone) and 900px (desktop) is what the person sees on the canvas. Put the most important content there.
+7. **No external images.** Use SVG, CSS shapes or tinted placeholder blocks with captions.
+8. **Use the brief's content exactly**, so all styles stay comparable.
+9. **Follow the style's `style.md`.** Make each style feel committed and distinct. The point is to give the person genuinely different directions, not five recolours of one layout. Layout, hierarchy and components should change between styles, not just tokens.
+10. **Spacing, radii and shadows** should come from the tokens (`--space-*`, `--radius-*`, `--shadow-*`, `--border-width`) wherever one fits.
+
+### 4. Check
+
+Run `npm run check -- <slug>` and fix every problem it reports until it passes.
+
+### 5. Hand over
+
+Tell the person to run `npm run dev` (if it isn't already running) and open `http://localhost:4321/?p=<slug>`. Summarise in a line or two how the styles differ.
+
+## Changing an existing project
+
+- **More screens:** add them to `brief.md` and `manifest.json`, then generate them for every style in the manifest.
+- **Fewer or different styles:** edit the manifest's `styles`. Generate any style that has no files yet.
+- **Revise one screen in one style:** edit just that file, then run the checker.
+
+## Changing the system itself
+
+Only when the person asks. New styles go in `styles/` following `styles/README.md`: copy an existing style folder, keep every token name, change the values, write a `style.md`, and add the style to `styles/index.json`.

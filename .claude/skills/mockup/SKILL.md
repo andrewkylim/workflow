@@ -1,0 +1,21 @@
+---
+name: mockup
+description: Generate phone and desktop mockups of an idea in every style on the local canvas. Use when the person asks to mock up, prototype or visualise an app, site or screen idea.
+argument-hint: <idea>
+---
+
+Generate mockups for this idea: $ARGUMENTS
+
+Follow the procedure in `AGENTS.md` exactly:
+
+1. Read `AGENTS.md` and `styles/index.json`.
+2. Start the canvas if it isn't running: `npm run dev` in the background.
+3. Write `projects/<slug>/brief.md` and `projects/<slug>/manifest.json` (steps 1 and 2).
+4. Launch one subagent per style in a single message. Give each one:
+   - the path to `AGENTS.md`, the brief and the manifest,
+   - its style id, and the instruction to read `styles/<style>/style.md` and `tokens.css`,
+   - the instruction to write only `projects/<slug>/<style>/*.html` and to run `npm run check -- <slug>` before finishing, fixing only problems in its own files.
+5. When they finish, run `npm run check -- <slug>` yourself and fix anything left.
+6. Give the person the link `http://localhost:4321/?p=<slug>` and a short note on how the styles differ.
+
+If no idea was given, ask for one in a single sentence.
