@@ -11,6 +11,8 @@ const ID = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 
 const styleIndex = JSON.parse(await fs.readFile(path.join(ROOT, 'styles', 'index.json'), 'utf8'));
 const styleIds = new Set(styleIndex.styles.map((s) => s.id));
+// Every style, shared or a project's own, defines exactly these token names.
+const CONTRACT = tokenNames(await fs.readFile(path.join(ROOT, 'styles', styleIndex.styles[0].id, 'tokens.css'), 'utf8'));
 
 const only = process.argv[2];
 const slugs = only
@@ -89,21 +91,25 @@ for (const slug of slugs) {
   for (const s of screens) {
     if (!s || !ID.test(s.id || '') || typeof s.name !== 'string') fail('manifest.json', `bad screen entry ${JSON.stringify(s)}; needs { "id": "kebab-case", "name": "Label" }`);
   }
+  // A project's own styles (made from its research) live in projects/<slug>/styles/.
+  const projectStyles = await checkProjectStyles(slug, dir);
   for (const st of styles) {
-    if (!styleIds.has(st)) fail('manifest.json', `unknown style "${st}"; pick from styles/index.json`);
+    if (!styleIds.has(st) && !projectStyles.has(st)) fail('manifest.json', `unknown style "${st}"; pick from styles/index.json or this project's styles/index.json`);
   }
 
   for (const st of styles) {
-    if (!styleIds.has(st)) continue;
+    if (!styleIds.has(st) && !projectStyles.has(st)) continue;
+    const tokensHref = projectStyles.has(st) ? `../styles/${st}/tokens.css` : `../../../styles/${st}/tokens.css`;
     for (const s of screens) {
       if (!s || !ID.test(s.id || '')) continue;
-      const ok = await checkScreenFile(path.join(dir, st), s.id, `${st}/${s.id}.html`, '../../../styles/base.css', `../../../styles/${st}/tokens.css`);
+      const ok = await checkScreenFile(path.join(dir, st), s.id, `${st}/${s.id}.html`, '../../../styles/base.css', tokensHref);
       if (!ok) fail(`${st}/${s.id}.html`, 'file missing');
     }
   }
 
-  await checkDeepDives(slug, path.join(dir, 'deep-dives'));
-  const research = hasResearch ? await checkResearch(slug, path.join(dir, 'research')) : null;
+  await checkDeepDives(slug, path.join(dir, 'deep-dives'), projectStyles);
+  const research = hasResearch ? await checkResearch(slug, path.join(dir, 'research'), projectStyles) : null;
+  if (projectStyles.size) checkStylesAgainstResearch(projectStyles, research);
 
   // Explore's links back to the research: "answers" are pattern ids, "styleNotes" say why each style is shown.
   if (manifest.answers !== undefined) {
@@ -140,7 +146,7 @@ function tokenNames(css) {
 }
 
 // projects/<slug>/deep-dives/<id>/: flow.json, brief.md, a forked tokens.css and the screens.
-async function checkDeepDives(slug, divesDir) {
+async function checkDeepDives(slug, divesDir, projectStyles) {
   for (const e of await fs.readdir(divesDir, { withFileTypes: true }).catch(() => [])) {
     if (!e.isDirectory()) continue;
     const dd = path.join(divesDir, e.name);
@@ -156,7 +162,8 @@ async function checkDeepDives(slug, divesDir) {
       continue;
     }
     if (typeof flow.name !== 'string' || !flow.name) fail(at('flow.json'), '"name" must be a non-empty string');
-    if (!styleIds.has(flow.fromStyle)) fail(at('flow.json'), `"fromStyle" must be a style in styles/index.json`);
+    const known = styleIds.has(flow.fromStyle) || projectStyles.has(flow.fromStyle);
+    if (!known) fail(at('flow.json'), `"fromStyle" must be a style in styles/index.json or this project's styles`);
     if (!Array.isArray(flow.sections) || flow.sections.length === 0) fail(at('flow.json'), '"sections" must be a non-empty array');
     try {
       await fs.access(path.join(dd, 'brief.md'));
@@ -167,9 +174,8 @@ async function checkDeepDives(slug, divesDir) {
     // The forked tokens must keep every token name of the style they came from.
     try {
       const fork = tokenNames(await fs.readFile(path.join(dd, 'tokens.css'), 'utf8'));
-      if (styleIds.has(flow.fromStyle)) {
-        const source = tokenNames(await fs.readFile(path.join(ROOT, 'styles', flow.fromStyle, 'tokens.css'), 'utf8'));
-        const missing = [...source].filter((t) => !fork.has(t));
+      if (known) {
+        const missing = [...CONTRACT].filter((t) => !fork.has(t));
         if (missing.length) fail(at('tokens.css'), `missing tokens ${missing.join(', ')}`);
       }
     } catch {
@@ -202,7 +208,7 @@ async function checkDeepDives(slug, divesDir) {
 }
 
 // projects/<slug>/research/: research.json plus the images it uses. Returns the parsed research.
-async function checkResearch(slug, rd) {
+async function checkResearch(slug, rd, projectStyles) {
   console.log(`projects/${slug}/research`);
   const at = (f) => `research/${f}`;
   let r;
@@ -298,13 +304,118 @@ async function checkResearch(slug, rd) {
     if (x?.image) await fileExists(x.image, `reference "${x.title}"`);
   }
   for (const id of r.visualLandscape?.recommendStyles || []) {
-    if (!styleIds.has(id)) fail(where, `visualLandscape.recommendStyles has "${id}", which is not in styles/index.json`);
+    if (!styleIds.has(id) && !projectStyles.has(id)) fail(where, `visualLandscape.recommendStyles has "${id}", which is not a shared or project style`);
+  }
+
+  // Teardown: design decisions seen in the market, each judged with evidence.
+  const teardownIds = new Set();
+  for (const t of list(r.teardown, 'teardown')) {
+    const who = `teardown "${t?.id || t?.title || '?'}"`;
+    if (!ID.test(t?.id || '')) fail(where, `${who} needs a kebab-case "id"`);
+    else if (teardownIds.has(t.id) || patternIds.has(t.id)) fail(where, `${who}: id already used by another finding or pattern`);
+    teardownIds.add(t?.id);
+    if (!momentIds.has(t?.moment)) fail(where, `${who}: "moment" must be one of "moments"`);
+    if (!['layout', 'component', 'flow', 'visual', 'copy'].includes(t?.aspect)) fail(where, `${who}: "aspect" must be layout, component, flow, visual or copy`);
+    if (!['works', 'fails', 'mixed'].includes(t?.verdict)) fail(where, `${who}: "verdict" must be works, fails or mixed`);
+    for (const k of ['title', 'observed', 'takeaway']) if (!str(t?.[k])) fail(where, `${who}: "${k}" must be a non-empty string`);
+    for (const id of list(t?.seenIn, `${who} seenIn`)) if (!competitorIds.has(id)) fail(where, `${who} names competitor "${id}", which is not in "competitors"`);
+    for (const f of list(t?.shots, `${who} shots`)) await fileExists(f, `${who} shot`);
+    const evidence = list(t?.evidence, `${who} evidence`);
+    if (!evidence.length) fail(where, `${who}: a verdict needs at least one piece of "evidence"`);
+    for (const e of evidence) {
+      if (!['review', 'article', 'convergence', 'judgement', 'in-app'].includes(e?.kind)) fail(where, `${who}: evidence "kind" must be review, article, convergence, judgement or in-app`);
+      if (e?.kind === 'review' && !(str(e.quote) && e.source)) fail(where, `${who}: review evidence needs a "quote" and a "source"`);
+      if (e?.kind === 'article' && !e.source) fail(where, `${who}: article evidence needs a "source"`);
+      if (e?.kind !== 'review' && !str(e?.note) && !str(e?.quote)) fail(where, `${who}: ${e?.kind} evidence needs a "note"`);
+      if (e?.source) cites([e.source], who);
+    }
+  }
+  for (const j of list(r.journeys, 'journeys')) {
+    const who = `journey "${j?.id || '?'}"`;
+    if (!ID.test(j?.id || '')) fail(where, `${who} needs a kebab-case "id"`);
+    if (!competitorIds.has(j?.competitor)) fail(where, `${who}: "competitor" must be a competitor id`);
+    if (!str(j?.name)) fail(where, `${who} needs a "name"`);
+    const steps = list(j?.steps, `${who} steps`);
+    if (steps.length < 2 || !steps.every(str)) fail(where, `${who}: "steps" must list at least two steps`);
+    for (const i of list(j?.friction, `${who} friction`)) if (!(Number.isInteger(i) && i >= 0 && i < steps.length)) fail(where, `${who}: friction ${i} is not a step index (0 to ${steps.length - 1})`);
+    cites(j?.sources, who);
+  }
+  // Direction: the design principles the screens follow, each resting on findings or patterns.
+  const findingIds = new Set([...teardownIds, ...patternIds]);
+  for (const p of list(r.direction?.principles, 'direction.principles')) {
+    const who = `principle "${p?.id || '?'}"`;
+    if (!ID.test(p?.id || '')) fail(where, `${who} needs a kebab-case "id"`);
+    if (!str(p?.title)) fail(where, `${who} needs a "title"`);
+    const basis = list(p?.basis, `${who} basis`);
+    if (!basis.length) fail(where, `${who}: "basis" must name the teardown or pattern ids it rests on`);
+    for (const id of basis) if (!findingIds.has(id)) fail(where, `${who}: basis "${id}" is not a teardown or pattern id`);
   }
   if (!list(r.implications, 'implications').length) warn('no implications yet: the hand-off to the mockups is empty');
 
   const inbox = (await fs.readdir(path.join(rd, 'inbox')).catch(() => [])).filter((f) => !f.startsWith('.'));
   if (inbox.length) console.log(`  · ${inbox.length} file(s) waiting in research/inbox/. Ask the agent to file them.`);
   return r;
+}
+
+// projects/<slug>/styles/: styles made from the project's research. Same token contract as shared styles.
+async function checkProjectStyles(slug, dir) {
+  const out = new Map();
+  const sd = path.join(dir, 'styles');
+  let index;
+  try {
+    index = JSON.parse(await fs.readFile(path.join(sd, 'index.json'), 'utf8'));
+  } catch (err) {
+    if (err.code !== 'ENOENT') fail('styles/index.json', `not valid JSON (${err.message})`);
+    return out;
+  }
+  console.log(`projects/${slug}/styles`);
+  for (const st of Array.isArray(index.styles) ? index.styles : []) {
+    const who = `styles/${st?.id || '?'}`;
+    if (!ID.test(st?.id || '')) {
+      fail('styles/index.json', `style ${JSON.stringify(st?.name)} needs a kebab-case "id"`);
+      continue;
+    }
+    if (styleIds.has(st.id)) fail('styles/index.json', `"${st.id}" is already a shared style; pick another id`);
+    if (!st.name || !st.summary) fail('styles/index.json', `"${st.id}" needs a "name" and "summary"`);
+    if (!['direction', 'control'].includes(st.role)) fail('styles/index.json', `"${st.id}": "role" must be direction or control`);
+    if (!Array.isArray(st.swatches) || !st.swatches.every((c) => /^#[0-9a-f]{6}$/i.test(c))) fail('styles/index.json', `"${st.id}": "swatches" must be #rrggbb colours`);
+    let css = '';
+    try {
+      css = await fs.readFile(path.join(sd, st.id, 'tokens.css'), 'utf8');
+      const have = tokenNames(css);
+      const missing = [...CONTRACT].filter((t) => !have.has(t));
+      if (missing.length) fail(`${who}/tokens.css`, `missing tokens ${missing.join(', ')}`);
+    } catch {
+      fail(`${who}/tokens.css`, 'missing');
+    }
+    await fs.access(path.join(sd, st.id, 'style.md')).catch(() => fail(`${who}/style.md`, 'missing'));
+    const accent = css.match(/--color-accent\s*:\s*(#[0-9a-f]{6})/i)?.[1];
+    const display = css.match(/--font-display\s*:\s*["']?([^"',;]+)/)?.[1]?.trim();
+    out.set(st.id, { ...st, accent, display });
+  }
+  return out;
+}
+
+// Directions must not look like a competitor: no accent close to a competitor's, no shared display font.
+function checkStylesAgainstResearch(projectStyles, research) {
+  const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+  const dist = (a, b) => Math.hypot(...rgb(a).map((v, i) => v - rgb(b)[i]));
+  const chroma = (h) => Math.max(...rgb(h)) - Math.min(...rgb(h));
+  const knownIds = new Set([...(research?.teardown || []), ...(research?.patterns || []), ...(research?.direction?.principles || [])].map((x) => x.id));
+  for (const st of projectStyles.values()) {
+    const where = `styles/${st.id}`;
+    for (const id of st.basis || []) if (!knownIds.has(id)) fail('styles/index.json', `"${st.id}": basis "${id}" is not a teardown, pattern or principle id`);
+    if (st.role !== 'direction' || !research) continue;
+    for (const c of research.competitors || []) {
+      const accents = [...(c.brand?.colors || []), c.brand?.measured?.accent].filter((h) => /^#[0-9a-f]{6}$/i.test(h || '') && chroma(h) > 80);
+      for (const h of accents) {
+        if (st.accent && dist(st.accent, h) < 80) fail(`${where}/tokens.css`, `--color-accent ${st.accent} is too close to ${c.name}'s ${h}; a direction must stand apart`);
+      }
+      for (const f of c.brand?.fonts || []) {
+        if (st.display && f.toLowerCase() === st.display.toLowerCase()) fail(`${where}/tokens.css`, `--font-display "${st.display}" is ${c.name}'s font; pick one no competitor uses`);
+      }
+    }
+  }
 }
 
 if (stalePreviews) {

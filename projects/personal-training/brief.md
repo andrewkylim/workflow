@@ -12,7 +12,18 @@
 
 Today is Saturday 5 December 2026. Priya is in week 6 of an 8-week block (weeks 1 to 3 Foundation, 4 to 7 Build, 8 Test).
 
-Navigation (phone tab bar, desktop sidebar): Today, Plan, Coach, Progress.
+Navigation (phone tab bar, desktop sidebar): Today, Plan, Coach, Progress. "Coach" is Marcus's round photo (initials MH placeholder) with an unread dot, not a generic icon (`coach-one-tap-away`).
+
+## Design principles
+
+From `direction.principles` in `research/research.json`. Every screen follows all six; each style interprets them through its own `style.md` Components section.
+
+1. **Price, first charge and cancelling sit under every commitment** (`price-in-plain-sight`): under the primary button on Today, a single muted line: "$39 a month · next charge Mon 14 Dec · cancel in two taps".
+2. **Every change carries the coach's reason** (`coach-says-why`): what I saw, what I changed, what it means today; with Marcus's name and photo, placed next to the thing it explains.
+3. **Logging is confirming, and a saved set looks saved** (`confirm-dont-type`): prefilled today, last time beneath, a large tick target (56px) per set, done rows unmistakably filled and marked "Saved".
+4. **During rest, the countdown is the biggest thing on screen** (`rest-is-the-big-number`): bigger than the exercise name or elapsed time, with the next set beneath it.
+5. **A real person, one tap away** (`a-person-one-tap-away`): Marcus's face and name in the navigation and beside every note.
+6. **Progress in real kilos, not scores** (`progress-in-kilos`): kg per lift, a seven-day strip, no points, flames or heatmaps.
 
 ## From research
 
@@ -26,9 +37,10 @@ Each screen answers patterns from `research/research.json`:
 
 ### Today (`home`)
 Purpose: open the app before a session and know what to do and why.
+Design notes: Marcus's note sits directly above or beside the session it explains (`coach-note-on-data`, `coach-says-why`). Primary button "Start Lower body B" full width in the thumb zone (`start-button`, `cta-label-says-next-step`), with the terms line beneath it (`price-under-cta`). Week as a seven-day strip with done, today, planned and rest clearly different (`week-strip`).
 Content:
 - Greeting: "Morning, Priya". Date: Saturday 5 December
-- Today's session: "Lower body B", 6 exercises, about 45 min, dumbbells and bench. Button "Start workout"
+- Today's session: "Lower body B", 6 exercises, about 45 min, dumbbells and bench. Button "Start Lower body B". Under it: "$39 a month · next charge Mon 14 Dec · cancel in two taps"
 - Note from Marcus Hale (sent 07:12): "Your goblet squats looked easy on Wednesday, so I've put them up to 26 kg today. Keep the last rep of each set slow."
 - This week (week 6 of 8, Build): Mon Upper A done, Wed Lower A done, Fri Upper B done, Sat Lower B today, Sun rest. "3 of 4 done"
 - Messages: 1 unread from Marcus
@@ -39,6 +51,8 @@ Content:
 
 ### Workout (`workout`)
 Purpose: log sets mid-session, one hand, between sets.
+State: Priya has just finished set 2 and is resting before set 3.
+Design notes: the rest countdown is the largest element on screen, with "Next: set 3 · 26 kg × 10" beneath it (`timer-hierarchy`). Set rows show today prefilled and last time beneath, a 56px tick target, and done rows filled with "Saved" (`set-row-last-vs-today`, `set-commit-state`). Marcus's cue with his small avatar sits directly above set 3 (`coach-cue-in-set`). At most three labelled tools above the sets: How to, Swap, History, never icon-only (`exercise-tools-row`). The form-check request is a task on set 3 (`form-check-as-task`). No video behind numbers (`video-under-data`).
 Content:
 - Header: "Lower body B", elapsed 00:18:42, "Exercise 2 of 6", button "Finish"
 - Save status: "Saved" with a tick (every set saves as you tap, even offline)
@@ -48,7 +62,9 @@ Content:
   - 1: last 24 kg × 10, today 26 kg × 10, done
   - 2: last 24 kg × 10, today 26 kg × 10, done
   - 3: last 24 kg × 10, today 26 kg × 10 prefilled, current set, button "Done"
-- Rest timer: 0:48 left of 1:30
+- Rest timer: 0:48 left of 1:30, "Next: set 3 · 26 kg × 10"
+- Marcus's cue above set 3: "Keep the last rep slow. Three seconds down."
+- Tools: How to · Swap · History
 - Form check: "Marcus asked for a side-on video of set 3". Button "Record set 3"
 - Done: Romanian deadlift, 3 × 10 at 2 × 20 kg
 - Up next: Bulgarian split squat 3 × 8 each leg, 12 kg · Hip thrust 3 × 12, 30 kg · Calf raise 3 × 15, bodyweight · Dead bug 3 × 10
@@ -56,6 +72,7 @@ Content:
 
 ### Plan (`plan`)
 Purpose: see this week's plan and how it moved on from last week, with the reason for each change.
+Design notes: each change shows the numbers (old → new, new value emphasised) and Marcus's reason beside it, attributed with his photo (`coach-says-why`, `same-workouts`). Goblet squat by week in real kg (`progress-in-kilos`, `strength-score`). The ownership note is prominent, not fine print (`coach-continuity`).
 Content:
 - Header: "Week 6 of 8 · Build". Dates: Mon 30 Nov to Sun 6 Dec
 - Goal: "Get stronger at home, four days a week, with knees that don't ache on the stairs."
