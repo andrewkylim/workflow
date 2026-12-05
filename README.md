@@ -44,6 +44,16 @@ The screens themselves differ from run to run, because a model writes them fresh
 
 Drag or scroll to pan. Pinch, or hold ⌘/Ctrl and scroll, to zoom. Click a frame to zoom into it, press `0` to fit everything, and use "open ↗" to view a screen on its own.
 
+## Sharing mockups
+
+`npm run build` writes a static copy of the canvas to `dist/` that any static host can serve, so no server is needed. To publish it on Cloudflare Pages with [Wrangler](https://developers.cloudflare.com/workers/wrangler/) logged in:
+
+```bash
+npm run deploy
+```
+
+That builds and uploads to a Pages project called `workflow`. If you fork this repo, change `--project-name` in `package.json` to your own. A `*.pages.dev` site is public, so put Cloudflare Access in front of it if your mockups are private.
+
 ## Adding a style
 
 See `styles/README.md`.
