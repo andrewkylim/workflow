@@ -9,6 +9,8 @@
   },
   "scripts": {
     "dev": "node scripts/serve.mjs",
-    "check": "node scripts/check.mjs"
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/check.mjs",
+    "deploy": "npm run build && wrangler pages deploy dist --project-name workflow --branch main"
   }
 }

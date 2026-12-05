@@ -214,8 +214,8 @@ async function render() {
 
 async function loadData() {
   const [p, s] = await Promise.all([
-    fetch('/api/projects', { cache: 'no-store' }).then((r) => r.json()),
-    fetch('/api/styles', { cache: 'no-store' }).then((r) => r.json()),
+    fetch('/api/projects.json', { cache: 'no-store' }).then((r) => r.json()),
+    fetch('/api/styles.json', { cache: 'no-store' }).then((r) => r.json()),
   ]);
   projects = p;
   styles = Object.fromEntries(s.styles.map((x) => [x.id, x]));
@@ -250,7 +250,7 @@ projectSelect.onchange = () => selectProject(projectSelect.value);
 // Reload when an agent writes new files, keeping the current view.
 async function poll() {
   try {
-    const { version: v } = await fetch('/api/version', { cache: 'no-store' }).then((r) => r.json());
+    const { version: v } = await fetch('/api/version.json', { cache: 'no-store' }).then((r) => r.json());
     if (version && v !== version) {
       version = v;
       await loadData();

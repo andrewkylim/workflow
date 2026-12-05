@@ -1,8 +1,9 @@
 // Zero-dependency local server for the mockup canvas.
-// Serves the repo as static files, plus two small JSON endpoints:
-//   GET /api/projects  -> every projects/<slug>/manifest.json, with its slug
-//   GET /api/styles    -> styles/index.json
-//   GET /api/version   -> a number that changes whenever a project or style file changes
+// Serves the repo as static files, plus three small JSON endpoints:
+//   GET /api/projects.json  -> every projects/<slug>/manifest.json, with its slug
+//   GET /api/styles.json    -> styles/index.json
+//   GET /api/version.json   -> a number that changes whenever a project or style file changes
+// scripts/build.mjs writes the same three files into dist/ for static hosting.
 import http from 'node:http';
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -51,7 +52,11 @@ export async function readProjects() {
   return projects;
 }
 
-async function latestMtime(dir) {
+export async function readStyles() {
+  return fs.readFile(path.join(ROOT, 'styles', 'index.json'), 'utf8');
+}
+
+export async function latestMtime(dir) {
   let latest = 0;
   const entries = await fs.readdir(dir, { withFileTypes: true }).catch(() => []);
   for (const e of entries) {
@@ -70,14 +75,13 @@ function send(res, status, body, type) {
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, 'http://localhost');
   try {
-    if (url.pathname === '/api/projects') {
+    if (url.pathname === '/api/projects.json') {
       return send(res, 200, JSON.stringify(await readProjects()), MIME['.json']);
     }
-    if (url.pathname === '/api/styles') {
-      const raw = await fs.readFile(path.join(ROOT, 'styles', 'index.json'), 'utf8');
-      return send(res, 200, raw, MIME['.json']);
+    if (url.pathname === '/api/styles.json') {
+      return send(res, 200, await readStyles(), MIME['.json']);
     }
-    if (url.pathname === '/api/version') {
+    if (url.pathname === '/api/version.json') {
       const v = Math.max(await latestMtime(path.join(ROOT, 'projects')), await latestMtime(path.join(ROOT, 'styles')));
       return send(res, 200, JSON.stringify({ version: v }), MIME['.json']);
     }
