@@ -92,6 +92,11 @@ viewport.addEventListener(
 );
 
 // One pointer drags (or taps to zoom into a frame); two pointers pinch-zoom.
+// On touch screens a finger's events go to the element it first touched. Frames swap their
+// preview for a live page as you zoom, so that element can vanish mid-gesture and the
+// "finger lifted" event never arrives. A finger that never lifts would turn every later
+// pinch into a three-finger gesture and zooming would stop. So: capture every pointer to
+// the viewport, start fresh whenever a new gesture begins, and don't swap frames mid-gesture.
 const pointers = new Map();
 let drag = null;
 let pinch = null;
@@ -107,13 +112,23 @@ function pinchState() {
 
 viewport.addEventListener('pointerdown', (e) => {
   if (e.button !== 0 || e.target.closest('a')) return;
+  // The primary pointer is the first finger of a new gesture, so no other finger can still be
+  // down: forget any that never reported lifting.
+  if (e.isPrimary) {
+    pointers.clear();
+    drag = null;
+    pinch = null;
+  }
+  if (pointers.size >= 2) return; // a third finger is ignored
+  try {
+    viewport.setPointerCapture(e.pointerId);
+  } catch {}
   pointers.set(e.pointerId, local(e));
   if (pointers.size === 1) {
     drag = { id: e.pointerId, sx: e.clientX, sy: e.clientY, x: view.x, y: view.y, moved: false, target: e.target };
-  } else if (pointers.size === 2) {
+  } else {
     drag = null;
     pinch = { ...pinchState(), view: { ...view } };
-    for (const id of pointers.keys()) viewport.setPointerCapture(id);
   }
 });
 viewport.addEventListener('pointermove', (e) => {
@@ -134,7 +149,6 @@ viewport.addEventListener('pointermove', (e) => {
   if (!drag.moved && Math.hypot(dx, dy) > 6) {
     drag.moved = true;
     viewport.classList.add('dragging');
-    viewport.setPointerCapture(e.pointerId);
   }
   if (drag.moved) {
     view.x = drag.x + dx;
@@ -155,6 +169,13 @@ const endPointer = (e) => {
 };
 viewport.addEventListener('pointerup', endPointer);
 viewport.addEventListener('pointercancel', endPointer);
+viewport.addEventListener('lostpointercapture', endPointer);
+
+// Safari's own pinch gesture would zoom the whole page (for example when pinching on the
+// top bar), leaving the canvas stuck at the wrong size. Pinch always means the canvas.
+for (const type of ['gesturestart', 'gesturechange', 'gestureend']) {
+  document.addEventListener(type, (e) => e.preventDefault(), { passive: false });
+}
 
 window.addEventListener('keydown', (e) => {
   if (e.target.closest('select, input, textarea')) return;
@@ -201,6 +222,8 @@ function scheduleLive() {
 }
 
 function updateLive() {
+  // Never swap a frame out from under a finger: wait until the gesture ends.
+  if (pointers.size > 0) return scheduleLive();
   const v = viewport.getBoundingClientRect();
   const visible = [];
   for (const slot of slots) {

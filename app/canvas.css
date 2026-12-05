@@ -14,6 +14,8 @@
 * { box-sizing: border-box; }
 html, body { height: 100%; margin: 0; }
 body {
+  /* No browser zoom or scroll gestures anywhere: pinch and drag always drive the canvas. Taps still work. */
+  touch-action: none;
   background: var(--ui-bg);
   color: var(--ui-text);
   font: 13px/1.4 var(--ui-font);
