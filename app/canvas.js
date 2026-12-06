@@ -672,33 +672,94 @@ function showDesktop() {
 // Research and Mood are scrolling pages; every other view is the pan/zoom canvas.
 const isPage = (id) => id === 'research' || id === 'mood';
 
-// The views of a project, in the order you'd use them: Research, Concepts, Mood, Explore, Riffs, Components, then each deep dive.
+// A project's stages, in the order of the workflow (AGENTS.md), done or not yet.
+function stagesOf(project) {
+  return [
+    { id: 'research', name: 'Research', done: !!project.research, todo: 'No research yet: ask your agent to /research the idea.' },
+    { id: 'concepts', name: 'Concepts', done: !!project.concepts, todo: 'No concepts yet (docs/guides/concepts.md).' },
+    { id: 'mood', name: 'Mood', done: !!project.moodboard, todo: 'No mood board yet (docs/guides/moodboard.md).' },
+    { id: 'explore', name: 'Explore', done: (project.styles || []).length > 0, todo: 'No mockups yet: ask your agent to /mockup the project.' },
+  ];
+}
+
+// Tools you reach for once the stages are done: riffs, the component library and deep dives.
+function toolsOf(project) {
+  const tools = [];
+  if ((project.riffs || []).length) tools.push({ id: 'riffs', name: 'Riffs' });
+  if ((registry.components || []).length) tools.push({ id: 'components', name: 'Components' });
+  for (const d of project.deepDives || []) tools.push({ id: d.id, name: d.name.replace(/ deep dive$/i, ''), dive: true });
+  return tools;
+}
+
+// Every view that can be opened, stages first.
 function viewsOf(project) {
   if (!project) return [];
-  const views = [];
-  if (project.research) views.push({ id: 'research', name: 'Research' });
-  if (project.concepts) views.push({ id: 'concepts', name: 'Concepts' });
-  if (project.moodboard) views.push({ id: 'mood', name: 'Mood' });
-  if ((project.styles || []).length) views.push({ id: 'explore', name: 'Explore' });
-  if ((project.riffs || []).length) views.push({ id: 'riffs', name: 'Riffs' });
-  if ((registry.components || []).length) views.push({ id: 'components', name: 'Components' });
-  for (const d of project.deepDives || []) views.push({ id: d.id, name: d.name.replace(/ deep dive$/i, '') });
-  return views;
+  return [...stagesOf(project).filter((v) => v.done), ...toolsOf(project)];
 }
 
 function renderTabs(project) {
-  const views = viewsOf(project);
   const nav = $('tabs');
-  nav.hidden = views.length < 2;
-  nav.replaceChildren(...views.map((v) => el('button', { 'data-tab': v.id, class: tab === v.id ? 'on' : '' }, v.name)));
-  // Phones get the same views as a menu.
   const menu = $('view');
-  menu.hidden = views.length < 2;
-  menu.replaceChildren(...views.map((v) => el('option', { value: v.id }, v.name)));
+  nav.hidden = menu.hidden = !project;
+  if (!project) return;
+  const stages = stagesOf(project);
+  const tools = toolsOf(project);
+  nav.replaceChildren(
+    ...stages.map((v, i) =>
+      el('button', { 'data-tab': v.done ? v.id : undefined, class: `${tab === v.id ? 'on' : ''}${v.done ? '' : ' todo'}`, disabled: v.done ? undefined : '', title: v.done ? undefined : v.todo }, el('span', { class: 'step' }, String(i + 1)), v.name),
+    ),
+    tools.length ? el('span', { class: 'tabs-sep', 'aria-hidden': 'true' }) : null,
+    ...tools.map((v) => el('button', { 'data-tab': v.id, class: `tool${tab === v.id ? ' on' : ''}`, title: v.dive ? 'Deep dive' : undefined }, v.name)),
+  );
+  // Phones get the same views as a menu.
+  menu.replaceChildren(
+    el('optgroup', { label: 'Stages' }, stages.map((v, i) => el('option', { value: v.id, disabled: v.done ? undefined : '' }, `${i + 1}. ${v.name}${v.done ? '' : ' (not yet)'}`))),
+    tools.length ? el('optgroup', { label: 'Tools' }, tools.map((v) => el('option', { value: v.id }, v.dive ? `Deep dive: ${v.name}` : v.name))) : null,
+  );
   menu.value = tab;
   const toggle = $('desktop-toggle');
   toggle.hidden = ['explore', 'concepts', 'riffs', 'components'].includes(tab) || isPage(tab);
   toggle.textContent = showDesktop() ? 'Phone + desktop' : 'Phone only';
+}
+
+// The front door: every project as a card, newest first, with how far it has got.
+function renderHome() {
+  const card = (p) => {
+    const stages = stagesOf(p);
+    const next = stages.find((s, i) => !s.done && stages.slice(i + 1).every((x) => !x.done));
+    const files = new Set(p.files || []);
+    let image = null;
+    for (const st of p.styles || []) for (const sc of p.screens || []) if (!image && files.has(`${st}/${sc.id}.phone.jpg`)) image = { src: `/projects/${p.slug}/${st}/${sc.id}.phone.jpg`, fit: 'phone' };
+    const chosen = p.concepts?.chosen;
+    if (!image && chosen && (p.concepts.files || []).includes(`${chosen}/listing.phone.jpg`)) image = { src: `/projects/${p.slug}/concepts/${chosen}/listing.phone.jpg`, fit: 'phone' };
+    const pin = (p.moodboard?.pins || []).find((x) => x.kind === 'photo' && x.file);
+    if (!image && pin) image = { src: `/projects/${p.slug}/moodboard/${pin.file}`, fit: 'photo' };
+    const shot = (p.research?.competitors || []).flatMap((c) => c.screenshots || [])[0];
+    if (!image && shot) image = { src: `/projects/${p.slug}/research/${shot.file}`, fit: 'photo' };
+    const counts = [
+      (p.styles || []).length ? `${p.styles.length} style${p.styles.length === 1 ? '' : 's'} × ${(p.screens || []).length} screen${(p.screens || []).length === 1 ? '' : 's'}` : null,
+      (p.riffs || []).length ? `${p.riffs.length} riff${p.riffs.length === 1 ? '' : 's'}` : null,
+      (p.deepDives || []).length ? `${p.deepDives.length} deep dive${p.deepDives.length === 1 ? '' : 's'}` : null,
+    ].filter(Boolean);
+    return el(
+      'a',
+      { class: 'home-card', href: `?p=${encodeURIComponent(p.slug)}` },
+      el('div', { class: `home-pic ${image?.fit || 'none'}` }, image ? el('img', { src: image.src, alt: '' }) : null),
+      el(
+        'div',
+        { class: 'home-body' },
+        el('h2', {}, p.title || p.slug),
+        el('p', { class: 'home-idea' }, p.idea || ''),
+        el('ol', { class: 'home-stages' }, stages.map((s) => el('li', { class: s.done ? 'done' : '' }, s.name))),
+        el('p', { class: 'home-meta' }, [...counts, next ? `Next: ${next.name.toLowerCase()}` : null, p.created].filter(Boolean).join(' · ')),
+      ),
+    );
+  };
+  const list = [...projects].sort((a, b) => String(b.created || '').localeCompare(String(a.created || '')));
+  researchPane.replaceChildren(
+    el('div', { class: 'home' }, el('h1', {}, 'Projects'), el('p', { class: 'home-lede' }, `${list.length} idea${list.length === 1 ? '' : 's'} explored. Start another with /research <idea> in your coding agent.`), el('div', { class: 'home-grid' }, list.map(card))),
+  );
+  researchPane.scrollTop = 0;
 }
 
 async function render() {
@@ -708,14 +769,20 @@ async function render() {
   world.replaceChildren();
   slots = [];
   renderTabs(project);
-  const onResearch = !!project && isPage(tab);
+  const onResearch = !project || isPage(tab);
   viewport.hidden = onResearch;
   $('controls').hidden = onResearch || !project;
   $('hint').hidden = onResearch;
   researchPane.hidden = !onResearch;
-  $('empty').hidden = !!project;
+  $('empty').hidden = projects.length > 0;
   if (!project) {
     $('meta').textContent = '';
+    if (projects.length) {
+      renderHome();
+    } else {
+      researchPane.hidden = true;
+      viewport.hidden = false;
+    }
     return;
   }
   if (onResearch && tab === 'mood') {
@@ -750,15 +817,18 @@ async function loadData() {
 }
 
 function fillSelect() {
-  projectSelect.replaceChildren(...projects.map((p) => el('option', { value: p.slug }, p.title || p.slug)));
+  projectSelect.replaceChildren(el('option', { value: '' }, 'All projects'), ...projects.map((p) => el('option', { value: p.slug }, p.title || p.slug)));
   projectSelect.hidden = projects.length === 0;
-  if (current) projectSelect.value = current.slug;
+  projectSelect.value = current ? current.slug : '';
 }
 
 async function selectProject(slug, { keepView = false, tabId = tab } = {}) {
-  current = projects.find((p) => p.slug === slug) || projects[0] || null;
+  // No project (or an unknown one) shows the projects home.
+  current = projects.find((p) => p.slug === slug) || null;
   const views = viewsOf(current).map((v) => v.id);
-  tab = views.includes(tabId) ? tabId : views.includes('explore') ? 'explore' : views[0] || 'explore';
+  // Otherwise open the latest stage that's done: where the work left off.
+  const latest = current ? stagesOf(current).filter((v) => v.done).at(-1)?.id : null;
+  tab = views.includes(tabId) ? tabId : latest || views[0] || 'explore';
   if (current) {
     const url = new URL(location.href);
     url.searchParams.set('p', current.slug);
@@ -767,12 +837,16 @@ async function selectProject(slug, { keepView = false, tabId = tab } = {}) {
     if (isPage(tab) || ['concepts', 'riffs', 'components'].includes(tab)) url.searchParams.set('v', tab);
     else if (tab !== 'explore') url.searchParams.set('d', tab);
     history.replaceState(null, '', url);
+  } else {
+    history.replaceState(null, '', location.pathname);
   }
   fillSelect();
   const saved = keepView ? view : loadView();
   const scroll = keepView ? researchPane.scrollTop : 0;
   await render();
-  if (isPage(tab)) {
+  if (!current) {
+    // The home page scrolls itself.
+  } else if (isPage(tab)) {
     researchPane.scrollTop = scroll;
   } else if (saved) {
     view = saved;
@@ -782,7 +856,7 @@ async function selectProject(slug, { keepView = false, tabId = tab } = {}) {
   }
 }
 
-projectSelect.onchange = () => selectProject(projectSelect.value, { tabId: 'explore' });
+projectSelect.onchange = () => selectProject(projectSelect.value, { tabId: null });
 $('view').onchange = (e) => selectProject(current?.slug, { tabId: e.target.value });
 
 // Tabs in the bar, and the "Open deep dive" buttons on the explore grid.
@@ -817,5 +891,5 @@ async function poll() {
 
 await loadData();
 const params = new URL(location.href).searchParams;
-await selectProject(params.get('p'), { tabId: params.get('d') || params.get('v') || 'explore' });
+await selectProject(params.get('p'), { tabId: params.get('d') || params.get('v') || null });
 poll();
