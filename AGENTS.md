@@ -27,7 +27,9 @@ Any model can follow this file, and scripts do everything that can be measured. 
 | Capture, palette, check, previews | Scripts. No model needed. |
 | Research: teardown (step 5) | Your **most capable model that can read images**. Follow `docs/guides/teardown.md`. If you can't read images, stop and say so. |
 | Research: direction and project styles (step 6) | Your most capable model. Follow `docs/guides/direction.md`. |
-| Writing screens | A mid-sized model is enough when the style has component snippets; review the result with a stronger one. |
+| Drawing illustrations and characters (`assets/`) | Your most capable model, or an image model if you have one. |
+| Writing screens | A mid-sized model is enough when the style has component snippets. |
+| Visual review (mockups step 5) | Your **most capable model that can read images**, ideally not the one that wrote the screens. Follow `docs/guides/review.md`. |
 
 The guides break the judgement steps into forms, recipes and worked examples so a smaller model can still do them, and `npm run check` warns when the result looks shallow. Read every warning, not only the errors.
 
@@ -108,7 +110,7 @@ Every screen file starts from this template:
 </html>
 ```
 
-Rules for screen files (the checker enforces the first five):
+Rules for screen files (the checker enforces the first five and rule 7):
 
 1. **Colours only from tokens:** `var(--color-*)`, `currentColor`, `transparent`, or `color-mix()` of tokens. No hex, `rgb()`, `hsl()` or `oklch()` values anywhere you write CSS or SVG paint.
 2. **Fonts only from tokens:** `var(--font-display)`, `var(--font-body)`, `var(--font-mono)`. No font `<link>` tags.
@@ -116,7 +118,7 @@ Rules for screen files (the checker enforces the first five):
 4. **No scripts.** Screens are static HTML and CSS. Draw icons and charts as inline SVG.
 5. **One file serves both devices.** The canvas shows it in a 390×844 phone frame and a 1440×900 desktop frame. Design phone first, then put the desktop layout in `@media (min-width: 900px)`. Desktop should be a real desktop layout (sidebar or top nav, multi-column), not a stretched phone.
 6. **Design the first viewport.** What fits in 844px (phone) and 900px (desktop) is what the person sees on the canvas. Put the most important content there.
-7. **No external images.** Use SVG, CSS shapes or tinted placeholder blocks with captions.
+7. **Images only from the project's `assets/` folder.** Never link to the web. Icons and charts are inline SVG. Illustrations, characters and photos-in-kind are files in `projects/<slug>/assets/<style-id>/`, drawn as SVG or generated, and shown with `<img src="../assets/<style-id>/<file>">` (see "Decide the imagery" in `docs/guides/direction.md`). Use a tinted placeholder block only where the brief truly has no picture yet, and never as the biggest thing on a screen.
 8. **Use the brief's content exactly**, so all styles stay comparable.
 9. **Follow the style's `style.md`.** Make each style feel committed and distinct. The point is to give the person genuinely different directions, not five recolours of one layout. Layout, hierarchy and components should change between styles, not just tokens.
 10. **Spacing, radii and shadows** should come from the tokens (`--space-*`, `--radius-*`, `--shadow-*`, `--border-width`) wherever one fits.
@@ -127,7 +129,7 @@ Before you finish a style, check each screen against this list:
 - [ ] The most important content and the primary action are inside the first 844px (phone) and 900px (desktop).
 - [ ] Desktop is a real desktop layout: navigation at the side or top and more than one column.
 - [ ] If the project has research: every design note for this screen is visible, and the style's Components were used (start from its snippets).
-- [ ] It looks like this style's `style.md` and not like another style: compare it with the style's "Avoid" list.
+- [ ] It looks like this style's `style.md` and not like another style: its Signature is on the screen, and nothing on its "Avoid" list is.
 - [ ] `npm run check -- <slug>` passes for your files.
 
 ### 4. Check and preview
@@ -136,9 +138,13 @@ Run `npm run check -- <slug>` and fix every problem it reports until it passes.
 
 Then run `npm run thumbs -- <slug>`. It draws a small preview image of every screen (`<screen-id>.phone.jpg` and `<screen-id>.desktop.jpg` beside each HTML file), which the canvas shows when zoomed out. Without previews the canvas still works, but phones show plain placeholders until you zoom in. Commit the previews with the screens. If the command fails because Playwright or a browser is missing, tell the person how to install it (see above) rather than skipping silently.
 
-### 5. Hand over
+### 5. Review what you made
 
-Tell the person to run `npm run dev` (if it isn't already running) and open `http://localhost:4321/?p=<slug>`. Summarise in a line or two how the styles differ.
+**Follow `docs/guides/review.md`.** `npm run check` proves the screens are valid, not that they are good. Open every preview, score each screen against the guide's nine questions in `projects/<slug>/review.md`, fix what fails, redraw and look again, up to three rounds. Skip this and `npm run check` keeps warning that the screens haven't been reviewed.
+
+### 6. Hand over
+
+Tell the person to run `npm run dev` (if it isn't already running) and open `http://localhost:4321/?p=<slug>`. Summarise in a line or two how the styles differ, what the review fixed, and what still fails.
 
 ## Deep dives
 
@@ -198,7 +204,7 @@ Write `<screen-id>.html` in the dive folder for every screen not yet there, with
 
 ### 5. Check and preview
 
-`npm run check -- <slug>` (it reports screens not generated yet without failing), then `npm run thumbs -- <slug>`. Link the person to `http://localhost:4321/?p=<slug>&d=<style-id>`.
+`npm run check -- <slug>` (it reports screens not generated yet without failing), then `npm run thumbs -- <slug>`. Review the dive's previews with `docs/guides/review.md` (question 6 compares each screen with the dive's explore screens instead of other styles) and add the results to `review.md`. Link the person to `http://localhost:4321/?p=<slug>&d=<style-id>`.
 
 ## Research
 
@@ -307,6 +313,8 @@ Turn the teardown into decisions.
 - `direction`: `{ "summary", "principles": [{ "id", "title", "detail", "basis": [teardown or pattern ids] }] }`. 4 to 6 principles, each a design rule the screens must follow, resting on the findings.
 - **Project styles** in `projects/<slug>/styles/`: two **directions** that answer the principles in different ways, and one **control** built from the market's own measured palettes and fonts (what the product would look like if it looked like everyone else). For each, write `styles/<id>/tokens.css` with exactly the token names in `styles/README.md` (fonts via the `@import` at the top, any Google Font) and `styles/<id>/style.md`:
   - the usual layout, type and colour rules, written as in the shared styles;
+  - a **Signature** line (the one element only this direction has) and key components that take a different **form** in each direction, not only a different colour;
+  - the imagery each direction needs, drawn or generated into `assets/<style-id>/` before the screens;
   - a **Components** section: the primary button, cards, navigation and the product's key components (for a training app: set row, timer, coach note), each rule citing the teardown id it comes from, with an HTML and CSS snippet (tokens only) that screen agents start from;
   - a **Why** line naming the principles it serves.
 - List them in `projects/<slug>/styles/index.json`: `{ "styles": [{ "id", "name", "summary", "swatches": [5 hex], "fonts": ["Display", "Body"], "role": "direction" | "control", "why", "basis": [ids] }] }`. Ids must not clash with shared styles.

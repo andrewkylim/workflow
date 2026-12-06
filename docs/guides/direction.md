@@ -26,6 +26,29 @@ You make three styles: two **directions** and one **control**.
 2. Pick two principles that pull in different directions, and give each direction one of them as its lead. Write each direction's purpose as a sentence: "Coach's Notebook makes the coach the most visible thing on every screen" and "Clear Ledger makes prices, saved sets and changes impossible to miss".
 3. Give each direction a feeling in three words, chosen from what its lead principle needs for this audience. Steady's were *warm, personal, unhurried* and *calm, exact, honest*; yours should only match by accident. The two must not share a word.
 
+### Give each direction its own forms
+
+Two directions with the same components in different colours are one direction. Before any colour or type, list the key components the brief's screens need (the main card on the home screen, the core action, the progress view) and decide what **form** each takes in each direction. Write it as a table in your notes:
+
+| Component | Direction A | Direction B |
+|---|---|---|
+| Today's session | A coach's handwritten note with the session inside it | A ledger row: session, time, price, one button |
+| Progress | One line per lift with the coach's comment under it | A table of kilos, this week against last |
+
+A form is a different shape, layout or metaphor, not a different radius. Then give each direction one **Signature**: an element only it has, that someone would remember after one look (a notebook margin with the coach's notes, a stamped receipt for every saved set, a quest map of the week). The Signature goes on every screen.
+
+### Decide the imagery
+
+Write down, per direction, what pictures the screens need: a guide character, people, exercises, products, places. Then decide how each is made:
+
+- **Drawn SVG** by you, saved once in `projects/<slug>/assets/<style-id>/` and reused across screens, so a character looks the same everywhere. Draw it with care: a consistent head, proportions and line weight, in the style's own colours. One good character beats ten rough ones.
+- **Generated** with an image model, if you or the person has one, saved as PNG or WebP in the same folder. Prompt with the style's colours and feeling.
+- **Inline SVG** in the screen for icons and charts, as before.
+
+Screens show these with `<img src="../assets/<style-id>/<file>">` (deep dives: `../../assets/…`). The checker accepts only files in the project's `assets/` folder, never links to the web. Never use competitors' art or stock photos. List every asset and how it was made in `projects/<slug>/assets/README.md`.
+
+If a product's character or illustration is what makes it work (a children's app, a game, a brand mascot), it's part of the direction, not decoration: draw or generate it before the screens.
+
 ## 3. Colour
 
 Run:
@@ -72,6 +95,8 @@ Use this outline. The Components section is the most important part: it is what 
 
 **Why:** serves `<principle-id>` and `<principle-id>`. <One or two sentences on how the market looks and how this stands apart, citing teardown ids.>
 
+**Signature:** <the one element only this direction has, and where it appears on every screen>.
+
 ## Layout
 ## Type
 ## Colour
@@ -91,6 +116,7 @@ Use this outline. The Components section is the most important part: it is what 
 - … one entry per component the brief's screens use.
 
 ## Imagery
+<What pictures the screens use, the files in assets/<style-id>/, and how they were made.>
 ## Desktop
 ## Avoid
 ```
@@ -105,6 +131,8 @@ Snippets use only tokens (no colour literals), so they pass the checker when pas
 
 - [ ] 4 to 6 principles, each with two or more basis ids, at least one built on a `fails` finding.
 - [ ] Two directions with different lead principles and no shared feeling word, plus one control copied from the market.
+- [ ] Each key component takes a different form in each direction, and each direction has a Signature.
+- [ ] The imagery each direction needs is drawn or generated in `assets/<style-id>/` before the screens are written.
 - [ ] Each direction's accent came from `npm run palette`, and its display font isn't in any competitor's `brand.fonts`.
 - [ ] Every component rule in `style.md` cites a finding id and has a snippet.
 - [ ] `npm run check -- <slug>` passes.

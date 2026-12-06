@@ -51,7 +51,7 @@
     .cols { padding: var(--space-1) 0; }
     .cols span:nth-child(n+2) { text-align: left; }
     .cols span:last-child { text-align: center; }
-    .row { min-height: 64px; border-top: var(--border-width) solid var(--color-border); }
+    .row { padding-right: var(--space-1); min-height: 64px; border-top: var(--border-width) solid var(--color-border); }
     .row .n { font-family: var(--font-display); font-weight: var(--weight-display); font-size: var(--text-lg); padding-left: var(--space-2); }
     .row .last { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-text-muted); }
     .row .today { font-family: var(--font-display); font-weight: var(--weight-display); font-size: var(--text-lg); letter-spacing: -0.01em; line-height: 1.1; }
@@ -80,6 +80,7 @@
     .list li .r { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-text-muted); text-align: right; }
     .list li.is-done .r { color: var(--color-accent); }
     .list li.is-now { font-weight: var(--weight-strong); }
+    .list li.group { display: block; border: 0; padding: var(--space-3) 0 var(--space-1); font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-text-muted); }
     .list li.is-now .i, .list li.is-now .r { color: var(--color-text); }
     .thread { display: none; }
 
@@ -97,7 +98,7 @@
       .main { grid-column: 2; grid-row: 1; }
       .list li { grid-template-columns: 28px 1fr; row-gap: 0; }
       .list li .r { grid-column: 2; text-align: left; }
-      .thread { display: block; grid-column: 3; grid-row: 1; border-top: var(--border-width) solid var(--color-text); padding-top: var(--space-3); }
+      .thread { display: flex; flex-direction: column; grid-column: 3; grid-row: 1; border-top: var(--border-width) solid var(--color-text); padding-top: var(--space-3); }
 
       .rest { display: grid; grid-template-columns: auto 1fr; column-gap: var(--space-6); align-items: end; padding-top: 0; }
       .rest-top { grid-column: 1 / -1; }
@@ -111,6 +112,7 @@
       .msgs li { padding: var(--space-3) 0; border-bottom: var(--border-width) solid var(--color-border); font-size: var(--text-sm); }
       .msgs .who { display: flex; align-items: center; gap: var(--space-2); margin-bottom: var(--space-1); }
       .msgs .note { border-left: calc(var(--border-width) * 3) solid var(--color-accent); padding-left: var(--space-3); }
+      .thread .msgs { margin-top: auto; }
       .reply { margin-top: var(--space-3); padding: var(--space-3); border: var(--border-width) solid var(--color-border); border-radius: var(--radius-sm); background: var(--color-surface); color: var(--color-text-muted); font-size: var(--text-sm); }
     }
   </style>
@@ -138,7 +140,7 @@
         <div class="count num">0:48</div>
         <div class="rest-right">
           <div class="prog"><i></i></div>
-          <div class="next num"><span>Next</span>Set 3 · 26 kg × 10</div>
+          <div class="next num">Next: set 3 · 26 kg × 10</div>
         </div>
       </section>
 
@@ -147,7 +149,7 @@
           <h2>Goblet squat · <em class="num">26 kg</em></h2>
           <span class="saved-status"><svg class="tick-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>Saved</span>
         </div>
-        <p class="why num">Up from 24 kg → <span class="new">26 kg</span>. <b>Marcus:</b> your three sets on Wednesday felt like a 6 out of 10.</p>
+        <p class="why num">Up from 24 kg. <b>Marcus:</b> your three sets on Wednesday felt like a 6 out of 10.</p>
         <div class="tools"><a href="#">How to</a><a href="#">Swap</a><a href="#">History</a></div>
       </section>
 
@@ -186,11 +188,13 @@
     <section class="list-sec">
       <div class="label" style="margin-bottom: var(--space-2)"><b>03</b> Lower body B · 6 exercises</div>
       <ol class="list num">
-        <li class="is-done"><span class="i">01</span><span>Romanian deadlift</span><span class="r">3 × 10 · 2 × 20 kg ✓</span></li>
+        <li class="group">Done</li>
+        <li class="is-done"><span class="i">01</span><span>Romanian deadlift</span><span class="r">3 × 10 at 2 × 20 kg ✓</span></li>
         <li class="is-now"><span class="i">02</span><span>Goblet squat</span><span class="r">2 of 3 · 26 kg</span></li>
-        <li><span class="i">03</span><span>Bulgarian split squat</span><span class="r">3 × 8 each leg · 12 kg</span></li>
-        <li><span class="i">04</span><span>Hip thrust</span><span class="r">3 × 12 · 30 kg</span></li>
-        <li><span class="i">05</span><span>Calf raise</span><span class="r">3 × 15 · bodyweight</span></li>
+        <li class="group">Up next</li>
+        <li><span class="i">03</span><span>Bulgarian split squat</span><span class="r">3 × 8 each leg, 12 kg</span></li>
+        <li><span class="i">04</span><span>Hip thrust</span><span class="r">3 × 12, 30 kg</span></li>
+        <li><span class="i">05</span><span>Calf raise</span><span class="r">3 × 15, bodyweight</span></li>
         <li><span class="i">06</span><span>Dead bug</span><span class="r">3 × 10</span></li>
       </ol>
     </section>

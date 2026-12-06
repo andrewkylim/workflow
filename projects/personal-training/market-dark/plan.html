@@ -44,6 +44,7 @@
 
     .sec-h { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: var(--space-2); }
     .sec-h h2 { font-size: var(--text-lg); }
+    .sec-h > span { white-space: nowrap; flex: none; margin-left: var(--space-3); }
 
     /* Changes: numbers plus the coach's reason beside them */
     .changes { display: flex; flex-direction: column; gap: var(--space-2); }
@@ -163,7 +164,7 @@
             <p class="reason"><span class="avatar">MH</span><span><b>Marcus:</b> Wednesday's sets felt easy, a 6 out of 10.</span></p>
           </article>
           <article class="change card">
-            <div class="what"><span class="name">Upper body press</span><span class="kind mono">Swapped</span></div>
+            <div class="what"><span class="kind mono" style="margin-left: auto;">Swapped</span></div>
             <div class="nums"><span class="old">Push-up</span><span class="arrow">→</span><span class="new display long">Dumbbell floor press</span></div>
             <p class="muted" style="font-size: var(--text-sm); margin: -4px 0 var(--space-2);">3 × 10 at 14 kg</p>
             <p class="reason"><span class="avatar">MH</span><span><b>Marcus:</b> You said your wrist ached on push-ups.</span></p>

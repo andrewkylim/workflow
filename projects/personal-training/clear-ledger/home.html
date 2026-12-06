@@ -29,9 +29,9 @@
 
     /* Session */
     .session h2 { font-size: var(--text-3xl); }
-    .facts { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: var(--space-5); margin-top: var(--space-3); }
+    .facts { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-5); margin-top: var(--space-3); }
     .facts div { display: flex; flex-direction: column; }
-    .facts strong { font-family: var(--font-display); font-weight: var(--weight-display); font-size: var(--text-lg); letter-spacing: var(--tracking-display); line-height: 1.1; }
+    .facts strong { font-family: var(--font-display); font-weight: var(--weight-display); font-size: var(--text-md); letter-spacing: var(--tracking-display); line-height: 1.1; }
     .facts .mono { margin-top: 2px; }
 
     .note { border-left: calc(var(--border-width) * 3) solid var(--color-accent); padding: var(--space-1) 0 var(--space-1) var(--space-3); margin: var(--space-4) 0; }
@@ -122,7 +122,7 @@
       .last { margin-top: var(--space-3); padding: var(--space-3); background: var(--color-surface); border-radius: var(--radius-sm); font-size: var(--text-sm); }
       .coach-link { display: inline-block; margin-top: var(--space-2); color: var(--color-accent); font-weight: var(--weight-strong); font-size: var(--text-sm); text-decoration: none; }
       .snap { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); }
-      .snap strong { display: block; font-family: var(--font-display); font-weight: var(--weight-display); font-size: var(--text-xl); letter-spacing: var(--tracking-display); line-height: 1.05; margin-top: var(--space-1); }
+      .snap strong { display: block; font-family: var(--font-display); font-weight: var(--weight-display); font-size: var(--text-2xl); letter-spacing: var(--tracking-display); line-height: 1.05; margin-top: var(--space-1); }
       .snap strong em { font-style: normal; color: var(--color-accent); }
     }
   </style>
@@ -151,8 +151,8 @@
             <h2>Lower body B</h2>
             <div class="facts num">
               <div><strong>6</strong><span class="mono">exercises</span></div>
-              <div><strong>~45 min</strong><span class="mono">duration</span></div>
-              <div><strong>DB + bench</strong><span class="mono">kit</span></div>
+              <div><strong>about 45 min</strong><span class="mono">duration</span></div>
+              <div><strong>dumbbells and bench</strong><span class="mono">kit</span></div>
             </div>
           </div>
           <div class="note">
@@ -193,22 +193,16 @@
           <a href="#">Open</a>
         </div>
       </section>
+      <section class="rule desk-only">
+        <div class="label"><b>03</b> Progress since 14 Sep</div>
+        <div class="snap num">
+          <div><span class="mono">Goblet squat</span><strong>16 kg → <em>26 kg</em></strong></div>
+          <div><span class="mono">Sessions</span><strong>22 of 23</strong><span class="mono">planned, done</span></div>
+        </div>
+      </section>
     </div>
 
     <div class="col-side">
-      <section class="rule desk-only">
-        <div class="label"><b>03</b> Your coach</div>
-        <div class="coach-card">
-          <div class="photo">MH<i class="dot"></i></div>
-          <div>
-            <h3>Marcus Hale</h3>
-            <p>Your coach since 14 Sep · replies within 4 hours</p>
-            <a class="coach-link" href="#">1 unread from Marcus →</a>
-          </div>
-        </div>
-        <div class="last"><span class="mono">You · Thu 3 Dec</span><br>Wrist felt fine on the floor press.</div>
-      </section>
-
       <section class="rule terms">
         <div class="label"><b>04</b> Membership</div>
         <h3>Steady coaching · $39 a month</h3>
@@ -221,12 +215,18 @@
       </section>
 
       <section class="rule desk-only">
-        <div class="label"><b>05</b> Progress since 14 Sep</div>
-        <div class="snap num">
-          <div><span class="mono">Goblet squat</span><strong>16 → <em>26 kg</em></strong></div>
-          <div><span class="mono">Sessions</span><strong>22 of 23</strong><span class="mono">planned, done</span></div>
+        <div class="label"><b>05</b> Your coach</div>
+        <div class="coach-card">
+          <div class="photo">MH<i class="dot"></i></div>
+          <div>
+            <h3>Marcus Hale</h3>
+            <p>Your coach since 14 Sep · replies within 4 hours</p>
+            <a class="coach-link" href="#">1 unread from Marcus →</a>
+          </div>
         </div>
+        <div class="last"><span class="mono">You · Thu 3 Dec</span><br>Wrist felt fine on the floor press.</div>
       </section>
+
     </div>
   </main>
 

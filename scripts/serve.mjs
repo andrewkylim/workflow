@@ -79,7 +79,7 @@ export async function readProjects() {
       // what to load and what to show as a placeholder.
       const files = [];
       for (const sub of await fs.readdir(path.join(dir, e.name), { withFileTypes: true })) {
-        if (!sub.isDirectory() || ['deep-dives', 'research', 'styles'].includes(sub.name)) continue;
+        if (!sub.isDirectory() || ['assets', 'deep-dives', 'research', 'styles'].includes(sub.name)) continue;
         files.push(...(await screenFiles(path.join(dir, e.name, sub.name))).map((f) => `${sub.name}/${f}`));
       }
       projects.push({ slug: e.name, ...JSON.parse(raw), files, deepDives: await readDeepDives(path.join(dir, e.name, 'deep-dives')),
