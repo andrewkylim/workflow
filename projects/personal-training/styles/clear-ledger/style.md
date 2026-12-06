@@ -6,6 +6,8 @@ Calm, exact and honest, like a well-kept account. Every number, date and term is
 
 **Signature:** the change row, "24 kg → 26 kg" with the new value in teal and the coach's reason beside it, and numbered mono section labels ("01 Today's session") on every screen.
 
+**Colour from:** an account book: off-white paper, black ink and the teal of a ledger's ruled lines.
+
 ## Layout
 - A strict 4-column grid on phone (8 on desktop). Sections are separated by space and a single `--border-width` line, not cards. Content aligns hard left; numbers align right in tables.
 - Numbered section labels in mono ("01 Today's session").

@@ -1,0 +1,1303 @@
+{
+  "topic": "Padel club apps",
+  "question": "What do padel players and padel clubs already get from apps for booking courts, finding matches and running a club, what do they complain about, and what should a club's own app do differently?",
+  "created": "2026-12-06",
+  "summary": "Player apps (Playtomic, MATCHi) are built around finding a court and finding players. MATCHi's reviews are about booking friction, fees and missing social features. Club-side software (PadelOS, CourtReserve, Reservadeportes) sells the whole club on one schedule and a branded app, and hides or qualifies its prices. PadelOS comes closest to the whole picture, with a club app and player open matches in one product, but it charges a transaction fee and its player features are not checked in depth.",
+  "axes": {
+    "x": "Club operations (booking only → whole-club software)",
+    "y": "Player community (none → social matchmaking)"
+  },
+  "moments": [
+    {
+      "id": "home",
+      "name": "Home"
+    },
+    {
+      "id": "book",
+      "name": "Booking a court"
+    },
+    {
+      "id": "open-match",
+      "name": "Finding or joining a match"
+    },
+    {
+      "id": "community",
+      "name": "Community and ranking"
+    },
+    {
+      "id": "manage",
+      "name": "Running the club"
+    }
+  ],
+  "competitors": [
+    {
+      "id": "playtomic",
+      "name": "Playtomic",
+      "url": "https://playtomic.com",
+      "kind": "direct",
+      "oneLiner": "A player app for finding matches and booking courts across many clubs, with a club manager sold alongside it.",
+      "audience": "Players looking for partners and courts; club operators through Playtomic Manager",
+      "pricing": "Free to players. Club pricing is not stated on the manager page (its FAQ 'How much does Playtomic Manager cost?' has no answer). Marketplace fees are not quoted in our sources.",
+      "platforms": [
+        "iOS",
+        "Android",
+        "Web"
+      ],
+      "strengths": [
+        "Open matches and player ratings that players ask other apps to copy",
+        "Clubs and players share one network, so a club's courts are visible to people who don't yet belong to it",
+        "Manager covers bookings, payments, leagues, tournaments, lessons and reporting in one place"
+      ],
+      "weaknesses": [
+        "The App Store listing claims over a million players, with no source",
+        "Cancellation and refund rules differ between bookings, which our sources describe only in general terms"
+      ],
+      "reviews": {
+        "rating": 4.83,
+        "count": "42,303 (UK App Store)",
+        "store": "App Store",
+        "praise": [],
+        "complaints": []
+      },
+      "position": {
+        "x": 0.8,
+        "y": 0.9
+      },
+      "brand": {
+        "logo": "images/playtomic-logo.jpg",
+        "colors": [
+          "#ffffff",
+          "#335fff",
+          "#0e2433",
+          "#6b7681",
+          "#c8fc2c"
+        ],
+        "fonts": [
+          "inter"
+        ],
+        "measured": {
+          "site": [
+            "#ffffff",
+            "#335fff",
+            "#0e2433",
+            "#6b7681",
+            "#c8fc2c"
+          ],
+          "accent": "#335fff",
+          "fonts": [
+            "inter"
+          ]
+        }
+      },
+      "screenshots": [
+        {
+          "file": "images/playtomic-1.jpg",
+          "source": "store",
+          "moment": "home",
+          "device": "phone",
+          "caption": "Serving what you need"
+        },
+        {
+          "file": "images/playtomic-2.jpg",
+          "source": "store",
+          "moment": "home",
+          "device": "phone",
+          "caption": "Start or level up"
+        },
+        {
+          "file": "images/playtomic-3.jpg",
+          "source": "store",
+          "moment": "community",
+          "device": "phone",
+          "caption": "Be part of the community"
+        },
+        {
+          "file": "images/playtomic-4.jpg",
+          "source": "store",
+          "moment": "open-match",
+          "device": "phone",
+          "caption": "Create or join matches"
+        },
+        {
+          "file": "images/playtomic-5.jpg",
+          "source": "store",
+          "moment": "book",
+          "device": "phone",
+          "caption": "Book a court and step into the game"
+        },
+        {
+          "file": "images/playtomic-6.jpg",
+          "source": "store",
+          "moment": "community",
+          "device": "phone",
+          "caption": "Track progress"
+        }
+      ],
+      "sources": [
+        "s1",
+        "s2"
+      ],
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "matchi",
+      "name": "MATCHi",
+      "url": "https://www.matchi.se",
+      "kind": "direct",
+      "oneLiner": "A multi-sport booking app for racket venues, with court booking, split payments and memberships.",
+      "audience": "Players booking courts at venues that use MATCHi; the venues themselves",
+      "pricing": "The app is free. Reviewers say MATCHi charges a £1 fee for each cancellation through the app, and a service fee on bookings.",
+      "platforms": [
+        "iOS",
+        "Android"
+      ],
+      "strengths": [
+        "Simple booking flow that reviewers describe as easy to use",
+        "Covers padel, tennis, badminton, table tennis, pickleball and squash in one app",
+        "Split payments between friends who share a booking"
+      ],
+      "weaknesses": [
+        "No open-match or ranking features, which reviewers ask for by name",
+        "Payments and refunds are the main source of complaint",
+        "Reviewers report log-outs, crashes and slow support replies"
+      ],
+      "reviews": {
+        "rating": 3.29,
+        "count": "103 (UK App Store)",
+        "store": "App Store",
+        "praise": [
+          {
+            "quote": "it's an easy app to use",
+            "source": "s4"
+          }
+        ],
+        "complaints": [
+          {
+            "quote": "Matchi debit the full non member court rate from the account of the court booker",
+            "source": "s4"
+          },
+          {
+            "quote": "reluctant to book games because if you cancel it charges you",
+            "source": "s4"
+          },
+          {
+            "quote": "Ranking System would elevate it a lot",
+            "source": "s4"
+          },
+          {
+            "quote": "Keeps logging me out.",
+            "source": "s4"
+          }
+        ]
+      },
+      "position": {
+        "x": 0.35,
+        "y": 0.15
+      },
+      "brand": {
+        "logo": "images/matchi-logo.jpg",
+        "colors": [
+          "#ffffff",
+          "#22ad5c",
+          "#222222",
+          "#999999",
+          "#6e6e6e"
+        ],
+        "fonts": [
+          "Barlow"
+        ],
+        "measured": {
+          "site": [
+            "#ffffff",
+            "#22ad5c",
+            "#222222",
+            "#999999",
+            "#6e6e6e"
+          ],
+          "accent": "#22ad5c",
+          "fonts": [
+            "Barlow"
+          ]
+        }
+      },
+      "screenshots": [
+        {
+          "file": "images/matchi-1.jpg",
+          "source": "store",
+          "moment": "book",
+          "device": "phone",
+          "caption": "Find a time and play today!"
+        },
+        {
+          "file": "images/matchi-2.jpg",
+          "source": "store",
+          "moment": "open-match",
+          "device": "phone",
+          "caption": "Create and join Public Matches"
+        },
+        {
+          "file": "images/matchi-3.jpg",
+          "source": "store",
+          "moment": "community",
+          "device": "phone",
+          "caption": "In-app chat functionality"
+        },
+        {
+          "file": "images/matchi-4.jpg",
+          "source": "store",
+          "moment": "book",
+          "device": "phone",
+          "caption": "Book your court seamlessly"
+        },
+        {
+          "file": "images/matchi-5.jpg",
+          "source": "store",
+          "moment": "community",
+          "device": "phone",
+          "caption": "Explore activities and memberships"
+        },
+        {
+          "file": "images/matchi-6.jpg",
+          "source": "store",
+          "moment": "book",
+          "device": "phone",
+          "caption": "Manage your bookings easily"
+        },
+        {
+          "file": "images/matchi-site-desktop.jpg",
+          "source": "site",
+          "moment": "home",
+          "device": "desktop",
+          "caption": "Website: venue search"
+        },
+        {
+          "file": "images/matchi-site-phone.jpg",
+          "source": "site",
+          "moment": "home",
+          "device": "phone",
+          "caption": "Website: venue search"
+        }
+      ],
+      "sources": [
+        "s3",
+        "s4"
+      ],
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "padelos",
+      "name": "PadelOS",
+      "url": "https://www.padelos.com",
+      "kind": "direct",
+      "oneLiner": "An all-in-one operating system for padel clubs: bookings, payments, memberships, CRM, loyalty, training and a white-label app.",
+      "audience": "Padel clubs, including multi-location operators",
+      "pricing": "No subscription prices on the site. Publishes a per-transaction charge of 1% to 3%, varying by module, with Stripe for payments. Currency not stated.",
+      "platforms": [
+        "iOS",
+        "Android",
+        "Web"
+      ],
+      "strengths": [
+        "Covers the whole club: bookings, memberships, lessons, loyalty and messaging",
+        "White-label club app with the club's name, logo and colours",
+        "Player-facing features (open matches, rating, chat) sit in the same product"
+      ],
+      "weaknesses": [
+        "Charges a transaction fee on bookings rather than a flat subscription",
+        "Claims about AI support speed come from the vendor's own report and are not independently checked"
+      ],
+      "reviews": {
+        "rating": 0,
+        "count": "not checked",
+        "store": "none",
+        "praise": [],
+        "complaints": []
+      },
+      "position": {
+        "x": 0.95,
+        "y": 0.6
+      },
+      "brand": {
+        "logo": "",
+        "colors": [
+          "#f6f7fa",
+          "#07081a",
+          "#5d6075",
+          "#8b8ea2",
+          "#3b3f4c"
+        ],
+        "fonts": [
+          "PNova",
+          "Geist Mono",
+          "PBarlow"
+        ],
+        "measured": {
+          "site": [
+            "#f6f7fa",
+            "#07081a",
+            "#5d6075",
+            "#8b8ea2",
+            "#3b3f4c"
+          ],
+          "accent": null,
+          "fonts": [
+            "PNova",
+            "Geist Mono",
+            "PBarlow"
+          ]
+        }
+      },
+      "screenshots": [
+        {
+          "file": "images/padelos-site-desktop.jpg",
+          "source": "site",
+          "moment": "manage",
+          "device": "desktop",
+          "caption": "Website: operations schedule"
+        },
+        {
+          "file": "images/padelos-site-phone.jpg",
+          "source": "site",
+          "moment": "manage",
+          "device": "phone",
+          "caption": "Website: hero"
+        }
+      ],
+      "sources": [
+        "s5"
+      ],
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "reservadeportes",
+      "name": "Reservadeportes",
+      "url": "https://www.reservadeportes.com",
+      "kind": "direct",
+      "oneLiner": "Booking, tournament and open-match software for sports facilities, including private padel clubs and councils.",
+      "audience": "Sports facilities: private padel clubs, councils, residential communities",
+      "pricing": "A fixed annual fee shown only after a form. Optional modules add €350 to €500 a year (Courses PRO €400, Tournaments and open matches €500, Municipal pools €350, Events PRO €450). Vendor says it charges no commission per booking.",
+      "platforms": [
+        "iOS",
+        "Android",
+        "Web"
+      ],
+      "strengths": [
+        "Automatic round robins and knockout draws with live results",
+        "Open matches that match players by level",
+        "Rule-based cancellations that refund to a club e-wallet"
+      ],
+      "weaknesses": [
+        "Pricing is hidden behind a form",
+        "The site's wording is generic and mostly about facilities rather than players"
+      ],
+      "reviews": {
+        "rating": 0,
+        "count": "not checked",
+        "store": "none",
+        "praise": [],
+        "complaints": []
+      },
+      "position": {
+        "x": 0.8,
+        "y": 0.3
+      },
+      "brand": {
+        "logo": "",
+        "colors": [
+          "#ffffff",
+          "#f5821f",
+          "#0e2b40",
+          "#156293",
+          "#7c92a3"
+        ],
+        "fonts": [
+          "Inter",
+          "Archivo"
+        ],
+        "measured": {
+          "site": [
+            "#ffffff",
+            "#f5821f",
+            "#0e2b40",
+            "#156293",
+            "#7c92a3"
+          ],
+          "accent": "#f5821f",
+          "fonts": [
+            "Inter",
+            "Archivo"
+          ]
+        }
+      },
+      "screenshots": [
+        {
+          "file": "images/reservadeportes-site-desktop.jpg",
+          "source": "site",
+          "moment": "manage",
+          "device": "desktop",
+          "caption": "Website: hero"
+        },
+        {
+          "file": "images/reservadeportes-site-phone.jpg",
+          "source": "site",
+          "moment": "manage",
+          "device": "phone",
+          "caption": "Website: hero"
+        }
+      ],
+      "sources": [
+        "s6"
+      ],
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "courtreserve",
+      "name": "CourtReserve",
+      "url": "https://www.courtreserve.com",
+      "kind": "adjacent",
+      "oneLiner": "Club management for racquet and paddle clubs: court reservations, lessons, leagues, memberships and billing.",
+      "audience": "Tennis, pickleball and padel clubs, including multi-location operators; the people who run them",
+      "pricing": "The visible plan is Advance at $329 a month, billed annually, for 16 courts. Other plans may exist but are not shown in the text we read.",
+      "platforms": [
+        "Web",
+        "Branded mobile app"
+      ],
+      "strengths": [
+        "Leagues, ladders, lessons and waitlists in one system",
+        "Invoicing, batch billing and point of sale alongside bookings"
+      ],
+      "weaknesses": [
+        "Built for facilities that run several sports, so padel is one of several defaults",
+        "The site is about the club's operations; it shows little about what players see"
+      ],
+      "reviews": {
+        "rating": 0,
+        "count": "not checked",
+        "store": "none",
+        "praise": [],
+        "complaints": []
+      },
+      "position": {
+        "x": 0.9,
+        "y": 0.25
+      },
+      "brand": {
+        "logo": "",
+        "colors": [
+          "#212424",
+          "#ffffff",
+          "#000000",
+          "#424545",
+          "#4a812f"
+        ],
+        "fonts": [
+          "Axiforma"
+        ],
+        "measured": {
+          "site": [
+            "#212424",
+            "#ffffff",
+            "#000000",
+            "#424545",
+            "#4a812f"
+          ],
+          "accent": null,
+          "fonts": [
+            "Axiforma"
+          ]
+        }
+      },
+      "screenshots": [
+        {
+          "file": "images/courtreserve-site-desktop.jpg",
+          "source": "site",
+          "moment": "manage",
+          "device": "desktop",
+          "caption": "Website: hero"
+        },
+        {
+          "file": "images/courtreserve-site-phone.jpg",
+          "source": "site",
+          "moment": "manage",
+          "device": "phone",
+          "caption": "Website: hero"
+        }
+      ],
+      "sources": [
+        "s7"
+      ],
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "strava",
+      "name": "Strava",
+      "url": "https://www.strava.com",
+      "kind": "inspiration",
+      "oneLiner": "A social fitness app where a shared activity feed and clubs keep people coming back.",
+      "audience": "Runners, cyclists and gym-goers who want their activity seen by friends and clubs",
+      "pricing": "Free to download on the UK App Store (listing shows Free). Paid features not checked.",
+      "platforms": [
+        "iOS",
+        "Android",
+        "Web"
+      ],
+      "strengths": [
+        "A feed of friends' activity that gives people a reason to open the app",
+        "Clubs as a shared place for groups"
+      ],
+      "weaknesses": [
+        "Not about booking or venues, so it teaches community patterns rather than the booking flow"
+      ],
+      "reviews": {
+        "rating": 4.75,
+        "count": "129,371 (UK App Store)",
+        "store": "App Store",
+        "praise": [],
+        "complaints": []
+      },
+      "position": {
+        "x": 0.05,
+        "y": 0.95
+      },
+      "brand": {
+        "logo": "images/strava-logo.jpg",
+        "colors": [
+          "#ffffff",
+          "#fc5200",
+          "#43423f",
+          "#000000",
+          "#21211f"
+        ],
+        "fonts": [
+          "Boathouse"
+        ],
+        "measured": {
+          "site": [
+            "#ffffff",
+            "#fc5200",
+            "#43423f",
+            "#000000",
+            "#21211f"
+          ],
+          "accent": "#fc5200",
+          "fonts": [
+            "Boathouse"
+          ]
+        }
+      },
+      "screenshots": [
+        {
+          "file": "images/strava-1.jpg",
+          "source": "store",
+          "moment": "community",
+          "device": "phone",
+          "caption": "Feed post"
+        }
+      ],
+      "sources": [
+        "s8"
+      ],
+      "checked": "2026-12-06"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Playtomic on the UK App Store",
+      "url": "https://apps.apple.com/gb/app/playtomic-play-padel/id1242321076",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "s2",
+      "title": "Playtomic Manager",
+      "url": "https://playtomic.com/nl/playtomic-manager",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "s3",
+      "title": "MATCHi on the UK App Store",
+      "url": "https://apps.apple.com/gb/app/matchi/id720782039",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "s4",
+      "title": "MATCHi UK App Store reviews (most recent)",
+      "url": "https://itunes.apple.com/gb/rss/customerreviews/id=720782039/sortBy=mostRecent/json",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "s5",
+      "title": "PadelOS",
+      "url": "https://www.padelos.com",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "s6",
+      "title": "Reservadeportes features",
+      "url": "https://www.reservadeportes.com/en/caracteristicas/",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "s7",
+      "title": "CourtReserve",
+      "url": "https://www.courtreserve.com",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "s8",
+      "title": "Strava on the UK App Store",
+      "url": "https://apps.apple.com/gb/app/strava-run-bike-walk/id426826309",
+      "checked": "2026-12-06"
+    }
+  ],
+  "patterns": [
+    {
+      "id": "table-stakes-booking-entry",
+      "kind": "table-stakes",
+      "title": "Booking or joining is the first action on the player's home",
+      "detail": "Both player apps put a court search, a court list or a match entry first.",
+      "seenIn": [
+        "playtomic",
+        "matchi"
+      ],
+      "sources": [
+        "s1",
+        "s3"
+      ]
+    },
+    {
+      "id": "table-stakes-time-grid",
+      "kind": "table-stakes",
+      "title": "Times as a tappable grid with duration and taken slots shown",
+      "detail": "Both booking screens use a date row, duration chips and a grid of time tiles.",
+      "seenIn": [
+        "playtomic",
+        "matchi"
+      ],
+      "sources": [
+        "s1",
+        "s3"
+      ]
+    },
+    {
+      "id": "table-stakes-club-branded-app",
+      "kind": "trend",
+      "title": "The club gets its own branded app",
+      "detail": "Three of four club-side products sell a white-label app with the club's name, logo and colours.",
+      "seenIn": [
+        "padelos",
+        "reservadeportes",
+        "courtreserve"
+      ],
+      "sources": [
+        "s5",
+        "s6",
+        "s7"
+      ]
+    },
+    {
+      "id": "gap-open-court-at-booking",
+      "kind": "gap",
+      "title": "Open a court to other players at the moment of booking",
+      "detail": "Open matches are a separate list in both player apps. A MATCHi reviewer asks for the booking itself to be openable to others.",
+      "seenIn": [
+        "matchi",
+        "playtomic"
+      ],
+      "sources": [
+        "s3",
+        "s4"
+      ]
+    },
+    {
+      "id": "gap-declines-stay-visible",
+      "kind": "gap",
+      "title": "A declined invite stays visible to the organiser",
+      "detail": "A MATCHi reviewer says declines leave no record, so the organiser guesses who is coming.",
+      "seenIn": [
+        "matchi"
+      ],
+      "sources": [
+        "s4"
+      ]
+    },
+    {
+      "id": "gap-cancel-without-fee",
+      "kind": "gap",
+      "title": "Cancelling does not cost money",
+      "detail": "MATCHi charges a per-cancellation fee, and reviewers hesitate to book because of it. Playtomic is compared favourably on cancellation.",
+      "seenIn": [
+        "matchi"
+      ],
+      "sources": [
+        "s4"
+      ]
+    },
+    {
+      "id": "gap-club-price-stated",
+      "kind": "gap",
+      "title": "The club's price is stated on the pitch page",
+      "detail": "Three of four club-side products hide their base price behind a demo or form.",
+      "seenIn": [
+        "padelos",
+        "reservadeportes",
+        "playtomic"
+      ],
+      "sources": [
+        "s2",
+        "s5",
+        "s6"
+      ]
+    }
+  ],
+  "visualLandscape": {
+    "summary": "Player apps are blue (Playtomic) or green (MATCHi) with bold sans type and court photos. Club software is near-black or navy with one accent. Reservadeportes is orange on dark navy. Nothing we looked at is warm or hand-made, and the club-side sites all lead with the product rather than the club.",
+    "recommendStyles": [
+      "clubhouse",
+      "ledger"
+    ],
+    "why": "A warm direction makes the club the host of its community, a plain accountable one makes the money and the rules unmissable. Both stand apart from the blue, green and navy of the market."
+  },
+  "references": [
+    {
+      "title": "Playtomic app store listing",
+      "url": "https://apps.apple.com/gb/app/playtomic-play-padel/id1242321076",
+      "note": "The clearest player-side home: four entry tiles and level badges on match cards."
+    },
+    {
+      "title": "MATCHi app store listing",
+      "url": "https://apps.apple.com/gb/app/matchi/id720782039",
+      "note": "A four-tab bar and a time grid with the price on each court row."
+    }
+  ],
+  "teardown": [
+    {
+      "id": "home-book-first",
+      "moment": "home",
+      "aspect": "layout",
+      "title": "Booking or finding a match is the first thing on home",
+      "observed": "Playtomic's home (playtomic-2) shows four equal entry buttons first: Book a court, Learn, Compete and Find a match, with a badge reading 32 on Find a match. MATCHi's Play tab (matchi-1) opens on a date strip, a Public matches banner, then courts by time.",
+      "seenIn": [
+        "playtomic",
+        "matchi"
+      ],
+      "shots": [
+        "images/playtomic-2.jpg",
+        "images/matchi-1.jpg"
+      ],
+      "verdict": "works",
+      "evidence": [
+        {
+          "kind": "convergence",
+          "note": "Both player apps put booking or match entry above everything else on the first player screen."
+        },
+        {
+          "kind": "judgement",
+          "note": "Booking is the reason the app is opened, so it belongs in the first thumb zone."
+        }
+      ],
+      "takeaway": "On the club's home, make Book a court and Find a match the two largest buttons above the fold, each labelled with its verb, with the next booking card beneath them."
+    },
+    {
+      "id": "time-grid-duration",
+      "moment": "book",
+      "aspect": "component",
+      "title": "Times as a grid, with duration chips above and taken slots struck through",
+      "observed": "Playtomic's booking screen (playtomic-5) shows a date row, then 60, 90 and 120 minute chips, then slots in a grid with taken slots struck through and the selected slot filled dark. MATCHi (matchi-4) uses a three-column grid of white tiles with the selected slot green.",
+      "seenIn": [
+        "playtomic",
+        "matchi"
+      ],
+      "shots": [
+        "images/playtomic-5.jpg",
+        "images/matchi-4.jpg"
+      ],
+      "verdict": "works",
+      "evidence": [
+        {
+          "kind": "convergence",
+          "note": "Both booking screens use the same date row, duration chips and time tile grid."
+        }
+      ],
+      "takeaway": "Show the date row, then duration chips, then a grid of time tiles. Strike through taken slots and fill the selected slot in the accent colour."
+    },
+    {
+      "id": "price-on-row",
+      "moment": "book",
+      "aspect": "component",
+      "title": "The price sits on the court row, before the Book button",
+      "observed": "MATCHi's court row (matchi-4) shows Court 1, Padel, Double, Artificial grass, indoor, then 60 min 16:00 to 17:00 and a green 30 EUR button on one line.",
+      "seenIn": [
+        "matchi"
+      ],
+      "shots": [
+        "images/matchi-4.jpg"
+      ],
+      "verdict": "mixed",
+      "evidence": [
+        {
+          "kind": "review",
+          "quote": "Matchi debit the full non member court rate from the account of the court booker",
+          "source": "s4"
+        },
+        {
+          "kind": "judgement",
+          "note": "The price is seen before tapping, which is good. The review says what is charged now is not what the booker expected, so showing the price is not enough."
+        }
+      ],
+      "takeaway": "Show the total, any fee and the amount charged now on the same row as the Book button, and state when the rest is charged."
+    },
+    {
+      "id": "cancel-cost-hesitation",
+      "moment": "book",
+      "aspect": "flow",
+      "title": "Cancelling costs money, so people hesitate to book",
+      "observed": "A MATCHi reviewer says a cancellation through the app costs £1 each time. Reviewers compare this with Playtomic, where a booking can be cancelled up to a few hours before if others don't join. MATCHi's booking screen (matchi-4) shows no cancellation rule.",
+      "seenIn": [
+        "matchi"
+      ],
+      "shots": [
+        "images/matchi-4.jpg"
+      ],
+      "verdict": "fails",
+      "evidence": [
+        {
+          "kind": "review",
+          "quote": "reluctant to book games because if you cancel it charges you",
+          "source": "s4"
+        },
+        {
+          "kind": "review",
+          "quote": "If you cancel through Matchi it is £1 every time.",
+          "source": "s4"
+        }
+      ],
+      "takeaway": "Put the cancellation rule under the Book button in one line, for example Free cancellation until 24 hours before. Charge nothing for a cancellation in version one, and show any refund on the booking card."
+    },
+    {
+      "id": "open-court-separate",
+      "moment": "open-match",
+      "aspect": "flow",
+      "title": "Opening a booking to other players is a separate step",
+      "observed": "MATCHi keeps Public matches as their own list (matchi-2), so the court is booked first and then opened as a match. A reviewer asks to book a court and let others join from the booking itself.",
+      "seenIn": [
+        "matchi",
+        "playtomic"
+      ],
+      "shots": [
+        "images/matchi-2.jpg",
+        "images/playtomic-4.jpg"
+      ],
+      "verdict": "fails",
+      "evidence": [
+        {
+          "kind": "review",
+          "quote": "Please add an open match feature whereby I can book a court and others viewing the booking can also opt to join.",
+          "source": "s4"
+        }
+      ],
+      "takeaway": "Let the booker open the court to players in the same step as booking, with a single switch labelled Open to players and the number of free seats shown on the booking."
+    },
+    {
+      "id": "invite-status-lost",
+      "moment": "open-match",
+      "aspect": "flow",
+      "title": "A declined invite disappears, so organisers lose track",
+      "observed": "A MATCHi reviewer says a player who declines an invite leaves no record, so the organiser has to remember who was invited. The reviewer also says the invited list and the open slots can disagree on the same booking.",
+      "seenIn": [
+        "matchi"
+      ],
+      "shots": [
+        "images/matchi-6.jpg"
+      ],
+      "verdict": "fails",
+      "evidence": [
+        {
+          "kind": "review",
+          "quote": "there is no record of this, so you have to guess who you’ve invited before",
+          "source": "s4"
+        }
+      ],
+      "takeaway": "Give every seat a status (invited, joined, declined or open) and keep declines visible to the organiser until the match starts."
+    },
+    {
+      "id": "group-booking-split",
+      "moment": "book",
+      "aspect": "flow",
+      "title": "Two courts on one day, or a split payment, break the flow",
+      "observed": "MATCHi's app stores a group payment link sent by chat, but a reviewer says the app won't let a group book one court and join another on the same day. The reviewer says the group pays each other by bank transfer every week.",
+      "seenIn": [
+        "matchi"
+      ],
+      "shots": [
+        "images/matchi-6.jpg"
+      ],
+      "verdict": "fails",
+      "evidence": [
+        {
+          "kind": "review",
+          "quote": "The app won’t let us book a court and then join another on the same day.",
+          "source": "s4"
+        },
+        {
+          "kind": "review",
+          "quote": "We are having to BACS payments to each other every week.",
+          "source": "s4"
+        }
+      ],
+      "takeaway": "Let one player book two slots on the same day, and let the booker split the cost in the app, with each share shown as paid or owed."
+    },
+    {
+      "id": "level-badge-avatars",
+      "moment": "open-match",
+      "aspect": "component",
+      "title": "Every player shows a level number on their avatar",
+      "observed": "Playtomic's match cards (playtomic-4) show each player's avatar with a lime badge reading their level (1.2, 1.8, 2.1). MATCHi's match cards (matchi-2) put the level range in the title, Padel level 4-5, and show no level on the players.",
+      "seenIn": [
+        "playtomic",
+        "matchi"
+      ],
+      "shots": [
+        "images/playtomic-4.jpg",
+        "images/matchi-2.jpg"
+      ],
+      "verdict": "works",
+      "evidence": [
+        {
+          "kind": "review",
+          "quote": "Ranking System would elevate it a lot",
+          "source": "s4"
+        },
+        {
+          "kind": "convergence",
+          "note": "Both apps set match level and show players against it."
+        }
+      ],
+      "takeaway": "Show each player's level as a badge on their avatar in every match and booking, and put the match's level range in its title, for example Level 3 to 4."
+    },
+    {
+      "id": "club-feed",
+      "moment": "community",
+      "aspect": "component",
+      "title": "A feed of played matches, with photos, likes and comments",
+      "observed": "Playtomic's community screen (playtomic-3) is a feed of posts, each reading Alex D. played in Sports Club, Playtomic Open Match, with a photo, a like count and comments. Strava's feed (strava-1) uses the same post shape for a run.",
+      "seenIn": [
+        "playtomic",
+        "strava"
+      ],
+      "shots": [
+        "images/playtomic-3.jpg",
+        "images/strava-1.jpg"
+      ],
+      "verdict": "works",
+      "evidence": [
+        {
+          "kind": "review",
+          "quote": "you don’t have any community or social features on the app",
+          "source": "s4"
+        },
+        {
+          "kind": "convergence",
+          "note": "Playtomic and Strava both use a feed of posts with photos."
+        }
+      ],
+      "takeaway": "Put a club feed on home beneath the next booking: a played match with photos, the players' names and likes. Limit posts to matches the club hosted."
+    },
+    {
+      "id": "chat-scope",
+      "moment": "community",
+      "aspect": "flow",
+      "title": "Chat belongs to a booking, but not to a person",
+      "observed": "MATCHi's chat (matchi-3) opens from a booking, titled with the date and venue, and lists the players. A reviewer says members cannot direct-message their friends.",
+      "seenIn": [
+        "matchi"
+      ],
+      "shots": [
+        "images/matchi-3.jpg"
+      ],
+      "verdict": "mixed",
+      "evidence": [
+        {
+          "kind": "review",
+          "quote": "you can’t direct message Friends",
+          "source": "s4"
+        },
+        {
+          "kind": "judgement",
+          "note": "A chat tied to a booking is the natural place to coordinate a game. Direct messages add the one-to-one case that it lacks."
+        }
+      ],
+      "takeaway": "Open a chat from each booking and each open match, listing its players, and allow direct messages between players who share a match."
+    },
+    {
+      "id": "stats-trend",
+      "moment": "community",
+      "aspect": "component",
+      "title": "A personal stats card with a level trend",
+      "observed": "Playtomic's progress screen (playtomic-6) shows Matches Played 38, Win Rate 72% and a line chart of level that ends at 4.12.",
+      "seenIn": [
+        "playtomic"
+      ],
+      "shots": [
+        "images/playtomic-6.jpg"
+      ],
+      "verdict": "works",
+      "evidence": [
+        {
+          "kind": "judgement",
+          "note": "A player's level changes after every match, so a trend line makes the change visible at a glance."
+        }
+      ],
+      "takeaway": "Show matches played, win rate and a level trend on the player's profile, with the current level in the largest type on the card."
+    },
+    {
+      "id": "club-branded-app",
+      "moment": "manage",
+      "aspect": "layout",
+      "title": "The club's own branded app is part of the offer",
+      "observed": "PadelOS sells a white-label app with the club's name, logo and colours on iOS, Android and the web. Reservadeportes sells a club app with the club's image (its hero, desktop capture). CourtReserve lists a Branded Mobile App among its features.",
+      "seenIn": [
+        "padelos",
+        "reservadeportes",
+        "courtreserve"
+      ],
+      "shots": [
+        "images/padelos-site-desktop.jpg",
+        "images/reservadeportes-site-desktop.jpg",
+        "images/courtreserve-site-desktop.jpg"
+      ],
+      "verdict": "works",
+      "evidence": [
+        {
+          "kind": "convergence",
+          "note": "Three of the four club-side products sell a branded app."
+        }
+      ],
+      "takeaway": "Build the app around the club's name, logo and colours from its first screen, and say so on that screen so members recognise it."
+    },
+    {
+      "id": "hidden-price",
+      "moment": "manage",
+      "aspect": "flow",
+      "title": "Club prices are hidden behind a demo or a form",
+      "observed": "PadelOS shows no plan prices, only a 1% to 3% transaction charge (site). Reservadeportes reveals its base annual fee only through a form (site). Playtomic's manager FAQ asks How much does Playtomic Manager cost? and gives no answer. CourtReserve is the exception, with Advance at $329 a month billed annually, for 16 courts.",
+      "seenIn": [
+        "padelos",
+        "reservadeportes",
+        "playtomic",
+        "courtreserve"
+      ],
+      "shots": [
+        "images/padelos-site-desktop.jpg",
+        "images/reservadeportes-site-desktop.jpg",
+        "images/courtreserve-site-desktop.jpg"
+      ],
+      "verdict": "fails",
+      "evidence": [
+        {
+          "kind": "convergence",
+          "note": "Three of the four club-side products hide their base price."
+        }
+      ],
+      "takeaway": "State the club's price, or a worked example, on the club's pitch page before asking for a demo."
+    },
+    {
+      "id": "no-commission-claim",
+      "moment": "manage",
+      "aspect": "copy",
+      "title": "No commission per booking is a claim clubs see first",
+      "observed": "Reservadeportes repeats Sin comisiones ni permanencia (no commission, no lock-in) in its hero on desktop and phone, and €0 commission per booking on its features page. PadelOS charges 1% to 3% per transaction, varying by module.",
+      "seenIn": [
+        "reservadeportes",
+        "padelos"
+      ],
+      "shots": [
+        "images/reservadeportes-site-phone.jpg",
+        "images/padelos-site-desktop.jpg"
+      ],
+      "verdict": "works",
+      "evidence": [
+        {
+          "kind": "review",
+          "quote": "No major update despite all the fees that you have to pay",
+          "source": "s4"
+        },
+        {
+          "kind": "judgement",
+          "note": "Both claims are the vendors' own. The review is about a player app's fees, but it shows that fees annoy players as well as clubs."
+        }
+      ],
+      "takeaway": "If the club's app takes no fee per booking, say so in the first line of the pitch. If it takes one, show the fee in the booking, not after it."
+    },
+    {
+      "id": "platform-headline",
+      "moment": "manage",
+      "aspect": "copy",
+      "title": "Club sites lead with what the platform is",
+      "observed": "PadelOS: The operating system for padel clubs. CourtReserve: The future of club growth starts here, with 2,400+ clubs, 7M+ players and 105M+ bookings (vendor figures). Reservadeportes: Software de gestión deportiva para ayuntamientos y clubes.",
+      "seenIn": [
+        "padelos",
+        "courtreserve",
+        "reservadeportes"
+      ],
+      "shots": [
+        "images/padelos-site-desktop.jpg",
+        "images/courtreserve-site-desktop.jpg",
+        "images/reservadeportes-site-desktop.jpg"
+      ],
+      "verdict": "mixed",
+      "evidence": [
+        {
+          "kind": "judgement",
+          "note": "Each headline names the software. None says what the club gets in its first sentence."
+        }
+      ],
+      "takeaway": "Open the club pitch with the club's outcome in one sentence, not the category. Use a number only if the club can measure it."
+    },
+    {
+      "id": "bottom-tab-bar",
+      "moment": "home",
+      "aspect": "layout",
+      "title": "A four-tab bar at the bottom for the core tasks",
+      "observed": "MATCHi's app uses a single bottom bar with Play, Activities, Bookings and Profile on every main screen (matchi-1, matchi-5, matchi-6). Playtomic's store images (playtomic-2) show no bar, with four icon buttons on the home instead.",
+      "seenIn": [
+        "matchi",
+        "playtomic"
+      ],
+      "shots": [
+        "images/matchi-1.jpg",
+        "images/playtomic-2.jpg"
+      ],
+      "verdict": "works",
+      "evidence": [
+        {
+          "kind": "judgement",
+          "note": "A bottom bar keeps the main tasks in thumb reach on a phone, one hand, between courts."
+        }
+      ],
+      "takeaway": "Use a four-item bottom bar: Home, Book, Matches and Profile. Keep it on every main screen."
+    }
+  ],
+  "journeys": [
+    {
+      "id": "matchi-download-to-booking",
+      "competitor": "matchi",
+      "name": "Download to first booking",
+      "steps": [
+        "Download from the App Store",
+        "Register or log in",
+        "Pick a venue",
+        "Choose a time and court",
+        "Choose a payment method and book"
+      ],
+      "friction": [
+        4
+      ],
+      "notes": "Store description steps 1 to 4 (s3). Step 4 is where a review says payment cards must be stored before a purchase, and Apple Pay or pay-as-you-go is not offered (review, s4: Payment cards have to be stored to allow purchase rather than paying via applepay or as you go). Where a venue sits in the list and whether the club's own courts appear first is not stated.",
+      "sources": [
+        "s3",
+        "s4"
+      ]
+    },
+    {
+      "id": "padelos-demo-to-live",
+      "competitor": "padelos",
+      "name": "Website to live club app",
+      "steps": [
+        "Visit the site",
+        "Book a demo",
+        "Demo call",
+        "Club moved onto the platform",
+        "Live in a few days"
+      ],
+      "friction": [
+        1,
+        2
+      ],
+      "notes": "No price appears before the demo (site, s5). The vendor says most clubs are live in a few days after migrating; it is a vendor claim we could not check.",
+      "sources": [
+        "s5"
+      ]
+    },
+    {
+      "id": "reservadeportes-form-to-app",
+      "competitor": "reservadeportes",
+      "name": "Website to branded app",
+      "steps": [
+        "Visit the site",
+        "Request a demo",
+        "Fill in the form to see pricing",
+        "Demo",
+        "Branded app on the stores"
+      ],
+      "friction": [
+        2
+      ],
+      "notes": "The base annual fee is revealed only through a form (site, s6). The page lists module prices in euros per year but not the base fee.",
+      "sources": [
+        "s6"
+      ]
+    }
+  ],
+  "direction": {
+    "summary": "Clubs and players both need the same thing: a court they can book, a match they can join, and a price they can trust before tapping. The market gives them blue and navy with the price hidden, so the direction is a club-hosted app that shows its rules and money in plain view.",
+    "principles": [
+      {
+        "id": "book-and-join-first",
+        "title": "Booking and joining are the first two taps",
+        "detail": "Home opens on a Book a court and a Find a match button, each the largest thing on the screen, with the next booking beneath.",
+        "basis": [
+          "home-book-first",
+          "bottom-tab-bar",
+          "time-grid-duration"
+        ]
+      },
+      {
+        "id": "every-seat-says-who",
+        "title": "Every seat says who is in it and what is still open",
+        "detail": "Match cards show each player with a level badge, each open seat is labelled Available, and declines stay visible to the organiser.",
+        "basis": [
+          "level-badge-avatars",
+          "invite-status-lost",
+          "open-court-separate"
+        ]
+      },
+      {
+        "id": "money-before-the-button",
+        "title": "The price and the cancellation rule appear before the Book button",
+        "detail": "A booking shows the total, what is charged now, and the cancellation deadline in the same block as the button. Splitting a payment is a first-class step.",
+        "basis": [
+          "price-on-row",
+          "cancel-cost-hesitation",
+          "group-booking-split"
+        ]
+      },
+      {
+        "id": "club-is-the-brand",
+        "title": "The club is the brand, and its community sits on home",
+        "detail": "The app opens with the club's name, logo and colours. A feed of the club's played matches sits under the next booking, with chat for each booking.",
+        "basis": [
+          "club-branded-app",
+          "club-feed",
+          "chat-scope"
+        ]
+      },
+      {
+        "id": "price-stated-plainly",
+        "title": "The club's price is stated on the pitch page",
+        "detail": "Clubs see the price, or a worked example, before they are asked for a demo. Any fee is shown with the number it applies to.",
+        "basis": [
+          "hidden-price",
+          "no-commission-claim",
+          "platform-headline"
+        ]
+      }
+    ]
+  },
+  "implications": [
+    "Build the club's home around booking and joining, with the club's name and colours on the first screen.",
+    "Show every match seat with a status and a level, so organisers never guess who is coming.",
+    "Put the price, the fee and the cancellation rule on the booking screen before the Book button.",
+    "State the club's own price on the pitch page, before a demo is requested."
+  ]
+}

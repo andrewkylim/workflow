@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Book a court · Ledger</title>
+  <link rel="stylesheet" href="../../../styles/base.css">
+  <link rel="stylesheet" href="../styles/ledger/tokens.css">
+  <style>
+    body { min-height: 844px; padding-bottom: calc(68px + var(--space-6)); }
+    .app { padding: var(--space-4) var(--space-4) 0; display: grid; gap: var(--space-4); }
+    .club { font: var(--weight-display) var(--text-sm) var(--font-display); color: var(--color-text-muted); letter-spacing: var(--tracking-display); }
+    h1 { font: var(--weight-display) var(--text-2xl) var(--font-display); letter-spacing: var(--tracking-display); margin: 0; }
+    h2 { font: var(--weight-strong) var(--text-sm) var(--font-body); color: var(--color-text-muted); margin: 0 0 var(--space-2); }
+    .label { font: var(--text-xs) var(--font-body); color: var(--color-text-muted); }
+    .dates { display: grid; grid-template-columns: repeat(7, 1fr); gap: var(--space-1); }
+    .date { text-align: center; padding: var(--space-2) 0; border-radius: var(--radius-sm); border: var(--border-width) solid var(--color-border); background: var(--color-surface); font: var(--text-xs) var(--font-mono); }
+    .date.on { background: var(--color-accent); color: var(--color-accent-text); border-color: var(--color-accent); }
+    .chips { display: flex; gap: var(--space-2); }
+    .chip { padding: var(--space-2) var(--space-3); border-radius: var(--radius-pill); border: var(--border-width) solid var(--color-border); font: var(--text-sm) var(--font-body); background: var(--color-surface); }
+    .chip.on { background: var(--color-accent-soft); border-color: var(--color-accent); font-weight: var(--weight-strong); }
+    .slots { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-2); }
+    .slot { padding: var(--space-2); border-radius: var(--radius-sm); background: var(--color-surface); border: var(--border-width) solid var(--color-border); font: var(--text-sm) var(--font-mono); text-align: center; }
+    .slot[aria-selected="true"] { background: var(--color-accent); color: var(--color-accent-text); border-color: var(--color-accent); }
+    .slot.taken { text-decoration: line-through; color: var(--color-text-muted); }
+    .switch { display: flex; justify-content: space-between; align-items: center; padding: var(--space-2) 0; border-top: var(--border-width) solid var(--color-border); font: var(--weight-strong) var(--text-sm) var(--font-body); }
+    .switch .pill { width: 40px; height: 22px; border-radius: var(--radius-pill); background: var(--color-accent); position: relative; }
+    .switch .pill::after { content: ""; position: absolute; right: 3px; top: 3px; width: 16px; height: 16px; border-radius: 50%; background: var(--color-accent-text); }
+    .switch small { display: block; font: var(--text-xs) var(--font-mono); color: var(--color-text-muted); font-weight: 400; }
+    .court { padding: 0; }
+    .court .name { font: var(--weight-strong) var(--text-md) var(--font-body); margin: 0; }
+    .court .sub { font: var(--text-sm) var(--font-body); color: var(--color-text-muted); margin: var(--space-1) 0 0; }
+    .receipt { display: flex; flex-wrap: wrap; gap: var(--space-4); padding: var(--space-3) var(--space-4); border-top: var(--border-width) solid var(--color-border); border-bottom: var(--border-width) solid var(--color-border); margin: 0; }
+    .receipt div { min-width: 40%; }
+    .receipt dt { font: var(--text-xs) var(--font-body); color: var(--color-text-muted); }
+    .receipt dd { margin: 0; font: var(--weight-strong) var(--text-md) var(--font-mono); }
+    .receipt dd.refund { font: var(--text-sm) var(--font-body); font-weight: var(--weight-body); }
+    .primary { display: block; width: 100%; padding: var(--space-4); border: 0; border-radius: var(--radius-md); background: var(--color-accent); color: var(--color-accent-text); font: var(--weight-strong) var(--text-md) var(--font-body); }
+    .terms { margin: var(--space-2) 0 0; font: var(--text-sm) var(--font-body); color: var(--color-text-muted); }
+    .players { display: grid; gap: var(--space-2); }
+    .player { display: flex; justify-content: space-between; padding: var(--space-2) 0; border-bottom: var(--border-width) solid var(--color-border); font: var(--text-sm) var(--font-body); }
+    .player.open { color: var(--color-text-muted); }
+    .tabs { position: fixed; left: 0; right: 0; bottom: 0; height: 68px; box-sizing: border-box; display: grid; grid-template-columns: repeat(4, 1fr); background: var(--color-surface); border-top: var(--border-width) solid var(--color-border); padding: var(--space-2) 0; }
+    .tabs span { text-align: center; font: var(--text-xs) var(--font-body); color: var(--color-text-muted); }
+    .tabs span.on { color: var(--color-accent); font-weight: var(--weight-strong); }
+    .tabs i { display: block; width: 20px; height: 20px; margin: 0 auto var(--space-1); border: 2px solid currentColor; border-radius: 6px; }
+    .side { display: none; }
+    .left, .right { display: grid; gap: var(--space-4); align-content: start; }
+    .players { display: none; }
+    .receipt { display: grid; grid-template-columns: 1fr 1fr; padding: var(--space-2) var(--space-4); }
+    .receipt div { min-width: 0; }
+    @media (min-width: 900px) {
+      body { padding: 0; min-height: 900px; }
+      .tabs { display: none; }
+      .shell { display: grid; grid-template-columns: 220px 1fr; min-height: 900px; }
+      .side { display: grid; align-content: start; gap: var(--space-2); padding: var(--space-6) var(--space-4); border-right: var(--border-width) solid var(--color-border); background: var(--color-surface); }
+      .side .nav { font: var(--text-sm) var(--font-body); color: var(--color-text-muted); padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); }
+      .side .nav.on { background: var(--color-accent-soft); color: var(--color-text); font-weight: var(--weight-strong); }
+      .app { padding: var(--space-6) var(--space-7); grid-template-columns: 1fr 380px; gap: var(--space-7); align-items: start; }
+      .app > .head { grid-column: 1 / -1; }
+      .app { padding-top: var(--space-6); }
+      .right { display: grid; align-content: start; background: var(--color-surface); border: var(--border-width) solid var(--color-border); border-radius: var(--radius-md); padding: var(--space-5); }
+      .app > .right { grid-column: 2; }
+      .left { grid-column: 1; }
+      .dates { grid-template-columns: repeat(7, 1fr); }
+      .players { display: grid; gap: var(--space-2); margin-top: var(--space-4); }
+      .receipt { display: flex; }
+      .receipt dd.refund { text-align: right; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <aside class="side">
+      <div class="club">Riverside Padel</div>
+      <span class="nav">Home</span>
+      <span class="nav on">Book</span>
+      <span class="nav">Matches</span>
+      <span class="nav">Profile</span>
+    </aside>
+
+    <main class="app">
+      <header class="head">
+        <div class="club">Riverside Padel</div>
+        <h1>Book a court</h1>
+      </header>
+
+      <div class="left">
+        <section>
+          <h2>Date</h2>
+          <div class="dates">
+            <div class="date">Mon 7</div>
+            <div class="date">Tue 8</div>
+            <div class="date">Wed 9</div>
+            <div class="date on">Thu 10</div>
+            <div class="date">Fri 11</div>
+            <div class="date">Sat 12</div>
+            <div class="date">Sun 13</div>
+          </div>
+        </section>
+
+        <section>
+          <h2>Duration</h2>
+          <div class="chips">
+            <span class="chip">60 min</span>
+            <span class="chip on">90 min</span>
+            <span class="chip">120 min</span>
+          </div>
+        </section>
+
+        <section>
+          <h2>Time</h2>
+          <div class="slots">
+            <div class="slot">17:00</div>
+            <div class="slot taken">17:30</div>
+            <div class="slot" aria-selected="true">18:00</div>
+            <div class="slot">18:30</div>
+            <div class="slot">19:00</div>
+            <div class="slot">19:30</div>
+            <div class="slot taken">20:00</div>
+            <div class="slot">20:30</div>
+            <div class="slot">21:00</div>
+          </div>
+        </section>
+
+        <div class="switch">
+          <span>Open to players<small>2 free seats</small></span>
+          <span class="pill" aria-hidden="true"></span>
+        </div>
+      </div>
+
+      <div class="right">
+        <div class="court">
+          <p class="name">Court 3 · Indoor · Artificial grass</p>
+          <p class="sub">Thu 10 Dec, 18:00 to 19:30</p>
+        </div>
+
+        <dl class="receipt">
+          <div><dt>Total</dt><dd>£28.00</dd></div>
+          <div><dt>Split four ways: your share</dt><dd>£7.00</dd></div>
+          <div><dt>Cancel by</dt><dd>Wed 9 Dec, 18:00</dd></div>
+          <div><dt>Refund</dt><dd class="refund">Full, if cancelled before then</dd></div>
+        </dl>
+
+        <section class="players">
+          <div class="player"><span>Priya Shah (you)</span><span>£7.00</span></div>
+          <div class="player open"><span>Open seat</span><span>£7.00</span></div>
+          <div class="player open"><span>Open seat</span><span>£7.00</span></div>
+          <div class="player open"><span>Open seat</span><span>£7.00</span></div>
+        </section>
+
+        <div>
+          <button class="primary">Book Court 3</button>
+          <p class="terms">You pay £7.00 now. Free cancellation until Wed 9 Dec, 18:00.</p>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <nav class="tabs" aria-label="Main">
+    <span><i></i>Home</span>
+    <span class="on"><i></i>Book</span>
+    <span><i></i>Matches</span>
+    <span><i></i>Profile</span>
+  </nav>
+</body>
+</html>

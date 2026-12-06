@@ -19,7 +19,7 @@ Follow the procedure in `AGENTS.md` exactly:
    - its line from the manifest's `styleNotes`, if any, and what that means for the screens (for example, a style recommended for warmth should make the coach's words feel personal),
    - the instruction to write only `projects/<slug>/<style>/*.html` and to run `npm run check -- <slug>` before finishing, fixing only problems in its own files.
 5. When they finish, run `npm run check -- <slug>` yourself and fix anything left, then `npm run thumbs -- <slug>` to draw the preview images (run `npm install` first if Playwright is missing).
-6. Review the previews yourself, following `docs/guides/review.md`: score every screen in `projects/<slug>/review.md`, fix what fails (or send each style's fixes back to its agent), redraw with `npm run thumbs -- <slug>` and look again, up to three rounds.
+6. Review the previews yourself, following `docs/guides/review.md`: score every screen in `projects/<slug>/review.md`, fix what fails (yourself, or with a fresh agent per style that gets the fixes in its brief), redraw with `npm run thumbs -- <slug>` and look again, up to three rounds.
 7. Give the person the link `http://localhost:4321/?p=<slug>`, a short note on how the styles differ, what the review fixed and what still fails.
 
 If no idea was given, ask for one in a single sentence.

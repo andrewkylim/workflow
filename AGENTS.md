@@ -56,7 +56,7 @@ Content: the exact headings, labels, numbers, names and list items to show.
 
 Choose **3 screens** unless the person asks for a different number (maximum 6). Pick the screens that best show the idea: usually a home or overview, the core action, and a detail or results view.
 
-Write the content once, concretely, in the brief: real-sounding names, dates, numbers and copy. **Every style uses the same content**, so the person compares styles, not data. Name every item a screen could list: if you say "5 exercises", name all five. Include extra content a desktop layout will need (sidebars, full lists), since desktop shows more than phone.
+Write the content once, concretely, in the brief: real-sounding names, dates, numbers and copy, invented for this product. Never reuse people, places or names from another project's brief (the checker warns). **Every style uses the same content**, so the person compares styles, not data. Name every item a screen could list: if you say "5 exercises", name all five. Include extra content a desktop layout will need (sidebars, full lists), since desktop shows more than phone.
 
 When generating a style, if the brief is missing something you need, do not invent it differently per style: use the most obvious value and report the gap.
 
@@ -86,7 +86,7 @@ If the project has research, also add `answers` (the ids of the research pattern
 
 For each style id, read `styles/<style>/style.md` and `styles/<style>/tokens.css` (for a project style, `projects/<slug>/styles/<style>/`, and link its tokens as `../styles/<style>/tokens.css`), then write one file per screen at `projects/<slug>/<style>/<screen-id>.html`.
 
-Styles are independent, so if you can run subagents, give each style to its own subagent (pass it this file, the brief and the style id, plus the style's `styleNotes` line if there is one, so it knows what the style is there to show).
+Styles are independent, so if you can run subagents, give each style to its own subagent (pass it this file, the brief and the style id, plus the style's `styleNotes` line if there is one, so it knows what the style is there to show). An agent that has finished won't take new instructions from another agent: to change its screens later, make the change yourself or start a fresh agent with the change list in its brief.
 
 Every screen file starts from this template:
 
@@ -145,6 +145,8 @@ Then run `npm run thumbs -- <slug>`. It draws a small preview image of every scr
 ### 6. Hand over
 
 Tell the person to run `npm run dev` (if it isn't already running) and open `http://localhost:4321/?p=<slug>`. Summarise in a line or two how the styles differ, what the review fixed, and what still fails.
+
+You are not done while `npm run check -- <slug>` reports problems or warns that the screens haven't been reviewed. If you have to stop early, say exactly which step you stopped at.
 
 ## Deep dives
 
@@ -311,15 +313,15 @@ Copying the market is not the point. Judge it. Look at every screenshot and site
 Turn the teardown into decisions.
 
 - `direction`: `{ "summary", "principles": [{ "id", "title", "detail", "basis": [teardown or pattern ids] }] }`. 4 to 6 principles, each a design rule the screens must follow, resting on the findings.
-- **Project styles** in `projects/<slug>/styles/`: two **directions** that answer the principles in different ways, and one **control** built from the market's own measured palettes and fonts (what the product would look like if it looked like everyone else). For each, write `styles/<id>/tokens.css` with exactly the token names in `styles/README.md` (fonts via the `@import` at the top, any Google Font) and `styles/<id>/style.md`:
+- **Project styles** in `projects/<slug>/styles/`: four **directions** that answer the principles in different ways, each led by a different principle, and one **control** built from the market's own measured palettes and fonts (what the product would look like if it looked like everyone else). For each, write `styles/<id>/tokens.css` with exactly the token names in `styles/README.md` (fonts via the `@import` at the top, any Google Font) and `styles/<id>/style.md`:
   - the usual layout, type and colour rules, written as in the shared styles;
   - a **Signature** line (the one element only this direction has) and key components that take a different **form** in each direction, not only a different colour;
   - the imagery each direction needs, drawn or generated into `assets/<style-id>/` before the screens;
   - a **Components** section: the primary button, cards, navigation and the product's key components (for a training app: set row, timer, coach note), each rule citing the teardown id it comes from, with an HTML and CSS snippet (tokens only) that screen agents start from;
   - a **Why** line naming the principles it serves.
 - List them in `projects/<slug>/styles/index.json`: `{ "styles": [{ "id", "name", "summary", "swatches": [5 hex], "fonts": ["Display", "Body"], "role": "direction" | "control", "why", "basis": [ids] }] }`. Ids must not clash with shared styles.
-- A direction's `--color-accent` must stay clear of every competitor's accent, and its display font must not be one a competitor uses. The checker enforces both. Choose fonts and colours for what the principles need (warmth, trust, energy, calm), not from habit.
-- Set `visualLandscape.recommendStyles` to the two directions.
+- A direction's `--color-accent` must stay clear of every competitor's accent, and its display font must not be one a competitor uses. The checker enforces both, and warns when two directions in the project have close accents or the same display font. Choose fonts and colours for what the principles need (warmth, trust, energy, calm), not from habit.
+- Set `visualLandscape.recommendStyles` to the directions.
 
 ### 7. Check and hand over
 
@@ -336,7 +338,7 @@ Research is updated in pieces. "Add Caliber", "refresh Fitbod's pricing" or "fil
 1. **Screens:** pick screens that show the opportunity. If the biggest gap is "nobody explains a suggested weight", one screen should be the one that does. Add a **From research** section to the brief naming which pattern each screen answers.
 2. **Content:** realistic prices, the table-stakes features users expect, and the language users use in reviews.
 3. **Design:** copy the `direction.principles` into the brief as **Design principles**, and give each screen **Design notes** naming the teardown findings it follows (for example "set row per `set-row-last-vs-today`"). A finding that `fails` is something the screen must do differently.
-4. **Styles:** use the project styles: the two directions first, then the control. Write `styleNotes` saying which is which and why. If the research has no project styles yet, do step 6 of Research first; fall back to shared styles only if the person asks.
+4. **Styles:** use the project styles: the four directions first, then the control. Write `styleNotes` saying which is which and why. If the research has no project styles yet, do step 6 of Research first; fall back to shared styles only if the person asks.
 5. **Style agents** get the project style's `style.md` (with its Components), the principles, and the takeaways of the findings their screens use, not only the tokens. Project style screens link their tokens as `../styles/<id>/tokens.css`.
 6. **Links back:** set `answers` in the manifest to the pattern ids the screens answer.
 

@@ -81,10 +81,13 @@ for (const slug of slugs) {
     if (!Array.isArray(manifest.screens) || manifest.screens.length === 0) fail('manifest.json', '"screens" must be a non-empty array');
     if (!Array.isArray(manifest.styles) || manifest.styles.length === 0) fail('manifest.json', '"styles" must be a non-empty array');
   }
-  try {
-    await fs.access(path.join(dir, 'brief.md'));
-  } catch {
-    fail(slug, 'missing brief.md');
+  // A research-only project needs no brief yet; the brief comes with the mockups.
+  if (!(hasResearch && noMockups)) {
+    try {
+      await fs.access(path.join(dir, 'brief.md'));
+    } catch {
+      fail(slug, 'missing brief.md');
+    }
   }
 
   const screens = Array.isArray(manifest.screens) ? manifest.screens : [];
@@ -114,9 +117,10 @@ for (const slug of slugs) {
   const reviewed = (await fs.stat(path.join(dir, 'review.md')).catch(() => null))?.mtimeMs || 0;
   if (newestScreen && reviewed < newestScreen) unreviewed.push(slug);
 
+  await checkBorrowedNames(slug, dir, manifest.created);
   await checkDeepDives(slug, path.join(dir, 'deep-dives'), projectStyles);
   const research = hasResearch ? await checkResearch(slug, path.join(dir, 'research'), projectStyles) : null;
-  if (projectStyles.size) checkStylesAgainstResearch(projectStyles, research, await otherProjectFonts(slug));
+  if (projectStyles.size) checkStylesAgainstResearch(projectStyles, research, await otherProjectFonts(slug, manifest.created));
 
   // Explore's links back to the research: "answers" are pattern ids, "styleNotes" say why each style is shown.
   if (manifest.answers !== undefined) {
@@ -150,6 +154,22 @@ async function checkImages(where, html, folder) {
   }
 }
 
+// People and places in a brief are invented for that product: one borrowed from an earlier
+// project's brief means the content was copied, not written.
+async function checkBorrowedNames(slug, dir, created) {
+  const names = (text) => new Set(text.match(/\b[A-Z][a-z]+ [A-Z][a-z]+\b/g) || []);
+  const mine = names(await fs.readFile(path.join(dir, 'brief.md'), 'utf8').catch(() => ''));
+  if (!mine.size) return;
+  for (const other of await fs.readdir(path.join(ROOT, 'projects')).catch(() => [])) {
+    if (other === slug) continue;
+    const when = JSON.parse(await fs.readFile(path.join(ROOT, 'projects', other, 'manifest.json'), 'utf8').catch(() => '{}')).created || '';
+    if (created && when > created) continue;
+    const theirs = names(await fs.readFile(path.join(ROOT, 'projects', other, 'brief.md'), 'utf8').catch(() => ''));
+    const shared = [...mine].filter((n) => theirs.has(n));
+    if (shared.length) console.log(`  · brief.md reuses ${shared.join(', ')} from projects/${other}; invent people and places for this product`);
+  }
+}
+
 // Reads and checks one screen; returns false if the file doesn't exist.
 async function checkScreenFile(folder, id, rel, baseHref, tokensHref) {
   let html;
@@ -174,17 +194,19 @@ function fontOf(css, role) {
   return css.match(new RegExp(`--font-${role}\\s*:\\s*["']?([^"',;]+)`))?.[1]?.trim();
 }
 
-// The display and body fonts of every other project's direction styles, to spot a style copied across projects.
-async function otherProjectFonts(slug) {
+// The fonts and accent of every earlier project's direction styles, to spot a style copied from a past project.
+async function otherProjectFonts(slug, created) {
   const out = [];
   for (const other of await fs.readdir(path.join(ROOT, 'projects')).catch(() => [])) {
     if (other === slug) continue;
+    const when = JSON.parse(await fs.readFile(path.join(ROOT, 'projects', other, 'manifest.json'), 'utf8').catch(() => '{}')).created || '';
+    if (created && when > created) continue; // a later project copying this one is that project's warning
     const sd = path.join(ROOT, 'projects', other, 'styles');
     const index = JSON.parse(await fs.readFile(path.join(sd, 'index.json'), 'utf8').catch(() => '{}'));
     for (const st of index.styles || []) {
       if (st.role !== 'direction') continue;
       const css = await fs.readFile(path.join(sd, st.id, 'tokens.css'), 'utf8').catch(() => '');
-      out.push({ at: `${other}/${st.id}`, display: fontOf(css, 'display'), body: fontOf(css, 'body') });
+      out.push({ at: `${other}/${st.id}`, display: fontOf(css, 'display'), body: fontOf(css, 'body'), accent: css.match(/--color-accent\s*:\s*(#[0-9a-f]{6})/i)?.[1] });
     }
   }
   return out;
@@ -463,6 +485,7 @@ async function checkProjectStyles(slug, dir) {
     else if (st.role === 'direction') {
       if (!/^## Components/m.test(md)) console.log(`  · ${who}/style.md has no "## Components" section (see docs/guides/direction.md)`);
       else if (!/```html/.test(md)) console.log(`  · ${who}/style.md: components have no HTML snippets for screen agents to start from`);
+      if (!/\*\*Colour from:?\*\*/.test(md)) console.log(`  · ${who}/style.md has no **Colour from:** line saying what in the product's world its colours come from (see docs/guides/direction.md)`);
       if (!/\*\*Signature:?\*\*/.test(md)) console.log(`  · ${who}/style.md has no **Signature:** line, the one element only this direction has (see docs/guides/direction.md)`);
     }
     const accent = css.match(/--color-accent\s*:\s*(#[0-9a-f]{6})/i)?.[1];
@@ -484,6 +507,15 @@ function checkStylesAgainstResearch(projectStyles, research, otherFonts) {
     if (unmeasured.length) warn(`websites not captured for ${unmeasured.join(', ')}: run npm run capture, so brand colours and fonts come from measurements, not memory`);
     if (!(research.competitors || []).some((c) => c.brand?.fonts?.length)) warn('no competitor has brand.fonts, so the display font rule had nothing to check against');
   }
+  // Directions within one project must differ from each other too.
+  const directions = [...projectStyles.values()].filter((s) => s.role === 'direction');
+  for (let i = 0; i < directions.length; i++) {
+    for (const o of directions.slice(i + 1)) {
+      const d = directions[i];
+      if (d.accent && o.accent && dist(d.accent, o.accent) < 60) warn(`styles/${d.id} and styles/${o.id} have close accents (${d.accent}, ${o.accent}); each direction needs its own`);
+      if (d.display && d.display === o.display) warn(`styles/${d.id} and styles/${o.id} share the display font ${d.display}; each direction needs its own`);
+    }
+  }
   const knownIds = new Set([...(research?.teardown || []), ...(research?.patterns || []), ...(research?.direction?.principles || [])].map((x) => x.id));
   for (const st of projectStyles.values()) {
     const where = `styles/${st.id}`;
@@ -491,6 +523,8 @@ function checkStylesAgainstResearch(projectStyles, research, otherFonts) {
     if (st.role !== 'direction') continue;
     const same = otherFonts.find((o) => o.display && o.display === st.display && o.body === st.body);
     if (same) warn(`${where}: same fonts as ${same.at} (${st.display} and ${st.body}); choose type for this product's principles, not a past project's`);
+    const near = st.accent && otherFonts.find((o) => o.accent && dist(o.accent, st.accent) < 60);
+    if (near) warn(`${where}: --color-accent ${st.accent} is close to ${near.at}'s ${near.accent}; a new product's direction should come from its own research, not a past project's`);
     if (!research) continue;
     for (const c of research.competitors || []) {
       const accents = [...(c.brand?.colors || []), c.brand?.measured?.accent].filter((h) => /^#[0-9a-f]{6}$/i.test(h || '') && chroma(h) > 80);

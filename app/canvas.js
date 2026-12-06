@@ -33,6 +33,7 @@ function apply() {
   $('zoom-level').textContent = `${Math.round(view.k * 100)}%`;
   saveView();
   scheduleLive();
+  placeSelection();
 }
 
 function zoomAt(px, py, factor) {
@@ -86,6 +87,7 @@ viewport.addEventListener(
   'wheel',
   (e) => {
     e.preventDefault();
+    if (trying) return; // scrolling over the screen goes to the screen; elsewhere it does nothing
     const r = viewport.getBoundingClientRect();
     if (e.ctrlKey || e.metaKey) {
       zoomAt(e.clientX - r.left, e.clientY - r.top, Math.exp(-e.deltaY * 0.01));
@@ -119,6 +121,11 @@ function pinchState() {
 
 viewport.addEventListener('pointerdown', (e) => {
   if (e.button !== 0 || e.target.closest('a, button')) return;
+  // Trying a screen: the canvas stands still. A press outside the screen ends it.
+  if (trying) {
+    if (!e.target.closest('.device.trying')) stopTrying();
+    return;
+  }
   // The primary pointer is the first finger of a new gesture, so no other finger can still be
   // down: forget any that never reported lifting.
   if (e.isPrimary) {
@@ -165,10 +172,7 @@ viewport.addEventListener('pointermove', (e) => {
 });
 const endPointer = (e) => {
   if (!pointers.delete(e.pointerId)) return;
-  if (drag && e.pointerId === drag.id && !drag.moved && e.type === 'pointerup') {
-    const device = drag.target.closest('.device');
-    if (device) zoomToElement(device);
-  }
+  if (drag && e.pointerId === drag.id && !drag.moved && e.type === 'pointerup') tap(drag.target.closest('.device'));
   if (pointers.size < 2) pinch = null;
   // Lifting one finger of a pinch leaves a drag-free state until all fingers are up.
   if (pointers.size === 0 || (drag && e.pointerId === drag.id)) drag = null;
@@ -186,6 +190,8 @@ for (const type of ['gesturestart', 'gesturechange', 'gestureend']) {
 
 window.addEventListener('keydown', (e) => {
   if (e.target.closest('select, input, textarea') || tab === 'research') return;
+  if (e.key === 'Escape') return trying ? stopTrying() : select(null);
+  if (trying) return;
   const cx = viewport.clientWidth / 2;
   const cy = viewport.clientHeight / 2;
   if (e.key === '0') fitAll();
@@ -198,6 +204,81 @@ $('zoom-out').onclick = () => zoomAt(viewport.clientWidth / 2, viewport.clientHe
 $('zoom-level').onclick = fitAll;
 $('fit').onclick = fitAll;
 window.addEventListener('resize', () => apply());
+
+// ---------- selecting and trying a screen ----------
+// Exploring the canvas and using one screen are separate modes, so a pan never turns into a
+// tap inside a screen. A tap selects a frame (blue ring and a small bar); a double tap zooms
+// to it. "Try it" fits the frame, dims everything else and passes input into the screen, so
+// it can be scrolled and clicked. Done, Esc or a press outside returns to the canvas.
+let selected = null;
+let trying = null;
+let lastTap = { device: null, at: 0 };
+const slotOf = new WeakMap();
+
+const ring = el('div', { class: 'select-ring', hidden: '' });
+const bar = el('div', { class: 'frame-bar', hidden: '' });
+const tryButton = el('button', { type: 'button' });
+const openLink = el('a', { target: '_blank', rel: 'noopener' }, 'Open ↗');
+bar.append(tryButton, openLink);
+viewport.append(ring, bar);
+tryButton.addEventListener('click', () => (trying ? stopTrying() : startTrying(selected)));
+
+function tap(device) {
+  const now = Date.now();
+  if (device && lastTap.device === device && now - lastTap.at < 350) {
+    lastTap = { device: null, at: 0 };
+    return zoomToElement(device);
+  }
+  lastTap = { device, at: now };
+  select(device);
+}
+
+function select(device) {
+  selected = device;
+  if (device) openLink.href = device.dataset.url;
+  placeSelection();
+}
+
+function startTrying(device) {
+  if (!device) return;
+  trying = device;
+  device.classList.add('trying');
+  viewport.classList.add('trying');
+  $('controls').hidden = true; // zoom does nothing while trying, and the buttons would cover the screen
+  const slot = slotOf.get(device);
+  if (slot) slot.forceLive = true;
+  zoomToElement(device);
+  updateLive();
+}
+
+function stopTrying() {
+  if (!trying) return;
+  const slot = slotOf.get(trying);
+  if (slot) slot.forceLive = false;
+  trying.classList.remove('trying');
+  viewport.classList.remove('trying');
+  $('controls').hidden = false;
+  trying = null;
+  placeSelection();
+  scheduleLive();
+}
+
+// The ring and bar live in screen space so they stay crisp at any zoom.
+function placeSelection() {
+  if (!selected || !selected.isConnected) {
+    ring.hidden = bar.hidden = true;
+    return;
+  }
+  const r = selected.getBoundingClientRect();
+  const v = viewport.getBoundingClientRect();
+  const left = r.left - v.left;
+  const top = r.top - v.top;
+  Object.assign(ring.style, { left: `${left - 6}px`, top: `${top - 6}px`, width: `${r.width + 12}px`, height: `${r.height + 12}px` });
+  tryButton.textContent = trying ? 'Done' : '▶ Try it';
+  bar.style.left = `${Math.max(8, left - 6)}px`;
+  bar.style.top = `${Math.max(8, top - 52)}px`;
+  ring.hidden = bar.hidden = false;
+}
 
 // ---------- rendering ----------
 
@@ -251,6 +332,7 @@ function updateLive() {
   // Biggest on screen first: those are the frames the viewer is looking at.
   visible.sort((a, b) => b.area - a.area);
   const keep = new Set(visible.slice(0, LIVE_BUDGET).map((x) => x.slot));
+  for (const slot of slots) if (slot.forceLive) keep.add(slot);
   for (const slot of slots) {
     if (keep.has(slot) && !slot.iframe) {
       // Load the page hidden on top of the preview and swap only once it has rendered,
@@ -258,6 +340,10 @@ function updateLive() {
       const iframe = el('iframe', { src: slot.src, width: slot.width, height: slot.height, title: slot.title, tabindex: '-1', class: 'loading' });
       iframe.addEventListener('load', () => requestAnimationFrame(() => {
         if (slot.iframe !== iframe) return;
+        // Keys typed while a tried screen has focus go to its page: Esc there still ends Try it.
+        try {
+          iframe.contentWindow.addEventListener('keydown', (e) => e.key === 'Escape' && stopTrying());
+        } catch {}
         iframe.classList.remove('loading');
         slot.placeholder.remove();
       }), { once: true });
@@ -287,6 +373,7 @@ function renderFrame(folder, files, st, screen, device) {
     class: `device ${device.id}`,
     style: { width: `${device.width + (device.id === 'phone' ? 24 : 2)}px` },
   });
+  box.dataset.url = url;
   if (files.has(`${screen.id}.html`)) {
     const preview = `${screen.id}.${device.id}.jpg`;
     let placeholder;
@@ -311,7 +398,7 @@ function renderFrame(folder, files, st, screen, device) {
       );
     }
     box.append(placeholder);
-    slots.push({
+    const slot = {
       box,
       placeholder,
       iframe: null,
@@ -321,7 +408,10 @@ function renderFrame(folder, files, st, screen, device) {
       title: `${screen.name}, ${st.name}, ${device.label}`,
       // Width in pixels of the preview image (see DEVICES in scripts/thumbs.mjs), if there is one.
       previewPx: placeholder.tagName === 'IMG' ? (device.id === 'phone' ? 195 : 360) : 0,
-    });
+      forceLive: false,
+    };
+    slots.push(slot);
+    slotOf.set(box, slot);
   } else {
     box.append(el('div', { class: 'missing', style: size }, el('strong', {}, screen.name), el('span', {}, 'not generated yet')));
   }
@@ -510,6 +600,8 @@ function renderTabs(project) {
 
 async function render() {
   const project = current;
+  stopTrying();
+  select(null);
   world.replaceChildren();
   slots = [];
   renderTabs(project);
