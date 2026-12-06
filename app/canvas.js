@@ -729,9 +729,13 @@ function renderHome() {
     const next = stages.find((s, i) => !s.done && stages.slice(i + 1).every((x) => !x.done));
     const files = new Set(p.files || []);
     let image = null;
-    for (const st of p.styles || []) for (const sc of p.screens || []) if (!image && files.has(`${st}/${sc.id}.phone.jpg`)) image = { src: `/projects/${p.slug}/${st}/${sc.id}.phone.jpg`, fit: 'phone' };
+    // A screen fills the card as its live desktop layout, with the preview image behind it while it loads.
+    for (const st of p.styles || []) for (const sc of p.screens || []) if (!image && files.has(`${st}/${sc.id}.html`)) image = { src: `/projects/${p.slug}/${st}/${sc.id}.desktop.jpg`, page: `/projects/${p.slug}/${st}/${sc.id}.html`, fit: 'screen' };
     const chosen = p.concepts?.chosen;
-    if (!image && chosen && (p.concepts.files || []).includes(`${chosen}/listing.phone.jpg`)) image = { src: `/projects/${p.slug}/concepts/${chosen}/listing.phone.jpg`, fit: 'phone' };
+    // Concepts only: every take's store listing side by side, the chosen one first.
+    const takes = (p.concepts?.concepts || []).map((c) => c.id).sort((a, b) => (b === chosen) - (a === chosen));
+    const listings = takes.filter((id) => (p.concepts.files || []).includes(`${id}/listing.phone.jpg`)).map((id) => `/projects/${p.slug}/concepts/${id}/listing.phone.jpg`);
+    if (!image && listings.length) image = { srcs: listings.slice(0, 4), fit: 'phones' };
     const pin = (p.moodboard?.pins || []).find((x) => x.kind === 'photo' && x.file);
     if (!image && pin) image = { src: `/projects/${p.slug}/moodboard/${pin.file}`, fit: 'photo' };
     const shot = (p.research?.competitors || []).flatMap((c) => c.screenshots || [])[0];
@@ -744,7 +748,11 @@ function renderHome() {
     return el(
       'a',
       { class: 'home-card', href: `?p=${encodeURIComponent(p.slug)}` },
-      el('div', { class: `home-pic ${image?.fit || 'none'}` }, image ? el('img', { src: image.src, alt: '' }) : null),
+      el(
+        'div',
+        { class: `home-pic ${image?.fit || 'none'}`, style: image?.fit === 'screen' ? { backgroundImage: `url("${image.src}")` } : {} },
+        image?.page ? el('iframe', { src: image.page, loading: 'lazy', tabindex: '-1', 'aria-hidden': 'true', title: '' }) : image?.srcs ? image.srcs.map((src) => el('img', { src, alt: '' })) : image ? el('img', { src: image.src, alt: '' }) : null,
+      ),
       el(
         'div',
         { class: 'home-body' },
@@ -760,6 +768,10 @@ function renderHome() {
     el('div', { class: 'home' }, el('h1', {}, 'Projects'), el('p', { class: 'home-lede' }, `${list.length} idea${list.length === 1 ? '' : 's'} explored. Start another with /research <idea> in your coding agent.`), el('div', { class: 'home-grid' }, list.map(card))),
   );
   researchPane.scrollTop = 0;
+  // Desktop screens render at 1440px wide, scaled to the card's width.
+  const home = researchPane.querySelector('.home');
+  const pic = home.querySelector('.home-pic');
+  if (pic) new ResizeObserver(() => home.style.setProperty('--home-scale', pic.clientWidth / 1440)).observe(pic);
 }
 
 async function render() {
