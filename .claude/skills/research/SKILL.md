@@ -15,7 +15,7 @@ Follow "Research" in `AGENTS.md` exactly:
 5. Run `npm run capture -- <slug>` (run `npm install` first if Playwright is missing).
 6. Synthesise: summary, patterns, visual landscape, references, implications, sources.
 7. Teardown (step 5 in `AGENTS.md`): launch two subagents in one message, splitting the moments between them, on the most capable model available. Each follows `docs/guides/teardown.md`, looks at the actual screenshots, judges design decisions as works, fails or mixed with evidence, and writes `research/parts/teardown-<n>.json`; one of them also writes the journeys. Merge their findings and new sources into `research.json`.
-8. Direction (step 6), following `docs/guides/direction.md` and `npm run palette -- <slug>`: write the principles, then the two direction styles and the control in `projects/<slug>/styles/`, each with a `style.md` that has a Components section citing findings.
+8. Direction (step 6), following `docs/guides/direction.md` and `npm run palette -- <slug>`: write the principles, then the four direction styles and the control in `projects/<slug>/styles/`, each with a `style.md` that has a Components section citing findings.
 9. Run `npm run check -- <slug>` and fix every problem.
 10. Link `http://localhost:4321/?p=<slug>&v=research` and summarise the market and the direction in a few lines. Mention that mockups made next will use the project styles and principles.
 

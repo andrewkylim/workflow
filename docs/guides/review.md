@@ -52,7 +52,7 @@ If the same fail shows up on every screen of a style, the cause is usually in th
 
 ## 4. Fix, redraw, look again
 
-1. Make the fixes, or hand each style's fixes to the agent that wrote it.
+1. Make the fixes yourself, or start a fresh agent per style with that style's fixes in its brief. Don't send fixes to an agent that has already finished: it may treat them as coming from a stranger and refuse.
 2. `npm run check -- <slug>`, then `npm run thumbs -- <slug>`.
 3. Render the screens again and re-score only the questions that failed. Add a dated "Round 2" line under each screen with just those answers; questions that passed stay as they were, unless a fix changed them.
 

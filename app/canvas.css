@@ -53,7 +53,7 @@ select { max-width: 260px; }
 button:hover, select:hover { border-color: var(--ui-muted); }
 #zoom-level { min-width: 58px; font-variant-numeric: tabular-nums; }
 
-.viewport {
+.viewport { user-select: none; -webkit-user-select: none;
   position: fixed; inset: var(--bar-h) 0 0 0;
   overflow: hidden; cursor: grab; outline: none;
   background-color: var(--ui-bg);
@@ -131,6 +131,23 @@ button:hover, select:hover { border-color: var(--ui-muted); }
   background-position: 12px 0, 36px 0, 60px 0;
 }
 .device iframe { display: block; border: 0; pointer-events: none; background: #fff; }
+.device.trying iframe { pointer-events: auto; }
+/* Selection: a ring and a small bar in screen space (see placeSelection in canvas.js). */
+.select-ring {
+  position: absolute; z-index: 5; pointer-events: none;
+  border: 3px solid #2f6bff; border-radius: 16px;
+}
+.viewport.trying .select-ring { box-shadow: 0 0 0 100vmax rgba(14, 14, 22, 0.55); }
+.frame-bar {
+  position: absolute; z-index: 6; display: flex; gap: 6px; padding: 5px;
+  background: #fff; border-radius: 10px; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+  font: 600 13px/1 var(--ui-font);
+}
+.frame-bar button, .frame-bar a {
+  padding: 8px 12px; border-radius: 7px; text-decoration: none; color: #111;
+}
+.frame-bar button { background: #2f6bff; color: #fff; }
+.frame-bar a { background: #f0f0f4; }
 /* A live frame still loading sits invisibly over its preview (see updateLive in canvas.js). */
 .device iframe.loading { position: absolute; left: 0; bottom: 0; opacity: 0; }
 .preview { display: block; object-fit: cover; object-position: top; user-select: none; }

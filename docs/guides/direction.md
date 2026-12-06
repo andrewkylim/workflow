@@ -20,15 +20,15 @@ Read every teardown finding's takeaway and group the ones that ask for the same 
 
 ## 2. Decide what each style is for
 
-You make three styles: two **directions** and one **control**.
+You make five styles: four **directions** and one **control**. Four directions give the person a real choice; the control shows what the product would look like if it copied the market, so each direction can be judged against it.
 
 1. Read the teardown's `visual` findings and `visualLandscape.summary`. Write one sentence on how the market looks (e.g. "4 of 6 are near-black with one neon accent; the two human-coached apps are light and face-led").
-2. Pick two principles that pull in different directions, and give each direction one of them as its lead. Write each direction's purpose as a sentence: "Coach's Notebook makes the coach the most visible thing on every screen" and "Clear Ledger makes prices, saved sets and changes impossible to miss".
-3. Give each direction a feeling in three words, chosen from what its lead principle needs for this audience. Steady's were *warm, personal, unhurried* and *calm, exact, honest*; yours should only match by accident. The two must not share a word.
+2. Give each direction a different principle as its lead, choosing the four that pull furthest apart. Write each direction's purpose as a sentence. Steady's two were "Coach's Notebook makes the coach the most visible thing on every screen" and "Clear Ledger makes prices, saved sets and changes impossible to miss". If the research has fewer than four principles that could lead a whole style, say so and make fewer directions rather than four that blur together.
+3. Give each direction a feeling in three words, chosen from what its lead principle needs for this audience. Steady's were *warm, personal, unhurried* and *calm, exact, honest*; yours should only match by accident. No two directions may share a word.
 
 ### Give each direction its own forms
 
-Two directions with the same components in different colours are one direction. Before any colour or type, list the key components the brief's screens need (the main card on the home screen, the core action, the progress view) and decide what **form** each takes in each direction. Write it as a table in your notes:
+Two directions with the same components in different colours are one direction. Before any colour or type, list the key components the brief's screens need (the main card on the home screen, the core action, the progress view) and decide what **form** each takes in each direction. Write it as a table in your notes, one column per direction (Steady's two shown):
 
 | Component | Direction A | Direction B |
 |---|---|---|
@@ -60,8 +60,8 @@ npm run palette -- <slug>
 It lists the competitors' accent colours and proposes accent colours that are far from all of them and readable on light and dark backgrounds, grouped by hue. Then:
 
 1. Pick a background lightness from the feeling: light for warm, calm, human or trustworthy; dark only if the feeling needs it and the market isn't already dark.
-2. Pick one accent from the script's list whose hue suits the feeling (clay, terracotta and amber read warm; teal and green read calm and exact; deep blue reads clinical). Use the exact hex it printed.
-3. Tint the background towards the accent's family, very slightly (e.g. linen `#eef0e8` for a clay accent, warm off-white `#f4f4f1` for teal). Keep `--color-text` near-black with a hint of the same family.
+2. Pick one accent from the script's list whose hue suits the feeling and this audience. Start from the product's world, not from a rule of thumb: the colour of a court, a kit, a place, a material the audience knows. Use the exact hex it printed. `npm run check` warns if the accent is close to another project's direction.
+3. Tint the background very slightly towards the accent's family. Keep `--color-text` near-black with a hint of the same family.
 4. `--color-accent-soft` is the accent mixed about 15% into the surface; `--color-positive` must be different from the accent unless the style says done and accent are the same thing.
 
 The control does the opposite: copy the market. Use the most common background, the most common accent and the most common type style in `brand.colors` and `brand.fonts`.
@@ -97,6 +97,8 @@ Use this outline. The Components section is the most important part: it is what 
 
 **Signature:** <the one element only this direction has, and where it appears on every screen>.
 
+**Colour from:** <the thing in the product's world the accent and background come from, e.g. the blue of a hard court, the green of a club's awning>.
+
 ## Layout
 ## Type
 ## Colour
@@ -130,7 +132,8 @@ Snippets use only tokens (no colour literals), so they pass the checker when pas
 ## 8. Check before you finish
 
 - [ ] 4 to 6 principles, each with two or more basis ids, at least one built on a `fails` finding.
-- [ ] Two directions with different lead principles and no shared feeling word, plus one control copied from the market.
+- [ ] Four directions with different lead principles and no shared feeling word, plus one control copied from the market.
+- [ ] No two directions share an accent hue or a display font (the checker warns).
 - [ ] Each key component takes a different form in each direction, and each direction has a Signature.
 - [ ] The imagery each direction needs is drawn or generated in `assets/<style-id>/` before the screens are written.
 - [ ] Each direction's accent came from `npm run palette`, and its display font isn't in any competitor's `brand.fonts`.

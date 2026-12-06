@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Match · Ledger</title>
+  <link rel="stylesheet" href="../../../styles/base.css">
+  <link rel="stylesheet" href="../styles/ledger/tokens.css">
+  <style>
+    body { min-height: 844px; padding-bottom: 76px; }
+    .app { padding: var(--space-4) var(--space-4) 0; display: grid; gap: var(--space-4); }
+    .club { font: var(--weight-display) var(--text-sm) var(--font-display); color: var(--color-text-muted); letter-spacing: var(--tracking-display); }
+    h1 { font: var(--weight-display) var(--text-2xl) var(--font-display); letter-spacing: var(--tracking-display); margin: 0; }
+    h2 { font: var(--weight-strong) var(--text-sm) var(--font-body); color: var(--color-text-muted); margin: 0 0 var(--space-2); }
+    .sub { font: var(--text-sm) var(--font-body); color: var(--color-text-muted); margin: var(--space-1) 0 0; }
+    .seat-row { display: grid; grid-template-columns: 36px 1fr auto; align-items: center; gap: var(--space-3); padding: var(--space-2) 0; border-bottom: var(--border-width) solid var(--color-border); list-style: none; font: var(--text-sm) var(--font-body); }
+    .av { width: 36px; height: 36px; border-radius: 50%; background: var(--color-surface-2); border: var(--border-width) solid var(--color-border); display: grid; place-items: center; font: var(--text-xs) var(--font-body); }
+    .av.open { border: var(--border-width) dashed var(--color-accent); background: none; color: var(--color-accent); }
+    .who { font: var(--weight-strong) var(--text-sm) var(--font-body); margin: 0; }
+    .lvl { font: var(--text-xs) var(--font-mono); color: var(--color-text-muted); }
+    .status { font: var(--text-xs) var(--font-mono); color: var(--color-text-muted); text-transform: uppercase; }
+    .status.declined { color: var(--color-negative); }
+    .status.paid { color: var(--color-positive); }
+    .status.owed { color: var(--color-text); }
+    .seats { display: grid; }
+    .cost-list { display: grid; gap: 0; }
+    .cost-list div { display: flex; justify-content: space-between; padding: var(--space-1) 0; border-bottom: var(--border-width) solid var(--color-border); font: var(--text-sm) var(--font-body); }
+    .cost-list dd { margin: 0; font: var(--text-sm) var(--font-mono); }
+    .cost-list dt { margin: 0; }
+    .receipt { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3) var(--space-4); padding: var(--space-3) var(--space-4); border-top: var(--border-width) solid var(--color-border); border-bottom: var(--border-width) solid var(--color-border); margin: 0; }
+    .receipt dt { font: var(--text-xs) var(--font-body); color: var(--color-text-muted); }
+    .receipt dd { margin: 0; font: var(--weight-strong) var(--text-md) var(--font-mono); }
+    .receipt dd.refund { font: var(--text-sm) var(--font-body); font-weight: var(--weight-body); }
+    .primary { display: block; width: 100%; padding: var(--space-4); border: 0; border-radius: var(--radius-md); background: var(--color-accent); color: var(--color-accent-text); font: var(--weight-strong) var(--text-md) var(--font-body); }
+    .terms { margin: var(--space-2) 0 0; font: var(--text-sm) var(--font-body); color: var(--color-text-muted); }
+    .chat { display: grid; gap: var(--space-3); }
+    .msg { font: var(--text-sm) var(--font-body); margin: 0; }
+    .msg b { font-weight: var(--weight-strong); }
+    .tabs { position: fixed; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: repeat(4, 1fr); background: var(--color-surface); border-top: var(--border-width) solid var(--color-border); padding: var(--space-2) 0 var(--space-3); }
+    .tabs span { text-align: center; font: var(--text-xs) var(--font-body); color: var(--color-text-muted); }
+    .tabs span.on { color: var(--color-accent); font-weight: var(--weight-strong); }
+    .tabs i { display: block; width: 20px; height: 20px; margin: 0 auto var(--space-1); border: 2px solid currentColor; border-radius: 6px; }
+    .side { display: none; }
+    .left, .right { display: contents; }
+    .declined-block { order: 5; }
+    .chat-block { order: 6; }
+    .app { align-items: start; }
+    @media (min-width: 900px) {
+      body { padding: 0; min-height: 900px; }
+      .tabs { display: none; }
+      .shell { display: grid; grid-template-columns: 220px 1fr; min-height: 900px; }
+      .side { display: grid; align-content: start; gap: var(--space-2); padding: var(--space-6) var(--space-4); border-right: var(--border-width) solid var(--color-border); background: var(--color-surface); }
+      .side .nav { font: var(--text-sm) var(--font-body); color: var(--color-text-muted); padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); }
+      .side .nav.on { background: var(--color-accent-soft); color: var(--color-text); font-weight: var(--weight-strong); }
+      .app { padding: var(--space-6) var(--space-7); grid-template-columns: 1fr 380px; gap: var(--space-7); align-items: start; }
+      .app > .head { grid-column: 1 / -1; }
+      .app { padding-top: var(--space-6); }
+      .left { display: grid; gap: var(--space-5); align-content: start; grid-column: 1; }
+      .right { display: grid; gap: var(--space-5); align-content: start; grid-column: 2; background: var(--color-surface); border: var(--border-width) solid var(--color-border); border-radius: var(--radius-md); padding: var(--space-5); }
+      .seats { grid-template-columns: 1fr 1fr; column-gap: var(--space-5); }
+      .seat-row:nth-child(n) { margin-bottom: 0; }
+      .seat-row { border-bottom: 0; background: var(--color-surface); border: var(--border-width) solid var(--color-border); border-radius: var(--radius-md); padding: var(--space-4); }
+      .declined-block { order: 0; display: grid; gap: var(--space-3); }
+      .chat-block { order: 0; display: grid; gap: var(--space-3); }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <aside class="side">
+      <div class="club">Riverside Padel</div>
+      <span class="nav">Home</span>
+      <span class="nav">Book</span>
+      <span class="nav on">Matches</span>
+      <span class="nav">Profile</span>
+    </aside>
+
+    <main class="app">
+      <header class="head">
+        <div class="club">Riverside Padel</div>
+        <h1>Level 3 to 4 · Thu 10 Dec, 18:00</h1>
+        <p class="sub">Court 3 · Riverside Padel · 90 min</p>
+      </header>
+
+      <div class="left">
+        <section>
+          <h2>Team sheet</h2>
+          <ul class="seats" style="margin:0;padding:0">
+            <li class="seat-row"><span class="av">PS</span><span><p class="who">Priya Shah</p><span class="lvl">3.4 · Organiser</span></span><span class="status paid">Joined</span></li>
+            <li class="seat-row"><span class="av">TR</span><span><p class="who">Tom Reed</p><span class="lvl">3.8</span></span><span class="status paid">Joined</span></li>
+            <li class="seat-row"><span class="av">BW</span><span><p class="who">Ben Whitfield</p><span class="lvl">3.1</span></span><span class="status">Invited, no answer yet</span></li>
+            <li class="seat-row"><span class="av open">+</span><span><p class="who">Open seat</p><span class="lvl">Level 3 to 4</span></span><span class="status" style="color:var(--color-accent)">Join</span></li>
+          </ul>
+        </section>
+
+        <section class="declined-block">
+          <h2>Declined</h2>
+          <ul class="seats" style="margin:0;padding:0">
+            <li class="seat-row"><span class="av">MS</span><span><p class="who">Maria Sousa</p><span class="lvl">3.2</span></span><span class="status declined">Declined on Mon 9 Dec</span></li>
+          </ul>
+        </section>
+      </div>
+
+      <div class="right">
+        <section>
+          <h2>Cost</h2>
+          <dl class="cost-list" style="margin:0">
+            <div><dt>Court £28.00, split four ways</dt></div>
+            <div><dt>Each seat</dt><dd>£7.00</dd></div>
+            <div><dt>Priya Shah</dt><dd class="status paid">Paid</dd></div>
+            <div><dt>Tom Reed</dt><dd class="status paid">Paid</dd></div>
+            <div><dt>Ben Whitfield</dt><dd class="status owed">Owed £7.00</dd></div>
+          </dl>
+        </section>
+
+        <dl class="receipt">
+          <div><dt>Total</dt><dd>£28.00</dd></div>
+          <div><dt>You pay now</dt><dd>£7.00</dd></div>
+          <div><dt>Cancel by</dt><dd>Wed 9 Dec, 18:00</dd></div>
+          <div><dt>Refund</dt><dd class="refund">Full, if cancelled before then</dd></div>
+        </dl>
+
+        <div>
+          <button class="primary">Join this match</button>
+          <p class="terms">You pay £7.00 now. Free cancellation until Wed 9 Dec, 18:00.</p>
+        </div>
+
+        <section class="chat-block">
+          <h2>Chat for this match</h2>
+          <p class="msg"><b>Priya Shah:</b> I'll bring two spare balls.</p>
+          <p class="msg"><b>Tom Reed:</b> I can be there at 17:50.</p>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <nav class="tabs" aria-label="Main">
+    <span><i></i>Home</span>
+    <span><i></i>Book</span>
+    <span class="on"><i></i>Matches</span>
+    <span><i></i>Profile</span>
+  </nav>
+</body>
+</html>

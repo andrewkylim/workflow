@@ -6,6 +6,8 @@ A coach's training notebook that happens to be an app: warm, personal, unhurried
 
 **Signature:** the coach's note in italic serif, signed by Marcus, placed under the thing it explains. Every screen has one.
 
+**Colour from:** the coach's notebook the style is named after: linen pages, ink, and the clay of a worn leather cover.
+
 ## Layout
 - Soft cards on a linen ground (`--color-bg`), cards in `--color-surface` with `--radius-md` and `--shadow-sm`. Generous padding (`--space-5`).
 - One clear column on phone. Desktop: a slim left rail (coach photo at the top, then Today, Plan, Coach, Progress), a wide main column, and a right column for the coach thread.

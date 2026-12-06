@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home · Market Blue</title>
+  <link rel="stylesheet" href="../../../styles/base.css">
+  <link rel="stylesheet" href="../styles/market-blue/tokens.css">
+  <style>
+    body { min-height: 844px; padding-bottom: calc(64px + var(--space-6)); }
+    .app { display: block; }
+    .side { display: none; }
+    .top { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-4); }
+    .logo { width: 36px; height: 36px; border-radius: 50%; background: var(--color-accent); color: var(--color-accent-text); display: grid; place-items: center; font: var(--weight-strong) var(--text-xs) var(--font-mono); flex: none; }
+    .club { font: var(--weight-display) var(--text-lg) var(--font-display); }
+    .wrap { padding: 0 var(--space-4); display: grid; gap: var(--space-5); align-content: start; }
+    .search { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-3) var(--space-4); background: var(--color-surface); border: var(--border-width) solid var(--color-border); border-radius: var(--radius-pill); color: var(--color-text-muted); font: var(--text-sm) var(--font-body); }
+    .search svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; flex: none; }
+    .search input { flex: 1; min-width: 0; border: 0; background: none; outline: none; font: inherit; color: var(--color-text); }
+    .hello { font: var(--weight-display) var(--text-xl) var(--font-display); margin: 0; }
+    .buttons { display: grid; gap: var(--space-3); margin-top: var(--space-4); }
+    .primary { display: block; width: 100%; padding: var(--space-4); border: 0; border-radius: var(--radius-md); background: var(--color-accent); color: var(--color-accent-text); font: var(--weight-strong) var(--text-md) var(--font-body); text-align: center; }
+    .secondary { display: flex; justify-content: space-between; align-items: center; width: 100%; padding: var(--space-4); border: var(--border-width) solid var(--color-accent); border-radius: var(--radius-md); background: var(--color-surface); color: var(--color-accent); font: var(--weight-strong) var(--text-md) var(--font-body); }
+    .badge { font: var(--text-xs) var(--font-mono); background: var(--color-accent-soft); color: var(--color-text); padding: var(--space-1) var(--space-2); border-radius: var(--radius-pill); }
+    h2 { font: var(--weight-display) var(--text-md) var(--font-display); margin: 0 0 var(--space-3); }
+    .card { background: var(--color-surface); border: var(--border-width) solid var(--color-border); border-radius: var(--radius-md); padding: var(--space-4); }
+    .card h3 { font: var(--weight-strong) var(--text-md) var(--font-body); margin: 0 0 var(--space-1); }
+    .meta { color: var(--color-text-muted); font-size: var(--text-sm); margin: 0; }
+    .when { font: var(--weight-strong) var(--text-lg) var(--font-body); margin: 0; }
+    .chip { display: inline-block; font: var(--text-xs) var(--font-mono); color: var(--color-accent); background: var(--color-accent-soft); padding: var(--space-1) var(--space-2); border-radius: var(--radius-sm); margin-top: var(--space-3); }
+    .seats { display: flex; gap: var(--space-2); margin: var(--space-3) 0 0; }
+    .seat { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; font: var(--text-xs) var(--font-mono); flex: none; }
+    .seat.on { background: var(--color-accent-soft); color: var(--color-text); }
+    .seat.open { border: var(--border-width) dashed var(--color-accent); color: var(--color-accent); font: var(--text-xs) var(--font-body); }
+    .photo { height: 120px; margin-top: var(--space-3); border-radius: var(--radius-sm); background: var(--color-accent-soft); display: flex; align-items: flex-end; padding: var(--space-2) var(--space-3); color: var(--color-text-muted); font: var(--text-xs) var(--font-body); }
+    .post { display: grid; grid-template-columns: 40px 1fr; gap: var(--space-3); }
+    .avatar { display: grid; justify-items: center; gap: 2px; }
+    .avatar span { width: 40px; height: 40px; border-radius: 50%; background: var(--color-surface-2); border: var(--border-width) solid var(--color-border); display: grid; place-items: center; font: var(--text-xs) var(--font-mono); color: var(--color-text-muted); }
+    .avatar b { font: var(--text-xs) var(--font-mono); background: var(--color-accent-soft); padding: 0 var(--space-1); border-radius: var(--radius-sm); }
+    .feed { display: grid; gap: var(--space-4); }
+    .stat { display: grid; gap: var(--space-3); }
+    .stat dl { margin: 0; display: grid; gap: var(--space-2); }
+    .stat dt { font: var(--text-sm) var(--font-body); color: var(--color-text-muted); }
+    .stat dd { margin: 0; font: var(--weight-strong) var(--text-md) var(--font-mono); }
+    .level { font: var(--weight-display) var(--text-2xl) var(--font-display); margin: 0; }
+    .trend { width: 100%; height: 60px; display: block; }
+    .tabs { position: fixed; left: 0; right: 0; bottom: 0; height: 64px; display: grid; grid-template-columns: repeat(4, 1fr); align-items: center; background: var(--color-surface); border-top: var(--border-width) solid var(--color-border); }
+    .tabs span { display: grid; justify-items: center; gap: 2px; font: var(--text-xs) var(--font-body); color: var(--color-text-muted); }
+    .tabs svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; }
+    .tabs span.on { color: var(--color-accent); font-weight: var(--weight-strong); }
+    .desk { display: none; }
+    .stack { display: grid; gap: var(--space-5); align-content: start; }
+
+    @media (min-width: 900px) {
+      body { padding-bottom: 0; min-height: 900px; }
+      .top, .tabs { display: none; }
+      .app { display: grid; grid-template-columns: 240px 1fr; min-height: 900px; }
+      .side { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-6) var(--space-4); background: var(--color-surface); border-right: var(--border-width) solid var(--color-border); }
+      .side .club { display: flex; align-items: center; gap: var(--space-3); margin-bottom: var(--space-5); }
+      .side nav span { padding: var(--space-3); border-radius: var(--radius-sm); font: var(--weight-strong) var(--text-sm) var(--font-body); color: var(--color-text-muted); }
+      .side nav span.on { background: var(--color-accent-soft); color: var(--color-accent); }
+      .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-6); padding: var(--space-6) var(--space-7); }
+      .desk { display: block; }
+      .phone-only { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="side">
+      <div class="club"><span class="logo">RP</span>Riverside Padel</div>
+      <nav>
+        <span class="on">Home</span>
+        <span>Book</span>
+        <span>Matches</span>
+        <span>Profile</span>
+      </nav>
+    </aside>
+
+    <div>
+      <header class="top">
+        <span class="logo">RP</span>
+        <span class="club">Riverside Padel</span>
+      </header>
+
+      <main class="wrap">
+        <section class="stack">
+          <label class="search">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+            <input type="search" placeholder="Search" aria-label="Search">
+          </label>
+
+          <div>
+            <h1 class="hello">Good evening, Priya</h1>
+            <div class="buttons">
+              <button class="primary">Book a court</button>
+              <button class="secondary">Find a match <span class="badge">4 open</span></button>
+            </div>
+          </div>
+
+          <div>
+            <h2>Next booking</h2>
+            <article class="card">
+              <p class="when">Thu 10 Dec, 18:00 to 19:30</p>
+              <p class="meta">Court 3, indoor, 90 min</p>
+              <div class="photo">Court photo</div>
+              <h3 style="margin-top: var(--space-3)">Level 3 to 4 · 2 of 4 seats joined</h3>
+              <div class="seats">
+                <span class="seat on">3.4</span>
+                <span class="seat on">3.8</span>
+                <span class="seat open">Join</span>
+                <span class="seat open">Join</span>
+              </div>
+              <span class="chip">Chat, 2 new</span>
+            </article>
+          </div>
+
+          <div class="desk">
+            <h2>Coming up</h2>
+            <div class="feed">
+              <article class="card">
+                <p class="when">Sat 12 Dec, 10:00 to 11:30</p>
+                <p class="meta">Court 1, booked</p>
+              </article>
+              <article class="card">
+                <p class="when">Tue 15 Dec, 19:00 to 20:00</p>
+                <p class="meta">Court 5, Find a match, 1 of 4 seats joined</p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section class="stack">
+          <div class="desk">
+            <article class="card stat">
+              <h2>Your game</h2>
+              <p class="level">Level 3.4</p>
+              <svg class="trend" viewBox="0 0 300 60" preserveAspectRatio="none" aria-label="Level trend ending at 3.4">
+                <polyline points="0,48 50,40 100,44 150,28 200,30 250,16 300,12" fill="none" stroke="var(--color-accent)" stroke-width="3" stroke-linejoin="round"/>
+                <circle cx="300" cy="12" r="4" fill="var(--color-accent)"/>
+              </svg>
+              <dl>
+                <div><dt>Matches played</dt><dd>38</dd></div>
+                <div><dt>Win rate</dt><dd>72%</dd></div>
+              </dl>
+            </article>
+          </div>
+
+          <div>
+            <h2>From the club</h2>
+            <div class="feed">
+              <article class="card post">
+                <div class="avatar"><span>AD</span><b>3 to 4</b></div>
+                <div>
+                  <h3>Alex D. played at Riverside Padel</h3>
+                  <p class="meta">Open match, Level 3 to 4 · Tue 8 Dec</p>
+                  <p class="meta">12 likes · 3 comments</p>
+                  <div class="photo">Match photo</div>
+                </div>
+              </article>
+              <article class="card post">
+                <div class="avatar"><span>MS</span><b>2 to 3</b></div>
+                <div>
+                  <h3>Maria S. played at Riverside Padel</h3>
+                  <p class="meta">Ladies social, Level 2 to 3 · Sat 5 Dec</p>
+                  <p class="meta">9 likes · 1 comment</p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <nav class="tabs">
+    <span class="on"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Home</span>
+    <span><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Book</span>
+    <span><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.5a5 5 0 0 1 6 4.5"/></svg>Matches</span>
+    <span><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Profile</span>
+  </nav>
+</body>
+</html>

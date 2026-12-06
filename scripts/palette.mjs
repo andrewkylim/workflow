@@ -56,7 +56,24 @@ for (const c of research.competitors || []) {
   const own = [...(c.brand?.colors || []), c.brand?.measured?.accent].filter((h) => /^#[0-9a-f]{6}$/i.test(h || '') && chroma(h) > 80);
   for (const h of new Set(own.map((x) => x.toLowerCase()))) accents.push({ hex: h, who: c.name });
 }
-console.log(`Competitor accents (${accents.length}):`);
+// Earlier projects' direction accents: a new product shouldn't reuse a past project's look either.
+let created = '';
+try {
+  created = JSON.parse(await fs.readFile(path.join(ROOT, 'projects', slug, 'manifest.json'), 'utf8')).created || '';
+} catch {}
+for (const other of await fs.readdir(path.join(ROOT, 'projects')).catch(() => [])) {
+  if (other === slug) continue;
+  const when = JSON.parse(await fs.readFile(path.join(ROOT, 'projects', other, 'manifest.json'), 'utf8').catch(() => '{}')).created || '';
+  if (created && when > created) continue;
+  const index = JSON.parse(await fs.readFile(path.join(ROOT, 'projects', other, 'styles', 'index.json'), 'utf8').catch(() => '{}'));
+  for (const st of index.styles || []) {
+    if (st.role !== 'direction') continue;
+    const css = await fs.readFile(path.join(ROOT, 'projects', other, 'styles', st.id, 'tokens.css'), 'utf8').catch(() => '');
+    const h = css.match(/--color-accent\s*:\s*(#[0-9a-f]{6})/i)?.[1];
+    if (h) accents.push({ hex: h.toLowerCase(), who: `${other}/${st.id} (past project)` });
+  }
+}
+console.log(`Competitor and past project accents (${accents.length}):`);
 for (const a of accents) console.log(`  ${a.hex}  ${a.who}`);
 const fonts = [...new Set((research.competitors || []).flatMap((c) => c.brand?.fonts || []))];
 if (fonts.length) console.log(`\nCompetitor fonts (don't use as a direction's display font): ${fonts.join(', ')}`);
