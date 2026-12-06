@@ -1,0 +1,58 @@
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap");
+
+:root {
+  --color-bg: #f7efe6;
+  --color-surface: #fffaf4;
+  --color-surface-2: #efe3d6;
+  --color-text: #2a1714;
+  --color-text-muted: #7d6a63;
+  --color-border: #dccbbd;
+  --color-accent: #781818;
+  --color-accent-text: #fffaf4;
+  --color-accent-soft: #e4cfc7;
+  --color-positive: #2f6b3a;
+  --color-negative: #b3261e;
+  --color-chart-1: #2a1714;
+  --color-chart-2: #781818;
+  --color-chart-3: #c9a08a;
+  --color-chart-4: #587e32;
+
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, monospace;
+  --weight-body: 400;
+  --weight-strong: 600;
+  --weight-display: 600;
+  --case-display: none;
+  --tracking-display: -0.01em;
+  --leading-tight: 1.05;
+  --leading-body: 1.55;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.625rem;
+  --text-2xl: 2.25rem;
+  --text-3xl: 3.25rem;
+  --text-4xl: 4.75rem;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --space-10: 128px;
+
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-pill: 999px;
+  --border-width: 1px;
+  --shadow-sm: 0 1px 2px color-mix(in srgb, var(--color-text) 10%, transparent);
+  --shadow-md: 0 8px 20px color-mix(in srgb, var(--color-text) 10%, transparent);
+}

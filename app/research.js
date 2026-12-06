@@ -451,7 +451,7 @@ body{margin:0;padding:var(--space-5);background:var(--color-bg);color:var(--colo
                     el(
                       'div',
                       { class: 'r-own-body' },
-                      el('p', { class: 'r-finding-meta' }, el('span', { class: 'r-verdict' }, st.role === 'control' ? 'Control' : 'Direction')),
+                      el('p', { class: 'r-finding-meta' }, el('span', { class: 'r-verdict' }, st.role === 'control' ? 'Control' : st.role === 'remix' ? 'Remix' : st.wildcard ? 'Wildcard' : 'Direction')),
                       el('h4', {}, st.name),
                       el('p', {}, st.summary),
                       st.why ? el('p', { class: 'r-muted' }, st.why) : null,

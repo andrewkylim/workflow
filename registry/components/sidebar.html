@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sidebar · Registry</title>
+  <link rel="stylesheet" href="../../styles/base.css">
+  <link rel="stylesheet" href="../../styles/swiss/tokens.css">
+  <style>
+/* ---- component: sidebar ---- */
+.app-shell { display: grid; grid-template-columns: 248px 1fr; min-height: 600px; }
+.sidebar { display: flex; flex-direction: column; gap: var(--space-5); padding: var(--space-5) var(--space-4); background: var(--color-surface); border-right: var(--border-width) solid var(--color-border); }
+.sidebar-brand { display: flex; align-items: center; gap: var(--space-2); padding: 0 var(--space-2); font-family: var(--font-display); font-size: var(--text-lg); font-weight: var(--weight-display); letter-spacing: var(--tracking-display); text-transform: var(--case-display); }
+.sidebar-brand .icon { color: var(--color-accent-ink); }
+.sidebar-group { display: grid; gap: 2px; }
+.sidebar-label { padding: 0 var(--space-3) var(--space-2); font-family: var(--font-mono); font-size: var(--text-xs); letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-text-muted); }
+.sidebar a { display: flex; align-items: center; gap: var(--space-3); min-height: 40px; padding: 0 var(--space-3); border-radius: var(--radius-sm); color: var(--color-text-muted); text-decoration: none; font-weight: var(--weight-strong); font-size: var(--text-sm); }
+.sidebar a .icon { width: 18px; height: 18px; }
+.sidebar a .count { margin-left: auto; }
+.sidebar a.is-active { background: var(--color-accent-soft); color: var(--color-accent-ink); }
+.sidebar-foot { margin-top: auto; padding: var(--space-3) var(--space-2) 0; border-top: var(--border-width) solid var(--color-border); }
+.app-main { padding: var(--space-6) var(--space-7); display: grid; align-content: start; gap: var(--space-5); }
+/* ---- end ---- */
+
+/* ---- uses: avatar (copy from registry/components/avatar.html) ---- */
+.avatar {
+  position: relative; display: inline-grid; place-items: center; flex: none;
+  width: 40px; height: 40px; border-radius: 50%;
+  background: var(--color-accent-soft); color: var(--color-accent-ink);
+  font-size: var(--text-sm); font-weight: var(--weight-strong);
+}
+.avatar img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+.avatar-sm { width: 32px; height: 32px; font-size: var(--text-xs); }
+.avatar-lg { width: 56px; height: 56px; font-size: var(--text-md); }
+.avatar-xl { width: 88px; height: 88px; font-size: var(--text-xl); }
+.avatar-status::after {
+  content: ""; position: absolute; right: 0; bottom: 0; width: 28%; height: 28%;
+  border-radius: 50%; background: var(--color-positive); box-shadow: 0 0 0 2px var(--color-surface);
+}
+.avatar-stack { display: flex; align-items: center; }
+.avatar-stack .avatar { box-shadow: 0 0 0 2px var(--color-surface); }
+.avatar-stack .avatar + .avatar { margin-left: -10px; }
+.avatar-more { background: var(--color-surface-2); color: var(--color-text-muted); }
+.person { display: flex; align-items: center; gap: var(--space-3); }
+.person-name { font-weight: var(--weight-strong); }
+.person-meta { font-size: var(--text-sm); color: var(--color-text-muted); }
+/* ---- end ---- */
+
+/* ---- uses: badge (copy from registry/components/badge.html) ---- */
+.badge {
+  display: inline-flex; align-items: center; gap: var(--space-1);
+  min-height: 24px; padding: 0 var(--space-2); border-radius: var(--radius-pill);
+  font-size: var(--text-xs); font-weight: var(--weight-strong); line-height: 1; white-space: nowrap;
+  background: var(--color-surface-2); color: var(--color-text-muted);
+}
+.badge .icon { width: 12px; height: 12px; }
+.badge-accent { background: var(--color-accent-soft); color: var(--color-accent-ink); }
+.badge-solid { background: var(--color-accent); color: var(--color-accent-text); }
+.badge-positive { background: color-mix(in srgb, var(--color-positive) 16%, transparent); color: color-mix(in srgb, var(--color-positive) 70%, var(--color-text)); }
+.badge-negative { background: color-mix(in srgb, var(--color-negative) 14%, transparent); color: color-mix(in srgb, var(--color-negative) 75%, var(--color-text)); }
+.badge-dot::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.count { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 6px; border-radius: var(--radius-pill); background: var(--color-negative); color: var(--color-surface); font-size: var(--text-xs); font-weight: var(--weight-strong); font-variant-numeric: tabular-nums; }
+.chips { display: flex; gap: var(--space-2); overflow-x: auto; scrollbar-width: none; }
+.chip {
+  display: inline-flex; align-items: center; gap: var(--space-2); flex: none;
+  min-height: 36px; padding: 0 var(--space-4); border-radius: var(--radius-pill);
+  border: var(--border-width) solid var(--color-border); background: var(--color-surface);
+  font-size: var(--text-sm); font-weight: var(--weight-strong); color: var(--color-text);
+}
+.chip .icon { width: 16px; height: 16px; }
+.chip.is-active { background: var(--color-text); border-color: var(--color-text); color: var(--color-bg); }
+/* ---- end ---- */
+
+/* ---- uses: section-header (copy from registry/components/section-header.html) ---- */
+.section-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-3); margin-bottom: var(--space-3); }
+.section-title { font-family: var(--font-display); font-size: var(--text-lg); font-weight: var(--weight-display); letter-spacing: var(--tracking-display); text-transform: var(--case-display); }
+.section-count { margin-left: var(--space-2); font-family: var(--font-body); font-size: var(--text-sm); font-weight: var(--weight-body); color: var(--color-text-muted); text-transform: none; }
+.section-link { display: inline-flex; align-items: center; gap: 2px; font-size: var(--text-sm); font-weight: var(--weight-strong); color: var(--color-accent-ink); text-decoration: none; }
+.section-link .icon { width: 16px; height: 16px; }
+.page-head { display: grid; gap: var(--space-1); }
+.page-eyebrow { font-family: var(--font-mono); font-size: var(--text-xs); letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-text-muted); }
+.page-title { font-family: var(--font-display); font-size: var(--text-3xl); font-weight: var(--weight-display); line-height: var(--leading-tight); letter-spacing: var(--tracking-display); text-transform: var(--case-display); }
+.page-sub { color: var(--color-text-muted); }
+/* ---- end ---- */
+
+/* ---- uses: stat (copy from registry/components/stat.html) ---- */
+.stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-3); }
+.stat { display: grid; gap: var(--space-1); padding: var(--space-4); background: var(--color-surface); border: var(--border-width) solid var(--color-border); border-radius: var(--radius-md); }
+.stat-label { font-size: var(--text-sm); color: var(--color-text-muted); }
+.stat-value { font-family: var(--font-display); font-size: var(--text-2xl); font-weight: var(--weight-display); line-height: var(--leading-tight); letter-spacing: var(--tracking-display); font-variant-numeric: tabular-nums; }
+.stat-value small { font-size: var(--text-md); color: var(--color-text-muted); margin-left: 2px; }
+.stat-delta { display: inline-flex; align-items: center; gap: 2px; font-size: var(--text-sm); font-weight: var(--weight-strong); }
+.stat-delta .icon { width: 16px; height: 16px; }
+.stat-up { color: var(--color-positive); }
+.stat-down { color: var(--color-negative); }
+.stat-hero { background: var(--color-accent-soft); border-color: transparent; }
+.stat-hero .stat-value { font-size: var(--text-4xl); }
+/* ---- end ---- */
+
+/* Registry page layout only: don't copy. */
+.reg { padding: var(--space-5); display: flex; flex-direction: column; gap: var(--space-6); }
+.reg-bleed { padding: 0; gap: 0; }
+.reg-label { margin: 0 0 var(--space-3); font-family: var(--font-mono); font-size: var(--text-xs); letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-text-muted); }
+.reg-bleed .reg-label { padding: var(--space-4) var(--space-5) 0; }
+.reg-row { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
+.reg-stack { display: grid; gap: var(--space-3); }
+  </style>
+</head>
+<body class="reg reg-bleed">
+<section class="reg-item">
+<p class="reg-label">Sidebar</p>
+<!-- example -->
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="sidebar-brand"><svg class="icon" width="20" height="20" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M128 24a104 104 0 1 0 104 104A104.11 104.11 0 0 0 128 24m0 192a88 88 0 1 1 88-88a88.1 88.1 0 0 1-88 88m0-160a72 72 0 1 0 72 72a72.08 72.08 0 0 0-72-72m0 128a56 56 0 1 1 56-56a56.06 56.06 0 0 1-56 56"/></svg> Courtside</div>
+    <nav class="sidebar-group">
+      <a class="is-active" href="#"><svg class="icon" width="20" height="20" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="m219.31 108.68l-80-80a16 16 0 0 0-22.62 0l-80 80A15.87 15.87 0 0 0 32 120v96a8 8 0 0 0 8 8h64a8 8 0 0 0 8-8v-56h32v56a8 8 0 0 0 8 8h64a8 8 0 0 0 8-8v-96a15.87 15.87 0 0 0-4.69-11.32M208 208h-48v-56a8 8 0 0 0-8-8h-48a8 8 0 0 0-8 8v56H48v-88l80-80l80 80Z"/></svg> Home</a>
+      <a href="#"><svg class="icon" width="20" height="20" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M208 32h-24v-8a8 8 0 0 0-16 0v8H88v-8a8 8 0 0 0-16 0v8H48a16 16 0 0 0-16 16v160a16 16 0 0 0 16 16h160a16 16 0 0 0 16-16V48a16 16 0 0 0-16-16M72 48v8a8 8 0 0 0 16 0v-8h80v8a8 8 0 0 0 16 0v-8h24v32H48V48Zm136 160H48V96h160zm-68-76a12 12 0 1 1-12-12a12 12 0 0 1 12 12m44 0a12 12 0 1 1-12-12a12 12 0 0 1 12 12m-88 40a12 12 0 1 1-12-12a12 12 0 0 1 12 12m44 0a12 12 0 1 1-12-12a12 12 0 0 1 12 12m44 0a12 12 0 1 1-12-12a12 12 0 0 1 12 12"/></svg> Bookings <span class="count">2</span></a>
+      <a href="#"><svg class="icon" width="20" height="20" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M117.25 157.92a60 60 0 1 0-66.5 0a95.83 95.83 0 0 0-47.22 37.71a8 8 0 1 0 13.4 8.74a80 80 0 0 1 134.14 0a8 8 0 0 0 13.4-8.74a95.83 95.83 0 0 0-47.22-37.71M40 108a44 44 0 1 1 44 44a44.05 44.05 0 0 1-44-44m210.14 98.7a8 8 0 0 1-11.07-2.33A79.83 79.83 0 0 0 172 168a8 8 0 0 1 0-16a44 44 0 1 0-16.34-84.87a8 8 0 1 1-5.94-14.85a60 60 0 0 1 55.53 105.64a95.83 95.83 0 0 1 47.22 37.71a8 8 0 0 1-2.33 11.07"/></svg> Find players</a>
+      <a href="#"><svg class="icon" width="20" height="20" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M232 64h-24V48a8 8 0 0 0-8-8H56a8 8 0 0 0-8 8v16H24A16 16 0 0 0 8 80v16a40 40 0 0 0 40 40h3.65A80.13 80.13 0 0 0 120 191.61V216H96a8 8 0 0 0 0 16h64a8 8 0 0 0 0-16h-24v-24.42c31.94-3.23 58.44-25.64 68.08-55.58H208a40 40 0 0 0 40-40V80a16 16 0 0 0-16-16M48 120a24 24 0 0 1-24-24V80h24v32q0 4 .39 8Zm144-8.9c0 35.52-29 64.64-64 64.9a64 64 0 0 1-64-64V56h128ZM232 96a24 24 0 0 1-24 24h-.5a82 82 0 0 0 .5-8.9V80h24Z"/></svg> League</a>
+    </nav>
+    <nav class="sidebar-group">
+      <span class="sidebar-label">Club</span>
+      <a href="#"><svg class="icon" width="20" height="20" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M248 120a48.05 48.05 0 0 0-48-48h-39.8c-2.91-.17-53.62-3.74-101.91-44.24A16 16 0 0 0 32 40v160a16 16 0 0 0 26.29 12.25c37.77-31.68 77-40.76 93.71-43.3v31.72a16 16 0 0 0 7.12 13.33l11 7.33A16 16 0 0 0 194.5 212l11.77-44.36A48.07 48.07 0 0 0 248 120M48 199.93V40c42.81 35.91 86.63 45 104 47.24v65.48c-17.35 2.28-61.16 11.35-104 47.21m131 8v.11l-11-7.33V168h21.6ZM200 152h-32V88h32a32 32 0 1 1 0 64"/></svg> News</a>
+      <a href="#"><svg class="icon" width="20" height="20" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M128 80a48 48 0 1 0 48 48a48.05 48.05 0 0 0-48-48m0 80a32 32 0 1 1 32-32a32 32 0 0 1-32 32m88-29.84q.06-2.16 0-4.32l14.92-18.64a8 8 0 0 0 1.48-7.06a107.2 107.2 0 0 0-10.88-26.25a8 8 0 0 0-6-3.93l-23.72-2.64q-1.48-1.56-3-3L186 40.54a8 8 0 0 0-3.94-6a107.7 107.7 0 0 0-26.25-10.87a8 8 0 0 0-7.06 1.49L130.16 40h-4.32L107.2 25.11a8 8 0 0 0-7.06-1.48a107.6 107.6 0 0 0-26.25 10.88a8 8 0 0 0-3.93 6l-2.64 23.76q-1.56 1.49-3 3L40.54 70a8 8 0 0 0-6 3.94a107.7 107.7 0 0 0-10.87 26.25a8 8 0 0 0 1.49 7.06L40 125.84v4.32L25.11 148.8a8 8 0 0 0-1.48 7.06a107.2 107.2 0 0 0 10.88 26.25a8 8 0 0 0 6 3.93l23.72 2.64q1.49 1.56 3 3L70 215.46a8 8 0 0 0 3.94 6a107.7 107.7 0 0 0 26.25 10.87a8 8 0 0 0 7.06-1.49L125.84 216q2.16.06 4.32 0l18.64 14.92a8 8 0 0 0 7.06 1.48a107.2 107.2 0 0 0 26.25-10.88a8 8 0 0 0 3.93-6l2.64-23.72q1.56-1.48 3-3l23.78-2.8a8 8 0 0 0 6-3.94a107.7 107.7 0 0 0 10.87-26.25a8 8 0 0 0-1.49-7.06Zm-16.1-6.5a74 74 0 0 1 0 8.68a8 8 0 0 0 1.74 5.48l14.19 17.73a91.6 91.6 0 0 1-6.23 15l-22.6 2.56a8 8 0 0 0-5.1 2.64a74 74 0 0 1-6.14 6.14a8 8 0 0 0-2.64 5.1l-2.51 22.58a91.3 91.3 0 0 1-15 6.23l-17.74-14.19a8 8 0 0 0-5-1.75h-.48a74 74 0 0 1-8.68 0a8 8 0 0 0-5.48 1.74l-17.78 14.2a91.6 91.6 0 0 1-15-6.23L82.89 187a8 8 0 0 0-2.64-5.1a74 74 0 0 1-6.14-6.14a8 8 0 0 0-5.1-2.64l-22.58-2.52a91.3 91.3 0 0 1-6.23-15l14.19-17.74a8 8 0 0 0 1.74-5.48a74 74 0 0 1 0-8.68a8 8 0 0 0-1.74-5.48L40.2 100.45a91.6 91.6 0 0 1 6.23-15L69 82.89a8 8 0 0 0 5.1-2.64a74 74 0 0 1 6.14-6.14A8 8 0 0 0 82.89 69l2.51-22.57a91.3 91.3 0 0 1 15-6.23l17.74 14.19a8 8 0 0 0 5.48 1.74a74 74 0 0 1 8.68 0a8 8 0 0 0 5.48-1.74l17.77-14.19a91.6 91.6 0 0 1 15 6.23L173.11 69a8 8 0 0 0 2.64 5.1a74 74 0 0 1 6.14 6.14a8 8 0 0 0 5.1 2.64l22.58 2.51a91.3 91.3 0 0 1 6.23 15l-14.19 17.74a8 8 0 0 0-1.74 5.53Z"/></svg> Settings</a>
+    </nav>
+    <div class="sidebar-foot person"><span class="avatar"><img src="../art/demo/alex.svg" alt=""></span><span><span class="person-name">Alex Morgan</span><br><span class="person-meta">Member since 2023</span></span></div>
+  </aside>
+  <main class="app-main">
+    <header class="page-head"><span class="page-eyebrow">Saturday 6 December</span><h1 class="page-title">Good morning, Alex</h1></header>
+    <div class="stats"><div class="stat"><span class="stat-label">This week</span><span class="stat-value">2 games</span></div><div class="stat"><span class="stat-label">Level</span><span class="stat-value">4.2</span></div></div>
+  </main>
+</div>
+<!-- /example -->
+</section>
+</body>
+</html>

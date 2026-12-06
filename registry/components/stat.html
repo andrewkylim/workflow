@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stats · Registry</title>
+  <link rel="stylesheet" href="../../styles/base.css">
+  <link rel="stylesheet" href="../../styles/swiss/tokens.css">
+  <style>
+/* ---- component: stat ---- */
+.stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-3); }
+.stat { display: grid; gap: var(--space-1); padding: var(--space-4); background: var(--color-surface); border: var(--border-width) solid var(--color-border); border-radius: var(--radius-md); }
+.stat-label { font-size: var(--text-sm); color: var(--color-text-muted); }
+.stat-value { font-family: var(--font-display); font-size: var(--text-2xl); font-weight: var(--weight-display); line-height: var(--leading-tight); letter-spacing: var(--tracking-display); font-variant-numeric: tabular-nums; }
+.stat-value small { font-size: var(--text-md); color: var(--color-text-muted); margin-left: 2px; }
+.stat-delta { display: inline-flex; align-items: center; gap: 2px; font-size: var(--text-sm); font-weight: var(--weight-strong); }
+.stat-delta .icon { width: 16px; height: 16px; }
+.stat-up { color: var(--color-positive); }
+.stat-down { color: var(--color-negative); }
+.stat-hero { background: var(--color-accent-soft); border-color: transparent; }
+.stat-hero .stat-value { font-size: var(--text-4xl); }
+/* ---- end ---- */
+
+
+/* Registry page layout only: don't copy. */
+.reg { padding: var(--space-5); display: flex; flex-direction: column; gap: var(--space-6); }
+.reg-bleed { padding: 0; gap: 0; }
+.reg-label { margin: 0 0 var(--space-3); font-family: var(--font-mono); font-size: var(--text-xs); letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-text-muted); }
+.reg-bleed .reg-label { padding: var(--space-4) var(--space-5) 0; }
+.reg-row { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
+.reg-stack { display: grid; gap: var(--space-3); }
+  </style>
+</head>
+<body class="reg">
+<section class="reg-item">
+<p class="reg-label">Grid</p>
+<!-- example -->
+<div class="stats">
+  <div class="stat"><span class="stat-label">Games</span><span class="stat-value">38</span><span class="stat-delta stat-up"><svg class="icon" width="20" height="20" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M200 64v104a8 8 0 0 1-16 0V83.31L69.66 197.66a8 8 0 0 1-11.32-11.32L172.69 72H88a8 8 0 0 1 0-16h104a8 8 0 0 1 8 8"/></svg> 6 this month</span></div>
+  <div class="stat"><span class="stat-label">Win rate</span><span class="stat-value">61<small>%</small></span><span class="stat-delta stat-down"><svg class="icon" width="20" height="20" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M200 88v104a8 8 0 0 1-8 8H88a8 8 0 0 1 0-16h84.69L58.34 69.66a8 8 0 0 1 11.32-11.32L184 172.69V88a8 8 0 0 1 16 0"/></svg> 4 pts</span></div>
+</div>
+<!-- /example -->
+</section>
+<section class="reg-item">
+<p class="reg-label">Hero</p>
+<!-- example -->
+<div class="stat stat-hero"><span class="stat-label">Your level</span><span class="stat-value">4.2</span><span class="stat-delta stat-up"><svg class="icon" width="20" height="20" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M200 64v104a8 8 0 0 1-16 0V83.31L69.66 197.66a8 8 0 0 1-11.32-11.32L172.69 72H88a8 8 0 0 1 0-16h104a8 8 0 0 1 8 8"/></svg> up 0.3 since March</span></div>
+<!-- /example -->
+</section>
+</body>
+</html>

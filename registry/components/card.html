@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Card · Registry</title>
+  <link rel="stylesheet" href="../../styles/base.css">
+  <link rel="stylesheet" href="../../styles/swiss/tokens.css">
+  <style>
+/* ---- component: card ---- */
+.card {
+  display: grid; gap: var(--space-3); padding: var(--space-5);
+  background: var(--color-surface); border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-lg); box-shadow: var(--shadow-sm);
+}
+.card-eyebrow { font-family: var(--font-mono); font-size: var(--text-xs); letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-text-muted); }
+.card-title { font-family: var(--font-display); font-size: var(--text-xl); font-weight: var(--weight-display); line-height: var(--leading-tight); letter-spacing: var(--tracking-display); text-transform: var(--case-display); }
+.card-meta { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); font-size: var(--text-sm); color: var(--color-text-muted); }
+.card-meta > span { display: inline-flex; align-items: center; gap: var(--space-1); }
+.card-meta .icon { width: 16px; height: 16px; }
+.card-actions { display: flex; gap: var(--space-2); margin-top: var(--space-2); }
+.card-actions .btn { flex: 1; }
+.card-media { padding: 0; overflow: hidden; gap: 0; }
+.card-media > img, .card-media > .card-art { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: var(--color-accent-soft); }
+.card-media > .card-body { display: grid; gap: var(--space-2); padding: var(--space-4) var(--space-5) var(--space-5); }
+.card-accent { background: var(--color-accent); color: var(--color-accent-text); border-color: transparent; box-shadow: var(--shadow-md); }
+.card-accent .card-eyebrow, .card-accent .card-meta { color: color-mix(in srgb, var(--color-accent-text) 75%, transparent); }
+.card-row { grid-template-columns: auto 1fr auto; align-items: center; padding: var(--space-4); }
+/* ---- end ---- */
+
+/* ---- uses: button (copy from registry/components/button.html) ---- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+  min-height: 48px; padding: 0 var(--space-5);
+  border: var(--border-width) solid transparent; border-radius: var(--radius-md);
+  font-family: var(--font-body); font-size: var(--text-md); font-weight: var(--weight-strong); line-height: 1;
+  white-space: nowrap; text-decoration: none;
+}
+.btn .icon { width: 1.15em; height: 1.15em; flex: none; }
+.btn-primary { background: var(--color-accent); color: var(--color-accent-text); box-shadow: var(--shadow-sm); }
+.btn-secondary { background: var(--color-surface); color: var(--color-text); border-color: var(--color-border); }
+.btn-soft { background: var(--color-accent-soft); color: var(--color-accent-ink); }
+.btn-ghost { background: transparent; color: var(--color-accent-ink); padding: 0 var(--space-3); }
+.btn-danger { background: transparent; color: var(--color-negative); border-color: currentColor; }
+.btn-sm { min-height: 36px; padding: 0 var(--space-4); font-size: var(--text-sm); border-radius: var(--radius-sm); }
+.btn-lg { min-height: 56px; padding: 0 var(--space-6); font-size: var(--text-lg); }
+.btn-block { width: 100%; }
+.btn-split { justify-content: space-between; }
+.btn-split .btn-value { font-family: var(--font-mono); font-variant-numeric: tabular-nums; opacity: 0.9; }
+.btn:disabled, .btn.is-disabled { opacity: 0.45; box-shadow: none; cursor: not-allowed; }
+.icon-btn {
+  display: inline-grid; place-items: center; width: 44px; height: 44px; flex: none;
+  border-radius: var(--radius-pill); background: var(--color-surface-2); color: var(--color-text);
+  border: var(--border-width) solid transparent;
+}
+.icon-btn-outline { background: var(--color-surface); border-color: var(--color-border); }
+.icon-btn-accent { background: var(--color-accent); color: var(--color-accent-text); }
+.icon-btn-plain { background: transparent; }
+/* ---- end ---- */
+
+/* ---- uses: avatar (copy from registry/components/avatar.html) ---- */
+.avatar {
+  position: relative; display: inline-grid; place-items: center; flex: none;
+  width: 40px; height: 40px; border-radius: 50%;
+  background: var(--color-accent-soft); color: var(--color-accent-ink);
+  font-size: var(--text-sm); font-weight: var(--weight-strong);
+}
+.avatar img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+.avatar-sm { width: 32px; height: 32px; font-size: var(--text-xs); }
+.avatar-lg { width: 56px; height: 56px; font-size: var(--text-md); }
+.avatar-xl { width: 88px; height: 88px; font-size: var(--text-xl); }
+.avatar-status::after {
+  content: ""; position: absolute; right: 0; bottom: 0; width: 28%; height: 28%;
+  border-radius: 50%; background: var(--color-positive); box-shadow: 0 0 0 2px var(--color-surface);
+}
+.avatar-stack { display: flex; align-items: center; }
+.avatar-stack .avatar { box-shadow: 0 0 0 2px var(--color-surface); }
+.avatar-stack .avatar + .avatar { margin-left: -10px; }
+.avatar-more { background: var(--color-surface-2); color: var(--color-text-muted); }
+.person { display: flex; align-items: center; gap: var(--space-3); }
+.person-name { font-weight: var(--weight-strong); }
+.person-meta { font-size: var(--text-sm); color: var(--color-text-muted); }
+/* ---- end ---- */
+
+/* Registry page layout only: don't copy. */
+.reg { padding: var(--space-5); display: flex; flex-direction: column; gap: var(--space-6); }
+.reg-bleed { padding: 0; gap: 0; }
+.reg-label { margin: 0 0 var(--space-3); font-family: var(--font-mono); font-size: var(--text-xs); letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-text-muted); }
+.reg-bleed .reg-label { padding: var(--space-4) var(--space-5) 0; }
+.reg-row { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
+.reg-stack { display: grid; gap: var(--space-3); }
+  </style>
+</head>
+<body class="reg">
+<section class="reg-item">
+<p class="reg-label">Highlighted</p>
+<!-- example -->
+<article class="card card-accent">
+  <span class="card-eyebrow">Next up · Tonight</span>
+  <h3 class="card-title">Doubles at Riverside</h3>
+  <div class="card-meta"><span><svg class="icon" width="16" height="16" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M128 24a104 104 0 1 0 104 104A104.11 104.11 0 0 0 128 24m0 192a88 88 0 1 1 88-88a88.1 88.1 0 0 1-88 88m64-88a8 8 0 0 1-8 8h-56a8 8 0 0 1-8-8V72a8 8 0 0 1 16 0v48h48a8 8 0 0 1 8 8"/></svg> 19:00, 90 min</span><span><svg class="icon" width="16" height="16" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M128 64a40 40 0 1 0 40 40a40 40 0 0 0-40-40m0 64a24 24 0 1 1 24-24a24 24 0 0 1-24 24m0-112a88.1 88.1 0 0 0-88 88c0 31.4 14.51 64.68 42 96.25a254.2 254.2 0 0 0 41.45 38.3a8 8 0 0 0 9.18 0a254.2 254.2 0 0 0 41.37-38.3c27.45-31.57 42-64.85 42-96.25a88.1 88.1 0 0 0-88-88m0 206c-16.53-13-72-60.75-72-118a72 72 0 0 1 144 0c0 57.23-55.47 105-72 118"/></svg> Court 3</span></div>
+</article>
+<!-- /example -->
+</section>
+<section class="reg-item">
+<p class="reg-label">Plain, with actions</p>
+<!-- example -->
+<article class="card">
+  <span class="card-eyebrow">Invite</span>
+  <h3 class="card-title">Sam wants a fourth for Thursday</h3>
+  <div class="card-meta"><span><svg class="icon" width="16" height="16" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M117.25 157.92a60 60 0 1 0-66.5 0a95.83 95.83 0 0 0-47.22 37.71a8 8 0 1 0 13.4 8.74a80 80 0 0 1 134.14 0a8 8 0 0 0 13.4-8.74a95.83 95.83 0 0 0-47.22-37.71M40 108a44 44 0 1 1 44 44a44.05 44.05 0 0 1-44-44m210.14 98.7a8 8 0 0 1-11.07-2.33A79.83 79.83 0 0 0 172 168a8 8 0 0 1 0-16a44 44 0 1 0-16.34-84.87a8 8 0 1 1-5.94-14.85a60 60 0 0 1 55.53 105.64a95.83 95.83 0 0 1 47.22 37.71a8 8 0 0 1-2.33 11.07"/></svg> Level 3.5 to 4.0</span><span><svg class="icon" width="16" height="16" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M216 64H56a8 8 0 0 1 0-16h136a8 8 0 0 0 0-16H56a24 24 0 0 0-24 24v128a24 24 0 0 0 24 24h160a16 16 0 0 0 16-16V80a16 16 0 0 0-16-16m0 128H56a8 8 0 0 1-8-8V78.63A23.8 23.8 0 0 0 56 80h160Zm-48-60a12 12 0 1 1 12 12a12 12 0 0 1-12-12"/></svg> £8 each</span></div>
+  <div class="card-actions"><button class="btn btn-secondary btn-sm">Decline</button><button class="btn btn-primary btn-sm">Join</button></div>
+</article>
+<!-- /example -->
+</section>
+<section class="reg-item">
+<p class="reg-label">Row</p>
+<!-- example -->
+<article class="card card-row">
+  <span class="avatar"><img src="../art/demo/jordan.svg" alt=""></span>
+  <span><b>Jordan Lee</b><br><span class="card-meta">Beat you 6–4, 6–3</span></span>
+  <svg class="icon" width="20" height="20" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="m181.66 133.66l-80 80a8 8 0 0 1-11.32-11.32L164.69 128L90.34 53.66a8 8 0 0 1 11.32-11.32l80 80a8 8 0 0 1 0 11.32"/></svg>
+</article>
+<!-- /example -->
+</section>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>App bar · Registry</title>
+  <link rel="stylesheet" href="../../styles/base.css">
+  <link rel="stylesheet" href="../../styles/swiss/tokens.css">
+  <style>
+/* ---- component: app-bar ---- */
+.app-bar { display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; gap: var(--space-2); height: 56px; padding: 0 var(--space-3); background: var(--color-bg); }
+.app-bar-title { text-align: center; font-weight: var(--weight-strong); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.app-bar-border { border-bottom: var(--border-width) solid var(--color-border); }
+.app-head { display: grid; gap: var(--space-4); padding: var(--space-4) var(--space-5) var(--space-5); background: var(--color-bg); }
+.app-head-top { display: flex; align-items: center; justify-content: space-between; }
+.app-head-title { font-family: var(--font-display); font-size: var(--text-3xl); font-weight: var(--weight-display); line-height: var(--leading-tight); letter-spacing: var(--tracking-display); text-transform: var(--case-display); }
+.app-head-sub { color: var(--color-text-muted); font-size: var(--text-sm); }
+/* ---- end ---- */
+
+/* ---- uses: button (copy from registry/components/button.html) ---- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+  min-height: 48px; padding: 0 var(--space-5);
+  border: var(--border-width) solid transparent; border-radius: var(--radius-md);
+  font-family: var(--font-body); font-size: var(--text-md); font-weight: var(--weight-strong); line-height: 1;
+  white-space: nowrap; text-decoration: none;
+}
+.btn .icon { width: 1.15em; height: 1.15em; flex: none; }
+.btn-primary { background: var(--color-accent); color: var(--color-accent-text); box-shadow: var(--shadow-sm); }
+.btn-secondary { background: var(--color-surface); color: var(--color-text); border-color: var(--color-border); }
+.btn-soft { background: var(--color-accent-soft); color: var(--color-accent-ink); }
+.btn-ghost { background: transparent; color: var(--color-accent-ink); padding: 0 var(--space-3); }
+.btn-danger { background: transparent; color: var(--color-negative); border-color: currentColor; }
+.btn-sm { min-height: 36px; padding: 0 var(--space-4); font-size: var(--text-sm); border-radius: var(--radius-sm); }
+.btn-lg { min-height: 56px; padding: 0 var(--space-6); font-size: var(--text-lg); }
+.btn-block { width: 100%; }
+.btn-split { justify-content: space-between; }
+.btn-split .btn-value { font-family: var(--font-mono); font-variant-numeric: tabular-nums; opacity: 0.9; }
+.btn:disabled, .btn.is-disabled { opacity: 0.45; box-shadow: none; cursor: not-allowed; }
+.icon-btn {
+  display: inline-grid; place-items: center; width: 44px; height: 44px; flex: none;
+  border-radius: var(--radius-pill); background: var(--color-surface-2); color: var(--color-text);
+  border: var(--border-width) solid transparent;
+}
+.icon-btn-outline { background: var(--color-surface); border-color: var(--color-border); }
+.icon-btn-accent { background: var(--color-accent); color: var(--color-accent-text); }
+.icon-btn-plain { background: transparent; }
+/* ---- end ---- */
+
+/* ---- uses: avatar (copy from registry/components/avatar.html) ---- */
+.avatar {
+  position: relative; display: inline-grid; place-items: center; flex: none;
+  width: 40px; height: 40px; border-radius: 50%;
+  background: var(--color-accent-soft); color: var(--color-accent-ink);
+  font-size: var(--text-sm); font-weight: var(--weight-strong);
+}
+.avatar img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+.avatar-sm { width: 32px; height: 32px; font-size: var(--text-xs); }
+.avatar-lg { width: 56px; height: 56px; font-size: var(--text-md); }
+.avatar-xl { width: 88px; height: 88px; font-size: var(--text-xl); }
+.avatar-status::after {
+  content: ""; position: absolute; right: 0; bottom: 0; width: 28%; height: 28%;
+  border-radius: 50%; background: var(--color-positive); box-shadow: 0 0 0 2px var(--color-surface);
+}
+.avatar-stack { display: flex; align-items: center; }
+.avatar-stack .avatar { box-shadow: 0 0 0 2px var(--color-surface); }
+.avatar-stack .avatar + .avatar { margin-left: -10px; }
+.avatar-more { background: var(--color-surface-2); color: var(--color-text-muted); }
+.person { display: flex; align-items: center; gap: var(--space-3); }
+.person-name { font-weight: var(--weight-strong); }
+.person-meta { font-size: var(--text-sm); color: var(--color-text-muted); }
+/* ---- end ---- */
+
+/* ---- uses: field (copy from registry/components/field.html) ---- */
+.field { display: grid; gap: var(--space-2); }
+.field-label { font-size: var(--text-sm); font-weight: var(--weight-strong); }
+.field-help { font-size: var(--text-sm); color: var(--color-text-muted); }
+.input {
+  width: 100%; min-height: 48px; padding: 0 var(--space-4);
+  background: var(--color-surface); color: var(--color-text);
+  border: var(--border-width) solid var(--color-border); border-radius: var(--radius-sm);
+  font-size: var(--text-md);
+}
+.input::placeholder { color: var(--color-text-muted); }
+.input:focus, .input.is-focused { outline: none; border-color: var(--color-accent-ink); box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent) 22%, transparent); }
+textarea.input { min-height: 104px; padding: var(--space-3) var(--space-4); resize: none; line-height: var(--leading-body); }
+.field-error .input { border-color: var(--color-negative); }
+.field-error .field-help { color: var(--color-negative); }
+.input-wrap { position: relative; }
+.input-wrap > .icon { position: absolute; top: 50%; transform: translateY(-50%); color: var(--color-text-muted); pointer-events: none; }
+.input-wrap > .icon:first-child { left: var(--space-4); }
+.input-wrap > .icon:last-child:not(:first-child) { right: var(--space-4); }
+.input-wrap .input { padding-left: calc(var(--space-4) + 28px); }
+.input-wrap.has-end .input { padding-left: var(--space-4); padding-right: calc(var(--space-4) + 28px); appearance: none; }
+.input-search { border-radius: var(--radius-pill); background: var(--color-surface-2); border-color: transparent; }
+/* ---- end ---- */
+
+/* Registry page layout only: don't copy. */
+.reg { padding: var(--space-5); display: flex; flex-direction: column; gap: var(--space-6); }
+.reg-bleed { padding: 0; gap: 0; }
+.reg-label { margin: 0 0 var(--space-3); font-family: var(--font-mono); font-size: var(--text-xs); letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-text-muted); }
+.reg-bleed .reg-label { padding: var(--space-4) var(--space-5) 0; }
+.reg-row { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
+.reg-stack { display: grid; gap: var(--space-3); }
+  </style>
+</head>
+<body class="reg reg-bleed">
+<section class="reg-item">
+<p class="reg-label">Standard</p>
+<!-- example -->
+<header class="app-bar app-bar-border">
+  <button class="icon-btn icon-btn-plain" aria-label="Back"><svg class="icon" width="20" height="20" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M165.66 202.34a8 8 0 0 1-11.32 11.32l-80-80a8 8 0 0 1 0-11.32l80-80a8 8 0 0 1 11.32 11.32L91.31 128Z"/></svg></button>
+  <span class="app-bar-title">Thursday's game</span>
+  <button class="icon-btn icon-btn-plain" aria-label="Share"><svg class="icon" width="20" height="20" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M176 160a39.9 39.9 0 0 0-28.62 12.09l-46.1-29.63a39.8 39.8 0 0 0 0-28.92l46.1-29.63a40 40 0 1 0-8.66-13.45l-46.1 29.63a40 40 0 1 0 0 55.82l46.1 29.63A40 40 0 1 0 176 160m0-128a24 24 0 1 1-24 24a24 24 0 0 1 24-24M64 152a24 24 0 1 1 24-24a24 24 0 0 1-24 24m112 72a24 24 0 1 1 24-24a24 24 0 0 1-24 24"/></svg></button>
+</header>
+<!-- /example -->
+</section>
+<section class="reg-item">
+<p class="reg-label">Large title</p>
+<!-- example -->
+<header class="app-head">
+  <div class="app-head-top"><span class="app-head-sub">Riverside Club</span><span class="avatar avatar-sm"><img src="../art/demo/alex.svg" alt=""></span></div>
+  <h1 class="app-head-title">Play</h1>
+  <div class="input-wrap"><svg class="icon" width="20" height="20" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="m229.66 218.34l-50.07-50.06a88.11 88.11 0 1 0-11.31 11.31l50.06 50.07a8 8 0 0 0 11.32-11.32M40 112a72 72 0 1 1 72 72a72.08 72.08 0 0 1-72-72"/></svg><input class="input input-search" placeholder="Search games"></div>
+</header>
+<!-- /example -->
+</section>
+</body>
+</html>

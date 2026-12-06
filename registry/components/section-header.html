@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Section header · Registry</title>
+  <link rel="stylesheet" href="../../styles/base.css">
+  <link rel="stylesheet" href="../../styles/swiss/tokens.css">
+  <style>
+/* ---- component: section-header ---- */
+.section-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-3); margin-bottom: var(--space-3); }
+.section-title { font-family: var(--font-display); font-size: var(--text-lg); font-weight: var(--weight-display); letter-spacing: var(--tracking-display); text-transform: var(--case-display); }
+.section-count { margin-left: var(--space-2); font-family: var(--font-body); font-size: var(--text-sm); font-weight: var(--weight-body); color: var(--color-text-muted); text-transform: none; }
+.section-link { display: inline-flex; align-items: center; gap: 2px; font-size: var(--text-sm); font-weight: var(--weight-strong); color: var(--color-accent-ink); text-decoration: none; }
+.section-link .icon { width: 16px; height: 16px; }
+.page-head { display: grid; gap: var(--space-1); }
+.page-eyebrow { font-family: var(--font-mono); font-size: var(--text-xs); letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-text-muted); }
+.page-title { font-family: var(--font-display); font-size: var(--text-3xl); font-weight: var(--weight-display); line-height: var(--leading-tight); letter-spacing: var(--tracking-display); text-transform: var(--case-display); }
+.page-sub { color: var(--color-text-muted); }
+/* ---- end ---- */
+
+
+/* Registry page layout only: don't copy. */
+.reg { padding: var(--space-5); display: flex; flex-direction: column; gap: var(--space-6); }
+.reg-bleed { padding: 0; gap: 0; }
+.reg-label { margin: 0 0 var(--space-3); font-family: var(--font-mono); font-size: var(--text-xs); letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-text-muted); }
+.reg-bleed .reg-label { padding: var(--space-4) var(--space-5) 0; }
+.reg-row { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
+.reg-stack { display: grid; gap: var(--space-3); }
+  </style>
+</head>
+<body class="reg">
+<section class="reg-item">
+<p class="reg-label">Page header</p>
+<!-- example -->
+<header class="page-head">
+  <span class="page-eyebrow">Saturday 6 December</span>
+  <h1 class="page-title">Good morning, Alex</h1>
+  <p class="page-sub">Two games this week. One needs a fourth.</p>
+</header>
+<!-- /example -->
+</section>
+<section class="reg-item">
+<p class="reg-label">Section</p>
+<!-- example -->
+<div class="section-head"><h2 class="section-title">Open games<span class="section-count">12</span></h2><a class="section-link" href="#">See all <svg class="icon" width="20" height="20" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="m181.66 133.66l-80 80a8 8 0 0 1-11.32-11.32L164.69 128L90.34 53.66a8 8 0 0 1 11.32-11.32l80 80a8 8 0 0 1 0 11.32"/></svg></a></div>
+<!-- /example -->
+</section>
+</body>
+</html>

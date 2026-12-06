@@ -1,0 +1,71 @@
+{
+  "question": "What could a pádel club's app be built around?",
+  "created": "2026-12-06",
+  "style": "swiss",
+  "chosen": "make-four",
+  "why": "It answers two gaps the research found with reviewer evidence: a booking other players can join, and declines that stay on the record. Both player apps keep open matches on a separate list, and MATCHi's reviewers ask for both. The risk can be tested in a week: ask twenty members whether they would play with someone they have never met.",
+  "concepts": [
+    {
+      "id": "make-four",
+      "names": [
+        "Make Four",
+        "Cuarto",
+        "Spare Seat"
+      ],
+      "pitch": "Never cancel a game for want of a fourth player.",
+      "for": "Club regulars on a weeknight, one player short for a game they already booked",
+      "builtAround": "Filling a booked court with players at your level",
+      "answers": [
+        "gap-open-court-at-booking",
+        "gap-declines-stay-visible",
+        "table-stakes-booking-entry"
+      ],
+      "risk": "Players will join a game with a stranger if the level matches and the club vouches for them",
+      "core": {
+        "id": "find-fourth",
+        "name": "Find a fourth"
+      }
+    },
+    {
+      "id": "home-club",
+      "names": [
+        "Clubhouse",
+        "Home Club",
+        "Rally"
+      ],
+      "pitch": "Every match your club plays, shown to its members.",
+      "for": "Members who come to one club for the people as much as the courts",
+      "builtAround": "A club's own feed of played matches, the way a training app shares activity",
+      "answers": [
+        "table-stakes-club-branded-app"
+      ],
+      "risk": "Members open one club's feed every week, not only when they need a court",
+      "core": {
+        "id": "club-feed",
+        "name": "Club feed"
+      },
+      "borrowedFrom": "Strava's activity feed: every match played, shown to the club"
+    },
+    {
+      "id": "book-clear",
+      "names": [
+        "Clear Court",
+        "Net Price",
+        "Court Ticket"
+      ],
+      "pitch": "Book a court knowing the total, the fee and the cancellation.",
+      "for": "A member booking a weekend court who has been put off by a fee before",
+      "builtAround": "Booking a court with the price and cancellation shown first",
+      "answers": [
+        "gap-cancel-without-fee",
+        "gap-club-price-stated",
+        "table-stakes-time-grid"
+      ],
+      "risk": "Members choose a clear price over a lower one that carries a cancellation fee",
+      "core": {
+        "id": "book-court",
+        "name": "Book a court"
+      }
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bottom sheet · Registry</title>
+  <link rel="stylesheet" href="../../styles/base.css">
+  <link rel="stylesheet" href="../../styles/swiss/tokens.css">
+  <style>
+/* ---- component: sheet ---- */
+.sheet-screen { position: relative; min-height: 700px; background: var(--color-bg); }
+.sheet-backdrop { position: absolute; inset: 0; background: color-mix(in srgb, var(--color-text) 45%, transparent); }
+.sheet { position: absolute; left: 0; right: 0; bottom: 0; display: grid; gap: var(--space-4); padding: var(--space-3) var(--space-5) var(--space-6); background: var(--color-surface); border-radius: var(--radius-lg) var(--radius-lg) 0 0; box-shadow: var(--shadow-md); }
+.sheet-handle { justify-self: center; width: 40px; height: 5px; border-radius: var(--radius-pill); background: var(--color-border); }
+.sheet-title { font-family: var(--font-display); font-size: var(--text-xl); font-weight: var(--weight-display); letter-spacing: var(--tracking-display); text-transform: var(--case-display); }
+.sheet-text { color: var(--color-text-muted); font-size: var(--text-sm); margin-top: calc(var(--space-3) * -1); }
+.sheet-actions { display: grid; gap: var(--space-2); }
+/* ---- end ---- */
+
+/* ---- uses: button (copy from registry/components/button.html) ---- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+  min-height: 48px; padding: 0 var(--space-5);
+  border: var(--border-width) solid transparent; border-radius: var(--radius-md);
+  font-family: var(--font-body); font-size: var(--text-md); font-weight: var(--weight-strong); line-height: 1;
+  white-space: nowrap; text-decoration: none;
+}
+.btn .icon { width: 1.15em; height: 1.15em; flex: none; }
+.btn-primary { background: var(--color-accent); color: var(--color-accent-text); box-shadow: var(--shadow-sm); }
+.btn-secondary { background: var(--color-surface); color: var(--color-text); border-color: var(--color-border); }
+.btn-soft { background: var(--color-accent-soft); color: var(--color-accent-ink); }
+.btn-ghost { background: transparent; color: var(--color-accent-ink); padding: 0 var(--space-3); }
+.btn-danger { background: transparent; color: var(--color-negative); border-color: currentColor; }
+.btn-sm { min-height: 36px; padding: 0 var(--space-4); font-size: var(--text-sm); border-radius: var(--radius-sm); }
+.btn-lg { min-height: 56px; padding: 0 var(--space-6); font-size: var(--text-lg); }
+.btn-block { width: 100%; }
+.btn-split { justify-content: space-between; }
+.btn-split .btn-value { font-family: var(--font-mono); font-variant-numeric: tabular-nums; opacity: 0.9; }
+.btn:disabled, .btn.is-disabled { opacity: 0.45; box-shadow: none; cursor: not-allowed; }
+.icon-btn {
+  display: inline-grid; place-items: center; width: 44px; height: 44px; flex: none;
+  border-radius: var(--radius-pill); background: var(--color-surface-2); color: var(--color-text);
+  border: var(--border-width) solid transparent;
+}
+.icon-btn-outline { background: var(--color-surface); border-color: var(--color-border); }
+.icon-btn-accent { background: var(--color-accent); color: var(--color-accent-text); }
+.icon-btn-plain { background: transparent; }
+/* ---- end ---- */
+
+/* ---- uses: summary (copy from registry/components/summary.html) ---- */
+.summary { display: grid; gap: var(--space-3); padding: var(--space-5); background: var(--color-surface); border: var(--border-width) solid var(--color-border); border-radius: var(--radius-lg); }
+.summary-row { display: flex; justify-content: space-between; gap: var(--space-4); font-size: var(--text-sm); }
+.summary-row > span:first-child { color: var(--color-text-muted); }
+.summary-row > span:last-child { font-family: var(--font-mono); font-variant-numeric: tabular-nums; text-align: right; }
+.summary-total { padding-top: var(--space-3); border-top: var(--border-width) dashed var(--color-border); font-size: var(--text-md); font-weight: var(--weight-strong); }
+.summary-total > span:first-child { color: var(--color-text); }
+.summary-note { font-size: var(--text-xs); color: var(--color-text-muted); }
+/* ---- end ---- */
+
+/* Registry page layout only: don't copy. */
+.reg { padding: var(--space-5); display: flex; flex-direction: column; gap: var(--space-6); }
+.reg-bleed { padding: 0; gap: 0; }
+.reg-label { margin: 0 0 var(--space-3); font-family: var(--font-mono); font-size: var(--text-xs); letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-text-muted); }
+.reg-bleed .reg-label { padding: var(--space-4) var(--space-5) 0; }
+.reg-row { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
+.reg-stack { display: grid; gap: var(--space-3); }
+  </style>
+</head>
+<body class="reg reg-bleed">
+<section class="reg-item">
+<p class="reg-label">Bottom sheet</p>
+<!-- example -->
+<div class="sheet-screen">
+  <div class="sheet-backdrop"></div>
+  <div class="sheet">
+    <span class="sheet-handle"></span>
+    <h2 class="sheet-title">Join this game?</h2>
+    <p class="sheet-text">Thursday 19:00 · Court 3 · Level 3.5 to 4.0</p>
+    <div class="summary"><div class="summary-row"><span>Your share</span><span>£8.00</span></div><div class="summary-row summary-total"><span>You pay</span><span>£8.50</span></div></div>
+    <div class="sheet-actions"><button class="btn btn-primary btn-lg btn-block">Join and pay</button><button class="btn btn-ghost btn-block">Not now</button></div>
+  </div>
+</div>
+<!-- /example -->
+</section>
+</body>
+</html>

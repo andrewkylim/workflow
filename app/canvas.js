@@ -1,4 +1,5 @@
 import { renderResearch } from './research.js';
+import { renderMood } from './mood.js';
 
 // The mockup canvas. Two layouts on one pan/zoom surface:
 //   Explore: styles as rows, screens as columns, each screen at phone and desktop size.
@@ -19,6 +20,7 @@ const researchPane = $('research');
 
 let projects = [];
 let styles = {};
+let registry = { components: [] };
 // A project's own style (made from its research) wins over a shared one with the same id.
 const styleOf = (project, id) => (project.projectStyles || []).find((x) => x.id === id) || styles[id];
 let current = null;
@@ -189,7 +191,7 @@ for (const type of ['gesturestart', 'gesturechange', 'gestureend']) {
 }
 
 window.addEventListener('keydown', (e) => {
-  if (e.target.closest('select, input, textarea') || tab === 'research') return;
+  if (e.target.closest('select, input, textarea') || isPage(tab)) return;
   if (e.key === 'Escape') return trying ? stopTrying() : select(null);
   if (trying) return;
   const cx = viewport.clientWidth / 2;
@@ -366,15 +368,16 @@ function isDark(hex) {
 //   folder: URL of the folder holding the screen, e.g. /projects/x/soft
 //   files:  Set of file names that exist in that folder
 //   st:     the style entry (for name and placeholder colours)
-function renderFrame(folder, files, st, screen, device) {
-  const url = `${folder}/${screen.id}.html`;
+//   pageUrl: load this URL instead of <folder>/<screen>.html (registry previews), always present
+function renderFrame(folder, files, st, screen, device, pageUrl = null) {
+  const url = pageUrl || `${folder}/${screen.id}.html`;
   const size = { width: `${device.width}px`, height: `${device.height}px` };
   const box = el('div', {
     class: `device ${device.id}`,
     style: { width: `${device.width + (device.id === 'phone' ? 24 : 2)}px` },
   });
   box.dataset.url = url;
-  if (files.has(`${screen.id}.html`)) {
+  if (pageUrl || files.has(`${screen.id}.html`)) {
     const preview = `${screen.id}.${device.id}.jpg`;
     let placeholder;
     if (files.has(preview)) {
@@ -402,7 +405,7 @@ function renderFrame(folder, files, st, screen, device) {
       box,
       placeholder,
       iframe: null,
-      src: `${url}?v=${version}`,
+      src: pageUrl ? `${url}&v=${version}` : `${url}?v=${version}`,
       width: device.width,
       height: device.height,
       title: `${screen.name}, ${st.name}, ${device.label}`,
@@ -467,6 +470,99 @@ function renderExplore(project) {
     world.append(styleHead(st, [why ? el('p', { class: 'style-why' }, why) : null, link]));
     for (const screen of screens) {
       world.append(el('div', { class: 'cell' }, DEVICES.map((d) => renderFrame(`/projects/${project.slug}/${styleId}`, files, st, screen, d))));
+    }
+  }
+}
+
+// Concepts: different takes on what the product is, one row each: the pitch beside its store
+// listing and its core screen, sketched at phone size in one plain shared style.
+function renderConcepts(project) {
+  const c = project.concepts;
+  const list = c.concepts || [];
+  const st = styles[c.style] || { name: c.style, swatches: [] };
+  const files = new Set(c.files || []);
+  const patterns = Object.fromEntries((project.research?.patterns || []).map((x) => [x.id, x]));
+  const phone = DEVICES.filter((d) => d.id === 'phone');
+  $('meta').textContent = `${list.length} concepts${c.chosen ? ` · going forward: ${list.find((x) => x.id === c.chosen)?.names?.[0] || c.chosen}` : ''}`;
+  world.className = 'world concepts';
+  world.style.gridTemplateColumns = 'auto auto auto';
+
+  if (c.question || c.why) {
+    world.append(el('div', { class: 'explore-note concept-question' }, c.question ? el('span', {}, c.question) : null, c.why ? el('p', {}, c.why) : null));
+  }
+  world.append(el('div'), el('div', { class: 'col-head' }, 'Store listing'), el('div', { class: 'col-head' }, 'Core screen'));
+  for (const k of list) {
+    const [name, ...others] = k.names || [k.id];
+    const fact = (label, text) => (text ? el('div', { class: 'concept-fact' }, el('dt', {}, label), el('dd', {}, text)) : null);
+    world.append(
+      el(
+        'div',
+        { class: `row-head concept-head${k.id === c.chosen ? ' chosen' : ''}` },
+        k.id === c.chosen ? el('span', { class: 'concept-badge' }, 'Going forward') : null,
+        el('h2', {}, name),
+        el('p', { class: 'concept-pitch' }, k.pitch),
+        el('dl', {}, fact('For', k.for), fact('Built around', k.builtAround), fact('Borrowed from', k.borrowedFrom), fact('Riskiest assumption', k.risk), fact('Other names', others.join(' · '))),
+        (k.answers || []).filter((id) => patterns[id]).map((id) => el('button', { class: 'concept-answer', 'data-tab': 'research', 'data-anchor': `pattern-${id}` }, patterns[id].title)),
+      ),
+    );
+    const folder = `/projects/${project.slug}/concepts/${k.id}`;
+    const mine = new Set([...files].filter((f) => f.startsWith(`${k.id}/`)).map((f) => f.slice(k.id.length + 1)));
+    for (const screen of [{ id: 'listing', name: `${name}: store listing` }, k.core || { id: 'core', name: 'Core screen' }]) {
+      world.append(el('div', { class: 'cell' }, phone.map((d) => renderFrame(folder, mine, st, screen, d))));
+    }
+  }
+}
+
+// Riffs: other ways one screen could work, in one style. One row per riffed screen: the screen
+// as designed in Explore, then each variant with its idea above it. Phone only.
+function renderRiffs(project) {
+  const sets = project.riffs || [];
+  const phone = DEVICES.filter((d) => d.id === 'phone');
+  const most = Math.max(0, ...sets.map((r) => (r.variants || []).length));
+  $('meta').textContent = `${sets.length} riffed screen${sets.length === 1 ? '' : 's'}`;
+  world.className = 'world riffs';
+  world.style.gridTemplateColumns = `auto repeat(${most + 1}, auto)`;
+  const caption = (name, idea) => el('div', { class: 'riff-cap', title: idea ? `${name}: ${idea}` : name }, el('h3', {}, name), idea ? el('p', {}, idea) : null);
+  for (const r of sets) {
+    const st = styleOf(project, r.style) || { name: r.style, swatches: [] };
+    const screen = (project.screens || []).find((s) => s.id === r.screen) || { id: r.screen, name: r.screen };
+    world.append(el('div', { class: 'row-head' }, el('h2', {}, r.question || screen.name), el('p', {}, `${screen.name} · ${st.name}`)));
+    const designed = new Set((project.files || []).filter((f) => f.startsWith(`${r.style}/`)).map((f) => f.slice(r.style.length + 1)));
+    world.append(el('div', { class: 'cell riff-cell' }, caption('As designed', 'The screen in Explore.'), phone.map((d) => renderFrame(`/projects/${project.slug}/${r.style}`, designed, st, screen, d))));
+    const files = new Set(r.files || []);
+    const variants = r.variants || [];
+    for (const v of variants) {
+      world.append(el('div', { class: 'cell riff-cell' }, caption(v.name, v.idea), phone.map((d) => renderFrame(`/projects/${project.slug}/riffs/${r.id}`, files, st, { id: v.id, name: v.name }, d))));
+    }
+    for (let i = variants.length; i < most; i++) world.append(el('div'));
+  }
+}
+
+// Components: the shared registry (registry/components/) in this project's styles. Like Explore,
+// styles are rows and components are columns, so every building block can be compared across
+// directions before screens use them.
+const COMPONENT_COLUMN = 420;
+function renderComponents(project) {
+  const list = registry.components || [];
+  const own = (project.projectStyles || []).map((s) => s.id);
+  const ids = (project.styles || []).length ? project.styles : own.length ? own : Object.keys(styles);
+  const tokensOf = (id) => (own.includes(id) ? `/projects/${project.slug}/styles/${id}/tokens.css` : `/styles/${id}/tokens.css`);
+  $('meta').textContent = `${list.length} components × ${ids.length} styles · npm run component -- <id> prints one`;
+  world.className = 'world components';
+  world.style.gridTemplateColumns = `auto repeat(${list.length}, auto)`;
+  world.append(el('div'));
+  for (const c of list) {
+    world.append(el('div', { class: 'col-head component-head' }, el('span', {}, c.category), el('h2', {}, c.name), el('p', {}, c.description), el('code', {}, c.id)));
+  }
+  for (const id of ids) {
+    const st = styleOf(project, id) || { name: id, swatches: [] };
+    world.append(styleHead(st));
+    for (const c of list) {
+      const device = { id: 'component', label: c.name, width: c.frame.width, height: c.frame.height };
+      const url = `/registry/preview.html?c=${c.id}&tokens=${encodeURIComponent(tokensOf(id))}`;
+      // A wide component (the sidebar shell) is drawn smaller, so every column stays one phone wide.
+      const fit = Math.min(1, COMPONENT_COLUMN / c.frame.width);
+      world.append(el('div', { class: 'cell', style: fit < 1 ? `zoom: ${fit}` : '' }, renderFrame('/registry/components', new Set(), st, { id: c.id, name: c.name }, device, url)));
     }
   }
 }
@@ -573,12 +669,19 @@ function showDesktop() {
   }
 }
 
-// The views of a project, in the order you'd use them: Research, Explore, then each deep dive.
+// Research and Mood are scrolling pages; every other view is the pan/zoom canvas.
+const isPage = (id) => id === 'research' || id === 'mood';
+
+// The views of a project, in the order you'd use them: Research, Concepts, Mood, Explore, Riffs, Components, then each deep dive.
 function viewsOf(project) {
   if (!project) return [];
   const views = [];
   if (project.research) views.push({ id: 'research', name: 'Research' });
+  if (project.concepts) views.push({ id: 'concepts', name: 'Concepts' });
+  if (project.moodboard) views.push({ id: 'mood', name: 'Mood' });
   if ((project.styles || []).length) views.push({ id: 'explore', name: 'Explore' });
+  if ((project.riffs || []).length) views.push({ id: 'riffs', name: 'Riffs' });
+  if ((registry.components || []).length) views.push({ id: 'components', name: 'Components' });
   for (const d of project.deepDives || []) views.push({ id: d.id, name: d.name.replace(/ deep dive$/i, '') });
   return views;
 }
@@ -594,7 +697,7 @@ function renderTabs(project) {
   menu.replaceChildren(...views.map((v) => el('option', { value: v.id }, v.name)));
   menu.value = tab;
   const toggle = $('desktop-toggle');
-  toggle.hidden = tab === 'explore' || tab === 'research';
+  toggle.hidden = ['explore', 'concepts', 'riffs', 'components'].includes(tab) || isPage(tab);
   toggle.textContent = showDesktop() ? 'Phone + desktop' : 'Phone only';
 }
 
@@ -605,7 +708,7 @@ async function render() {
   world.replaceChildren();
   slots = [];
   renderTabs(project);
-  const onResearch = !!project && tab === 'research';
+  const onResearch = !!project && isPage(tab);
   viewport.hidden = onResearch;
   $('controls').hidden = onResearch || !project;
   $('hint').hidden = onResearch;
@@ -615,6 +718,11 @@ async function render() {
     $('meta').textContent = '';
     return;
   }
+  if (onResearch && tab === 'mood') {
+    $('meta').textContent = `Mood board · ${(project.moodboard.pins || []).length} pins`;
+    renderMood(researchPane, project, styles);
+    return;
+  }
   if (onResearch) {
     $('meta').textContent = `${project.research.topic || 'Research'} · ${(project.research.competitors || []).length} competitors`;
     renderResearch(researchPane, project, styles);
@@ -622,16 +730,21 @@ async function render() {
   }
   const dive = (project.deepDives || []).find((d) => d.id === tab);
   if (dive) renderFlow(project, dive);
+  else if (tab === 'concepts') renderConcepts(project);
+  else if (tab === 'riffs') renderRiffs(project);
+  else if (tab === 'components') renderComponents(project);
   else renderExplore(project);
 }
 
 // ---------- data ----------
 
 async function loadData() {
-  const [p, s] = await Promise.all([
+  const [p, s, reg] = await Promise.all([
     fetch('/api/projects.json', { cache: 'no-store' }).then((r) => r.json()),
     fetch('/api/styles.json', { cache: 'no-store' }).then((r) => r.json()),
+    fetch('/registry/index.json', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : { components: [] })).catch(() => ({ components: [] })),
   ]);
+  registry = reg;
   projects = p;
   styles = Object.fromEntries(s.styles.map((x) => [x.id, x]));
 }
@@ -651,7 +764,7 @@ async function selectProject(slug, { keepView = false, tabId = tab } = {}) {
     url.searchParams.set('p', current.slug);
     url.searchParams.delete('d');
     url.searchParams.delete('v');
-    if (tab === 'research') url.searchParams.set('v', 'research');
+    if (isPage(tab) || ['concepts', 'riffs', 'components'].includes(tab)) url.searchParams.set('v', tab);
     else if (tab !== 'explore') url.searchParams.set('d', tab);
     history.replaceState(null, '', url);
   }
@@ -659,7 +772,7 @@ async function selectProject(slug, { keepView = false, tabId = tab } = {}) {
   const saved = keepView ? view : loadView();
   const scroll = keepView ? researchPane.scrollTop : 0;
   await render();
-  if (tab === 'research') {
+  if (isPage(tab)) {
     researchPane.scrollTop = scroll;
   } else if (saved) {
     view = saved;

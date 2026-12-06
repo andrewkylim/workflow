@@ -58,6 +58,41 @@ function checkScreen(where, html, baseHref, tokensHref) {
   if (font) fail(where, `sets its own font "${font[0].trim()}"; use var(--font-display|body|mono)`);
 }
 
+// registry/components: copy-paste components for screens (npm run component). They follow the
+// screen rules, rendered in the Swiss tokens, so whatever an agent copies from them passes too.
+if (!only) {
+  console.log('registry');
+  const reg = path.join(ROOT, 'registry');
+  let index = { components: [] };
+  try {
+    index = JSON.parse(await fs.readFile(path.join(reg, 'index.json'), 'utf8'));
+  } catch (e) {
+    fail('registry/index.json', `missing or not valid JSON (${e.message})`);
+  }
+  const listed = new Set(index.components.map((c) => c.id));
+  const files = (await fs.readdir(path.join(reg, 'components')).catch(() => [])).filter((f) => f.endsWith('.html')).map((f) => f.slice(0, -5));
+  for (const id of files) if (!listed.has(id)) fail(`registry/components/${id}.html`, 'not listed in registry/index.json');
+  for (const c of index.components) {
+    const where = `registry/components/${c.id}.html`;
+    if (!ID.test(c.id || '') || !c.name || !c.category || !c.description) fail('registry/index.json', `entry ${JSON.stringify(c.id)} needs id, name, category and description`);
+    if (!(c.frame?.width > 0 && c.frame?.height > 0)) fail('registry/index.json', `"${c.id}" needs a frame { width, height }`);
+    for (const dep of c.uses || []) if (!listed.has(dep)) fail('registry/index.json', `"${c.id}" uses "${dep}", which is not a component`);
+    const html = await fs.readFile(path.join(reg, 'components', `${c.id}.html`), 'utf8').catch(() => null);
+    if (html === null) {
+      fail(where, 'file missing');
+      continue;
+    }
+    checkScreen(where, html, '../../styles/base.css', '../../styles/swiss/tokens.css');
+    if (!html.includes(`/* ---- component: ${c.id} ---- */`)) fail(where, `missing its "/* ---- component: ${c.id} ---- */" CSS block, which npm run component prints`);
+    if (!html.includes('<!-- example -->')) fail(where, 'has no <!-- example --> markup');
+    for (const m of html.matchAll(/<img\b[^>]*\ssrc="([^"]+)"/gi)) {
+      const file = path.resolve(path.join(reg, 'components'), m[1]);
+      if (!file.startsWith(path.join(reg, 'art') + path.sep)) fail(where, `image "${m[1]}" must come from registry/art/`);
+      else if (!(await fs.access(file).then(() => true, () => false))) fail(where, `image "${m[1]}" does not exist`);
+    }
+  }
+}
+
 for (const slug of slugs) {
   console.log(`projects/${slug}`);
   const dir = path.join(ROOT, 'projects', slug);
@@ -117,7 +152,12 @@ for (const slug of slugs) {
   const reviewed = (await fs.stat(path.join(dir, 'review.md')).catch(() => null))?.mtimeMs || 0;
   if (newestScreen && reviewed < newestScreen) unreviewed.push(slug);
 
+  if (screens.length && !hasResearch) console.log(`  · made without research, so it uses the shared styles only; the full workflow starts with research (see "The workflow" in AGENTS.md)`);
   await checkBorrowedNames(slug, dir, manifest.created);
+  await checkConcepts(slug, dir);
+  await checkRiffs(slug, dir, projectStyles, screens);
+  await checkMoodboard(slug, dir, projectStyles);
+  await checkAssetCredits(dir);
   await checkDeepDives(slug, path.join(dir, 'deep-dives'), projectStyles);
   const research = hasResearch ? await checkResearch(slug, path.join(dir, 'research'), projectStyles) : null;
   if (projectStyles.size) checkStylesAgainstResearch(projectStyles, research, await otherProjectFonts(slug, manifest.created));
@@ -154,6 +194,168 @@ async function checkImages(where, html, folder) {
   }
 }
 
+// projects/<slug>/concepts/concepts.json: different takes on what the product is, each with
+// names, a pitch, its riskiest assumption and two phone sketches (store listing and core screen)
+// in one shared style. See docs/guides/concepts.md.
+async function checkConcepts(slug, dir) {
+  const cd = path.join(dir, 'concepts');
+  let c;
+  try {
+    c = JSON.parse(await fs.readFile(path.join(cd, 'concepts.json'), 'utf8'));
+  } catch (err) {
+    if (err.code !== 'ENOENT') fail('concepts/concepts.json', `not valid JSON (${err.message})`);
+    return;
+  }
+  console.log(`projects/${slug}/concepts`);
+  const where = 'concepts/concepts.json';
+  const warn = (msg) => console.log(`  · ${msg}`);
+  if (!styleIds.has(c.style)) fail(where, `"style" must be a shared style in styles/index.json (concepts are sketched in one plain style)`);
+  const list = Array.isArray(c.concepts) ? c.concepts : [];
+  if (list.length < 3) warn(`${list.length} concept(s); explore at least 3 different takes on the product`);
+  const research = JSON.parse(await fs.readFile(path.join(dir, 'research', 'research.json'), 'utf8').catch(() => '{}'));
+  const patterns = new Set((research.patterns || []).map((p) => p.id));
+  const ids = new Set();
+  for (const k of list) {
+    const who = `concept "${k?.id || '?'}"`;
+    if (!ID.test(k?.id || '')) {
+      fail(where, `${who}: needs a kebab-case "id"`);
+      continue;
+    }
+    if (ids.has(k.id)) fail(where, `${who}: id used twice`);
+    ids.add(k.id);
+    if (!Array.isArray(k.names) || !k.names.length) fail(where, `${who}: "names" must list name candidates, the pick first`);
+    else if (k.names.length < 3) warn(`${who} has ${k.names.length} name(s); give three candidates`);
+    for (const field of ['pitch', 'for', 'builtAround', 'risk']) if (typeof k[field] !== 'string' || !k[field]) fail(where, `${who}: "${field}" must be a non-empty string`);
+    for (const id of k.answers || []) if (!patterns.has(id)) fail(where, `${who}: "answers" names "${id}", which is not a pattern id in research/research.json`);
+    if (!ID.test(k.core?.id || '') || k.core.id === 'listing' || typeof k.core?.name !== 'string') fail(where, `${who}: "core" must be { "id": "kebab-case", "name": "Label" }, not "listing"`);
+    const tokensHref = `../../../../styles/${c.style}/tokens.css`;
+    for (const id of ['listing', k.core?.id].filter(Boolean)) {
+      const ok = await checkScreenFile(path.join(cd, k.id), id, `concepts/${k.id}/${id}.html`, '../../../../styles/base.css', tokensHref, ['phone']);
+      if (!ok) fail(`concepts/${k.id}/${id}.html`, 'file missing');
+    }
+  }
+  if (c.chosen !== undefined && !ids.has(c.chosen)) fail(where, `"chosen" must be one of the concept ids`);
+  if (!c.chosen) warn('no "chosen" concept; say which one goes forward to the mood board and styles, and why');
+  const builtAround = list.map((k) => String(k.builtAround || '').toLowerCase());
+  if (new Set(builtAround).size < builtAround.length) warn('two concepts are built around the same thing; each should be a different take on the product');
+}
+
+// projects/<slug>/riffs/<set>/riff.json: 3 or 4 other ways one screen could work, in one style,
+// phone only. See "Riffs" in AGENTS.md.
+async function checkRiffs(slug, dir, projectStyles, screens) {
+  for (const e of await fs.readdir(path.join(dir, 'riffs'), { withFileTypes: true }).catch(() => [])) {
+    if (!e.isDirectory()) continue;
+    const rd = path.join(dir, 'riffs', e.name);
+    const at = (f) => `riffs/${e.name}/${f}`;
+    console.log(`projects/${slug}/riffs/${e.name}`);
+    let r;
+    try {
+      r = JSON.parse(await fs.readFile(path.join(rd, 'riff.json'), 'utf8'));
+    } catch (err) {
+      fail(at('riff.json'), `missing or not valid JSON (${err.message})`);
+      continue;
+    }
+    const own = projectStyles.has(r.style);
+    if (!own && !styleIds.has(r.style)) fail(at('riff.json'), `"style" must be one of this project's styles or a shared style`);
+    if (!screens.some((s) => s?.id === r.screen)) fail(at('riff.json'), `"screen" must be a screen id in manifest.json`);
+    if (typeof r.question !== 'string' || !r.question) fail(at('riff.json'), '"question" must say what the riffs explore, e.g. "How should finding a game work?"');
+    const variants = Array.isArray(r.variants) ? r.variants : [];
+    if (variants.length < 3 || variants.length > 4) console.log(`  · ${variants.length} variant(s); riff 3 or 4 ways`);
+    const ids = new Set();
+    const tokensHref = own ? `../../styles/${r.style}/tokens.css` : `../../../../styles/${r.style}/tokens.css`;
+    for (const v of variants) {
+      if (!ID.test(v?.id || '') || typeof v.name !== 'string' || typeof v.idea !== 'string') {
+        fail(at('riff.json'), `bad variant ${JSON.stringify(v)}; needs { "id", "name", "idea" }`);
+        continue;
+      }
+      if (ids.has(v.id)) fail(at('riff.json'), `variant id "${v.id}" is used twice`);
+      ids.add(v.id);
+      const ok = await checkScreenFile(rd, v.id, at(`${v.id}.html`), '../../../../styles/base.css', tokensHref, ['phone']);
+      if (!ok) fail(at(`${v.id}.html`), 'file missing');
+    }
+  }
+}
+
+// projects/<slug>/moodboard/moodboard.json: boards (one per direction, plus "shared") and pins.
+async function checkMoodboard(slug, dir, projectStyles) {
+  const md = path.join(dir, 'moodboard');
+  let m;
+  try {
+    m = JSON.parse(await fs.readFile(path.join(md, 'moodboard.json'), 'utf8'));
+  } catch (err) {
+    if (err.code !== 'ENOENT') fail('moodboard/moodboard.json', `not valid JSON (${err.message})`);
+    return;
+  }
+  console.log(`projects/${slug}/moodboard`);
+  const where = 'moodboard/moodboard.json';
+  const warn = (msg) => console.log(`  · ${msg}`);
+  const HEX = /^#[0-9a-f]{6}$/i;
+  const boards = Array.isArray(m.boards) ? m.boards : [];
+  if (!boards.length) fail(where, '"boards" must list one board per direction, plus "shared" if you like');
+  const boardIds = new Set();
+  for (const b of boards) {
+    // Boards come before the styles, so a board's style may not exist yet; once styles exist, ids must match.
+    if (!ID.test(b?.id || '')) fail(where, `board ${JSON.stringify(b?.id)} needs a kebab-case "id"`);
+    else if (projectStyles.size && b.id !== 'shared' && !projectStyles.has(b.id)) fail(where, `board "${b.id}" must be "shared" or a style id in styles/index.json`);
+    if (boardIds.has(b?.id)) fail(where, `board "${b?.id}" is listed twice`);
+    boardIds.add(b?.id);
+  }
+  for (const st of projectStyles.values()) if (st.role === 'direction' && !boardIds.has(st.id)) warn(`direction ${st.id} has no board; its colours and imagery should come from one`);
+  const ids = new Set();
+  const count = {};
+  for (const p of Array.isArray(m.pins) ? m.pins : []) {
+    const who = `pin "${p?.id || '?'}"`;
+    if (!ID.test(p?.id || '')) fail(where, `${who}: needs a kebab-case "id"`);
+    else if (ids.has(p.id)) fail(where, `${who}: id used twice`);
+    ids.add(p?.id);
+    if (!boardIds.has(p?.board)) fail(where, `${who}: "board" must be one of the boards`);
+    count[p?.board] = (count[p?.board] || 0) + 1;
+    const kinds = ['photo', 'texture', 'brand', 'screen', 'reference', 'palette', 'type', 'copy'];
+    if (!kinds.includes(p?.kind)) fail(where, `${who}: "kind" must be ${kinds.join(', ')}`);
+    if (['photo', 'texture', 'brand', 'screen'].includes(p?.kind) && !p.file) fail(where, `${who}: a ${p.kind} needs a "file" in moodboard/images/`);
+    if (p?.file) {
+      if (p.file.startsWith('/') || p.file.includes('..') || /^[a-z]+:/i.test(p.file)) fail(where, `${who}: "file" must be a path inside moodboard/, e.g. images/x.jpg`);
+      else if (!(await fs.access(path.join(md, p.file)).then(() => true, () => false))) fail(where, `${who}: file moodboard/${p.file} does not exist`);
+    }
+    if (['photo', 'texture'].includes(p?.kind) && !['own', 'generated'].includes(p.license) && !(p.source && p.credit)) fail(where, `${who}: a downloaded photo needs "source" (the photo's page) and "credit" ("Photo by … on Unsplash")`);
+    if (p?.kind === 'palette' && !(Array.isArray(p.colors) && p.colors.length && p.colors.every((c) => HEX.test(c)))) fail(where, `${who}: a palette needs "colors" as #rrggbb`);
+    if (p?.kind === 'type' && !p.font) fail(where, `${who}: a type pin needs "font" (a Google Font name)`);
+    if (p?.kind === 'copy' && !p.text) fail(where, `${who}: a copy pin needs "text"`);
+  }
+  const total = ids.size;
+  if (total < 30) warn(`${total} pins; a board gives a direction something to draw from at 30 or more (see docs/guides/moodboard.md)`);
+  for (const st of projectStyles.values()) if (st.role === 'direction' && boardIds.has(st.id) && (count[st.id] || 0) < 8) warn(`board ${st.id} has ${count[st.id] || 0} pins; aim for 8 or more`);
+}
+
+// Every file in projects/<slug>/assets/ says where it came from in assets/README.md.
+async function checkAssetCredits(dir) {
+  const ad = path.join(dir, 'assets');
+  const files = [];
+  const walk = async (d) => {
+    for (const e of await fs.readdir(d, { withFileTypes: true }).catch(() => [])) {
+      if (e.isDirectory()) await walk(path.join(d, e.name));
+      else if (e.name !== 'README.md' && !e.name.startsWith('.')) files.push(path.relative(ad, path.join(d, e.name)));
+    }
+  };
+  await walk(ad);
+  if (!files.length) return;
+  const readme = await fs.readFile(path.join(ad, 'README.md'), 'utf8').catch(() => '');
+  const missing = files.filter((f) => !readme.includes(path.basename(f)));
+  if (missing.length) console.log(`  · assets/README.md doesn't say where ${missing.join(', ')} came from (drawn, generated, or the photo's source and credit)`);
+
+  // A hand-drawn SVG with a handful of shapes, or lines and no filled shapes, is almost always
+  // a stick figure or a rough sketch, which makes a mockup look like a wireframe.
+  const rough = [];
+  for (const f of files.filter((x) => x.endsWith('.svg'))) {
+    const svg = await fs.readFile(path.join(ad, f), 'utf8');
+    if (svg.includes('registry art:')) continue;
+    const shapes = svg.match(/<(path|circle|ellipse|rect|polygon|polyline|line)\b[^>]*>/g) || [];
+    const filled = shapes.filter((s) => !/^<(line|polyline)\b/.test(s) && !/fill\s*[:=]\s*["']?none/.test(s));
+    if (shapes.length < 10 || filled.length < 3) rough.push(f);
+  }
+  if (rough.length) console.log(`  · ${rough.join(', ')}: few shapes and little fill, so likely a stick figure or a rough sketch; use npm run art for people, scenes and mascots (see "Decide the imagery" in docs/guides/direction.md)`);
+}
+
 // People and places in a brief are invented for that product: one borrowed from an earlier
 // project's brief means the content was copied, not written.
 async function checkBorrowedNames(slug, dir, created) {
@@ -171,7 +373,7 @@ async function checkBorrowedNames(slug, dir, created) {
 }
 
 // Reads and checks one screen; returns false if the file doesn't exist.
-async function checkScreenFile(folder, id, rel, baseHref, tokensHref) {
+async function checkScreenFile(folder, id, rel, baseHref, tokensHref, devices = ['phone', 'desktop']) {
   let html;
   try {
     html = await fs.readFile(path.join(folder, `${id}.html`), 'utf8');
@@ -183,7 +385,7 @@ async function checkScreenFile(folder, id, rel, baseHref, tokensHref) {
   await checkImages(rel, html, folder);
   // Previews are optional (they need a browser to draw), so only warn.
   const htmlTime = (await fs.stat(path.join(folder, `${id}.html`))).mtimeMs;
-  for (const device of ['phone', 'desktop']) {
+  for (const device of devices) {
     const t = (await fs.stat(path.join(folder, `${id}.${device}.jpg`)).catch(() => null))?.mtimeMs;
     if (!t || t < htmlTime) stalePreviews++;
   }
@@ -469,7 +671,8 @@ async function checkProjectStyles(slug, dir) {
     }
     if (styleIds.has(st.id)) fail('styles/index.json', `"${st.id}" is already a shared style; pick another id`);
     if (!st.name || !st.summary) fail('styles/index.json', `"${st.id}" needs a "name" and "summary"`);
-    if (!['direction', 'control'].includes(st.role)) fail('styles/index.json', `"${st.id}": "role" must be direction or control`);
+    if (!['direction', 'control', 'remix'].includes(st.role)) fail('styles/index.json', `"${st.id}": "role" must be direction, control or remix`);
+    if (st.role === 'remix' && !(Array.isArray(st.from) && st.from.length === 2)) fail('styles/index.json', `"${st.id}": a remix needs "from": [layout style, colour style] (made by npm run remix)`);
     if (!Array.isArray(st.swatches) || !st.swatches.every((c) => /^#[0-9a-f]{6}$/i.test(c))) fail('styles/index.json', `"${st.id}": "swatches" must be #rrggbb colours`);
     let css = '';
     try {
@@ -487,11 +690,18 @@ async function checkProjectStyles(slug, dir) {
       else if (!/```html/.test(md)) console.log(`  · ${who}/style.md: components have no HTML snippets for screen agents to start from`);
       if (!/\*\*Colour from:?\*\*/.test(md)) console.log(`  · ${who}/style.md has no **Colour from:** line saying what in the product's world its colours come from (see docs/guides/direction.md)`);
       if (!/\*\*Signature:?\*\*/.test(md)) console.log(`  · ${who}/style.md has no **Signature:** line, the one element only this direction has (see docs/guides/direction.md)`);
+      if (!/\*\*Icons:?\*\*[^\n]*\b(thin|light|regular|bold|fill|duotone)\b/.test(md)) console.log(`  · ${who}/style.md has no **Icons:** line naming its Phosphor weight (thin, light, regular, bold, fill or duotone), so screens may mix icon feels (see docs/guides/direction.md)`);
+      if (st.wildcard && !/\*\*Borrowed from:?\*\*/.test(md)) console.log(`  · ${who}/style.md is the wildcard but has no **Borrowed from:** line naming the world it takes its form from (see docs/guides/direction.md)`);
     }
+    if (st.wildcard !== undefined && (typeof st.wildcard !== 'boolean' || st.role !== 'direction')) fail('styles/index.json', `"${st.id}": "wildcard" must be true on one direction, or left out`);
     const accent = css.match(/--color-accent\s*:\s*(#[0-9a-f]{6})/i)?.[1];
     const display = fontOf(css, 'display');
     out.set(st.id, { ...st, accent, display, body: fontOf(css, 'body') });
   }
+  // One of four directions is the wildcard: a form borrowed from a world unrelated to the product.
+  const wild = [...out.values()].filter((s) => s.wildcard);
+  if (wild.length > 1) fail('styles/index.json', `${wild.map((s) => s.id).join(', ')} are all marked "wildcard"; only one direction is`);
+  if (!wild.length && [...out.values()].filter((s) => s.role === 'direction').length >= 4) console.log('  · no direction is the wildcard; make one of the four borrow its form from an unrelated world (see "The wildcard" in docs/guides/direction.md)');
   return out;
 }
 

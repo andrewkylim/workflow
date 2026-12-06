@@ -1,5 +1,9 @@
 /* Shared reset for every screen. Uses only the token contract (see styles/README.md),
    so it works under any style. Do not edit per project. */
+/* Derived from the tokens, so every style has it: the accent as a text colour. A light accent
+   (a yellow, a lime) is unreadable as text on a light page; this mixes it toward the text colour. */
+:root { --color-accent-ink: color-mix(in srgb, var(--color-accent) 58%, var(--color-text)); }
+
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body {

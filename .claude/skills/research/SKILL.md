@@ -15,7 +15,8 @@ Follow "Research" in `AGENTS.md` exactly:
 5. Run `npm run capture -- <slug>` (run `npm install` first if Playwright is missing).
 6. Synthesise: summary, patterns, visual landscape, references, implications, sources.
 7. Teardown (step 5 in `AGENTS.md`): launch two subagents in one message, splitting the moments between them, on the most capable model available. Each follows `docs/guides/teardown.md`, looks at the actual screenshots, judges design decisions as works, fails or mixed with evidence, and writes `research/parts/teardown-<n>.json`; one of them also writes the journeys. Merge their findings and new sources into `research.json`.
-8. Direction (step 6), following `docs/guides/direction.md` and `npm run palette -- <slug>`: write the principles, then the four direction styles and the control in `projects/<slug>/styles/`, each with a `style.md` that has a Components section citing findings.
+8. Concepts (stage 2 of the workflow), following `docs/guides/concepts.md`: 3 or 4 takes on what the product is, each with names, a pitch, its risk and two phone sketches; choose one and say why. Link `?p=<slug>&v=concepts`.
+8b. Direction (step 6), for the chosen concept, following `docs/guides/direction.md` and `npm run palette -- <slug>`: write the principles, decide what each direction is for, build the mood board (`docs/guides/moodboard.md`, `npm run photos`), then the four direction styles and the control in `projects/<slug>/styles/`, each with a `style.md` that has a Components section citing findings.
 9. Run `npm run check -- <slug>` and fix every problem.
 10. Link `http://localhost:4321/?p=<slug>&v=research` and summarise the market and the direction in a few lines. Mention that mockups made next will use the project styles and principles.
 

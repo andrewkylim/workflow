@@ -1,14 +1,16 @@
 # workflow
 
-A local canvas for prototyping ideas. Give your coding agent an idea and it generates the same screens in several distinct styles, each shown as a phone and a desktop layout, on one zoomable canvas.
+A local canvas for designing a product from research. Give your coding agent an idea and it:
+
+1. **researches the market**: competitors, their screens, brands and reviews, and a teardown of what works and what doesn't;
+2. **sketches concepts**: three or four different takes on what the product could be, each named, pitched as a store listing and sketched at its core screen, and picks one to take forward;
+3. **builds a mood board** for each design direction: openly licensed photos, brands, palettes, type and words;
+4. **designs the product's own styles** from both: four directions and a control that copies the market;
+5. **mocks up the same screens in every style**, phone and desktop, on one zoomable canvas;
+6. **reviews its own screens** by looking at them, fixes what fails, and looks again.
 
 ```
-                 Home        Log workout   Progress
-Editorial     [phone][desk]  [phone][desk]  [phone][desk]
-Dark Athletic [phone][desk]  [phone][desk]  [phone][desk]
-Soft          [phone][desk]  [phone][desk]  [phone][desk]
-Brutalist     [phone][desk]  [phone][desk]  [phone][desk]
-Swiss         [phone][desk]  [phone][desk]  [phone][desk]
+Research ─▶ Concepts ─▶ Mood ─▶ Styles ─▶ Explore (screens × styles) ─▶ Review ─▶ Riffs · Remix · Deep dive
 ```
 
 ## Quick start
@@ -21,20 +23,21 @@ cd workflow
 npm run dev
 ```
 
-Open http://localhost:4321. Then ask your agent for mockups. In Claude Code:
+Open http://localhost:4321. Then give your agent an idea. In Claude Code:
 
 ```
-/mockup a fitness app for tracking lifts
+/mockup an app for a padel club
 ```
 
-Other agents (Codex, Cursor and so on) read `AGENTS.md`, so "mock up a fitness app for tracking lifts" works there too. Screens appear on the canvas as they're written.
+Other agents (Codex, Cursor and so on) read `AGENTS.md`, so "design an app for a padel club" works there too. The agent runs every stage, giving you the Research, Concepts, Mood and Explore links as each is ready. Want only quick mockups in the built-in styles? Say "skip the research".
 
 ## Why everyone gets the same system
 
 Only the mockups are generated. Everything else is fixed code in the repo:
 
-- `app/`: the canvas (pan, zoom, grid layout, device frames) and the Research page.
+- `app/`: the canvas (pan, zoom, grid layout, device frames, Try it) and the Research and Mood pages.
 - `styles/`: the style library. Each style is a set of design tokens with the same names, plus written rules. "Dark Athletic" looks the same on every machine because it's a file, not a prompt.
+- `registry/`: the parts screens are built from, in the spirit of [shadcn/ui](https://ui.shadcn.com): 19 copy-paste components on the style tokens (`npm run component`), Phosphor icons in six weights, one per style (`npm run icon`), and openly licensed people, scenes and 1,500 Fluent Emoji recoloured to a style (`npm run art`). A smaller model building a screen copies tested parts instead of drawing its own. The **Components** tab shows every component in a project's styles. See `registry/README.md`.
 - `scripts/check.mjs`: rejects screens that use colours or fonts outside their style's tokens, or that break the file format.
 - `AGENTS.md`: the exact procedure every agent follows.
 
@@ -44,11 +47,18 @@ The screens themselves differ from run to run, because a model writes them fresh
 
 Before designing, ask your agent to research the market: `/research a personal training app` in Claude Code, or "research the market for…" with any agent that reads `AGENTS.md`. It finds 6 competitors, collects their screenshots, branding and reviews, runs `npm run capture` to screenshot their websites and measure their real colours and fonts, and shows it all on the project's **Research** view: a positioning map, competitor cards, screens compared by moment, what users say, the visual landscape and what it means for the idea.
 
-It then tears down the market's design: what competitors' layouts, components, flows, visuals and copy do, judged as works, fails or mixed with the evidence behind each verdict, plus each product's journey to a first workout. From that it writes design principles and makes the project's own styles in `projects/<slug>/styles/`: four directions that answer the principles in different ways, with colours and fonts no competitor uses, and a control built from the market's own look.
+It then tears down the market's design: what competitors' layouts, components, flows, visuals and copy do, judged as works, fails or mixed with the evidence behind each verdict, plus each product's journey to a first workout. From that it writes design principles and makes the project's own styles in `projects/<slug>/styles/`: a mood board per direction (real, openly licensed photos, palettes, type and words), then four directions drawn from those boards that answer the principles in different ways, with colours and fonts no competitor uses, and a control built from the market's own look.
 
 Mockups made afterwards start from that research: their screens answer its gaps and follow its principles, Explore leads with the project's styles, and a note above the grid links each design back to the finding behind it.
 
 Have screenshots of your own (from your phone, Mobbin, anywhere)? Drop them into `projects/<slug>/research/inbox/` and ask the agent to file them.
+
+## Exploring further
+
+Once the styles are reviewed, two quick ways to keep exploring:
+
+- **Riffs**: "riff on the booking screen" gets 3 or 4 different ways that screen could work (a calendar, a map, a list of who's playing tonight) in one style, side by side with the original on the **Riffs** view.
+- **Remix**: "Clay Court with Score Sheet's colours" runs `npm run remix` and adds the mix as a new Explore row, without rewriting a screen.
 
 ## Deep dives
 
@@ -62,7 +72,7 @@ The agent first writes a flow map (sections, screens and the actions that link t
 
 ## Controls
 
-Switch views (Research, Explore, deep dives) from the bar, or the view menu on phones. Zoom controls sit in the bottom-right corner of the canvas. Drag or scroll to pan. Pinch, or hold ⌘/Ctrl and scroll, to zoom. Click a frame to zoom into it, press `0` to fit everything, and use "open ↗" to view a screen on its own.
+Switch views (Research, Concepts, Mood, Explore, Riffs, deep dives) from the bar, or the view menu on phones. Zoom controls sit in the bottom-right corner of the canvas. Drag or scroll to pan. Pinch, or hold ⌘/Ctrl and scroll, to zoom. Click a frame to select it, double-click to zoom into it, and press `0` to fit everything. A selected frame shows **▶ Try it**, which locks onto that screen so you can scroll and click inside it (Done, Esc or a click outside returns to the canvas), and **Open ↗** to view it on its own.
 
 ## Preview images
 

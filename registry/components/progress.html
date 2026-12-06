@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Progress · Registry</title>
+  <link rel="stylesheet" href="../../styles/base.css">
+  <link rel="stylesheet" href="../../styles/swiss/tokens.css">
+  <style>
+/* ---- component: progress ---- */
+.progress { height: 8px; border-radius: var(--radius-pill); background: var(--color-surface-2); overflow: hidden; }
+.progress > span { display: block; width: var(--value, 0%); height: 100%; border-radius: inherit; background: var(--color-accent); }
+.progress-lg { height: 14px; }
+.progress-head { display: flex; justify-content: space-between; margin-bottom: var(--space-2); font-size: var(--text-sm); }
+.progress-head b { font-weight: var(--weight-strong); font-variant-numeric: tabular-nums; }
+.ring { position: relative; display: inline-grid; place-items: center; width: 96px; height: 96px; }
+.ring svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+.ring-track { fill: none; stroke: var(--color-surface-2); stroke-width: 9; }
+.ring-fill { fill: none; stroke: var(--color-accent); stroke-width: 9; stroke-linecap: round; stroke-dasharray: var(--value, 0) 100; }
+.ring-value { position: relative; font-family: var(--font-display); font-size: var(--text-xl); font-weight: var(--weight-display); font-variant-numeric: tabular-nums; }
+.steps { display: flex; gap: var(--space-1); }
+.steps > span { flex: 1; height: 6px; border-radius: var(--radius-pill); background: var(--color-surface-2); }
+.steps > span.is-done { background: var(--color-accent); }
+.steps > span.is-current { background: color-mix(in srgb, var(--color-accent) 45%, var(--color-surface-2)); }
+/* ---- end ---- */
+
+
+/* Registry page layout only: don't copy. */
+.reg { padding: var(--space-5); display: flex; flex-direction: column; gap: var(--space-6); }
+.reg-bleed { padding: 0; gap: 0; }
+.reg-label { margin: 0 0 var(--space-3); font-family: var(--font-mono); font-size: var(--text-xs); letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-text-muted); }
+.reg-bleed .reg-label { padding: var(--space-4) var(--space-5) 0; }
+.reg-row { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
+.reg-stack { display: grid; gap: var(--space-3); }
+  </style>
+</head>
+<body class="reg">
+<section class="reg-item">
+<p class="reg-label">Bar</p>
+<!-- example -->
+<div>
+  <div class="progress-head"><span>Weekly goal</span><b>3 of 4</b></div>
+  <div class="progress progress-lg" style="--value: 75%"><span></span></div>
+</div>
+<!-- /example -->
+</section>
+<section class="reg-item">
+<p class="reg-label">Ring</p>
+<!-- example -->
+<div class="reg-row">
+  <div class="ring" style="--value: 68"><svg viewBox="0 0 36 36"><circle class="ring-track" cx="18" cy="18" r="15.9155" pathLength="100" stroke-width="3"/><circle class="ring-fill" cx="18" cy="18" r="15.9155" pathLength="100" stroke-width="3"/></svg><span class="ring-value">68%</span></div>
+  <div class="ring" style="--value: 30"><svg viewBox="0 0 36 36"><circle class="ring-track" cx="18" cy="18" r="15.9155" pathLength="100" stroke-width="3"/><circle class="ring-fill" cx="18" cy="18" r="15.9155" pathLength="100" stroke-width="3"/></svg><span class="ring-value">3/10</span></div>
+</div>
+<!-- /example -->
+</section>
+<section class="reg-item">
+<p class="reg-label">Steps</p>
+<!-- example -->
+<div class="reg-stack">
+  <div class="steps"><span class="is-done"></span><span class="is-done"></span><span class="is-current"></span><span></span></div>
+  <span class="progress-head" style="margin: 0"><span>Step 3 of 4</span><b>Payment</b></span>
+</div>
+<!-- /example -->
+</section>
+</body>
+</html>

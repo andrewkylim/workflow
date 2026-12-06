@@ -6,7 +6,7 @@ argument-hint: <idea>
 
 Generate mockups for this idea: $ARGUMENTS
 
-Follow the procedure in `AGENTS.md` exactly:
+Follow "The workflow" in `AGENTS.md`. If the project has no research and the person didn't ask to skip it, first do stages 1 to 4 (research, concepts, mood board, styles) as `.claude/skills/research/SKILL.md` describes, and give the person the Research, Concepts and Mood links as each is ready. Then the mockups, following "Mockups" in `AGENTS.md` exactly:
 
 1. Read `AGENTS.md` and `styles/index.json`.
 2. Start the canvas if it isn't running: `npm run dev` in the background.

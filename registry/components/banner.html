@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Banner and toast · Registry</title>
+  <link rel="stylesheet" href="../../styles/base.css">
+  <link rel="stylesheet" href="../../styles/swiss/tokens.css">
+  <style>
+/* ---- component: banner ---- */
+.banner { display: flex; gap: var(--space-3); align-items: flex-start; padding: var(--space-4); border-radius: var(--radius-md); background: var(--color-surface-2); }
+.banner > .icon { flex: none; margin-top: 2px; }
+.banner-body { display: grid; gap: 2px; flex: 1; }
+.banner-title { font-weight: var(--weight-strong); }
+.banner-text { font-size: var(--text-sm); color: var(--color-text-muted); }
+.banner-action { font-size: var(--text-sm); font-weight: var(--weight-strong); color: var(--color-accent-ink); text-decoration: none; }
+.banner-accent { background: var(--color-accent-soft); }
+.banner-accent > .icon { color: var(--color-accent-ink); }
+.banner-positive { background: color-mix(in srgb, var(--color-positive) 14%, var(--color-surface)); }
+.banner-positive > .icon { color: var(--color-positive); }
+.banner-negative { background: color-mix(in srgb, var(--color-negative) 12%, var(--color-surface)); }
+.banner-negative > .icon { color: var(--color-negative); }
+.toast { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-4); border-radius: var(--radius-md); background: var(--color-text); color: var(--color-bg); box-shadow: var(--shadow-md); font-size: var(--text-sm); }
+.toast .banner-action { margin-left: auto; color: inherit; text-decoration: underline; }
+/* ---- end ---- */
+
+
+/* Registry page layout only: don't copy. */
+.reg { padding: var(--space-5); display: flex; flex-direction: column; gap: var(--space-6); }
+.reg-bleed { padding: 0; gap: 0; }
+.reg-label { margin: 0 0 var(--space-3); font-family: var(--font-mono); font-size: var(--text-xs); letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-text-muted); }
+.reg-bleed .reg-label { padding: var(--space-4) var(--space-5) 0; }
+.reg-row { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
+.reg-stack { display: grid; gap: var(--space-3); }
+  </style>
+</head>
+<body class="reg">
+<section class="reg-item">
+<p class="reg-label">Banners</p>
+<!-- example -->
+<div class="reg-stack">
+  <div class="banner banner-accent"><svg class="icon" width="20" height="20" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M128 24a104 104 0 1 0 104 104A104.11 104.11 0 0 0 128 24m0 192a88 88 0 1 1 88-88a88.1 88.1 0 0 1-88 88m16-40a8 8 0 0 1-8 8a16 16 0 0 1-16-16v-40a8 8 0 0 1 0-16a16 16 0 0 1 16 16v40a8 8 0 0 1 8 8m-32-92a12 12 0 1 1 12 12a12 12 0 0 1-12-12"/></svg><div class="banner-body"><span class="banner-title">Free cancellation until 17:00</span><span class="banner-text">After that the court fee is kept.</span></div></div>
+  <div class="banner banner-positive"><svg class="icon" width="20" height="20" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M173.66 98.34a8 8 0 0 1 0 11.32l-56 56a8 8 0 0 1-11.32 0l-24-24a8 8 0 0 1 11.32-11.32L112 148.69l50.34-50.35a8 8 0 0 1 11.32 0M232 128A104 104 0 1 1 128 24a104.11 104.11 0 0 1 104 104m-16 0a88 88 0 1 0-88 88a88.1 88.1 0 0 0 88-88"/></svg><div class="banner-body"><span class="banner-title">You're in</span><span class="banner-text">Thursday 19:00, court 3. We've told the others.</span></div></div>
+  <div class="banner banner-negative"><svg class="icon" width="20" height="20" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M128 24a104 104 0 1 0 104 104A104.11 104.11 0 0 0 128 24m0 192a88 88 0 1 1 88-88a88.1 88.1 0 0 1-88 88m-8-80V80a8 8 0 0 1 16 0v56a8 8 0 0 1-16 0m20 36a12 12 0 1 1-12-12a12 12 0 0 1 12 12"/></svg><div class="banner-body"><span class="banner-title">Payment didn't go through</span><a class="banner-action" href="#">Try another card</a></div></div>
+</div>
+<!-- /example -->
+</section>
+<section class="reg-item">
+<p class="reg-label">Toast</p>
+<!-- example -->
+<div class="toast"><svg class="icon" width="20" height="20" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="m229.66 77.66l-128 128a8 8 0 0 1-11.32 0l-56-56a8 8 0 0 1 11.32-11.32L96 188.69L218.34 66.34a8 8 0 0 1 11.32 11.32"/></svg> Booking saved <a class="banner-action" href="#">Undo</a></div>
+<!-- /example -->
+</section>
+</body>
+</html>

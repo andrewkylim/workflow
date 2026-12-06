@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Text field · Registry</title>
+  <link rel="stylesheet" href="../../styles/base.css">
+  <link rel="stylesheet" href="../../styles/swiss/tokens.css">
+  <style>
+/* ---- component: field ---- */
+.field { display: grid; gap: var(--space-2); }
+.field-label { font-size: var(--text-sm); font-weight: var(--weight-strong); }
+.field-help { font-size: var(--text-sm); color: var(--color-text-muted); }
+.input {
+  width: 100%; min-height: 48px; padding: 0 var(--space-4);
+  background: var(--color-surface); color: var(--color-text);
+  border: var(--border-width) solid var(--color-border); border-radius: var(--radius-sm);
+  font-size: var(--text-md);
+}
+.input::placeholder { color: var(--color-text-muted); }
+.input:focus, .input.is-focused { outline: none; border-color: var(--color-accent-ink); box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent) 22%, transparent); }
+textarea.input { min-height: 104px; padding: var(--space-3) var(--space-4); resize: none; line-height: var(--leading-body); }
+.field-error .input { border-color: var(--color-negative); }
+.field-error .field-help { color: var(--color-negative); }
+.input-wrap { position: relative; }
+.input-wrap > .icon { position: absolute; top: 50%; transform: translateY(-50%); color: var(--color-text-muted); pointer-events: none; }
+.input-wrap > .icon:first-child { left: var(--space-4); }
+.input-wrap > .icon:last-child:not(:first-child) { right: var(--space-4); }
+.input-wrap .input { padding-left: calc(var(--space-4) + 28px); }
+.input-wrap.has-end .input { padding-left: var(--space-4); padding-right: calc(var(--space-4) + 28px); appearance: none; }
+.input-search { border-radius: var(--radius-pill); background: var(--color-surface-2); border-color: transparent; }
+/* ---- end ---- */
+
+
+/* Registry page layout only: don't copy. */
+.reg { padding: var(--space-5); display: flex; flex-direction: column; gap: var(--space-6); }
+.reg-bleed { padding: 0; gap: 0; }
+.reg-label { margin: 0 0 var(--space-3); font-family: var(--font-mono); font-size: var(--text-xs); letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-text-muted); }
+.reg-bleed .reg-label { padding: var(--space-4) var(--space-5) 0; }
+.reg-row { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
+.reg-stack { display: grid; gap: var(--space-3); }
+  </style>
+</head>
+<body class="reg">
+<section class="reg-item">
+<p class="reg-label">Input</p>
+<!-- example -->
+<label class="field">
+  <span class="field-label">Full name</span>
+  <input class="input" value="Alex Morgan">
+  <span class="field-help">As it appears on your card.</span>
+</label>
+<!-- /example -->
+</section>
+<section class="reg-item">
+<p class="reg-label">Focused and error</p>
+<!-- example -->
+<div class="reg-stack">
+  <label class="field">
+    <span class="field-label">Email</span>
+    <input class="input is-focused" value="alex@">
+  </label>
+  <label class="field field-error">
+    <span class="field-label">Phone</span>
+    <input class="input" value="0771 23">
+    <span class="field-help">Enter all 11 digits.</span>
+  </label>
+</div>
+<!-- /example -->
+</section>
+<section class="reg-item">
+<p class="reg-label">Search</p>
+<!-- example -->
+<div class="input-wrap"><svg class="icon" width="20" height="20" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="m229.66 218.34l-50.07-50.06a88.11 88.11 0 1 0-11.31 11.31l50.06 50.07a8 8 0 0 0 11.32-11.32M40 112a72 72 0 1 1 72 72a72.08 72.08 0 0 1-72-72"/></svg><input class="input input-search" placeholder="Search players, courts, clubs"></div>
+<!-- /example -->
+</section>
+<section class="reg-item">
+<p class="reg-label">Select and text area</p>
+<!-- example -->
+<div class="reg-stack">
+  <label class="field">
+    <span class="field-label">Level</span>
+    <span class="input-wrap has-end"><select class="input"><option>Intermediate</option></select><svg class="icon" width="20" height="20" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="m213.66 101.66l-80 80a8 8 0 0 1-11.32 0l-80-80a8 8 0 0 1 11.32-11.32L128 164.69l74.34-74.35a8 8 0 0 1 11.32 11.32"/></svg></span>
+  </label>
+  <label class="field">
+    <span class="field-label">Note</span>
+    <textarea class="input" placeholder="Anything we should know?"></textarea>
+  </label>
+</div>
+<!-- /example -->
+</section>
+</body>
+</html>

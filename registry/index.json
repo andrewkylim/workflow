@@ -1,0 +1,235 @@
+{
+  "components": [
+    {
+      "id": "button",
+      "name": "Button",
+      "category": "Actions",
+      "description": "Primary, secondary, soft, ghost and danger buttons in three sizes, with icons, a price, full width and disabled.",
+      "frame": {
+        "width": 420,
+        "height": 640
+      },
+      "uses": []
+    },
+    {
+      "id": "field",
+      "name": "Text field",
+      "category": "Forms",
+      "description": "Labelled inputs with help and error text, a search field, a select and a text area.",
+      "frame": {
+        "width": 420,
+        "height": 760
+      },
+      "uses": []
+    },
+    {
+      "id": "choice",
+      "name": "Choice controls",
+      "category": "Forms",
+      "description": "Switch, checkbox, radio and segmented control.",
+      "frame": {
+        "width": 420,
+        "height": 640
+      },
+      "uses": []
+    },
+    {
+      "id": "badge",
+      "name": "Badges and chips",
+      "category": "Display",
+      "description": "Status badges, counts, and filter chips.",
+      "frame": {
+        "width": 420,
+        "height": 560
+      },
+      "uses": []
+    },
+    {
+      "id": "avatar",
+      "name": "Avatar",
+      "category": "Display",
+      "description": "Portraits and initials in four sizes, a stack, and a status dot. Portraits come from npm run art.",
+      "frame": {
+        "width": 420,
+        "height": 520
+      },
+      "uses": []
+    },
+    {
+      "id": "progress",
+      "name": "Progress",
+      "category": "Display",
+      "description": "A bar, a ring and a step tracker. Set the value with the --value custom property.",
+      "frame": {
+        "width": 420,
+        "height": 560
+      },
+      "uses": []
+    },
+    {
+      "id": "card",
+      "name": "Card",
+      "category": "Layout",
+      "description": "A plain card, a card with a picture, a highlighted card and a compact row card.",
+      "frame": {
+        "width": 420,
+        "height": 760
+      },
+      "uses": [
+        "button",
+        "avatar"
+      ]
+    },
+    {
+      "id": "list",
+      "name": "List",
+      "category": "Layout",
+      "description": "Grouped list rows with a leading picture or icon, two lines of text and a trailing value, chevron or action.",
+      "frame": {
+        "width": 420,
+        "height": 720
+      },
+      "uses": [
+        "avatar",
+        "badge"
+      ]
+    },
+    {
+      "id": "stat",
+      "name": "Stats",
+      "category": "Display",
+      "description": "A number with its label and change, in a grid or a single highlighted stat.",
+      "frame": {
+        "width": 420,
+        "height": 520
+      },
+      "uses": []
+    },
+    {
+      "id": "empty-state",
+      "name": "Empty state",
+      "category": "Feedback",
+      "description": "What a screen shows before there is anything in it. Swap the icon for a doodle from npm run art for big moments.",
+      "frame": {
+        "width": 420,
+        "height": 560
+      },
+      "uses": [
+        "button"
+      ]
+    },
+    {
+      "id": "banner",
+      "name": "Banner and toast",
+      "category": "Feedback",
+      "description": "Inline banners for information, success, warnings and errors, and a toast.",
+      "frame": {
+        "width": 420,
+        "height": 600
+      },
+      "uses": []
+    },
+    {
+      "id": "summary",
+      "name": "Summary",
+      "category": "Display",
+      "description": "Label and value rows with a total: a price breakdown, a receipt, booking details.",
+      "frame": {
+        "width": 420,
+        "height": 560
+      },
+      "uses": []
+    },
+    {
+      "id": "section-header",
+      "name": "Section header",
+      "category": "Layout",
+      "description": "A section title with a count or a \"see all\" link, and a page header with an eyebrow.",
+      "frame": {
+        "width": 420,
+        "height": 440
+      },
+      "uses": []
+    },
+    {
+      "id": "app-bar",
+      "name": "App bar",
+      "category": "Navigation",
+      "description": "Phone top bars: a standard bar with back and actions, and a large-title header with search.",
+      "frame": {
+        "width": 390,
+        "height": 560
+      },
+      "uses": [
+        "button",
+        "avatar",
+        "field"
+      ]
+    },
+    {
+      "id": "tab-bar",
+      "name": "Tab bar",
+      "category": "Navigation",
+      "description": "Phone bottom navigation: a standard bar and a floating pill.",
+      "frame": {
+        "width": 390,
+        "height": 400
+      },
+      "uses": []
+    },
+    {
+      "id": "sidebar",
+      "name": "Sidebar",
+      "category": "Navigation",
+      "description": "Desktop navigation: brand, grouped links with icons and counts, and the signed-in person.",
+      "frame": {
+        "width": 960,
+        "height": 640
+      },
+      "uses": [
+        "avatar",
+        "badge",
+        "section-header",
+        "stat"
+      ]
+    },
+    {
+      "id": "sheet",
+      "name": "Bottom sheet",
+      "category": "Overlays",
+      "description": "A sheet over a dimmed screen, with a handle, a title, options and actions.",
+      "frame": {
+        "width": 390,
+        "height": 700
+      },
+      "uses": [
+        "button",
+        "summary"
+      ]
+    },
+    {
+      "id": "calendar",
+      "name": "Dates and times",
+      "category": "Forms",
+      "description": "A week strip of days, and a grid of time slots that are free, chosen or taken.",
+      "frame": {
+        "width": 420,
+        "height": 720
+      },
+      "uses": []
+    },
+    {
+      "id": "chart",
+      "name": "Charts",
+      "category": "Display",
+      "description": "A bar chart, a line chart with an area and a sparkline, drawn as inline SVG that takes the chart colours.",
+      "frame": {
+        "width": 420,
+        "height": 760
+      },
+      "uses": [
+        "stat"
+      ]
+    }
+  ]
+}

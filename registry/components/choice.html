@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Choice controls · Registry</title>
+  <link rel="stylesheet" href="../../styles/base.css">
+  <link rel="stylesheet" href="../../styles/swiss/tokens.css">
+  <style>
+/* ---- component: choice ---- */
+.switch, .check, .radio { display: flex; align-items: center; gap: var(--space-3); cursor: pointer; }
+.switch input, .check input, .radio input { position: absolute; opacity: 0; pointer-events: none; }
+.switch-track {
+  position: relative; width: 48px; height: 28px; flex: none;
+  border-radius: var(--radius-pill); background: var(--color-surface-2); border: var(--border-width) solid var(--color-border);
+}
+.switch-track::after {
+  content: ""; position: absolute; top: 3px; bottom: 3px; left: 3px; aspect-ratio: 1;
+  border-radius: 50%; background: var(--color-text-muted); transition: left .15s;
+}
+.switch input:checked + .switch-track { background: var(--color-accent); border-color: var(--color-accent); }
+.switch input:checked + .switch-track::after { left: calc(100% - 3px); transform: translateX(-100%); background: var(--color-accent-text); }
+.switch-row { justify-content: space-between; padding: var(--space-3) 0; }
+.check-box, .radio-dot {
+  display: grid; place-items: center; width: 22px; height: 22px; flex: none;
+  border: calc(var(--border-width) + 1px) solid var(--color-border); background: var(--color-surface); color: var(--color-accent-text);
+}
+.check-box { border-radius: calc(var(--radius-sm) / 2); }
+.check-box .icon { opacity: 0; }
+.check input:checked + .check-box { background: var(--color-accent); border-color: var(--color-accent); }
+.check input:checked + .check-box .icon { opacity: 1; }
+.radio-dot { border-radius: 50%; }
+.radio input:checked + .radio-dot { border-color: var(--color-accent); }
+.radio input:checked + .radio-dot::after { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--color-accent); }
+.segmented { display: inline-flex; padding: 4px; gap: 2px; background: var(--color-surface-2); border-radius: var(--radius-md); }
+.segmented button {
+  min-height: 36px; padding: 0 var(--space-4); border-radius: calc(var(--radius-md) - 4px);
+  color: var(--color-text-muted); font-size: var(--text-sm); font-weight: var(--weight-strong);
+}
+.segmented button.is-active { background: var(--color-surface); color: var(--color-text); box-shadow: var(--shadow-sm); }
+.segmented-block { display: flex; }
+.segmented-block button { flex: 1; }
+/* ---- end ---- */
+
+
+/* Registry page layout only: don't copy. */
+.reg { padding: var(--space-5); display: flex; flex-direction: column; gap: var(--space-6); }
+.reg-bleed { padding: 0; gap: 0; }
+.reg-label { margin: 0 0 var(--space-3); font-family: var(--font-mono); font-size: var(--text-xs); letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-text-muted); }
+.reg-bleed .reg-label { padding: var(--space-4) var(--space-5) 0; }
+.reg-row { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
+.reg-stack { display: grid; gap: var(--space-3); }
+  </style>
+</head>
+<body class="reg">
+<section class="reg-item">
+<p class="reg-label">Switch</p>
+<!-- example -->
+<div>
+  <label class="switch switch-row"><span>Game reminders</span><input type="checkbox" checked><span class="switch-track"></span></label>
+  <label class="switch switch-row"><span>Weekly summary</span><input type="checkbox"><span class="switch-track"></span></label>
+</div>
+<!-- /example -->
+</section>
+<section class="reg-item">
+<p class="reg-label">Checkbox and radio</p>
+<!-- example -->
+<div class="reg-stack">
+  <label class="check"><input type="checkbox" checked><span class="check-box"><svg class="icon" width="16" height="16" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="m229.66 77.66l-128 128a8 8 0 0 1-11.32 0l-56-56a8 8 0 0 1 11.32-11.32L96 188.69L218.34 66.34a8 8 0 0 1 11.32 11.32"/></svg></span>Keep me signed in</label>
+  <label class="check"><input type="checkbox"><span class="check-box"><svg class="icon" width="16" height="16" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="m229.66 77.66l-128 128a8 8 0 0 1-11.32 0l-56-56a8 8 0 0 1 11.32-11.32L96 188.69L218.34 66.34a8 8 0 0 1 11.32 11.32"/></svg></span>Email me offers</label>
+  <label class="radio"><input type="radio" name="r" checked><span class="radio-dot"></span>Pay now</label>
+  <label class="radio"><input type="radio" name="r"><span class="radio-dot"></span>Pay at the desk</label>
+</div>
+<!-- /example -->
+</section>
+<section class="reg-item">
+<p class="reg-label">Segmented</p>
+<!-- example -->
+<div class="reg-stack">
+  <div class="segmented"><button class="is-active">Week</button><button>Month</button><button>Year</button></div>
+  <div class="segmented segmented-block"><button>Near you</button><button class="is-active">My level</button><button>Friends</button></div>
+</div>
+<!-- /example -->
+</section>
+</body>
+</html>

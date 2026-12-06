@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Registry preview</title>
+  <!-- Renders one registry component in any style: preview.html?c=<component>&tokens=<tokens.css URL>.
+       Used by the canvas's Components view. The component files themselves have no scripts. -->
+  <script type="module">
+    const params = new URLSearchParams(location.search);
+    const id = params.get('c') || '';
+    const tokens = params.get('tokens') || '/styles/swiss/tokens.css';
+    if (/^[a-z0-9-]+$/.test(id) && /^\/[a-z0-9/_-]+\/tokens\.css$/.test(tokens)) {
+      const html = await fetch(`components/${id}.html`, { cache: 'no-store' }).then((r) => r.text());
+      const page = html
+        .replace(/href="[^"]*tokens\.css"/, `href="${tokens}"`)
+        .replace('<head>', '<head><base href="/registry/components/">');
+      document.open();
+      document.write(page);
+      document.close();
+    }
+  </script>
+</head>
+<body></body>
+</html>

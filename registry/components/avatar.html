@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Avatar · Registry</title>
+  <link rel="stylesheet" href="../../styles/base.css">
+  <link rel="stylesheet" href="../../styles/swiss/tokens.css">
+  <style>
+/* ---- component: avatar ---- */
+.avatar {
+  position: relative; display: inline-grid; place-items: center; flex: none;
+  width: 40px; height: 40px; border-radius: 50%;
+  background: var(--color-accent-soft); color: var(--color-accent-ink);
+  font-size: var(--text-sm); font-weight: var(--weight-strong);
+}
+.avatar img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+.avatar-sm { width: 32px; height: 32px; font-size: var(--text-xs); }
+.avatar-lg { width: 56px; height: 56px; font-size: var(--text-md); }
+.avatar-xl { width: 88px; height: 88px; font-size: var(--text-xl); }
+.avatar-status::after {
+  content: ""; position: absolute; right: 0; bottom: 0; width: 28%; height: 28%;
+  border-radius: 50%; background: var(--color-positive); box-shadow: 0 0 0 2px var(--color-surface);
+}
+.avatar-stack { display: flex; align-items: center; }
+.avatar-stack .avatar { box-shadow: 0 0 0 2px var(--color-surface); }
+.avatar-stack .avatar + .avatar { margin-left: -10px; }
+.avatar-more { background: var(--color-surface-2); color: var(--color-text-muted); }
+.person { display: flex; align-items: center; gap: var(--space-3); }
+.person-name { font-weight: var(--weight-strong); }
+.person-meta { font-size: var(--text-sm); color: var(--color-text-muted); }
+/* ---- end ---- */
+
+
+/* Registry page layout only: don't copy. */
+.reg { padding: var(--space-5); display: flex; flex-direction: column; gap: var(--space-6); }
+.reg-bleed { padding: 0; gap: 0; }
+.reg-label { margin: 0 0 var(--space-3); font-family: var(--font-mono); font-size: var(--text-xs); letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-text-muted); }
+.reg-bleed .reg-label { padding: var(--space-4) var(--space-5) 0; }
+.reg-row { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
+.reg-stack { display: grid; gap: var(--space-3); }
+  </style>
+</head>
+<body class="reg">
+<section class="reg-item">
+<p class="reg-label">Sizes</p>
+<!-- example -->
+<div class="reg-row">
+  <span class="avatar avatar-sm"><img src="../art/demo/alex.svg" alt=""></span>
+  <span class="avatar"><img src="../art/demo/priya.svg" alt=""></span>
+  <span class="avatar avatar-lg avatar-status"><img src="../art/demo/sam.svg" alt=""></span>
+  <span class="avatar avatar-xl"><img src="../art/demo/jordan.svg" alt=""></span>
+</div>
+<!-- /example -->
+</section>
+<section class="reg-item">
+<p class="reg-label">Initials</p>
+<!-- example -->
+<div class="reg-row">
+  <span class="avatar avatar-sm">AM</span>
+  <span class="avatar">PK</span>
+  <span class="avatar avatar-lg">SO</span>
+</div>
+<!-- /example -->
+</section>
+<section class="reg-item">
+<p class="reg-label">Stack</p>
+<!-- example -->
+<div class="avatar-stack">
+  <span class="avatar"><img src="../art/demo/alex.svg" alt=""></span>
+  <span class="avatar"><img src="../art/demo/priya.svg" alt=""></span>
+  <span class="avatar"><img src="../art/demo/sam.svg" alt=""></span>
+  <span class="avatar avatar-more">+5</span>
+</div>
+<!-- /example -->
+</section>
+<section class="reg-item">
+<p class="reg-label">Person</p>
+<!-- example -->
+<div class="person">
+  <span class="avatar avatar-lg"><img src="../art/demo/priya.svg" alt=""></span>
+  <span><span class="person-name">Priya Kaur</span><br><span class="person-meta">Level 4.2 · 38 games</span></span>
+</div>
+<!-- /example -->
+</section>
+</body>
+</html>
