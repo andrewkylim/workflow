@@ -4,6 +4,8 @@ A coach's training notebook that happens to be an app: warm, personal, unhurried
 
 **Why:** serves `a-person-one-tap-away` and `coach-says-why`. The two human-coached competitors that earn the warmest reviews are light and face-led (`soft-coached-look`, `coach-faces-first`); the trackers are near-black with neon (`dark-neon-intensity`). This takes the light, human side without copying Trainwell's lavender or Future's steel blue: pale linen, ink green-black and a clay accent nobody in the market uses.
 
+**Signature:** the coach's note in italic serif, signed by Marcus, placed under the thing it explains. Every screen has one.
+
 ## Layout
 - Soft cards on a linen ground (`--color-bg`), cards in `--color-surface` with `--radius-md` and `--shadow-sm`. Generous padding (`--space-5`).
 - One clear column on phone. Desktop: a slim left rail (coach photo at the top, then Today, Plan, Coach, Progress), a wide main column, and a right column for the coach thread.

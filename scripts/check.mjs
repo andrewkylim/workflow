@@ -24,6 +24,7 @@ const slugs = only
 let problems = 0;
 let screensChecked = 0;
 let stalePreviews = 0;
+const unreviewed = [];
 const fail = (where, msg) => {
   problems++;
   console.log(`  ✗ ${where}: ${msg}`);
@@ -107,6 +108,12 @@ for (const slug of slugs) {
     }
   }
 
+  // The visual review (docs/guides/review.md) must be newer than every screen it looked at.
+  let newestScreen = 0;
+  for (const st of styles) for (const s of screens) newestScreen = Math.max(newestScreen, (await fs.stat(path.join(dir, st, `${s?.id}.html`)).catch(() => null))?.mtimeMs || 0);
+  const reviewed = (await fs.stat(path.join(dir, 'review.md')).catch(() => null))?.mtimeMs || 0;
+  if (newestScreen && reviewed < newestScreen) unreviewed.push(slug);
+
   await checkDeepDives(slug, path.join(dir, 'deep-dives'), projectStyles);
   const research = hasResearch ? await checkResearch(slug, path.join(dir, 'research'), projectStyles) : null;
   if (projectStyles.size) checkStylesAgainstResearch(projectStyles, research, await otherProjectFonts(slug));
@@ -122,6 +129,27 @@ for (const slug of slugs) {
   }
 }
 
+// Images in a screen must be the project's own files in projects/<slug>/assets/ (drawn SVG or generated art),
+// never a link to the web, so the mockup stays the same wherever it is opened.
+async function checkImages(where, html, folder) {
+  const projectDir = path.join(ROOT, 'projects', path.relative(path.join(ROOT, 'projects'), folder).split(path.sep)[0]);
+  const assets = path.join(projectDir, 'assets') + path.sep;
+  const refs = [
+    ...[...html.matchAll(/<(?:img|source|image)\b[^>]*?\s(?:src|srcset|href|xlink:href)\s*=\s*"([^"]+)"/gi)].map((m) => m[1].split(/\s+/)[0]),
+    ...[...authoredCss(html).matchAll(/url\(\s*['"]?([^'")]+)/gi)].map((m) => m[1]),
+  ];
+  for (const ref of refs) {
+    if (ref.startsWith('#')) continue; // an SVG reference to something in the same file
+    if (/^(?:[a-z]+:)?\/\//i.test(ref) || ref.startsWith('data:')) {
+      fail(where, `image "${ref.slice(0, 60)}" must be a file in projects/<slug>/assets/, not a link or data URL`);
+      continue;
+    }
+    const file = path.resolve(folder, ref.split(/[?#]/)[0]);
+    if (!file.startsWith(assets)) fail(where, `image "${ref}" must be inside this project's assets/ folder`);
+    else if (!(await fs.access(file).then(() => true, () => false))) fail(where, `image "${ref}" does not exist`);
+  }
+}
+
 // Reads and checks one screen; returns false if the file doesn't exist.
 async function checkScreenFile(folder, id, rel, baseHref, tokensHref) {
   let html;
@@ -132,6 +160,7 @@ async function checkScreenFile(folder, id, rel, baseHref, tokensHref) {
   }
   screensChecked++;
   checkScreen(rel, html, baseHref, tokensHref);
+  await checkImages(rel, html, folder);
   // Previews are optional (they need a browser to draw), so only warn.
   const htmlTime = (await fs.stat(path.join(folder, `${id}.html`))).mtimeMs;
   for (const device of ['phone', 'desktop']) {
@@ -434,6 +463,7 @@ async function checkProjectStyles(slug, dir) {
     else if (st.role === 'direction') {
       if (!/^## Components/m.test(md)) console.log(`  · ${who}/style.md has no "## Components" section (see docs/guides/direction.md)`);
       else if (!/```html/.test(md)) console.log(`  · ${who}/style.md: components have no HTML snippets for screen agents to start from`);
+      if (!/\*\*Signature:?\*\*/.test(md)) console.log(`  · ${who}/style.md has no **Signature:** line, the one element only this direction has (see docs/guides/direction.md)`);
     }
     const accent = css.match(/--color-accent\s*:\s*(#[0-9a-f]{6})/i)?.[1];
     const display = fontOf(css, 'display');
@@ -476,6 +506,9 @@ function checkStylesAgainstResearch(projectStyles, research, otherFonts) {
 
 if (stalePreviews) {
   console.log(`\n! ${stalePreviews} preview image(s) missing or older than their screen. Run: npm run thumbs${only ? ` -- ${only}` : ''}`);
+}
+if (unreviewed.length) {
+  console.log(`\n! Screens changed since the last visual review in ${unreviewed.join(', ')}. Valid isn't the same as good: follow docs/guides/review.md.`);
 }
 if (problems) {
   console.log(`\n${problems} problem(s). Fix every one before committing or deploying: the canvas shows broken or missing content until you do.`);

@@ -89,7 +89,6 @@
     .list li .chk { color: var(--color-accent); }
 
     .side { display: none; }
-    .demo { display: none; }
 
     @media (min-width: 900px) {
       body { padding-left: 232px; }
@@ -116,12 +115,8 @@
       .rest .track { align-self: end; }
       .rest .next { font-size: var(--text-xl); align-self: start; }
       main { grid-template-columns: minmax(0, 1fr) 300px; }
-      .ex, .tools, .sets { grid-column: 1; }
-      .after { grid-column: 2; grid-row: 2 / span 3; display: flex; flex-direction: column; gap: var(--space-3); }
-      .demo { display: grid; place-items: end start; height: 200px; border-radius: var(--radius-md); padding: var(--space-3); background: repeating-linear-gradient(135deg, var(--color-surface), var(--color-surface) 10px, var(--color-surface-2) 10px, var(--color-surface-2) 20px); }
-      .task { flex-wrap: wrap; }
-      .task p { flex: 1 1 180px; }
-      .task .rec { width: 100%; text-align: center; padding: 12px; }
+      .ex, .tools, .sets, .after { grid-column: 1 / -1; }
+      .after { display: flex; flex-direction: column; gap: var(--space-3); }
       .list.phone { display: none; }
       .side { display: flex; flex-direction: column; gap: var(--space-4); }
       .side .card { padding: var(--space-4); }
@@ -202,7 +197,6 @@
       </section>
 
       <div class="after">
-        <div class="demo"><span class="mono muted">How to: goblet squat demo, side view</span></div>
         <section class="task" aria-label="Form check">
           <span class="ic"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1.5" y="4" width="11" height="10" rx="2"/><path d="M12.5 8l4-2.5v7l-4-2.5"/></svg></span>
           <p>Marcus asked for a side-on video of set 3</p>
