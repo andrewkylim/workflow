@@ -55,8 +55,9 @@ const server = http.createServer(async (req, res) => {
   } catch {
     return res.writeHead(404).end();
   }
-  const type = { '.html': 'text/html', '.css': 'text/css', '.json': 'application/json' }[path.extname(file)] || 'application/octet-stream';
-  res.writeHead(200, { 'Content-Type': `${type}; charset=utf-8` }).end(body);
+  const text = { '.html': 'text/html', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml' }[path.extname(file).toLowerCase()];
+  const image = { '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.gif': 'image/gif', '.avif': 'image/avif' }[path.extname(file).toLowerCase()];
+  res.writeHead(200, { 'Content-Type': text ? `${text}; charset=utf-8` : image || 'application/octet-stream' }).end(body);
 });
 await new Promise((r) => server.listen(0, '127.0.0.1', r));
 const base = `http://127.0.0.1:${server.address().port}`;
@@ -86,6 +87,37 @@ for (const slug of slugs) {
     }
   }
 
+  // Concepts: phone sketches of each concept's store listing and core screen, in one shared style.
+  try {
+    const c = JSON.parse(await fs.readFile(path.join(ROOT, 'projects', slug, 'concepts', 'concepts.json'), 'utf8'));
+    const tokens = await mtime(path.join(ROOT, 'styles', String(c.style), 'tokens.css'));
+    for (const k of c.concepts || []) {
+      const folder = `projects/${slug}/concepts/${k.id}`;
+      for (const id of ['listing', k.core?.id].filter(Boolean)) {
+        const source = await mtime(path.join(ROOT, folder, `${id}.html`));
+        if (source) await addJobs(folder, id, Math.max(source, tokens, baseCss), DEVICES.filter((d) => d.id === 'phone'));
+      }
+    }
+  } catch {
+    // No concepts.
+  }
+
+  // Riffs: phone sketches of other ways one screen could work.
+  for (const e of await fs.readdir(path.join(ROOT, 'projects', slug, 'riffs'), { withFileTypes: true }).catch(() => [])) {
+    if (!e.isDirectory()) continue;
+    const folder = `projects/${slug}/riffs/${e.name}`;
+    try {
+      const r = JSON.parse(await fs.readFile(path.join(ROOT, folder, 'riff.json'), 'utf8'));
+      const tokens = (await mtime(path.join(ROOT, 'projects', slug, 'styles', String(r.style), 'tokens.css'))) || (await mtime(path.join(ROOT, 'styles', String(r.style), 'tokens.css')));
+      for (const v of r.variants || []) {
+        const source = await mtime(path.join(ROOT, folder, `${v.id}.html`));
+        if (source) await addJobs(folder, v.id, Math.max(source, tokens, baseCss), DEVICES.filter((d) => d.id === 'phone'));
+      }
+    } catch {
+      // No riff.json yet.
+    }
+  }
+
   // Deep dives: every screen in each flow, against the dive's own forked tokens.
   const divesDir = path.join(ROOT, 'projects', slug, 'deep-dives');
   for (const e of await fs.readdir(divesDir, { withFileTypes: true }).catch(() => [])) {
@@ -105,8 +137,8 @@ for (const slug of slugs) {
   }
 }
 
-async function addJobs(folder, id, newestInput) {
-  for (const d of DEVICES) {
+async function addJobs(folder, id, newestInput, devices = DEVICES) {
+  for (const d of devices) {
     const out = path.join(ROOT, folder, `${id}.${d.id}.jpg`);
     if (!force && (await mtime(out)) > newestInput) continue;
     jobs.push({ url: `${base}/${folder}/${id}.html`, out, d });

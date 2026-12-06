@@ -18,7 +18,7 @@ if (check.status !== 0) {
 }
 
 await fs.rm(DIST, { recursive: true, force: true });
-for (const dir of ['app', 'styles', 'projects']) {
+for (const dir of ['app', 'styles', 'projects', 'registry']) {
   await fs.cp(path.join(ROOT, dir), path.join(DIST, dir), { recursive: true });
 }
 await fs.copyFile(path.join(ROOT, 'app', 'index.html'), path.join(DIST, 'index.html'));

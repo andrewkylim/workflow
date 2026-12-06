@@ -7,6 +7,7 @@ Performance gear at night. Fast, intense, data-forward.
 - **Colour:** near-black backgrounds. `--color-accent` (lime) is for the primary action, progress, and the single most important number. Use the chart colours for data only.
 - **Data:** progress rings, bar charts and sparklines drawn in inline SVG with `stroke="currentColor"` or `var(--color-chart-*)`.
 - **Shapes:** medium rounded cards, pill buttons. Accent buttons have `--color-accent-text` labels.
+- **Icons:** Phosphor, fill weight: solid shapes that stay legible on dark, at speed. `npm run icon -- <name> --weight fill`.
 - **Motion cues:** diagonal stripes, angled dividers or a subtle grid texture made with `repeating-linear-gradient` of tokens are welcome.
 - **Desktop:** a dashboard with a left rail, a hero row of stats and a multi-column grid below.
 - **Avoid:** light backgrounds, serif type, pastel tints, more than one bright colour competing.

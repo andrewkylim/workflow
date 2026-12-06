@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dates and times · Registry</title>
+  <link rel="stylesheet" href="../../styles/base.css">
+  <link rel="stylesheet" href="../../styles/swiss/tokens.css">
+  <style>
+/* ---- component: calendar ---- */
+.day-strip { display: grid; grid-template-columns: repeat(7, 1fr); gap: var(--space-1); }
+.day { display: grid; justify-items: center; gap: 2px; padding: var(--space-2) 0; border-radius: var(--radius-md); color: var(--color-text-muted); font-size: var(--text-xs); }
+.day b { font-family: var(--font-display); font-size: var(--text-lg); font-weight: var(--weight-display); color: var(--color-text); font-variant-numeric: tabular-nums; }
+.day.is-active { background: var(--color-accent); color: var(--color-accent-text); }
+.day.is-active b { color: inherit; }
+.day.has-dot::after { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--color-accent); }
+.day.is-active.has-dot::after { background: var(--color-accent-text); }
+.slots { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-2); }
+.slot { display: grid; gap: 2px; padding: var(--space-3); border: var(--border-width) solid var(--color-border); border-radius: var(--radius-sm); background: var(--color-surface); text-align: left; }
+.slot b { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: var(--text-md); }
+.slot span { font-size: var(--text-xs); color: var(--color-text-muted); }
+.slot.is-active { border-color: var(--color-accent); background: var(--color-accent-soft); box-shadow: inset 0 0 0 1px var(--color-accent); }
+.slot.is-taken { background: var(--color-surface-2); border-style: dashed; color: var(--color-text-muted); }
+.slot.is-taken b { text-decoration: line-through; font-weight: var(--weight-body); }
+/* ---- end ---- */
+
+
+/* Registry page layout only: don't copy. */
+.reg { padding: var(--space-5); display: flex; flex-direction: column; gap: var(--space-6); }
+.reg-bleed { padding: 0; gap: 0; }
+.reg-label { margin: 0 0 var(--space-3); font-family: var(--font-mono); font-size: var(--text-xs); letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-text-muted); }
+.reg-bleed .reg-label { padding: var(--space-4) var(--space-5) 0; }
+.reg-row { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
+.reg-stack { display: grid; gap: var(--space-3); }
+  </style>
+</head>
+<body class="reg">
+<section class="reg-item">
+<p class="reg-label">Week strip</p>
+<!-- example -->
+<div class="day-strip">
+  <span class="day">Mon<b>1</b></span><span class="day has-dot">Tue<b>2</b></span><span class="day">Wed<b>3</b></span><span class="day is-active has-dot">Thu<b>4</b></span><span class="day">Fri<b>5</b></span><span class="day">Sat<b>6</b></span><span class="day">Sun<b>7</b></span>
+</div>
+<!-- /example -->
+</section>
+<section class="reg-item">
+<p class="reg-label">Time slots</p>
+<!-- example -->
+<div class="slots">
+  <button class="slot"><b>17:00</b><span>£28</span></button>
+  <button class="slot is-taken"><b>18:30</b><span>Taken</span></button>
+  <button class="slot is-active"><b>19:00</b><span>£32</span></button>
+  <button class="slot"><b>20:30</b><span>£32</span></button>
+  <button class="slot is-taken"><b>21:00</b><span>Taken</span></button>
+  <button class="slot"><b>22:00</b><span>£24</span></button>
+</div>
+<!-- /example -->
+</section>
+</body>
+</html>

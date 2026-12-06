@@ -1,0 +1,58 @@
+@import url("https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap");
+
+:root {
+  --color-bg: #f3f2ee;
+  --color-surface: #ffffff;
+  --color-surface-2: #e7e6e1;
+  --color-text: #15142a;
+  --color-text-muted: #66647a;
+  --color-border: #c9c7d2;
+  --color-accent: #291174;
+  --color-accent-text: #ffffff;
+  --color-accent-soft: #d5d0dc;
+  --color-positive: #1f7a4d;
+  --color-negative: #b3261e;
+  --color-chart-1: #15142a;
+  --color-chart-2: #291174;
+  --color-chart-3: #8c8aa0;
+  --color-chart-4: #c9a46b;
+
+  --font-display: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --weight-body: 400;
+  --weight-strong: 600;
+  --weight-display: 700;
+  --case-display: uppercase;
+  --tracking-display: 0.04em;
+  --leading-tight: 1.15;
+  --leading-body: 1.5;
+
+  --text-xs: 0.6875rem;
+  --text-sm: 0.8125rem;
+  --text-md: 0.9375rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.875rem;
+  --text-3xl: 2.5rem;
+  --text-4xl: 3.5rem;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --space-10: 128px;
+
+  --radius-sm: 0;
+  --radius-md: 2px;
+  --radius-lg: 4px;
+  --radius-pill: 999px;
+  --border-width: 1px;
+  --shadow-sm: none;
+  --shadow-md: 0 0 0 var(--border-width) var(--color-border);
+}

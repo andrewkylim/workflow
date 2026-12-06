@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>List · Registry</title>
+  <link rel="stylesheet" href="../../styles/base.css">
+  <link rel="stylesheet" href="../../styles/swiss/tokens.css">
+  <style>
+/* ---- component: list ---- */
+.list { background: var(--color-surface); border: var(--border-width) solid var(--color-border); border-radius: var(--radius-lg); overflow: hidden; }
+.list-row { display: flex; align-items: center; gap: var(--space-3); min-height: 64px; padding: var(--space-3) var(--space-4); text-decoration: none; color: inherit; }
+.list-row + .list-row { border-top: var(--border-width) solid var(--color-border); }
+.list-body { flex: 1; min-width: 0; }
+.list-title { display: block; font-weight: var(--weight-strong); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.list-sub { display: block; font-size: var(--text-sm); color: var(--color-text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.list-end { display: flex; align-items: center; gap: var(--space-2); flex: none; color: var(--color-text-muted); font-size: var(--text-sm); }
+.list-value { font-family: var(--font-mono); font-variant-numeric: tabular-nums; color: var(--color-text); font-weight: var(--weight-strong); }
+.list-icon { display: grid; place-items: center; width: 40px; height: 40px; flex: none; border-radius: var(--radius-sm); background: var(--color-accent-soft); color: var(--color-accent-ink); }
+.list-plain { background: transparent; border: 0; border-radius: 0; }
+.list-plain .list-row { padding-left: 0; padding-right: 0; }
+/* ---- end ---- */
+
+/* ---- uses: avatar (copy from registry/components/avatar.html) ---- */
+.avatar {
+  position: relative; display: inline-grid; place-items: center; flex: none;
+  width: 40px; height: 40px; border-radius: 50%;
+  background: var(--color-accent-soft); color: var(--color-accent-ink);
+  font-size: var(--text-sm); font-weight: var(--weight-strong);
+}
+.avatar img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+.avatar-sm { width: 32px; height: 32px; font-size: var(--text-xs); }
+.avatar-lg { width: 56px; height: 56px; font-size: var(--text-md); }
+.avatar-xl { width: 88px; height: 88px; font-size: var(--text-xl); }
+.avatar-status::after {
+  content: ""; position: absolute; right: 0; bottom: 0; width: 28%; height: 28%;
+  border-radius: 50%; background: var(--color-positive); box-shadow: 0 0 0 2px var(--color-surface);
+}
+.avatar-stack { display: flex; align-items: center; }
+.avatar-stack .avatar { box-shadow: 0 0 0 2px var(--color-surface); }
+.avatar-stack .avatar + .avatar { margin-left: -10px; }
+.avatar-more { background: var(--color-surface-2); color: var(--color-text-muted); }
+.person { display: flex; align-items: center; gap: var(--space-3); }
+.person-name { font-weight: var(--weight-strong); }
+.person-meta { font-size: var(--text-sm); color: var(--color-text-muted); }
+/* ---- end ---- */
+
+/* ---- uses: badge (copy from registry/components/badge.html) ---- */
+.badge {
+  display: inline-flex; align-items: center; gap: var(--space-1);
+  min-height: 24px; padding: 0 var(--space-2); border-radius: var(--radius-pill);
+  font-size: var(--text-xs); font-weight: var(--weight-strong); line-height: 1; white-space: nowrap;
+  background: var(--color-surface-2); color: var(--color-text-muted);
+}
+.badge .icon { width: 12px; height: 12px; }
+.badge-accent { background: var(--color-accent-soft); color: var(--color-accent-ink); }
+.badge-solid { background: var(--color-accent); color: var(--color-accent-text); }
+.badge-positive { background: color-mix(in srgb, var(--color-positive) 16%, transparent); color: color-mix(in srgb, var(--color-positive) 70%, var(--color-text)); }
+.badge-negative { background: color-mix(in srgb, var(--color-negative) 14%, transparent); color: color-mix(in srgb, var(--color-negative) 75%, var(--color-text)); }
+.badge-dot::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.count { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 6px; border-radius: var(--radius-pill); background: var(--color-negative); color: var(--color-surface); font-size: var(--text-xs); font-weight: var(--weight-strong); font-variant-numeric: tabular-nums; }
+.chips { display: flex; gap: var(--space-2); overflow-x: auto; scrollbar-width: none; }
+.chip {
+  display: inline-flex; align-items: center; gap: var(--space-2); flex: none;
+  min-height: 36px; padding: 0 var(--space-4); border-radius: var(--radius-pill);
+  border: var(--border-width) solid var(--color-border); background: var(--color-surface);
+  font-size: var(--text-sm); font-weight: var(--weight-strong); color: var(--color-text);
+}
+.chip .icon { width: 16px; height: 16px; }
+.chip.is-active { background: var(--color-text); border-color: var(--color-text); color: var(--color-bg); }
+/* ---- end ---- */
+
+/* Registry page layout only: don't copy. */
+.reg { padding: var(--space-5); display: flex; flex-direction: column; gap: var(--space-6); }
+.reg-bleed { padding: 0; gap: 0; }
+.reg-label { margin: 0 0 var(--space-3); font-family: var(--font-mono); font-size: var(--text-xs); letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-text-muted); }
+.reg-bleed .reg-label { padding: var(--space-4) var(--space-5) 0; }
+.reg-row { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
+.reg-stack { display: grid; gap: var(--space-3); }
+  </style>
+</head>
+<body class="reg">
+<section class="reg-item">
+<p class="reg-label">Grouped</p>
+<!-- example -->
+<div class="list">
+  <a class="list-row" href="#"><span class="list-icon"><svg class="icon" width="20" height="20" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M208 32h-24v-8a8 8 0 0 0-16 0v8H88v-8a8 8 0 0 0-16 0v8H48a16 16 0 0 0-16 16v160a16 16 0 0 0 16 16h160a16 16 0 0 0 16-16V48a16 16 0 0 0-16-16M72 48v8a8 8 0 0 0 16 0v-8h80v8a8 8 0 0 0 16 0v-8h24v32H48V48Zm136 160H48V96h160zm-68-76a12 12 0 1 1-12-12a12 12 0 0 1 12 12m44 0a12 12 0 1 1-12-12a12 12 0 0 1 12 12m-88 40a12 12 0 1 1-12-12a12 12 0 0 1 12 12m44 0a12 12 0 1 1-12-12a12 12 0 0 1 12 12m44 0a12 12 0 1 1-12-12a12 12 0 0 1 12 12"/></svg></span><span class="list-body"><span class="list-title">My bookings</span><span class="list-sub">2 upcoming</span></span><span class="list-end"><svg class="icon" width="20" height="20" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="m181.66 133.66l-80 80a8 8 0 0 1-11.32-11.32L164.69 128L90.34 53.66a8 8 0 0 1 11.32-11.32l80 80a8 8 0 0 1 0 11.32"/></svg></span></a>
+  <a class="list-row" href="#"><span class="list-icon"><svg class="icon" width="20" height="20" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M216 64H56a8 8 0 0 1 0-16h136a8 8 0 0 0 0-16H56a24 24 0 0 0-24 24v128a24 24 0 0 0 24 24h160a16 16 0 0 0 16-16V80a16 16 0 0 0-16-16m0 128H56a8 8 0 0 1-8-8V78.63A23.8 23.8 0 0 0 56 80h160Zm-48-60a12 12 0 1 1 12 12a12 12 0 0 1-12-12"/></svg></span><span class="list-body"><span class="list-title">Payments</span><span class="list-sub">Visa ending 4021</span></span><span class="list-end"><svg class="icon" width="20" height="20" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="m181.66 133.66l-80 80a8 8 0 0 1-11.32-11.32L164.69 128L90.34 53.66a8 8 0 0 1 11.32-11.32l80 80a8 8 0 0 1 0 11.32"/></svg></span></a>
+  <a class="list-row" href="#"><span class="list-icon"><svg class="icon" width="20" height="20" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M221.8 175.94c-5.55-9.56-13.8-36.61-13.8-71.94a80 80 0 1 0-160 0c0 35.34-8.26 62.38-13.81 71.94A16 16 0 0 0 48 200h40.81a40 40 0 0 0 78.38 0H208a16 16 0 0 0 13.8-24.06M128 216a24 24 0 0 1-22.62-16h45.24A24 24 0 0 1 128 216m-80-32c7.7-13.24 16-43.92 16-80a64 64 0 1 1 128 0c0 36.05 8.28 66.73 16 80Z"/></svg></span><span class="list-body"><span class="list-title">Notifications</span><span class="list-sub">Reminders on</span></span><span class="list-end"><svg class="icon" width="20" height="20" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="m181.66 133.66l-80 80a8 8 0 0 1-11.32-11.32L164.69 128L90.34 53.66a8 8 0 0 1 11.32-11.32l80 80a8 8 0 0 1 0 11.32"/></svg></span></a>
+</div>
+<!-- /example -->
+</section>
+<section class="reg-item">
+<p class="reg-label">People, with values</p>
+<!-- example -->
+<div class="list">
+  <div class="list-row"><span class="avatar"><img src="../art/demo/priya.svg" alt=""></span><span class="list-body"><span class="list-title">Priya Kaur</span><span class="list-sub">Won 3 of last 4</span></span><span class="list-end"><span class="list-value">4.2</span></span></div>
+  <div class="list-row"><span class="avatar"><img src="../art/demo/sam.svg" alt=""></span><span class="list-body"><span class="list-title">Sam Okafor</span><span class="list-sub">Won 2 of last 4</span></span><span class="list-end"><span class="list-value">3.9</span></span></div>
+  <div class="list-row"><span class="avatar">AM</span><span class="list-body"><span class="list-title">Alex Morgan</span><span class="list-sub">Invited</span></span><span class="list-end"><span class="badge badge-accent">Pending</span></span></div>
+</div>
+<!-- /example -->
+</section>
+</body>
+</html>

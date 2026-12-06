@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Badges and chips · Registry</title>
+  <link rel="stylesheet" href="../../styles/base.css">
+  <link rel="stylesheet" href="../../styles/swiss/tokens.css">
+  <style>
+/* ---- component: badge ---- */
+.badge {
+  display: inline-flex; align-items: center; gap: var(--space-1);
+  min-height: 24px; padding: 0 var(--space-2); border-radius: var(--radius-pill);
+  font-size: var(--text-xs); font-weight: var(--weight-strong); line-height: 1; white-space: nowrap;
+  background: var(--color-surface-2); color: var(--color-text-muted);
+}
+.badge .icon { width: 12px; height: 12px; }
+.badge-accent { background: var(--color-accent-soft); color: var(--color-accent-ink); }
+.badge-solid { background: var(--color-accent); color: var(--color-accent-text); }
+.badge-positive { background: color-mix(in srgb, var(--color-positive) 16%, transparent); color: color-mix(in srgb, var(--color-positive) 70%, var(--color-text)); }
+.badge-negative { background: color-mix(in srgb, var(--color-negative) 14%, transparent); color: color-mix(in srgb, var(--color-negative) 75%, var(--color-text)); }
+.badge-dot::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.count { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 6px; border-radius: var(--radius-pill); background: var(--color-negative); color: var(--color-surface); font-size: var(--text-xs); font-weight: var(--weight-strong); font-variant-numeric: tabular-nums; }
+.chips { display: flex; gap: var(--space-2); overflow-x: auto; scrollbar-width: none; }
+.chip {
+  display: inline-flex; align-items: center; gap: var(--space-2); flex: none;
+  min-height: 36px; padding: 0 var(--space-4); border-radius: var(--radius-pill);
+  border: var(--border-width) solid var(--color-border); background: var(--color-surface);
+  font-size: var(--text-sm); font-weight: var(--weight-strong); color: var(--color-text);
+}
+.chip .icon { width: 16px; height: 16px; }
+.chip.is-active { background: var(--color-text); border-color: var(--color-text); color: var(--color-bg); }
+/* ---- end ---- */
+
+
+/* Registry page layout only: don't copy. */
+.reg { padding: var(--space-5); display: flex; flex-direction: column; gap: var(--space-6); }
+.reg-bleed { padding: 0; gap: 0; }
+.reg-label { margin: 0 0 var(--space-3); font-family: var(--font-mono); font-size: var(--text-xs); letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-text-muted); }
+.reg-bleed .reg-label { padding: var(--space-4) var(--space-5) 0; }
+.reg-row { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
+.reg-stack { display: grid; gap: var(--space-3); }
+  </style>
+</head>
+<body class="reg">
+<section class="reg-item">
+<p class="reg-label">Status</p>
+<!-- example -->
+<div class="reg-row">
+  <span class="badge">Draft</span>
+  <span class="badge badge-accent">New</span>
+  <span class="badge badge-solid">Pro</span>
+  <span class="badge badge-positive badge-dot">Confirmed</span>
+  <span class="badge badge-negative badge-dot">Declined</span>
+</div>
+<!-- /example -->
+</section>
+<section class="reg-item">
+<p class="reg-label">With icons and counts</p>
+<!-- example -->
+<div class="reg-row">
+  <span class="badge badge-accent"><svg class="icon" width="12" height="12" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M215.79 118.17a8 8 0 0 0-5-5.66L153.18 90.9l14.66-73.33a8 8 0 0 0-13.69-7l-112 120a8 8 0 0 0 3 13l57.63 21.61l-14.62 73.25a8 8 0 0 0 13.69 7l112-120a8 8 0 0 0 1.94-7.26M109.37 214l10.47-52.38a8 8 0 0 0-5-9.06L62 132.71l84.62-90.66l-10.46 52.38a8 8 0 0 0 5 9.06l52.8 19.8Z"/></svg> 3 spots left</span>
+  <span class="badge"><svg class="icon" width="12" height="12" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M128 24a104 104 0 1 0 104 104A104.11 104.11 0 0 0 128 24m0 192a88 88 0 1 1 88-88a88.1 88.1 0 0 1-88 88m64-88a8 8 0 0 1-8 8h-56a8 8 0 0 1-8-8V72a8 8 0 0 1 16 0v48h48a8 8 0 0 1 8 8"/></svg> 90 min</span>
+  <span class="count">4</span>
+</div>
+<!-- /example -->
+</section>
+<section class="reg-item">
+<p class="reg-label">Filter chips</p>
+<!-- example -->
+<div class="chips">
+  <button class="chip is-active">All</button>
+  <button class="chip"><svg class="icon" width="16" height="16" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M208 32h-24v-8a8 8 0 0 0-16 0v8H88v-8a8 8 0 0 0-16 0v8H48a16 16 0 0 0-16 16v160a16 16 0 0 0 16 16h160a16 16 0 0 0 16-16V48a16 16 0 0 0-16-16M72 48v8a8 8 0 0 0 16 0v-8h80v8a8 8 0 0 0 16 0v-8h24v32H48V48Zm136 160H48V96h160z"/></svg> Today</button>
+  <button class="chip">Beginner</button>
+  <button class="chip">Indoor</button>
+  <button class="chip">Doubles</button>
+</div>
+<!-- /example -->
+</section>
+</body>
+</html>

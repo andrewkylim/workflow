@@ -1,0 +1,99 @@
+{
+  "title": "Workout logging apps (demo)",
+  "created": "2026-12-06",
+  "summary": "Demo only: what a mood board looks like. Photos are real and openly licensed; the board is not real design work.",
+  "boards": [
+    {
+      "id": "shared",
+      "name": "The gym floor",
+      "feeling": [
+        "chalk",
+        "iron",
+        "effort"
+      ],
+      "note": "What every direction shares: the world the app lives in."
+    }
+  ],
+  "pins": [
+    {
+      "id": "shared-2b575520",
+      "board": "shared",
+      "kind": "photo",
+      "file": "images/shared-2b575520.jpg",
+      "caption": "Drowsy Curl",
+      "credit": "licornenoir · Public domain 1.0",
+      "source": "https://www.flickr.com/photos/30261128@N04/54937737485",
+      "license": "cc-pdm",
+      "openverse": "2b575520-8a61-4758-8373-29ccf5deccc2"
+    },
+    {
+      "id": "shared-ed4bbcba",
+      "board": "shared",
+      "kind": "photo",
+      "file": "images/shared-ed4bbcba.jpg",
+      "caption": "Lightweight Benchpresser",
+      "credit": "licornenoir · Public domain 1.0",
+      "source": "https://www.flickr.com/photos/30261128@N04/54722217383",
+      "license": "cc-pdm",
+      "openverse": "ed4bbcba-c713-4a94-b69b-a462a7147eb2"
+    },
+    {
+      "id": "shared-2cc8dce3",
+      "board": "shared",
+      "kind": "photo",
+      "file": "images/shared-2cc8dce3.jpg",
+      "caption": "PHFL+mi-so-9-0216-DeadliftCompetition",
+      "credit": "Fort George G. Meade · CC BY 2.0",
+      "source": "https://www.flickr.com/photos/64000826@N08/35339224551",
+      "license": "cc-by",
+      "openverse": "2cc8dce3-5bcf-44ed-9c4a-0eca5e35c353"
+    },
+    {
+      "id": "shared-8f1bb7a7",
+      "board": "shared",
+      "kind": "photo",
+      "file": "images/shared-8f1bb7a7.jpg",
+      "caption": "A black weight rack holds several silver curl bars with black and red weight plates. Each plate is labeled with a number. A red mesh screen stands next to the rack in a gym setting.",
+      "credit": "Faisal Ahammad · CC0 1.0",
+      "source": "https://wordpress.org/photos/photo/4556a04d02/",
+      "license": "cc-cc0",
+      "openverse": "8f1bb7a7-0915-429d-8ad2-a12ec1703790"
+    },
+    {
+      "id": "palette-iron",
+      "board": "shared",
+      "kind": "palette",
+      "colors": [
+        "#1d1d1b",
+        "#b8b2a7",
+        "#c8102e",
+        "#e9e4da",
+        "#5b6770"
+      ],
+      "caption": "Iron, chalk and the red of a bumper plate"
+    },
+    {
+      "id": "type-archivo",
+      "board": "shared",
+      "kind": "type",
+      "font": "Archivo Narrow",
+      "sample": "Bench press 4 × 8 at 82.5 kg",
+      "caption": "Narrow and sturdy, like plate numbers"
+    },
+    {
+      "id": "type-fraunces",
+      "board": "shared",
+      "kind": "type",
+      "font": "Fraunces",
+      "sample": "You lifted 1,240 kg more this month",
+      "caption": "A softer voice for progress"
+    },
+    {
+      "id": "copy-last-time",
+      "board": "shared",
+      "kind": "copy",
+      "text": "Last time: 80 kg × 8. Today: 82.5 kg × 8.",
+      "caption": "The tone: plain numbers, no hype"
+    }
+  ]
+}

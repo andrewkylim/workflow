@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Summary · Registry</title>
+  <link rel="stylesheet" href="../../styles/base.css">
+  <link rel="stylesheet" href="../../styles/swiss/tokens.css">
+  <style>
+/* ---- component: summary ---- */
+.summary { display: grid; gap: var(--space-3); padding: var(--space-5); background: var(--color-surface); border: var(--border-width) solid var(--color-border); border-radius: var(--radius-lg); }
+.summary-row { display: flex; justify-content: space-between; gap: var(--space-4); font-size: var(--text-sm); }
+.summary-row > span:first-child { color: var(--color-text-muted); }
+.summary-row > span:last-child { font-family: var(--font-mono); font-variant-numeric: tabular-nums; text-align: right; }
+.summary-total { padding-top: var(--space-3); border-top: var(--border-width) dashed var(--color-border); font-size: var(--text-md); font-weight: var(--weight-strong); }
+.summary-total > span:first-child { color: var(--color-text); }
+.summary-note { font-size: var(--text-xs); color: var(--color-text-muted); }
+/* ---- end ---- */
+
+
+/* Registry page layout only: don't copy. */
+.reg { padding: var(--space-5); display: flex; flex-direction: column; gap: var(--space-6); }
+.reg-bleed { padding: 0; gap: 0; }
+.reg-label { margin: 0 0 var(--space-3); font-family: var(--font-mono); font-size: var(--text-xs); letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-text-muted); }
+.reg-bleed .reg-label { padding: var(--space-4) var(--space-5) 0; }
+.reg-row { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
+.reg-stack { display: grid; gap: var(--space-3); }
+  </style>
+</head>
+<body class="reg">
+<section class="reg-item">
+<p class="reg-label">Price breakdown</p>
+<!-- example -->
+<div class="summary">
+  <div class="summary-row"><span>Court 3, 90 min</span><span>£32.00</span></div>
+  <div class="summary-row"><span>Your share (1 of 4)</span><span>£8.00</span></div>
+  <div class="summary-row"><span>Booking fee</span><span>£0.50</span></div>
+  <div class="summary-row summary-total"><span>You pay</span><span>£8.50</span></div>
+  <p class="summary-note">Free cancellation until Thu 17:00.</p>
+</div>
+<!-- /example -->
+</section>
+</body>
+</html>

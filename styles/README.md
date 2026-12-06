@@ -17,7 +17,7 @@ Each style is a folder with two files:
 | Space | `--space-1` … `--space-10` |
 | Shape | `--radius-sm` `--radius-md` `--radius-lg` `--radius-pill` `--border-width` `--shadow-sm` `--shadow-md` |
 
-`--color-accent-text` is the text colour that sits on `--color-accent`. For tints, use `color-mix(in srgb, var(--color-accent) 20%, transparent)` rather than a new colour.
+`--color-accent-text` is the text colour that sits on `--color-accent`. `base.css` also derives `--color-accent-ink` from the tokens: the accent darkened toward the text colour, for links and other accent-coloured text, which stays readable when the accent is light. For tints, use `color-mix(in srgb, var(--color-accent) 20%, transparent)` rather than a new colour.
 
 ## Project styles
 

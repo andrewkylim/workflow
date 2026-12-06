@@ -58,6 +58,43 @@ async function readResearch(dir) {
   }
 }
 
+// projects/<slug>/moodboard/moodboard.json, if the project has a mood board.
+async function readMoodboard(dir) {
+  try {
+    return JSON.parse(await fs.readFile(path.join(dir, 'moodboard', 'moodboard.json'), 'utf8'));
+  } catch {
+    return null;
+  }
+}
+
+// projects/<slug>/concepts/concepts.json plus the sketches in concepts/<concept-id>/, if the
+// project has explored concepts (different takes on what the product is).
+async function readConcepts(dir) {
+  try {
+    const data = JSON.parse(await fs.readFile(path.join(dir, 'concepts', 'concepts.json'), 'utf8'));
+    const files = [];
+    for (const c of data.concepts || []) files.push(...(await screenFiles(path.join(dir, 'concepts', String(c.id)))).map((f) => `${c.id}/${f}`));
+    return { ...data, files };
+  } catch {
+    return null;
+  }
+}
+
+// projects/<slug>/riffs/<set>/riff.json plus its variants: other ways one screen could work.
+async function readRiffs(dir) {
+  const sets = [];
+  for (const e of await fs.readdir(path.join(dir, 'riffs'), { withFileTypes: true }).catch(() => [])) {
+    if (!e.isDirectory()) continue;
+    try {
+      const riff = JSON.parse(await fs.readFile(path.join(dir, 'riffs', e.name, 'riff.json'), 'utf8'));
+      sets.push({ id: e.name, ...riff, files: await screenFiles(path.join(dir, 'riffs', e.name)) });
+    } catch {
+      // No riff.json yet, or mid-write.
+    }
+  }
+  return sets.sort((a, b) => a.id.localeCompare(b.id));
+}
+
 // projects/<slug>/styles/index.json: the project's own styles, made from its research.
 async function readProjectStyles(dir) {
   try {
@@ -79,11 +116,14 @@ export async function readProjects() {
       // what to load and what to show as a placeholder.
       const files = [];
       for (const sub of await fs.readdir(path.join(dir, e.name), { withFileTypes: true })) {
-        if (!sub.isDirectory() || ['assets', 'deep-dives', 'research', 'styles'].includes(sub.name)) continue;
+        if (!sub.isDirectory() || ['assets', 'concepts', 'deep-dives', 'moodboard', 'research', 'riffs', 'styles'].includes(sub.name)) continue;
         files.push(...(await screenFiles(path.join(dir, e.name, sub.name))).map((f) => `${sub.name}/${f}`));
       }
       projects.push({ slug: e.name, ...JSON.parse(raw), files, deepDives: await readDeepDives(path.join(dir, e.name, 'deep-dives')),
         research: await readResearch(path.join(dir, e.name)),
+        moodboard: await readMoodboard(path.join(dir, e.name)),
+        concepts: await readConcepts(path.join(dir, e.name)),
+        riffs: await readRiffs(path.join(dir, e.name)),
         projectStyles: await readProjectStyles(path.join(dir, e.name)),
       });
     } catch {
