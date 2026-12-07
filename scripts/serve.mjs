@@ -181,6 +181,11 @@ const server = http.createServer(async (req, res) => {
 });
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  server.on('error', (err) => {
+    if (err.code !== 'EADDRINUSE') throw err;
+    console.error(`Port ${PORT} is in use (another checkout's canvas?). Run on another port: PORT=${PORT + 1} npm run dev`);
+    process.exit(1);
+  });
   server.listen(PORT, '127.0.0.1', () => {
     console.log(`Mockup canvas running at http://localhost:${PORT}`);
   });
