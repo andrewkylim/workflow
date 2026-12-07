@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Store listing · Tally × Supper Table</title>
+  <link rel="stylesheet" href="../../../styles/base.css">
+  <link rel="stylesheet" href="../styles/tally-x-supper-table/tokens.css">
+  <style>
+/* ---------- Tally: common ---------- */
+body { background: var(--color-bg); }
+.icon { flex: none; }
+.mono { font-family: var(--font-mono); }
+.cap { text-transform: uppercase; letter-spacing: 0.06em; }
+.muted { color: var(--color-text-muted); }
+.mark { flex: none; color: var(--color-accent); }
+
+/* The running tally: a receipt block with dotted leaders and a torn edge */
+.tally { position: relative; margin: 0 0 var(--space-3); padding: var(--space-3) var(--space-4) var(--space-2);
+  background: var(--color-surface); border-top: var(--border-width) solid var(--color-border);
+  font: 500 var(--text-sm)/1.7 var(--font-mono); text-transform: uppercase; letter-spacing: 0.04em; }
+.tally::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 7px;
+  background: conic-gradient(from -45deg at 50% 100%, var(--color-surface) 90deg, transparent 0) 0 0 / 14px 7px repeat-x; }
+.t-line { display: flex; align-items: baseline; gap: var(--space-2); }
+.t-line i, .lead { flex: 1 1 auto; min-width: var(--space-4); border-bottom: 2px dotted var(--color-border); transform: translateY(-0.3em); }
+.t-line b { font-weight: 700; }
+.t-line .acc { color: var(--color-accent-ink); font-weight: 700; }
+
+/* Tally marks: one stroke per thing to buy */
+.marks { display: flex; gap: 5px; align-items: flex-end; height: 22px; margin: var(--space-1) 0 var(--space-2); }
+.marks span { width: 2px; height: 18px; background: var(--color-border); }
+.marks span.on { background: var(--color-accent); height: 22px; }
+.marks span:nth-child(5n) { margin-right: 6px; }
+
+/* The family's faces in a square beetroot-ruled box: the cook, the ticker */
+.who { position: relative; display: inline-flex; align-items: center; justify-content: center; flex: none; min-width: 28px; height: 28px; padding: 1px;
+  border: 1px solid var(--color-accent); border-radius: 0; background: var(--color-surface); }
+.who img, .tick img { width: 24px; height: 24px; border-radius: 50%; background: var(--color-accent-soft); }
+.who.sm { min-width: 24px; height: 24px; }
+.who.sm img { width: 20px; height: 20px; }
+.who.all { padding: 0 3px; }
+.who.all img { width: 16px; height: 16px; box-shadow: 0 0 0 1px var(--color-surface); }
+.who.all img + img { margin-left: -5px; }
+.who img.helper { position: absolute; right: -6px; bottom: -5px; width: 14px; height: 14px; border: 1px solid var(--color-accent); box-shadow: 0 0 0 1px var(--color-surface); }
+
+/* Receipt entry: a dated line for every sync */
+.entry { display: flex; gap: var(--space-2); align-items: baseline; font: var(--text-xs)/1.5 var(--font-mono); color: var(--color-text-muted); }
+.entry time { color: var(--color-text); font-weight: 600; }
+.entry .ok { color: var(--color-accent-ink); }
+
+/* Buttons: square-cut, mono caps */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); min-height: 40px; padding: 0 var(--space-3);
+  border: var(--border-width) solid var(--color-text); border-radius: var(--radius-sm); background: var(--color-surface);
+  font: 600 var(--text-xs)/1 var(--font-mono); text-transform: uppercase; letter-spacing: 0.06em; color: var(--color-text); }
+.primary { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); width: 100%; min-height: 56px;
+  padding: 0 var(--space-4); border-radius: var(--radius-sm); background: var(--color-accent); color: var(--color-accent-text);
+  font: 600 var(--text-sm)/1.2 var(--font-mono); text-transform: uppercase; letter-spacing: 0.05em; text-align: left; }
+
+/* Phone tab bar: four ruled cells */
+.tabs { position: fixed; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: repeat(4, 1fr);
+  background: var(--color-surface); border-top: var(--border-width) solid var(--color-text); z-index: 5; }
+.tabs a { display: grid; justify-items: center; gap: 2px; padding: var(--space-2) 0 var(--space-3); text-decoration: none;
+  font: 500 var(--text-xs)/1 var(--font-mono); text-transform: uppercase; letter-spacing: 0.06em; color: var(--color-text-muted);
+  border-left: var(--border-width) solid var(--color-border); }
+.tabs a:first-child { border-left: 0; }
+.tabs a .icon { width: 22px; height: 22px; }
+.tabs a[aria-current] { color: var(--color-text); box-shadow: inset 0 3px 0 var(--color-accent); }
+
+/* Desktop top bar */
+.topnav { display: none; }
+
+/* Panels on the desktop right column */
+.panel { background: var(--color-surface); border-top: var(--border-width) solid var(--color-text); padding: var(--space-3) var(--space-4) var(--space-4); }
+.panel h2 { font-size: var(--text-xs); letter-spacing: 0.08em; margin-bottom: var(--space-2); }
+.p-row { display: flex; align-items: baseline; gap: var(--space-2); padding: var(--space-1) 0; font-size: var(--text-sm); }
+.p-row .lead { min-width: var(--space-3); }
+.p-row small { font: var(--text-xs) var(--font-mono); color: var(--color-text-muted); }
+
+/* ---------- Week ledger ---------- */
+.ledger { border-top: var(--border-width) solid var(--color-text); }
+.night, .ledger-head, .ledger-total { display: grid; grid-template-columns: 40px 1fr 44px; column-gap: var(--space-2); align-items: start;
+  padding: 6px 0; border-bottom: var(--border-width) solid var(--color-border); }
+.ledger-head { padding: var(--space-1) 0; font: 500 var(--text-xs)/1.4 var(--font-mono); text-transform: uppercase; letter-spacing: 0.06em; color: var(--color-text-muted); }
+.ledger-head .h-eat, .ledger-head .h-list, .c-eat, .c-list, .cook-name, .t-extra { display: none; }
+.c-day { font: 500 var(--text-xs)/1.3 var(--font-mono); text-transform: uppercase; letter-spacing: 0.04em; padding-top: 3px; }
+.c-day b { display: block; font-size: var(--text-sm); font-weight: 700; }
+.c-dish .name { font: var(--weight-strong) var(--text-lg)/1.18 var(--font-body); letter-spacing: -0.01em; }
+.c-dish .meta { margin-top: 2px; font-size: var(--text-sm); line-height: 1.35; color: var(--color-text-muted); }
+.c-dish .note { color: var(--color-text); }
+.c-min { grid-column: 3; grid-row: 1; margin-top: 32px; font: 600 var(--text-xs)/1.2 var(--font-mono); text-align: right; }
+.c-min::after { content: " min"; }
+.c-cook { grid-column: 3; grid-row: 1; display: flex; justify-content: flex-end; }
+.h-min { display: none; } .h-cook { text-align: right; }
+.night.off { align-items: center; }
+.c-off { grid-column: 2 / -1; position: relative; display: flex; align-items: center; gap: var(--space-2);
+  font: var(--text-xs)/1.3 var(--font-mono); color: var(--color-text-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.c-off::before, .c-off::after { content: ""; flex: 1 1 var(--space-3); border-top: var(--border-width) dashed var(--color-text-muted); }
+.c-off span { flex: 0 1 auto; text-align: center; }
+.t-split { margin-top: 2px; padding-top: 4px; border-top: var(--border-width) dotted var(--color-border); text-transform: none; letter-spacing: 0; font-size: var(--text-xs); line-height: 1.5; }
+.t-split span { text-transform: uppercase; letter-spacing: 0.06em; color: var(--color-text-muted); margin-right: 4px; }
+.p-week .ledger-head, .p-week .ledger-total { display: none; }
+.ledger-total { grid-template-columns: 40px 1fr; border-bottom: 0; border-top: var(--border-width) solid var(--color-text); }
+.ledger-total .tot { font: 500 var(--text-sm)/1.45 var(--font-mono); }
+
+/* ---------- Shopping list receipt ---------- */
+.receipt { position: relative; background: var(--color-surface); padding: var(--space-2) var(--space-4) var(--space-4); margin: 7px 0; }
+.receipt::before, .receipt::after { content: ""; position: absolute; left: 0; right: 0; height: 7px; }
+.receipt::before { bottom: 100%; background: conic-gradient(from 135deg at 50% 0, var(--color-surface) 90deg, transparent 0) 0 0 / 14px 7px repeat-x; }
+.receipt::after { top: 100%; background: conic-gradient(from -45deg at 50% 100%, var(--color-surface) 90deg, transparent 0) 0 0 / 14px 7px repeat-x; }
+.aisle { display: flex; align-items: baseline; gap: var(--space-2); margin-top: var(--space-3); padding-bottom: var(--space-1);
+  border-bottom: var(--border-width) solid var(--color-text); font: 600 var(--text-xs)/1.4 var(--font-mono); text-transform: uppercase; letter-spacing: 0.08em; }
+.aisle:first-child { margin-top: var(--space-2); }
+.aisle .lead { border-bottom-style: dotted; border-bottom-width: 2px; }
+.aisle span:last-child { color: var(--color-text-muted); font-weight: 500; }
+.item { display: grid; grid-template-columns: 28px 1fr; column-gap: var(--space-3); align-items: start; padding: var(--space-2) 0;
+  border-bottom: var(--border-width) dotted var(--color-border); min-height: 56px; }
+.tick { width: 26px; height: 26px; margin-top: 1px; border: var(--border-width) solid var(--color-accent); border-radius: var(--radius-sm); display: grid; place-items: center;
+  font: 700 var(--text-xs)/1 var(--font-mono); color: var(--color-accent-text); }
+.done .tick { border-width: 1px; background: var(--color-surface); }
+.it-line { display: flex; align-items: baseline; gap: var(--space-2); }
+.it-name { font: var(--weight-body) var(--text-lg)/1.25 var(--font-body); }
+.qty { font: 700 var(--text-md)/1.25 var(--font-mono); white-space: nowrap; }
+.it-sub { display: flex; justify-content: space-between; gap: var(--space-3); margin-top: 2px; font-size: var(--text-xs); line-height: 1.4; }
+.it-sub .for { color: var(--color-text-muted); text-decoration: underline dotted var(--color-border); text-underline-offset: 3px; }
+.it-sub .need { font-family: var(--font-mono); color: var(--color-text-muted); white-space: nowrap; }
+.done .it-name, .done .qty { text-decoration: line-through; text-decoration-thickness: 1.5px; color: var(--color-text-muted); }
+.done .it-line .lead { border-color: color-mix(in srgb, var(--color-border) 60%, transparent); }
+.athome { display: grid; grid-template-columns: 28px 1fr 20px; column-gap: var(--space-3); padding: var(--space-3) 0 0; margin-top: var(--space-3);
+  border-top: var(--border-width) solid var(--color-text); align-items: start; }
+.athome .box { width: 26px; height: 26px; border: var(--border-width) dashed var(--color-text-muted); border-radius: var(--radius-sm); }
+.athome h3 { font-size: var(--text-xs); letter-spacing: 0.08em; }
+.athome p { font-size: var(--text-xs); color: var(--color-text-muted); margin-top: 2px; }
+
+/* ---------- Cook ---------- */
+.steps6 { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; margin-top: var(--space-1); }
+.steps6 span { height: 4px; background: var(--color-border); }
+.steps6 span.on { background: var(--color-accent); }
+.step-no { font: 600 var(--text-xs)/1 var(--font-mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-accent-ink); }
+.step-text { font: var(--weight-strong) 1.875rem/1.25 var(--font-body); margin-top: var(--space-2); }
+.mini { margin-top: var(--space-3); border-top: var(--border-width) solid var(--color-text); }
+.mini-head { display: flex; justify-content: space-between; padding: var(--space-1) 0; font: 500 var(--text-xs)/1.4 var(--font-mono);
+  text-transform: uppercase; letter-spacing: 0.06em; color: var(--color-text-muted); border-bottom: var(--border-width) dotted var(--color-border); }
+.mini li { display: grid; grid-template-columns: 64px 1fr; gap: var(--space-3); padding: 3px 0; border-bottom: var(--border-width) dotted var(--color-border); align-items: baseline; }
+.mini .amt { font: 700 var(--text-md)/1.3 var(--font-mono); text-align: right; }
+.mini .ing { font-size: var(--text-md); }
+.timer { display: inline-flex; align-items: center; gap: 6px; padding: 4px var(--space-2); border: var(--border-width) solid var(--color-text);
+  border-radius: var(--radius-sm); font: 600 var(--text-sm)/1 var(--font-mono); white-space: nowrap; background: var(--color-surface); }
+.timer::before { content: "["; color: var(--color-accent-ink); }
+.timer::after { content: "]"; color: var(--color-accent-ink); }
+.next-up { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); margin-top: var(--space-3);
+  padding: var(--space-2) var(--space-3); border: var(--border-width) dashed var(--color-text-muted); border-radius: var(--radius-sm); }
+.next-up p { font-size: var(--text-sm); line-height: 1.35; }
+.next-up p b { font-family: var(--font-mono); font-size: var(--text-xs); letter-spacing: 0.06em; text-transform: uppercase; }
+
+
+.store-bar { display: flex; justify-content: space-between; align-items: center; padding: var(--space-3) var(--space-4); border-bottom: var(--border-width) solid var(--color-border);
+  font: 500 var(--text-xs)/1 var(--font-mono); text-transform: uppercase; letter-spacing: 0.06em; }
+.store-bar a { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; color: var(--color-accent-ink); }
+.wrap { padding: var(--space-4); }
+.hero { display: grid; grid-template-columns: 96px 1fr; gap: var(--space-4); align-items: start; }
+.appicon { width: 96px; height: 96px; }
+.hero h1 { font-size: var(--text-xl); }
+.subtitle { margin-top: 4px; font-size: var(--text-md); line-height: 1.3; }
+.cat { margin-top: 4px; font: var(--text-xs)/1.4 var(--font-mono); color: var(--color-text-muted); }
+.get { grid-column: 1 / -1; justify-content: center; min-height: 48px; font-size: var(--text-md); }
+.hero + .tally { margin-top: var(--space-4); }
+.shots { display: flex; gap: var(--space-3); overflow: hidden; margin: var(--space-5) calc(var(--space-4) * -1) 0; padding: 0 var(--space-4); }
+.shot { margin: 0; flex: none; width: 168px; }
+.frame { position: relative; width: 168px; height: 300px; overflow: hidden; border: var(--border-width) solid var(--color-text); border-radius: var(--radius-lg); background: var(--color-bg); }
+.screen { position: absolute; top: 0; left: 0; width: 390px; padding: var(--space-3) var(--space-4); transform: scale(0.4308); transform-origin: 0 0; pointer-events: none; }
+.screen .w-head { display: flex; justify-content: space-between; }
+.screen .w-head h1, .screen .l-head h1 { font-size: var(--text-2xl); }
+.screen .dates, .screen .sub { font: 500 var(--text-sm)/1.4 var(--font-mono); }
+.screen .share { display: flex; gap: 4px; }
+.screen .sharing { margin: var(--space-2) 0 var(--space-3); }
+.screen .sharing .names { display: none; }
+.screen .on-it { display: flex; gap: 4px; align-items: center; margin: var(--space-2) 0; font-size: var(--text-sm); }
+.screen .back-link { display: inline-flex; gap: 6px; align-items: center; font: 500 var(--text-xs) var(--font-mono); text-transform: uppercase; text-decoration: none; }
+.screen .dish { margin-top: var(--space-2); font: 700 var(--text-xl)/1.15 var(--font-body); text-transform: none; letter-spacing: 0; }
+.screen .who-line { margin: 4px 0 var(--space-3); font: 500 var(--text-sm)/1.4 var(--font-mono); }
+.shot figcaption { margin-top: var(--space-2); font: 600 var(--text-xs)/1.3 var(--font-mono); text-transform: uppercase; letter-spacing: 0.04em; }
+.lines { margin-top: var(--space-5); }
+.lines li { display: grid; grid-template-columns: 30px 1fr; gap: var(--space-2); padding: var(--space-2) 0; border-top: var(--border-width) dotted var(--color-border); }
+.lines .n { font: 600 var(--text-xs)/1.7 var(--font-mono); color: var(--color-accent-ink); }
+.side { margin-top: var(--space-3); padding-top: var(--space-3); border-top: var(--border-width) solid var(--color-text); }
+.price { font: 500 var(--text-sm)/1.5 var(--font-mono); }
+.info { margin-top: var(--space-3); font: 500 var(--text-xs)/1.9 var(--font-mono); text-transform: uppercase; letter-spacing: 0.04em; }
+.info b { font-weight: 700; }
+@media (min-width: 900px) {
+  .store-bar { padding: var(--space-3) var(--space-7); background: var(--color-surface); }
+  .wrap { display: grid; grid-template-columns: minmax(0, 1fr) 360px; column-gap: var(--space-8); max-width: 1440px; padding: var(--space-6) var(--space-7); }
+  .hero { grid-column: 1; grid-row: 1; grid-template-columns: 128px 1fr auto; gap: var(--space-5); align-items: center; }
+  .appicon { width: 128px; height: 128px; }
+  .hero h1 { font-size: var(--text-3xl); }
+  .subtitle { font-size: var(--text-lg); }
+  .get { grid-column: auto; width: 140px; }
+  .hero + .tally { grid-column: 2; grid-row: 1; margin: 0; align-self: start; }
+  .shots { grid-column: 1; grid-row: 2; margin: var(--space-6) 0 0; padding: 0; gap: var(--space-5); }
+  .shot, .frame { width: 260px; }
+  .frame { height: 440px; }
+  .screen { transform: scale(0.6667); }
+  .lines { grid-column: 1; grid-row: 3; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-5); margin-top: var(--space-5); }
+  .side { grid-column: 2; grid-row: 2 / 4; align-self: start; margin-top: var(--space-6); }
+  .price { font-size: var(--text-md); }
+}
+
+  </style>
+</head>
+<body class="p-listing">
+<header class="store-bar"><a href="#"><svg class="icon icon-arrow-left" width="18" height="18" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M220 128a4 4 0 0 1-4 4H49.66l65.17 65.17a4 4 0 0 1-5.66 5.66l-72-72a4 4 0 0 1 0-5.66l72-72a4 4 0 0 1 5.66 5.66L49.66 124H216a4 4 0 0 1 4 4"/></svg><span>Food &amp; Drink</span></a><span class="mono muted">App store</span></header>
+<div class="wrap">
+<section class="hero">
+  <svg class="appicon" viewBox="0 0 120 120" aria-hidden="true">
+  <rect width="120" height="120" rx="26" fill="var(--color-accent)"/>
+  <path d="M30 22h60v70l-6 6-6-6-6 6-6-6-6 6-6-6-6 6-6-6-6 6-6-6z" fill="var(--color-surface)"/>
+  <g stroke="var(--color-text)" stroke-width="3.5" stroke-linecap="square" fill="none">
+    <path d="M44 38v36M53 38v36M62 38v36M71 38v36"/><path d="M38 66l40-20" stroke="var(--color-accent)"/>
+  </g>
+  <path d="M40 84h40" stroke="var(--color-text)" stroke-width="2" stroke-dasharray="2 3"/>
+</svg>
+  <div class="hero-text">
+    <h1>Whose Night</h1>
+    <p class="subtitle">Every dinner this week has a cook and a headcount.</p>
+    <p class="cat">Food &amp; Drink · Free</p>
+  </div>
+  <button class="primary get"><span>Get</span></button>
+</section>
+<div class="tally">
+  <p class="t-line"><span>7 nights</span><i></i><span class="who all"><img src="../assets/supper-table/person-nadia.svg" alt="Nadia"><img src="../assets/supper-table/person-callum.svg" alt="Callum"><img src="../assets/supper-table/person-isla.svg" alt="Isla"><img src="../assets/supper-table/person-theo.svg" alt="Theo"></span><b>1 cook each</b></p>
+  <p class="t-line"><span>1 list</span><i></i><b>2 phones</b></p>
+  <p class="t-line"><span>1 step</span><i></i><b class="acc">at a time</b></p>
+</div>
+<div class="shots">
+  <figure class="shot"><div class="frame"><div class="screen s-week"><header class="w-head">
+  <div class="w-title"><h1>This week</h1><p class="dates">Mon 7 – Sun 13 Dec</p></div>
+  <div class="share"><span class="boxes"><span class="who"><img src="../assets/supper-table/person-nadia.svg" alt="Nadia"></span><span class="who"><img src="../assets/supper-table/person-callum.svg" alt="Callum"></span></span><span class="names">Nadia and Callum</span></div>
+</header>
+<div class="sharing"><p class="entry"><time>19:32</time><span>Callum added Thursday's salmon · 8 min ago</span></p></div><div class="tally">
+  <p class="t-line"><span>7 nights</span><i></i><b>6 dinners · 1 off</b></p>
+  <p class="t-line"><span>23 items</span><i></i><b><span class="acc">17 to buy</span> · 6 at home</b></p>
+  <p class="t-split"><span>Split</span> Nadia 2 nights · Callum 2 · Isla 1 · Everyone 1 · 1 night off</p>
+</div><ol class="ledger"><li class="ledger-head"><span>Day</span><span>Dinner</span><span class="h-min">Min</span><span class="h-cook">Cook</span><span class="h-eat">Eating</span><span class="h-list">On list</span></li>
+<li class="night"><div class="c-day"><b>Mon</b>7</div>
+  <div class="c-dish"><p class="name">Sheet-pan chicken fajitas</p><p class="meta"><span class="m-cook">Nadia · </span><span class="m-eat">4 eating · </span><span class="note">Mild for Theo</span></p></div>
+  <div class="c-min">35</div><div class="c-cook"><span class="who"><img src="../assets/supper-table/person-nadia.svg" alt="Nadia"></span><span class="cook-name">Nadia</span></div><div class="c-eat">4 eating</div><div class="c-list">6 items</div></li>
+<li class="night"><div class="c-day"><b>Tue</b>8</div>
+  <div class="c-dish"><p class="name">Turkey meatballs and spaghetti</p><p class="meta"><span class="m-cook">Callum · </span><span class="m-eat">4 eating · </span><span class="note">Cook double: 2 for Wednesday lunch</span></p></div>
+  <div class="c-min">40</div><div class="c-cook"><span class="who"><img src="../assets/supper-table/person-callum.svg" alt="Callum"></span><span class="cook-name">Callum</span></div><div class="c-eat">4 eating</div><div class="c-list">3 items</div></li>
+<li class="night"><div class="c-day"><b>Wed</b>9</div>
+  <div class="c-dish"><p class="name">Red lentil dal with rice</p><p class="meta"><span class="m-cook">Nadia · </span><span class="m-eat">3 eating · </span><span class="note">Callum home late</span></p></div>
+  <div class="c-min">30</div><div class="c-cook"><span class="who"><img src="../assets/supper-table/person-nadia.svg" alt="Nadia"></span><span class="cook-name">Nadia</span></div><div class="c-eat">3 eating</div><div class="c-list">2 items</div></li>
+<li class="night"><div class="c-day"><b>Thu</b>10</div>
+  <div class="c-dish"><p class="name">Salmon, potatoes and green beans</p><p class="meta"><span class="m-cook">Callum · </span><span class="m-eat">4 eating · </span><span class="note">Prep on Wednesday: take the salmon out of the freezer</span></p></div>
+  <div class="c-min">30</div><div class="c-cook"><span class="who"><img src="../assets/supper-table/person-callum.svg" alt="Callum"></span><span class="cook-name">Callum</span></div><div class="c-eat">4 eating</div><div class="c-list">3 items</div></li>
+<li class="night"><div class="c-day"><b>Fri</b>11</div>
+  <div class="c-dish"><p class="name">Homemade pizza night</p><p class="meta"><span class="m-cook">Everyone · </span><span class="m-eat">5 eating · </span><span class="note">June stays</span></p></div>
+  <div class="c-min">45</div><div class="c-cook"><span class="who all" aria-label="Everyone"><img src="../assets/supper-table/person-nadia.svg" alt="Nadia"><img src="../assets/supper-table/person-callum.svg" alt="Callum"><img src="../assets/supper-table/person-isla.svg" alt="Isla"><img src="../assets/supper-table/person-theo.svg" alt="Theo"></span><span class="cook-name">Everyone</span></div><div class="c-eat">5 eating</div><div class="c-list">2 items</div></li>
+<li class="night off"><div class="c-day"><b>Sat</b>12</div><div class="c-off"><span>At Grandma Ruth's · Night off · Nothing to buy</span></div></li>
+<li class="night"><div class="c-day"><b>Sun</b>13</div>
+  <div class="c-dish"><p class="name">Chicken noodle soup</p><p class="meta"><span class="m-cook">Isla, Callum helps · </span><span class="m-eat">4 eating · </span><span class="note">Isla's first time cooking it</span></p></div>
+  <div class="c-min">50</div><div class="c-cook"><span class="who" aria-label="Isla, Callum helps"><img src="../assets/supper-table/person-isla.svg" alt="Isla"><img class="helper" src="../assets/supper-table/person-callum.svg" alt="Callum"></span><span class="cook-name">Isla, Callum helps</span></div><div class="c-eat">4 eating</div><div class="c-list">4 items</div></li>
+<li class="ledger-total"><div class="c-day"><b>Split</b></div><div class="tot">Nadia 2 nights · Callum 2 · Isla 1 · Everyone 1 · 1 night off</div><div class="t-extra t-min">230</div><div class="t-extra t-cook">6 dinners</div><div class="t-extra t-eat">24 plates</div><div class="t-extra t-list">20 → 17</div></li></ol></div></div><figcaption>Every night has a cook</figcaption></figure>
+  <figure class="shot"><div class="frame"><div class="screen s-list"><header class="l-head">
+  <div><h1>Shopping list</h1><p class="sub">For Mon 7 – Sun 13 Dec</p></div>
+</header>
+<div class="on-it"><span class="who sm"><img src="../assets/supper-table/person-nadia.svg" alt="Nadia"></span><span class="who sm"><img src="../assets/supper-table/person-callum.svg" alt="Callum"></span><span>Nadia and Callum · synced just now</span></div><div class="tally">
+  <div class="marks" aria-hidden="true"><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+  <p class="t-line"><span class="acc">4 of 17 in the basket</span><i></i><b>13 to go</b></p>
+  <p class="entry"><time>09:10</time><span class="ok">✓</span><span>Callum ticked turkey mince · just now</span></p>
+</div><div class="receipt"><ol class="aisles"><li><h3 class="aisle"><span>Produce</span><i class="lead"></i><span>7 items · 1 in basket</span></h3><ul>
+<li class="item"><span class="tick" aria-label="Tick"></span><div><p class="it-line"><span class="it-name">Onions</span><i class="lead"></i><b class="qty">3</b></p><p class="it-sub"><a class="for" href="#">Mon fajitas · Wed dal · Sun soup</a><span class="need">you need 2½</span></p></div></li>
+<li class="item"><span class="tick" aria-label="Tick"></span><div><p class="it-line"><span class="it-name">Bell peppers</span><i class="lead"></i><b class="qty">3</b></p><p class="it-sub"><a class="for" href="#">Mon fajitas</a></p></div></li>
+<li class="item"><span class="tick" aria-label="Tick"></span><div><p class="it-line"><span class="it-name">Limes</span><i class="lead"></i><b class="qty">2</b></p><p class="it-sub"><a class="for" href="#">Mon fajitas</a></p></div></li>
+<li class="item"><span class="tick" aria-label="Tick"></span><div><p class="it-line"><span class="it-name">Green beans</span><i class="lead"></i><b class="qty">400 g</b></p><p class="it-sub"><a class="for" href="#">Thu salmon</a></p></div></li>
+<li class="item"><span class="tick" aria-label="Tick"></span><div><p class="it-line"><span class="it-name">Baby potatoes</span><i class="lead"></i><b class="qty">1 kg</b></p><p class="it-sub"><a class="for" href="#">Thu salmon</a><span class="need">you need 800 g</span></p></div></li>
+<li class="item done"><span class="tick" aria-label="Ticked by Nadia"><img src="../assets/supper-table/person-nadia.svg" alt="Nadia"></span><div><p class="it-line"><span class="it-name">Carrots</span><i class="lead"></i><b class="qty">4</b></p><p class="it-sub"><a class="for" href="#">Sun soup</a></p></div></li>
+<li class="item"><span class="tick" aria-label="Tick"></span><div><p class="it-line"><span class="it-name">Fresh basil</span><i class="lead"></i><b class="qty">1 bunch</b></p><p class="it-sub"><a class="for" href="#">Fri pizza</a></p></div></li>
+</ul></li></ol></div></div></div><figcaption>One list, two phones</figcaption></figure>
+  <figure class="shot"><div class="frame"><div class="screen s-cook"><header class="c-head">
+  <a class="back-link" href="#"><svg class="icon icon-arrow-left" width="18" height="18" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M220 128a4 4 0 0 1-4 4H49.66l65.17 65.17a4 4 0 0 1-5.66 5.66l-72-72a4 4 0 0 1 0-5.66l72-72a4 4 0 0 1 5.66 5.66L49.66 124H216a4 4 0 0 1 4 4"/></svg><span>Week</span></a>
+  <h1 class="dish">Sheet-pan chicken fajitas</h1>
+  <p class="who-line">Nadia cooking · 4 eating · Eat at 6:30</p>
+</header><div class="tally">
+  <p class="t-line"><span class="acc">Step 3 of 6</span><i></i><b>35 min</b></p>
+  <div class="steps6" aria-hidden="true"><span class="on"></span><span class="on"></span><span class="on"></span><span></span><span></span><span></span></div>
+</div><section class="now">
+  <p class="step-no">Now</p>
+  <p class="step-text">Toss the chicken with the spices and oil, then lay it over the vegetables. Keep a quarter of the pan free of chilli flakes for Theo.</p>
+  <div class="mini"><p class="mini-head"><span>This step</span><span>For 4</span></p><ul><li><span class="amt">800 g</span><span class="ing">chicken thighs</span></li><li><span class="amt">2 tbsp</span><span class="ing">olive oil</span></li><li><span class="amt">2 tsp</span><span class="ing">cumin</span></li><li><span class="amt">1 tsp</span><span class="ing">smoked paprika</span></li><li><span class="amt">½ tsp</span><span class="ing">chilli flakes</span></li></ul></div>
+  <div class="next-up"><p><b>Up next</b><br>Step 4 · Roast for 20 minutes, turning halfway</p><span class="timer"><svg class="icon icon-timer" width="16" height="16" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M128 44a92 92 0 1 0 92 92a92.1 92.1 0 0 0-92-92m0 176a84 84 0 1 1 84-84a84.09 84.09 0 0 1-84 84m42.83-126.83a4 4 0 0 1 0 5.66l-40 40a4 4 0 1 1-5.66-5.66l40-40a4 4 0 0 1 5.66 0M100 16a4 4 0 0 1 4-4h48a4 4 0 0 1 0 8h-48a4 4 0 0 1-4-4"/></svg>20 min</span></div>
+</section></div></div><figcaption>The step is the screen</figcaption></figure>
+</div>
+<ol class="lines">
+    <li><span class="n">01</span><p>Share out the week: who cooks each night, who's home, how many to feed.</p></li>
+    <li><span class="n">02</span><p>One shopping list on two phones, merged by aisle, with the dinner each item is for.</p></li>
+    <li><span class="n">03</span><p>Cook one step at a time, amounts included, big enough to read from the hob.</p></li>
+  </ol>
+<section class="side">
+  <p class="price">Free for the whole household. Whose Night Plus is $29.99 a year and adds recipe import from any website.</p>
+  <div class="info">
+    <p class="t-line"><span>Category</span><i></i><b>Food &amp; Drink</b></p>
+    <p class="t-line"><span>Price</span><i></i><b>Free</b></p>
+    <p class="t-line"><span>Sharing</span><i></i><b>Free</b></p>
+  </div>
+</section>
+</div>
+</body>
+</html>

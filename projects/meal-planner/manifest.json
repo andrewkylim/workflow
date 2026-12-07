@@ -1,0 +1,49 @@
+{
+  "title": "Whose Night",
+  "idea": "Every dinner this week has a cook and a headcount. A family meal planner: plan the week's dinners, turn the plan into a shopping list, and cook from it.",
+  "created": "2026-12-06",
+  "screens": [
+    {
+      "id": "week",
+      "name": "This week"
+    },
+    {
+      "id": "list",
+      "name": "Shopping list"
+    },
+    {
+      "id": "cook",
+      "name": "Cook"
+    },
+    {
+      "id": "listing",
+      "name": "Store listing"
+    }
+  ],
+  "styles": [
+    "supper-table",
+    "tally",
+    "tally-x-supper-table",
+    "fridge-door",
+    "the-pass",
+    "market-fresh"
+  ],
+  "answers": [
+    "one-cook-per-plan",
+    "family-size-portions",
+    "plan-to-list",
+    "shared-list-breaks",
+    "list-merging-fails",
+    "list-loses-recipe",
+    "step-cook-mode",
+    "paywall-resentment"
+  ],
+  "styleNotes": {
+    "supper-table": "Direction led by every-night-has-a-cook: the family's faces and names are the biggest thing on every screen, warm and sociable.",
+    "tally": "Direction led by one-row-per-thing-to-buy: the shop's tally, exact and calm, set like a good receipt with merged quantities and who ticked what.",
+    "fridge-door": "Direction led by week-in-one-glance: the week as a bold printed planner on the fridge, readable from across the kitchen.",
+    "the-pass": "Wildcard, borrowed from a restaurant kitchen's ticket rail: each dinner is a ticket with covers, a cook and a fire time; cook mode calls one step.",
+    "market-fresh": "Control: what Whose Night looks like if it copies the market: white screens, big food photos, a fresh green accent, Lato and Open Sans.",
+    "tally-x-supper-table": "Remix: Tally's layouts with Supper Table's colours."
+  }
+}

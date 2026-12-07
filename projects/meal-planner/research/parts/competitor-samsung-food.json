@@ -1,0 +1,159 @@
+{
+  "competitor": {
+    "id": "samsung-food",
+    "name": "Samsung Food",
+    "url": "https://samsungfood.com",
+    "kind": "direct",
+    "oneLiner": "A free recipe saver, weekly meal planner and shared shopping list, with a paid Food+ tier that adds AI meal plans and a guided cooking mode.",
+    "audience": "Home cooks and households who save recipes from anywhere and want one place to plan, shop and cook; Samsung appliance owners.",
+    "pricing": "Free to download. Samsung Food+ in-app purchase: $6.99 monthly or $59.99 yearly (App Store, checked 2026-12-06).",
+    "platforms": [
+      "iOS",
+      "Android",
+      "Web"
+    ],
+    "strengths": [
+      "Saves recipes from any website or share sheet into one library",
+      "Weekly plan with a queue of recipes to place on days, plus a shopping list built from it",
+      "Shopping lists can be shared with family and work across iOS and Android",
+      "Core planning and shopping features are free"
+    ],
+    "weaknesses": [
+      "Shared lists sometimes fail to sync between household members' phones",
+      "Shopping list cannot be ordered by store aisle, and duplicates items across recipes",
+      "AI meal plans and Smart Cooking Mode sit behind the Food+ paywall",
+      "Planning is manual: the person still picks every recipe"
+    ],
+    "reviews": {
+      "rating": 4.78,
+      "count": "6.5k",
+      "store": "App Store",
+      "praise": [
+        {
+          "quote": "Lists can be shared across multiple operating systems (she uses Android while I use iOS), and it updates in real time.",
+          "source": "samsung-food-s2"
+        },
+        {
+          "quote": "It cuts down on so much time and energy for our family to plan each week’s meals together.",
+          "source": "samsung-food-s2"
+        },
+        {
+          "quote": "This app has saved our household loads of time, money, and sanity!!",
+          "source": "samsung-food-s2"
+        }
+      ],
+      "complaints": [
+        {
+          "quote": "My husband and I share this app and the grocery list does not sync between our phones.",
+          "source": "samsung-food-s2"
+        },
+        {
+          "quote": "sometimes our lists won’t synchronize even though they’re joined. I can see the weeks plan, but not the list",
+          "source": "samsung-food-s2"
+        },
+        {
+          "quote": "I can’t order the grocery list in the way I want.",
+          "source": "samsung-food-s2"
+        },
+        {
+          "quote": "he refuses because he hates using it at the grocery store.",
+          "source": "samsung-food-s2"
+        },
+        {
+          "quote": "if I plan for 5 meals and they all require olive oil, it adds olive oil 5 times to my shopping list",
+          "source": "samsung-food-s2"
+        },
+        {
+          "quote": "The AI meal plans are kind of a joke unless you like to spend all day every day cooking.",
+          "source": "samsung-food-s2"
+        }
+      ]
+    },
+    "position": {
+      "x": 0.5,
+      "y": 0.6
+    },
+    "brand": {
+      "logo": "images/samsung-food-logo.jpg",
+      "colors": [],
+      "fonts": []
+    },
+    "screenshots": [
+      {
+        "file": "images/samsung-food-1.jpg",
+        "source": "store",
+        "moment": "recipe",
+        "device": "phone",
+        "caption": "“Cook Jamie Oliver’s Recipes”, celebrity chef on an orange background"
+      },
+      {
+        "file": "images/samsung-food-2.jpg",
+        "source": "store",
+        "moment": "plan",
+        "device": "phone",
+        "caption": "“Effortless Meal Planning”: Plan tab with a recipe queue, Today and Tomorrow lists"
+      },
+      {
+        "file": "images/samsung-food-3.jpg",
+        "source": "store",
+        "moment": "plan",
+        "device": "phone",
+        "caption": "“This is the best meal planning app I have ever used”: 4.8 rating above a list of dishes with checks"
+      },
+      {
+        "file": "images/samsung-food-4.jpg",
+        "source": "store",
+        "moment": "recipe",
+        "device": "phone",
+        "caption": "“Recipe recommendations from what you eat and save”: grid of dish photos"
+      },
+      {
+        "file": "images/samsung-food-5.jpg",
+        "source": "store",
+        "moment": "recipe",
+        "device": "phone",
+        "caption": "“Save recipes from anywhere”: share sheet saving a Salmon Rice Bowl"
+      },
+      {
+        "file": "images/samsung-food-6.jpg",
+        "source": "store",
+        "moment": "shop",
+        "device": "phone",
+        "caption": "“Use shopping lists to waste less & save more”: ingredient checklist with quantities"
+      }
+    ],
+    "sources": [
+      "samsung-food-s1",
+      "samsung-food-s2",
+      "samsung-food-s3",
+      "samsung-food-s4"
+    ],
+    "checked": "2026-12-06"
+  },
+  "sources": [
+    {
+      "id": "samsung-food-s1",
+      "title": "Samsung Food: Meal Planner on the App Store",
+      "url": "https://apps.apple.com/us/app/samsung-food-meal-planner/id1133637674",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "samsung-food-s2",
+      "title": "Samsung Food App Store customer reviews (RSS feed)",
+      "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1133637674/sortby=mostrecent/json",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "samsung-food-s3",
+      "title": "Samsung Food website",
+      "url": "https://samsungfood.com",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "samsung-food-s4",
+      "title": "Samsung Food+ pricing (Samsung news and listings, 2024)",
+      "url": "https://news.samsung.com/us/upgraded-samsung-food-raises-bar-for-food-experiences-ifa-2024/",
+      "checked": "2026-12-06"
+    }
+  ]
+}

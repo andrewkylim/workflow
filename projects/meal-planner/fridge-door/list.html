@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shopping list · Fridge Door</title>
+  <link rel="stylesheet" href="../../../styles/base.css">
+  <link rel="stylesheet" href="../styles/fridge-door/tokens.css">
+  <style>
+
+    /* Cook colours: data, never actions */
+    .c-nadia { background: var(--color-chart-1); color: var(--color-accent-text); }
+    .c-callum { background: var(--color-chart-2); color: var(--color-text); }
+    .c-isla { background: var(--color-chart-3); color: var(--color-text); }
+    .c-all { background: repeating-linear-gradient(135deg, var(--color-chart-1) 0 6px, var(--color-chart-2) 6px 12px, var(--color-chart-3) 12px 18px); color: var(--color-text); }
+    .c-off { background: color-mix(in srgb, var(--color-chart-3) 28%, var(--color-surface)); color: var(--color-text); }
+
+    /* Signature: the magnet week strip */
+    .magnets { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+    .mag { position: relative; display: grid; place-items: center; height: 44px; border: var(--border-width) solid var(--color-border); border-radius: var(--radius-sm); box-shadow: var(--shadow-sm); font: 900 var(--text-lg)/1 var(--font-display); }
+    .mag.c-all span { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--color-surface); border: var(--border-width) solid var(--color-border); font-size: var(--text-sm); }
+    .mag.c-off { border-style: dashed; }
+    .mag.is-today { transform: translateY(-4px); box-shadow: var(--shadow-md); outline: 3px solid var(--color-surface); outline-offset: 0; }
+    .mag.is-today::after { content: attr(data-tag); position: absolute; top: -10px; left: 50%; transform: translateX(-50%); padding: 0 5px; border-radius: var(--radius-pill); background: var(--color-text); color: var(--color-surface); font: 700 9px/14px var(--font-display); letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap; }
+
+    .avatar { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; border: var(--border-width) solid var(--color-border); font: 800 var(--text-xs)/1 var(--font-display); flex: none; }
+    .avatars { display: flex; }
+    .avatars .avatar + .avatar { margin-left: -8px; }
+    .live { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--color-positive); border: 2px solid var(--color-border); flex: none; }
+
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); min-height: 44px; padding: 0 var(--space-4); border: var(--border-width) solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface); box-shadow: var(--shadow-sm); font: var(--weight-strong) var(--text-sm)/1 var(--font-body); color: var(--color-text); text-decoration: none; }
+    .primary { display: flex; align-items: center; justify-content: center; gap: var(--space-3); width: 100%; min-height: 56px; padding: var(--space-3) var(--space-4); border: var(--border-width) solid var(--color-border); border-radius: var(--radius-md); background: var(--color-accent); color: var(--color-accent-text); box-shadow: var(--shadow-md); font: 800 var(--text-sm)/1.2 var(--font-display); text-transform: uppercase; letter-spacing: 0.01em; text-decoration: none; }
+
+    /* Phone tab bar: chunky magnet tabs */
+    .tabs { position: fixed; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-2); padding: 6px var(--space-3) 14px; background: var(--color-surface); border-top: var(--border-width) solid var(--color-border); z-index: 5; }
+    .tabs a { display: grid; justify-items: center; gap: 2px; padding: 6px 0; border-radius: var(--radius-sm); color: var(--color-text); text-decoration: none; font: 700 11px/1 var(--font-display); text-transform: uppercase; }
+    .tabs a.is-on { background: var(--color-accent-soft); color: var(--color-accent-ink); outline: var(--border-width) solid var(--color-border); }
+    .tabs svg { width: 22px; height: 22px; }
+
+    /* Desktop top bar */
+    .topbar { display: none; }
+    @media (min-width: 900px) {
+      .tabs { display: none; }
+      .topbar { display: flex; align-items: center; gap: var(--space-6); height: 72px; padding: 0 var(--space-7); background: var(--color-surface); border-bottom: var(--border-width) solid var(--color-border); }
+      .brand { display: flex; align-items: center; gap: var(--space-3); font: 900 var(--text-md)/1 var(--font-display); text-transform: uppercase; text-decoration: none; color: var(--color-text); }
+      .brand i { display: grid; place-items: center; width: 36px; height: 36px; border: var(--border-width) solid var(--color-border); border-radius: var(--radius-sm); background: var(--color-accent); color: var(--color-accent-text); box-shadow: var(--shadow-sm); font-style: normal; }
+      .topbar nav { display: flex; gap: var(--space-2); }
+      .topbar nav a { padding: var(--space-2) var(--space-4); border: var(--border-width) solid transparent; border-radius: var(--radius-pill); color: var(--color-text); text-decoration: none; font-weight: var(--weight-strong); font-size: var(--text-sm); }
+      .topbar nav a.is-on { border-color: var(--color-border); background: var(--color-accent-soft); }
+      .topbar .who { margin-left: auto; display: flex; align-items: center; gap: var(--space-3); font-size: var(--text-sm); font-weight: var(--weight-strong); }
+    }
+
+
+    body { padding-bottom: 96px; }
+    .wrap { padding: var(--space-4) var(--space-4) 0; }
+    .head { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-3); }
+    h1 { font-size: var(--text-xl); }
+    .sub { margin-top: 4px; font-size: var(--text-sm); font-weight: var(--weight-strong); }
+    .acts { display: grid; gap: var(--space-2); flex: none; }
+    .btn svg { flex: none; }
+    .sub { white-space: nowrap; }
+    .acts .btn { min-height: 40px; padding: 0 10px; font-size: var(--text-xs); white-space: nowrap; gap: 5px; }
+    .acts .add { background: var(--color-accent); color: var(--color-accent-text); }
+    .phone-strip { margin: 22px 0 var(--space-3); }
+    .onit { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-2) var(--space-3); border: var(--border-width) solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface); box-shadow: var(--shadow-sm); }
+    .onit p { font-size: var(--text-xs); font-weight: var(--weight-strong); line-height: 1.35; }
+    .onit p + p { font-weight: var(--weight-body); color: var(--color-text-muted); display: flex; align-items: center; gap: 6px; }
+    .progress { margin: var(--space-3) 0; }
+    .progress p { font: 800 var(--text-sm)/1 var(--font-display); text-transform: uppercase; margin-bottom: var(--space-2); }
+    .pips { display: grid; grid-template-columns: repeat(17, 1fr); gap: 3px; }
+    .pips i { height: 12px; border: var(--border-width) solid var(--color-border); border-radius: 3px; background: var(--color-surface); }
+    .pips i.on { background: var(--color-accent); }
+    .chips, .shoppers, .desk-only { display: none; }
+
+    .aisles { display: grid; gap: var(--space-4); }
+    .stack { display: contents; }
+    .athome { order: 99; }
+    .aisle { border: var(--border-width) solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface); box-shadow: var(--shadow-sm); overflow: hidden; }
+    .aisle-h { display: flex; justify-content: space-between; align-items: center; padding: var(--space-2) var(--space-3); background: var(--color-text); color: var(--color-surface); font-size: var(--text-sm); }
+    .aisle-h .left { font: 600 var(--text-xs)/1 var(--font-body); text-transform: none; padding: 3px 8px; border-radius: var(--radius-pill); background: var(--color-chart-2); color: var(--color-text); }
+    .item { display: flex; align-items: center; gap: var(--space-3); min-height: 60px; padding: var(--space-2) var(--space-3); }
+    .item + .item { border-top: var(--border-width) solid color-mix(in srgb, var(--color-border) 14%, transparent); }
+    .it-main { flex: 1; min-width: 0; }
+    .it-name { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: var(--text-lg); font-weight: var(--weight-strong); line-height: 1.15; }
+    .qty { padding: 1px 8px; border: var(--border-width) solid var(--color-border); border-radius: var(--radius-pill); background: var(--color-chart-2); font: 800 var(--text-xs)/1.5 var(--font-display); white-space: nowrap; }
+    .it-for { display: flex; align-items: center; gap: 6px; margin-top: 4px; font-size: var(--text-xs); }
+    .it-for a { color: var(--color-text-muted); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+    .dls { display: flex; gap: 2px; }
+    .dl { display: grid; place-items: center; width: 18px; height: 18px; border: 1.5px solid var(--color-border); border-radius: 4px; font: 900 10px/1 var(--font-display); font-style: normal; }
+    .dl.c-all { color: var(--color-text); text-shadow: 0 0 2px var(--color-surface), 0 0 2px var(--color-surface); }
+    .it-need { margin-top: 2px; font-size: var(--text-xs); color: var(--color-text-muted); }
+    .tick { position: relative; flex: none; display: grid; place-items: center; width: 30px; height: 30px; border: var(--border-width) solid var(--color-border); border-radius: 50%; background: var(--color-surface); }
+    .tick.is-on { background: var(--color-accent); color: var(--color-accent-text); box-shadow: 2px 2px 0 var(--color-border); transform: rotate(-8deg); }
+    .by { position: absolute; right: -9px; bottom: -8px; display: grid; place-items: center; width: 19px; height: 19px; border: 1.5px solid var(--color-border); border-radius: 50%; font: 800 9px/1 var(--font-display); font-style: normal; transform: rotate(8deg); }
+    .is-ticked .nm { text-decoration: line-through; text-decoration-thickness: 2px; color: var(--color-text-muted); }
+    .is-ticked .qty { background: var(--color-surface-2); color: var(--color-text-muted); }
+    .athome { display: flex; gap: var(--space-3); align-items: flex-start; padding: var(--space-3); border: var(--border-width) dashed var(--color-border); border-radius: var(--radius-md); background: var(--color-surface-2); }
+    .athome h2 { font-size: var(--text-sm); display: flex; align-items: center; gap: 6px; }
+    .athome p { margin-top: 4px; font-size: var(--text-xs); color: var(--color-text-muted); }
+    .athome svg { flex: none; }
+
+    @media (min-width: 900px) {
+      body { padding-bottom: 0; }
+      .wrap { padding: var(--space-5) var(--space-7); }
+      .phone-strip { display: none; }
+      .top { display: grid; grid-template-columns: auto 1fr auto auto; gap: var(--space-5); align-items: center; }
+      .head { display: block; }
+      h1 { font-size: 2rem; }
+      .acts { display: flex; }
+      .shoppers p { white-space: nowrap; }
+      .sub { font-size: var(--text-md); }
+      .head .acts { display: none; }
+      .desk-only { display: flex; }
+      .acts .btn { min-height: 48px; padding: 0 var(--space-4); font-size: var(--text-sm); }
+      .onit { justify-self: end; }
+      .onit p { white-space: nowrap; }
+      .progress { display: flex; align-items: center; gap: var(--space-4); margin: 0 0 var(--space-4); }
+      .progress p { margin: 0; }
+      .pips { width: 420px; }
+      .pips i { height: 16px; }
+      .shoppers { display: grid; gap: 6px; padding: var(--space-2) var(--space-3); border: var(--border-width) solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface); font-size: var(--text-xs); }
+      .shoppers h3 { font-size: var(--text-xs); }
+      .shoppers p { display: flex; align-items: center; gap: var(--space-2); font-weight: var(--weight-strong); }
+      .shoppers .avatar { width: 24px; height: 24px; font-size: 10px; }
+      .chips { display: grid; grid-template-columns: repeat(7, 1fr); gap: var(--space-3); margin: var(--space-5) 0; }
+      .chip { display: flex; align-items: center; gap: var(--space-2); white-space: nowrap; padding: 6px var(--space-3) 6px 6px; border: var(--border-width) solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface); box-shadow: var(--shadow-sm); text-decoration: none; color: var(--color-text); font-weight: var(--weight-strong); font-size: var(--text-sm); }
+      .chip .mag { width: 40px; height: 40px; box-shadow: none; flex: none; }
+      .chip.is-today { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+      .stack { display: grid; gap: var(--space-4); align-content: start; }
+      .aisles { grid-template-columns: repeat(3, 1fr); gap: var(--space-4); align-items: start; }
+      .it-name { font-size: var(--text-md); }
+      .item { min-height: 56px; padding: 6px var(--space-3); }
+    }
+
+  </style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#"><i>W</i>Whose Night</a>
+  <nav><a href="#">This week</a><a href="#" class="is-on">Shopping list</a><a href="#">Dinners</a><a href="#">Family</a><a href="#">Settings</a></nav>
+  <div class="who"><span class="avatars"><span class="avatar c-nadia">N</span><span class="avatar c-callum">C</span></span>Nadia and Callum</div>
+</header>
+<main class="wrap">
+  <div class="top">
+    <div class="head">
+      <div><h1>Shopping list</h1><p class="sub">For Mon 7 – Sun 13 Dec</p></div>
+      <div class="acts"><a class="btn" href="#"><svg class="icon icon-paper-plane-tilt" width="16" height="16" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M231.4 44.34v.15l-58.2 191.94a15.88 15.88 0 0 1-14 11.51q-.69.06-1.38.06a15.86 15.86 0 0 1-14.42-9.15l-36.4-74.7a4 4 0 0 1 .77-4.58l57.92-57.92a8 8 0 0 0-11.31-11.31l-57.95 57.92a4 4 0 0 1-4.58.77l-74.77-36.39a16 16 0 0 1 2.49-29.8l191.94-58.2h.15a16 16 0 0 1 19.74 19.7"/></svg>Send list</a><a class="btn add" href="#"><svg class="icon icon-plus" width="16" height="16" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M208 32H48a16 16 0 0 0-16 16v160a16 16 0 0 0 16 16h160a16 16 0 0 0 16-16V48a16 16 0 0 0-16-16m-24 104h-48v48a8 8 0 0 1-16 0v-48H72a8 8 0 0 1 0-16h48V72a8 8 0 0 1 16 0v48h48a8 8 0 0 1 0 16"/></svg>Add item</a></div>
+    </div>
+    <div class="onit">
+      <span class="avatars"><span class="avatar c-nadia">N</span><span class="avatar c-callum">C</span></span>
+      <div><p>Nadia and Callum · synced just now</p><p><span class="live"></span>Callum ticked turkey mince · just now</p></div>
+    </div>
+    <div class="shoppers"><h3>Who's shopping</h3><p><span class="avatar c-nadia">N</span>Nadia · Farmers market · Produce, 7 items</p><p><span class="avatar c-callum">C</span>Callum · Supermarket · 10 items</p></div>
+    <div class="acts desk-only"><a class="btn" href="#"><svg class="icon icon-paper-plane-tilt" width="18" height="18" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M231.4 44.34v.15l-58.2 191.94a15.88 15.88 0 0 1-14 11.51q-.69.06-1.38.06a15.86 15.86 0 0 1-14.42-9.15l-36.4-74.7a4 4 0 0 1 .77-4.58l57.92-57.92a8 8 0 0 0-11.31-11.31l-57.95 57.92a4 4 0 0 1-4.58.77l-74.77-36.39a16 16 0 0 1 2.49-29.8l191.94-58.2h.15a16 16 0 0 1 19.74 19.7"/></svg>Send list</a><a class="btn add" href="#"><svg class="icon icon-plus" width="18" height="18" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M208 32H48a16 16 0 0 0-16 16v160a16 16 0 0 0 16 16h160a16 16 0 0 0 16-16V48a16 16 0 0 0-16-16m-24 104h-48v48a8 8 0 0 1-16 0v-48H72a8 8 0 0 1 0-16h48V72a8 8 0 0 1 16 0v48h48a8 8 0 0 1 0 16"/></svg>Add item</a></div>
+  </div>
+  <div class="phone-strip"><nav class="magnets" aria-label="Mon 7 to Sun 13 Dec"><span class="mag c-nadia is-today" data-tag="Today" title="Mon 7">M</span><span class="mag c-callum" title="Tue 8">T</span><span class="mag c-nadia" title="Wed 9">W</span><span class="mag c-callum" title="Thu 10">T</span><span class="mag c-all" title="Fri 11"><span>F</span></span><span class="mag c-off" title="Sat 12">S</span><span class="mag c-isla" title="Sun 13">S</span></nav></div>
+  <nav class="chips" aria-label="This week's dinners"><a class="chip is-today" href="#"><span class="mag c-nadia">M</span>Mon · Fajitas</a><a class="chip" href="#"><span class="mag c-callum">T</span>Tue · Meatballs</a><a class="chip" href="#"><span class="mag c-nadia">W</span>Wed · Dal</a><a class="chip" href="#"><span class="mag c-callum">T</span>Thu · Salmon</a><a class="chip" href="#"><span class="mag c-all"><span>F</span></span>Fri · Pizza</a><a class="chip" href="#"><span class="mag c-off">S</span>Sat · Night off</a><a class="chip" href="#"><span class="mag c-isla">S</span>Sun · Soup</a></nav>
+  <div class="progress"><p>4 of 17 in the basket</p><div class="pips"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+
+  <div class="aisles">
+    <div class="stack"><section class="aisle">
+        <h2 class="aisle-h"><span>Produce</span><span class="left">6 to get</span></h2>
+        <ul><li class="item">
+          <div class="it-main">
+            <p class="it-name"><span class="nm">Onions</span> <b class="qty">3</b></p>
+            <p class="it-for"><span class="dls"><i class="dl c-nadia">M</i><i class="dl c-nadia">W</i><i class="dl c-isla">S</i></span><a href="#">Mon fajitas · Wed dal · Sun soup</a></p>
+            <p class="it-need">you need 2½</p>
+          </div>
+          <span class="tick"></span>
+        </li><li class="item">
+          <div class="it-main">
+            <p class="it-name"><span class="nm">Bell peppers</span> <b class="qty">3</b></p>
+            <p class="it-for"><span class="dls"><i class="dl c-nadia">M</i></span><a href="#">Mon fajitas</a></p>
+            
+          </div>
+          <span class="tick"></span>
+        </li><li class="item">
+          <div class="it-main">
+            <p class="it-name"><span class="nm">Limes</span> <b class="qty">2</b></p>
+            <p class="it-for"><span class="dls"><i class="dl c-nadia">M</i></span><a href="#">Mon fajitas</a></p>
+            
+          </div>
+          <span class="tick"></span>
+        </li><li class="item">
+          <div class="it-main">
+            <p class="it-name"><span class="nm">Green beans</span> <b class="qty">400 g</b></p>
+            <p class="it-for"><span class="dls"><i class="dl c-callum">T</i></span><a href="#">Thu salmon</a></p>
+            
+          </div>
+          <span class="tick"></span>
+        </li><li class="item">
+          <div class="it-main">
+            <p class="it-name"><span class="nm">Baby potatoes</span> <b class="qty">1 kg</b></p>
+            <p class="it-for"><span class="dls"><i class="dl c-callum">T</i></span><a href="#">Thu salmon</a></p>
+            <p class="it-need">you need 800 g</p>
+          </div>
+          <span class="tick"></span>
+        </li><li class="item is-ticked">
+          <div class="it-main">
+            <p class="it-name"><span class="nm">Carrots</span> <b class="qty">4</b></p>
+            <p class="it-for"><span class="dls"><i class="dl c-isla">S</i></span><a href="#">Sun soup</a></p>
+            
+          </div>
+          <span class="tick is-on"><svg class="icon icon-check-fat" width="18" height="18" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="m243.31 90.91l-128.4 128.4a16 16 0 0 1-22.62 0l-71.62-72a16 16 0 0 1 0-22.61l20-20a16 16 0 0 1 22.58 0L104 144.22l96.76-95.57a16 16 0 0 1 22.59 0l19.95 19.54a16 16 0 0 1 .01 22.72"/></svg><i class="by c-nadia" title="Ticked by Nadia">N</i></span>
+        </li><li class="item">
+          <div class="it-main">
+            <p class="it-name"><span class="nm">Fresh basil</span> <b class="qty">1 bunch</b></p>
+            <p class="it-for"><span class="dls"><i class="dl c-all">F</i></span><a href="#">Fri pizza</a></p>
+            
+          </div>
+          <span class="tick"></span>
+        </li></ul>
+      </section></div>
+    <div class="stack"><section class="aisle">
+        <h2 class="aisle-h"><span>Meat & fish</span><span class="left">1 to get</span></h2>
+        <ul><li class="item is-ticked">
+          <div class="it-main">
+            <p class="it-name"><span class="nm">Chicken thighs</span> <b class="qty">1.2 kg</b></p>
+            <p class="it-for"><span class="dls"><i class="dl c-nadia">M</i><i class="dl c-isla">S</i></span><a href="#">Mon fajitas · Sun soup</a></p>
+            <p class="it-need">800 g + 400 g</p>
+          </div>
+          <span class="tick is-on"><svg class="icon icon-check-fat" width="18" height="18" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="m243.31 90.91l-128.4 128.4a16 16 0 0 1-22.62 0l-71.62-72a16 16 0 0 1 0-22.61l20-20a16 16 0 0 1 22.58 0L104 144.22l96.76-95.57a16 16 0 0 1 22.59 0l19.95 19.54a16 16 0 0 1 .01 22.72"/></svg><i class="by c-callum" title="Ticked by Callum">C</i></span>
+        </li><li class="item is-ticked">
+          <div class="it-main">
+            <p class="it-name"><span class="nm">Turkey mince</span> <b class="qty">750 g</b></p>
+            <p class="it-for"><span class="dls"><i class="dl c-callum">T</i></span><a href="#">Tue meatballs</a></p>
+            
+          </div>
+          <span class="tick is-on"><svg class="icon icon-check-fat" width="18" height="18" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="m243.31 90.91l-128.4 128.4a16 16 0 0 1-22.62 0l-71.62-72a16 16 0 0 1 0-22.61l20-20a16 16 0 0 1 22.58 0L104 144.22l96.76-95.57a16 16 0 0 1 22.59 0l19.95 19.54a16 16 0 0 1 .01 22.72"/></svg><i class="by c-callum" title="Ticked by Callum">C</i></span>
+        </li><li class="item">
+          <div class="it-main">
+            <p class="it-name"><span class="nm">Salmon fillets</span> <b class="qty">4</b></p>
+            <p class="it-for"><span class="dls"><i class="dl c-callum">T</i></span><a href="#">Thu salmon</a></p>
+            
+          </div>
+          <span class="tick"></span>
+        </li></ul>
+      </section>
+      <section class="aisle">
+        <h2 class="aisle-h"><span>Dairy</span><span class="left">3 to get</span></h2>
+        <ul><li class="item">
+          <div class="it-main">
+            <p class="it-name"><span class="nm">Mozzarella</span> <b class="qty">2 balls</b></p>
+            <p class="it-for"><span class="dls"><i class="dl c-all">F</i></span><a href="#">Fri pizza</a></p>
+            
+          </div>
+          <span class="tick"></span>
+        </li><li class="item">
+          <div class="it-main">
+            <p class="it-name"><span class="nm">Sour cream</span> <b class="qty">1 tub</b></p>
+            <p class="it-for"><span class="dls"><i class="dl c-nadia">M</i></span><a href="#">Mon fajitas</a></p>
+            
+          </div>
+          <span class="tick"></span>
+        </li><li class="item">
+          <div class="it-main">
+            <p class="it-name"><span class="nm">Parmesan</span> <b class="qty">1 small block</b></p>
+            <p class="it-for"><span class="dls"><i class="dl c-callum">T</i></span><a href="#">Tue meatballs</a></p>
+            
+          </div>
+          <span class="tick"></span>
+        </li></ul>
+      </section></div>
+    <div class="stack"><section class="aisle">
+        <h2 class="aisle-h"><span>Bakery</span><span class="left">0 to get</span></h2>
+        <ul><li class="item is-ticked">
+          <div class="it-main">
+            <p class="it-name"><span class="nm">Tortillas</span> <b class="qty">8 large</b></p>
+            <p class="it-for"><span class="dls"><i class="dl c-nadia">M</i></span><a href="#">Mon fajitas</a></p>
+            
+          </div>
+          <span class="tick is-on"><svg class="icon icon-check-fat" width="18" height="18" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="m243.31 90.91l-128.4 128.4a16 16 0 0 1-22.62 0l-71.62-72a16 16 0 0 1 0-22.61l20-20a16 16 0 0 1 22.58 0L104 144.22l96.76-95.57a16 16 0 0 1 22.59 0l19.95 19.54a16 16 0 0 1 .01 22.72"/></svg><i class="by c-callum" title="Ticked by Callum">C</i></span>
+        </li></ul>
+      </section>
+      <section class="aisle">
+        <h2 class="aisle-h"><span>Tins & dry</span><span class="left">3 to get</span></h2>
+        <ul><li class="item">
+          <div class="it-main">
+            <p class="it-name"><span class="nm">Red lentils</span> <b class="qty">500 g</b></p>
+            <p class="it-for"><span class="dls"><i class="dl c-nadia">W</i></span><a href="#">Wed dal</a></p>
+            
+          </div>
+          <span class="tick"></span>
+        </li><li class="item">
+          <div class="it-main">
+            <p class="it-name"><span class="nm">Spaghetti</span> <b class="qty">500 g</b></p>
+            <p class="it-for"><span class="dls"><i class="dl c-callum">T</i></span><a href="#">Tue meatballs</a></p>
+            
+          </div>
+          <span class="tick"></span>
+        </li><li class="item">
+          <div class="it-main">
+            <p class="it-name"><span class="nm">Egg noodles</span> <b class="qty">250 g</b></p>
+            <p class="it-for"><span class="dls"><i class="dl c-isla">S</i></span><a href="#">Sun soup</a></p>
+            
+          </div>
+          <span class="tick"></span>
+        </li></ul>
+      </section>
+      <section class="athome"><svg class="icon icon-house-line" width="22" height="22" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M240 208h-16v-72l2.34 2.34A8 8 0 0 0 237.66 127l-98.35-98.32a16 16 0 0 0-22.62 0L18.34 127a8 8 0 0 0 11.32 11.31L32 136v72H16a8 8 0 0 0 0 16h224a8 8 0 0 0 0-16m-88 0h-48v-48a4 4 0 0 1 4-4h40a4 4 0 0 1 4 4Z"/></svg><div><h2>At home (6) <svg class="icon icon-caret-down" width="14" height="14" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="m213.66 101.66l-80 80a8 8 0 0 1-11.32 0l-80-80A8 8 0 0 1 48 88h160a8 8 0 0 1 5.66 13.66"/></svg></h2><p>Olive oil · Rice · Cumin · Chopped tomatoes, 2 tins · Pizza flour · Chicken stock cubes</p></div></section>
+    </div>
+  </div>
+</main>
+<nav class="tabs">
+  <a href="#"><svg class="icon icon-calendar-dots" width="20" height="20" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M208 32h-24v-8a8 8 0 0 0-16 0v8H88v-8a8 8 0 0 0-16 0v8H48a16 16 0 0 0-16 16v160a16 16 0 0 0 16 16h160a16 16 0 0 0 16-16V48a16 16 0 0 0-16-16M84 184a12 12 0 1 1 12-12a12 12 0 0 1-12 12m44 0a12 12 0 1 1 12-12a12 12 0 0 1-12 12m0-40a12 12 0 1 1 12-12a12 12 0 0 1-12 12m44 40a12 12 0 1 1 12-12a12 12 0 0 1-12 12m0-40a12 12 0 1 1 12-12a12 12 0 0 1-12 12m36-64H48V48h24v8a8 8 0 0 0 16 0v-8h80v8a8 8 0 0 0 16 0v-8h24Z"/></svg>Week</a>
+  <a href="#" class="is-on"><svg class="icon icon-shopping-cart" width="20" height="20" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M230.14 58.87A8 8 0 0 0 224 56H62.68L56.6 22.57A8 8 0 0 0 48.73 16H24a8 8 0 0 0 0 16h18l25.56 140.29a24 24 0 0 0 5.33 11.27a28 28 0 1 0 44.4 8.44h45.42a27.75 27.75 0 0 0-2.71 12a28 28 0 1 0 28-28H91.17a8 8 0 0 1-7.87-6.57L80.13 152h116a24 24 0 0 0 23.61-19.71l12.16-66.86a8 8 0 0 0-1.76-6.56M104 204a12 12 0 1 1-12-12a12 12 0 0 1 12 12m96 0a12 12 0 1 1-12-12a12 12 0 0 1 12 12"/></svg>List</a>
+  <a href="#"><svg class="icon icon-cooking-pot" width="20" height="20" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M88 48V16a8 8 0 0 1 16 0v32a8 8 0 0 1-16 0m40 8a8 8 0 0 0 8-8V16a8 8 0 0 0-16 0v32a8 8 0 0 0 8 8m32 0a8 8 0 0 0 8-8V16a8 8 0 0 0-16 0v32a8 8 0 0 0 8 8m94.4 35.2a8 8 0 0 0-11.2-1.6L224 104V80a8 8 0 0 0-8-8H40a8 8 0 0 0-8 8v24L12.8 89.6a8 8 0 0 0-9.6 12.8L32 124v60a32 32 0 0 0 32 32h128a32 32 0 0 0 32-32v-60l28.8-21.6a8 8 0 0 0 1.6-11.2"/></svg>Dinners</a>
+  <a href="#"><svg class="icon icon-users-three" width="20" height="20" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M64.12 147.8a4 4 0 0 1-4 4.2H16a8 8 0 0 1-7.8-6.17a8.35 8.35 0 0 1 1.62-6.93A67.8 67.8 0 0 1 37 117.51a40 40 0 1 1 66.46-35.8a3.94 3.94 0 0 1-2.27 4.18A64.08 64.08 0 0 0 64 144c0 1.28 0 2.54.12 3.8m182-8.91A67.76 67.76 0 0 0 219 117.51a40 40 0 1 0-66.46-35.8a3.94 3.94 0 0 0 2.27 4.18A64.08 64.08 0 0 1 192 144c0 1.28 0 2.54-.12 3.8a4 4 0 0 0 4 4.2H240a8 8 0 0 0 7.8-6.17a8.33 8.33 0 0 0-1.63-6.94Zm-89 43.18a48 48 0 1 0-58.37 0A72.13 72.13 0 0 0 65.07 212A8 8 0 0 0 72 224h112a8 8 0 0 0 6.93-12a72.15 72.15 0 0 0-33.74-29.93Z"/></svg>Family</a>
+</nav>
+</body>
+</html>

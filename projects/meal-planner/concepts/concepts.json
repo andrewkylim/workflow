@@ -1,0 +1,50 @@
+{
+  "question": "What could a family meal planner be built around?",
+  "created": "2026-12-06",
+  "style": "swiss",
+  "chosen": "whose-night",
+  "why": "It answers the two gaps with the most reviewer evidence and no competitor answer: shared lists that break between partners (Samsung Food, Cozi, Paprika, Mealime) and plans with no cook attached (a Mealime couple ran two installs to split the week). Putting a cook and a headcount on every night also drives the rest of the loop: portions, the list and who shops. The risk is testable in a week: ask twenty couples to share out next week's cooking on Sunday and count how many nights still match by Thursday.",
+  "concepts": [
+    {
+      "id": "whose-night",
+      "names": ["Whose Night", "Dinner Rota", "Tablemate"],
+      "pitch": "Every dinner this week has a cook and a headcount.",
+      "for": "Two working parents on Sunday evening, sharing out the week's cooking between them",
+      "builtAround": "Sharing out the week's dinners: who cooks, who's home, how many to feed",
+      "answers": ["one-cook-per-plan", "shared-list-breaks", "family-size-portions", "plan-to-list"],
+      "risk": "Couples will agree who cooks each night on Sunday and stick to it, rather than deciding at 5pm each day",
+      "core": { "id": "week", "name": "This week" }
+    },
+    {
+      "id": "sunday-draft",
+      "names": ["Sunday Draft", "Dinner Sorted", "Fivesy"],
+      "pitch": "Your week's dinners, drafted by Sunday. You only swap.",
+      "for": "A parent at 8pm on Sunday who can't face choosing seven dinners from a blank calendar",
+      "builtAround": "Approving a week of dinners the app has already drafted from the family's favourites",
+      "answers": ["empty-week-decision", "ai-plans-upsell", "plan-to-list"],
+      "risk": "Families keep at least four of five drafted dinners without swapping them",
+      "core": { "id": "draft", "name": "Your draft week" }
+    },
+    {
+      "id": "one-list",
+      "names": ["One List", "Halves", "Trolley"],
+      "pitch": "One shopping list, two phones, nothing bought twice.",
+      "for": "Partners splitting Saturday's shop, one at the market and one at the supermarket",
+      "builtAround": "A live shared list that knows which dinner each item is for and what's already in the cupboard",
+      "answers": ["shared-list-breaks", "list-merging-fails", "list-loses-recipe"],
+      "risk": "Families will move their list out of Notes or Reminders into a planner if it never fails to sync",
+      "core": { "id": "list", "name": "Shopping list" }
+    },
+    {
+      "id": "house-rotation",
+      "names": ["On Repeat", "House Rotation", "Requests"],
+      "pitch": "Your family's twenty favourite dinners, on rotation, never stale.",
+      "for": "A family that cooks the same twenty dinners and is tired of choosing between them",
+      "builtAround": "The household's own list of regular dinners, played in rotation, with requests from the kids",
+      "answers": ["empty-week-decision", "planners-disappear", "save-from-anywhere"],
+      "risk": "Most families' dinners come from 15 to 25 regulars they are happy to repeat every few weeks",
+      "borrowedFrom": "A radio station's playlist rotation: heavy rotation, recurrents, resting tracks and listener requests",
+      "core": { "id": "rotation", "name": "The rotation" }
+    }
+  ]
+}

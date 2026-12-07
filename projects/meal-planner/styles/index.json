@@ -1,0 +1,149 @@
+{
+  "styles": [
+    {
+      "id": "supper-table",
+      "name": "Supper Table",
+      "summary": "Warm, sociable, homely. Cream linen, beetroot, a round soft serif, hand-drawn family portraits as place cards on every screen.",
+      "swatches": [
+        "#f6efe8",
+        "#fffaf5",
+        "#2e1f24",
+        "#9b3b7b",
+        "#ecdce5"
+      ],
+      "fonts": [
+        "Caprasimo",
+        "Albert Sans"
+      ],
+      "role": "direction",
+      "why": "Makes the family the most visible thing: the cook's face and name and who's eating on every night, which no planner shows.",
+      "basis": [
+        "every-night-has-a-cook",
+        "no-cook-or-headcount-per-night",
+        "one-diet-profile-per-household",
+        "one-cook-per-plan"
+      ]
+    },
+    {
+      "id": "tally",
+      "name": "Tally",
+      "summary": "Exact, thrifty, calm. Brown-paper ground, olive ink, receipt mono for quantities, a running tally at the top of every screen.",
+      "swatches": [
+        "#f3efe4",
+        "#fbf8f0",
+        "#22211b",
+        "#6d6d17",
+        "#e4e2c8"
+      ],
+      "fonts": [
+        "Spline Sans Mono",
+        "Atkinson Hyperlegible"
+      ],
+      "role": "direction",
+      "why": "Answers the list complaints (duplicates, scattered items, lost recipes, silent sync) by setting every row as the thing to buy, its sum and who ticked it.",
+      "basis": [
+        "one-row-per-thing-to-buy",
+        "list-shows-the-family",
+        "duplicate-items-not-merged",
+        "shared-list-shows-no-one"
+      ]
+    },
+    {
+      "id": "fridge-door",
+      "name": "Fridge Door",
+      "summary": "Bold, graphic, sunny. Cream door, cobalt and sunflower, chunky wide letters, the week as seven magnet tiles.",
+      "swatches": [
+        "#fff8e1",
+        "#ffffff",
+        "#14142b",
+        "#335fff",
+        "#dfe6ff"
+      ],
+      "fonts": [
+        "Unbounded",
+        "Lexend"
+      ],
+      "role": "direction",
+      "why": "Makes the whole week readable in one glance from across the kitchen, where the market truncates names and leads with calories.",
+      "basis": [
+        "week-in-one-glance",
+        "week-as-day-rows-full-names",
+        "effort-missing-from-the-plan"
+      ]
+    },
+    {
+      "id": "the-pass",
+      "name": "The Pass",
+      "summary": "Brisk, punchy, backstage. Dark steel under a heat lamp, tall condensed caps, every dinner a printed ticket on the rail.",
+      "swatches": [
+        "#16181b",
+        "#22262b",
+        "#f2efe6",
+        "#c7b56b",
+        "#3a3628"
+      ],
+      "fonts": [
+        "Antonio",
+        "Barlow"
+      ],
+      "role": "direction",
+      "wildcard": true,
+      "why": "Borrows the restaurant kitchen, which already solves who's cooking, how many covers and what to call next; cook mode becomes the called ticket.",
+      "basis": [
+        "step-is-the-screen",
+        "every-night-has-a-cook",
+        "step-text-is-the-biggest-thing"
+      ]
+    },
+    {
+      "id": "market-fresh",
+      "name": "Market Fresh",
+      "summary": "The market's look: white screens, big food photos, a fresh green accent, Lato and Open Sans.",
+      "swatches": [
+        "#ffffff",
+        "#f5f7f5",
+        "#222222",
+        "#2f8f3a",
+        "#e3f2e5"
+      ],
+      "fonts": [
+        "Lato",
+        "Open Sans"
+      ],
+      "role": "control",
+      "why": "The baseline: what Whose Night would look like if it looked like Mealime, HelloFresh and Plan to Eat.",
+      "basis": [
+        "food-reds-greens-and-family-blue",
+        "photo-first-recipe-cards"
+      ]
+    },
+    {
+      "id": "tally-x-supper-table",
+      "name": "Tally × Supper Table",
+      "summary": "Tally's layouts with Supper Table's colours.",
+      "swatches": [
+        "#f6efe8",
+        "#fffaf5",
+        "#2e1f24",
+        "#9b3b7b",
+        "#ecdce5"
+      ],
+      "fonts": [
+        "Spline Sans Mono",
+        "Atkinson Hyperlegible"
+      ],
+      "role": "remix",
+      "from": [
+        "tally",
+        "supper-table"
+      ],
+      "why": "Remixed on request from Tally and Supper Table.",
+      "basis": [
+        "one-row-per-thing-to-buy",
+        "list-shows-the-family",
+        "duplicate-items-not-merged",
+        "shared-list-shows-no-one"
+      ]
+    }
+  ]
+}

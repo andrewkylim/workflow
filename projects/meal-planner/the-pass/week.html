@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>This week · The Pass</title>
+  <link rel="stylesheet" href="../../../styles/base.css">
+  <link rel="stylesheet" href="../styles/the-pass/tokens.css">
+  <style>
+    /* ---- The Pass: shared parts (ticket, rail, stations, buttons, nav) ---- */
+    :root { --zz: 7px; --rail-steel: linear-gradient(180deg, var(--color-surface-2), var(--color-text-muted) 45%, var(--color-surface-2) 60%, var(--color-border)); }
+    body { background: var(--color-bg); }
+    .icon { flex: none; }
+    .mono { font-family: var(--font-mono); }
+    .caps { text-transform: uppercase; letter-spacing: 0.04em; }
+
+    /* The ticket: paper on steel, printer mono lines, Antonio dish, zigzag tear at the bottom */
+    .ticket { position: relative; background: var(--color-text); color: var(--color-bg);
+      padding: var(--space-2) var(--space-3) calc(var(--space-2) + var(--zz));
+      -webkit-mask: linear-gradient(var(--color-text) 0 0) top / 100% calc(100% - var(--zz) + 1px) no-repeat,
+        conic-gradient(from -45deg at bottom, transparent, var(--color-text) 1deg 89deg, transparent 90deg) bottom / calc(var(--zz) * 2) var(--zz) repeat-x;
+      mask: linear-gradient(var(--color-text) 0 0) top / 100% calc(100% - var(--zz) + 1px) no-repeat,
+        conic-gradient(from -45deg at bottom, transparent, var(--color-text) 1deg 89deg, transparent 90deg) bottom / calc(var(--zz) * 2) var(--zz) repeat-x; }
+    .tk-head { display: flex; justify-content: space-between; gap: var(--space-2); font: 500 var(--text-xs)/1.35 var(--font-mono);
+      text-transform: uppercase; letter-spacing: 0.04em; padding-bottom: var(--space-1); border-bottom: 1px dashed color-mix(in srgb, var(--color-bg) 45%, transparent); }
+    .tk-dish { font: var(--weight-display) var(--text-lg)/1.04 var(--font-display); text-transform: uppercase; letter-spacing: var(--tracking-display); margin: var(--space-1) 0 2px; }
+    .tk-line { font: 400 var(--text-xs)/1.45 var(--font-mono); }
+    .tk-line b { font-weight: 700; text-transform: uppercase; }
+    .tk-note { font: 500 var(--text-xs)/1.4 var(--font-mono); color: color-mix(in srgb, var(--color-bg) 78%, var(--color-text)); }
+    .tk-note::before { content: "\203A  "; font-weight: 700; color: var(--color-negative); }
+    .stamp { display: inline-block; border: 2px solid var(--color-negative); color: var(--color-negative); padding: 2px var(--space-2);
+      font: var(--weight-display) var(--text-md)/1.1 var(--font-display); text-transform: uppercase; letter-spacing: 0.06em; transform: rotate(-3deg); }
+    .ticket.off { background: color-mix(in srgb, var(--color-text) 86%, var(--color-text-muted)); }
+
+    /* The rail: a steel bar the tickets clip to */
+    .rail-bar { height: 12px; background: var(--rail-steel); border-top: 1px solid var(--color-text-muted); border-bottom: 2px solid var(--color-bg); }
+    .clip { position: relative; }
+    .clip::before { content: ""; position: absolute; z-index: 2; top: -8px; left: 50%; width: 30px; height: 14px; margin-left: -15px;
+      background: var(--color-surface-2); border: 2px solid var(--color-text-muted); border-radius: var(--radius-md); }
+
+    /* Initials as station tags */
+    .tag { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: var(--radius-md); font: 700 var(--text-sm)/1 var(--font-mono); }
+    .tag.n { background: var(--color-accent); color: var(--color-accent-text); }
+    .tag.c { background: var(--color-positive); color: var(--color-bg); }
+
+    /* Printer line: the sync log */
+    .printer { display: flex; gap: var(--space-2); align-items: baseline; font: 500 var(--text-xs)/1.4 var(--font-mono); text-transform: uppercase; letter-spacing: 0.03em; color: var(--color-text-muted); }
+    .printer time { color: var(--color-accent); font-weight: 700; }
+
+    /* Stations board: the split */
+    .stations { display: flex; flex-wrap: wrap; align-items: stretch; border: var(--border-width) solid var(--color-border); background: var(--color-surface); }
+    .st { flex: 1 1 auto; padding: var(--space-1) var(--space-2); display: flex; flex-direction: column; }
+    .st small { font: 500 var(--text-xs)/1.3 var(--font-mono); text-transform: uppercase; color: var(--color-text-muted); letter-spacing: 0.04em; }
+    .st b { font: var(--weight-display) var(--text-lg)/1.05 var(--font-display); text-transform: uppercase; color: var(--color-accent); }
+    .st-sep { align-self: center; color: var(--color-border); font-weight: 700; }
+
+    /* Buttons */
+    .fire { display: flex; align-items: center; justify-content: center; gap: var(--space-2); width: 100%; min-height: 64px; padding: 0 var(--space-4);
+      background: var(--color-accent); color: var(--color-accent-text); border-radius: var(--radius-md);
+      font: var(--weight-display) var(--text-xl)/1 var(--font-display); text-transform: uppercase; letter-spacing: 0.03em; }
+    .ghost { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 40px; padding: 0 var(--space-3);
+      border: var(--border-width) solid var(--color-border); border-radius: var(--radius-md); color: var(--color-text);
+      font: 700 var(--text-xs)/1 var(--font-mono); text-transform: uppercase; letter-spacing: 0.05em; }
+
+    /* Navigation: phone station bar, desktop station column */
+    .stationbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; display: grid; grid-template-columns: repeat(4, 1fr);
+      background: var(--color-bg); border-top: var(--border-width) solid var(--color-border); }
+    .stationbar a { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 0; text-decoration: none;
+      color: var(--color-text-muted); font: 700 var(--text-xs)/1 var(--font-mono); text-transform: uppercase; letter-spacing: 0.04em; }
+    .stationbar a[aria-current] { color: var(--color-accent); box-shadow: inset 0 3px 0 var(--color-accent); }
+    .side { display: none; }
+    @media (min-width: 900px) {
+      .stationbar { display: none; }
+      .side { display: flex; flex-direction: column; position: fixed; inset: 0 auto 0 0; width: 232px; background: var(--color-surface);
+        border-right: var(--border-width) solid var(--color-border); padding: var(--space-5) 0; }
+      .side .brand { padding: 0 var(--space-5) var(--space-5); font: var(--weight-display) var(--text-xl)/1 var(--font-display); text-transform: uppercase; letter-spacing: 0.03em; }
+      .side .brand small { display: block; margin-top: var(--space-1); font: 500 var(--text-xs)/1.3 var(--font-mono); color: var(--color-text-muted); letter-spacing: 0.06em; }
+      .side nav a { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-5); text-decoration: none;
+        color: var(--color-text-muted); font: 600 var(--text-md)/1.2 var(--font-body); border-left: 4px solid transparent; }
+      .side nav a span.no { font: 500 var(--text-xs)/1 var(--font-mono); color: var(--color-text-muted); margin-left: auto; }
+      .side nav a[aria-current] { color: var(--color-text); background: var(--color-accent-soft); border-left-color: var(--color-accent); }
+      .side nav a[aria-current] .icon { color: var(--color-accent); }
+      .side .foot { margin-top: auto; padding: var(--space-4) var(--space-5) 0; border-top: 1px solid var(--color-border); }
+      .main { margin-left: 232px; }
+    }
+
+    /* ---- Week: the rail ---- */
+    .page { padding: var(--space-3) var(--space-3) 150px; }
+    .top { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--space-3); }
+    .top h1 { font-size: 1.875rem; }
+    .dates { font: 500 var(--text-sm)/1.3 var(--font-mono); color: var(--color-text-muted); text-transform: uppercase; letter-spacing: 0.04em; margin-top: 2px; }
+    .crew { text-align: right; }
+    .crew .tags { display: flex; gap: var(--space-1); justify-content: flex-end; }
+    .crew p { font: 600 var(--text-sm)/1.2 var(--font-body); margin-top: var(--space-1); }
+    .top + .printer { margin: var(--space-2) 0; padding: 3px 0; border-top: 1px dashed var(--color-border); border-bottom: 1px dashed var(--color-border); }
+
+    .stations { margin-bottom: var(--space-2); flex-wrap: nowrap; }
+    .phone-split .st { padding: 3px 6px; }
+    .phone-split .st b { font-size: var(--text-md); white-space: nowrap; }
+    .phone-split .st-sep { font-size: var(--text-xs); }
+
+    /* Phone rail: a steel upright down the left, each ticket clipped to it */
+    .rail { position: relative; padding-left: 16px; display: grid; gap: 3px; }
+    .rail::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 10px; background: linear-gradient(90deg, var(--color-surface-2), var(--color-text-muted) 45%, var(--color-surface-2) 60%, var(--color-border)); }
+    .rail .ticket { display: grid; grid-template-columns: 66px 1fr; column-gap: 10px; padding: 6px var(--space-3) calc(4px + var(--zz)); }
+    .rail .ticket::after { content: ""; position: absolute; left: 0; top: 14px; width: 0; }
+    .rail li { position: relative; }
+    .rail li::before { content: ""; position: absolute; z-index: 2; left: -12px; top: 12px; width: 18px; height: 12px; background: var(--color-surface-2); border: 2px solid var(--color-text-muted); border-radius: var(--radius-md); }
+    .stub { border-right: 1px dashed color-mix(in srgb, var(--color-bg) 45%, transparent); padding-right: var(--space-2); display: flex; flex-direction: column; }
+    .stub .day { font: var(--weight-display) var(--text-lg)/1 var(--font-display); text-transform: uppercase; margin-bottom: 2px; }
+    .stub .mono { font-size: var(--text-xs); line-height: 1.25; text-transform: uppercase; white-space: nowrap; }
+    .stub .fire-t { font-weight: 700; }
+    .body .tk-dish { margin: 0 0 1px; font-size: 1.0625rem; }
+    .body .tk-line { line-height: 1.35; }
+    .body .tk-note { font: 500 0.8125rem/1.3 var(--font-body); }
+    .off .body .stamp { font-size: var(--text-sm); margin: 1px 0 3px; }
+
+    .pass { position: fixed; left: 0; right: 0; bottom: 50px; z-index: 9; padding: 6px var(--space-3); background: var(--color-bg); border-top: 1px solid var(--color-border); }
+    .pass .fire { min-height: 50px; font-size: var(--text-lg); }
+    .desk-only { display: none; }
+
+    @media (min-width: 900px) {
+      .page { padding: var(--space-5) var(--space-7) var(--space-5); }
+      .top h1 { font-size: var(--text-3xl); }
+      .dates { font-size: var(--text-md); }
+      .crew { display: flex; align-items: center; gap: var(--space-3); }
+      .crew .tags .tag { width: 34px; height: 34px; font-size: var(--text-md); }
+      .crew p { font-size: var(--text-lg); margin: 0; }
+      .top + .printer { font-size: var(--text-sm); margin: var(--space-3) 0 var(--space-5); }
+
+      /* Desktop rail: one steel bar across, seven tickets side by side */
+      .rail { padding: 0; grid-template-columns: repeat(7, 1fr); gap: var(--space-3); align-items: start; padding-top: 14px; }
+      .rail::before { left: calc(-1 * var(--space-4)); right: calc(-1 * var(--space-4)); top: 0; bottom: auto; width: auto; height: 14px; background: var(--rail-steel); border-bottom: 2px solid var(--color-bg); }
+      .rail li::before { left: 50%; top: -10px; margin-left: -16px; width: 32px; height: 16px; }
+      .rail .ticket { display: block; padding: var(--space-3) var(--space-3) calc(var(--space-3) + var(--zz)); min-height: 250px; }
+      .stub { border-right: 0; border-bottom: 1px dashed color-mix(in srgb, var(--color-bg) 45%, transparent); padding: 0 0 var(--space-2); margin-bottom: var(--space-2); }
+      .stub .day { font-size: var(--text-xl); }
+      .stub .mono { font-size: var(--text-xs); }
+      .body .tk-dish { font-size: 1.5rem; line-height: 1.02; margin-bottom: var(--space-2); }
+      .body .tk-line { font-size: var(--text-xs); }
+      .body .tk-line + .tk-line { margin-top: 2px; }
+      .body .tk-note { margin-top: var(--space-2); font-size: var(--text-md); line-height: 1.3; }
+      .off .body .stamp { font-size: var(--text-lg); margin: var(--space-2) 0; }
+
+      .under.desk-only { display: grid; grid-template-columns: 1.6fr 1fr; gap: var(--space-4); margin-top: var(--space-4); align-items: stretch; }
+      .under .stack { display: grid; gap: var(--space-4); align-content: start; }
+      .panel { border: var(--border-width) solid var(--color-border); background: var(--color-surface); padding: var(--space-4); }
+      .panel h2 { font-size: var(--text-lg); margin-bottom: var(--space-3); color: var(--color-text); }
+      .panel h2 small { font: 500 var(--text-xs)/1 var(--font-mono); color: var(--color-text-muted); letter-spacing: 0.06em; margin-left: var(--space-2); }
+      .under .stations { margin: 0; border: 0; background: none; }
+      .under .st b { font-size: var(--text-lg); white-space: nowrap; }
+      .shop .fire { font-size: var(--text-lg); }
+      .under .stations { flex-wrap: wrap; row-gap: var(--space-2); }
+      .house ul { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--space-6); }
+      .house li { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px dashed var(--color-border); font-weight: 600; }
+      .house li:nth-last-child(-n+2) { border-bottom: 0; }
+      .house li span { font: 500 var(--text-xs)/1.6 var(--font-mono); color: var(--color-text-muted); text-transform: uppercase; }
+      .shop .big { font: var(--weight-display) var(--text-xl)/1 var(--font-display); text-transform: uppercase; color: var(--color-accent); white-space: nowrap; }
+      .shop p.mono { font-size: var(--text-sm); color: var(--color-text-muted); margin: var(--space-2) 0 var(--space-4); }
+      .shop .free { margin-top: var(--space-3); font: 600 var(--text-sm)/1.3 var(--font-body); color: var(--color-text-muted); text-align: center; }
+      .pass, .phone-split { display: none; }
+      .desk-only { display: block; }
+    }
+  </style>
+</head>
+<body>
+  <aside class="side"><div class="brand">Whose Night<small>THE PASS · FERRIS HOUSE</small></div><nav aria-label="Stations"><a href="#" aria-current="page"><svg class="icon icon-receipt" width="20" height="20" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M68 100a12 12 0 0 1 12-12h96a12 12 0 0 1 0 24H80a12 12 0 0 1-12-12m12 52h96a12 12 0 0 0 0-24H80a12 12 0 0 0 0 24m156-96v152a12 12 0 0 1-17.37 10.73L192 205.42l-26.63 13.31a12 12 0 0 1-10.74 0L128 205.42l-26.63 13.31a12 12 0 0 1-10.74 0L64 205.42l-26.63 13.31A12 12 0 0 1 20 208V56a20 20 0 0 1 20-20h176a20 20 0 0 1 20 20m-24 4H44v128.58l14.63-7.31a12 12 0 0 1 10.74 0L96 194.58l26.63-13.31a12 12 0 0 1 10.74 0L160 194.58l26.63-13.31a12 12 0 0 1 10.74 0l14.63 7.31Z"/></svg>This week<span class="no">01</span></a><a href="#"><svg class="icon icon-list-checks" width="20" height="20" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M228 128a12 12 0 0 1-12 12h-88a12 12 0 0 1 0-24h88a12 12 0 0 1 12 12M128 76h88a12 12 0 0 0 0-24h-88a12 12 0 0 0 0 24m88 104h-88a12 12 0 0 0 0 24h88a12 12 0 0 0 0-24M79.51 39.51L56 63l-7.51-7.52a12 12 0 0 0-17 17l16 16a12 12 0 0 0 17 0l32-32a12 12 0 0 0-17-17Zm0 64L56 127l-7.51-7.52a12 12 0 1 0-17 17l16 16a12 12 0 0 0 17 0l32-32a12 12 0 0 0-17-17Zm0 64L56 191l-7.51-7.52a12 12 0 1 0-17 17l16 16a12 12 0 0 0 17 0l32-32a12 12 0 0 0-17-17Z"/></svg>Shopping list<span class="no">02</span></a><a href="#"><svg class="icon icon-cooking-pot" width="20" height="20" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M253.76 93A12 12 0 0 0 237 90.24l-9 6.44V80a12 12 0 0 0-12-12H40a12 12 0 0 0-12 12v16.68l-9-6.44a12 12 0 1 0-14 19.52l23 16.42V184a36 36 0 0 0 36 36h128a36 36 0 0 0 36-36v-57.82l23-16.42A12 12 0 0 0 253.76 93M204 184a12 12 0 0 1-12 12H64a12 12 0 0 1-12-12V92h152ZM76 40V16a12 12 0 0 1 24 0v24a12 12 0 0 1-24 0m40 0V16a12 12 0 0 1 24 0v24a12 12 0 0 1-24 0m40 0V16a12 12 0 0 1 24 0v24a12 12 0 0 1-24 0"/></svg>Dinners<span class="no">03</span></a><a href="#"><svg class="icon icon-users" width="20" height="20" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M125.18 156.94a64 64 0 1 0-82.36 0a100.23 100.23 0 0 0-39.49 32a12 12 0 0 0 19.35 14.2a76 76 0 0 1 122.64 0a12 12 0 0 0 19.36-14.2a100.33 100.33 0 0 0-39.5-32M44 108a40 40 0 1 1 40 40a40 40 0 0 1-40-40m206.1 97.67a12 12 0 0 1-16.78-2.57A76.31 76.31 0 0 0 172 172a12 12 0 0 1 0-24a40 40 0 1 0-10.3-78.67a12 12 0 1 1-6.16-23.19a64 64 0 0 1 57.64 110.8a100.23 100.23 0 0 1 39.49 32a12 12 0 0 1-2.57 16.73"/></svg>Family<span class="no">04</span></a><a href="#"><svg class="icon icon-gear-six" width="20" height="20" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M128 76a52 52 0 1 0 52 52a52.06 52.06 0 0 0-52-52m0 80a28 28 0 1 1 28-28a28 28 0 0 1-28 28m113.86-49.57a12 12 0 0 0-5.86-8.09l-27.79-15.85l-.11-31.31a12 12 0 0 0-4.25-9.12a116 116 0 0 0-38-21.41a12 12 0 0 0-9.68.89L128 37.27L99.83 21.53a12 12 0 0 0-9.7-.9a116.1 116.1 0 0 0-38 21.47a12 12 0 0 0-4.24 9.1l-.14 31.34L20 98.35a12 12 0 0 0-5.85 8.11a110.7 110.7 0 0 0 0 43.11a12 12 0 0 0 5.85 8.09l27.82 15.85l.11 31.31a12 12 0 0 0 4.25 9.12a116 116 0 0 0 38 21.41a12 12 0 0 0 9.68-.89L128 218.73l28.14 15.74a12 12 0 0 0 9.7.9a116.1 116.1 0 0 0 38-21.47a12 12 0 0 0 4.24-9.1l.14-31.34l27.81-15.81a12 12 0 0 0 5.85-8.11a110.7 110.7 0 0 0-.02-43.11m-22.63 33.18l-26.88 15.28a11.94 11.94 0 0 0-4.55 4.59c-.54 1-1.11 1.93-1.7 2.88a12 12 0 0 0-1.83 6.31l-.14 30.33a91.8 91.8 0 0 1-21.07 11.87l-27.15-15.19a12 12 0 0 0-5.86-1.53h-3.73a12.1 12.1 0 0 0-6.14 1.51L93 210.82A92.3 92.3 0 0 1 71.88 199l-.11-30.24a12 12 0 0 0-1.83-6.32c-.58-.94-1.16-1.91-1.7-2.88A11.9 11.9 0 0 0 63.7 155l-26.9-15.37a86.5 86.5 0 0 1 0-23.24l26.88-15.28a12 12 0 0 0 4.55-4.58c.54-1 1.11-1.94 1.7-2.89a12 12 0 0 0 1.83-6.31L71.87 57a91.8 91.8 0 0 1 21.07-11.83l27.15 15.19a11.9 11.9 0 0 0 6.15 1.52h3.44a12.1 12.1 0 0 0 6.14-1.51L163 45.18A92.3 92.3 0 0 1 184.12 57l.11 30.24a12 12 0 0 0 1.83 6.32c.58.94 1.16 1.91 1.7 2.88a11.9 11.9 0 0 0 4.54 4.56l26.9 15.33a86.5 86.5 0 0 1 .03 23.28"/></svg>Settings<span class="no">05</span></a></nav><div class="foot"><p class="printer"><span class="tag n">N</span><span class="tag c">C</span><span>Ferris house · 4 at the table</span></p></div></aside>
+  <main class="main">
+    <div class="page">
+      <header class="top">
+        <div>
+          <h1>This week</h1>
+          <p class="dates">Mon 7 – Sun 13 Dec</p>
+        </div>
+        <div class="crew">
+          <div class="tags"><span class="tag n">N</span><span class="tag c">C</span></div>
+          <p>Nadia and Callum</p>
+        </div>
+      </header>
+      <p class="printer"><time>19:32</time><span>Callum added Thursday's salmon · 8 min ago</span></p>
+
+      <div class="stations phone-split" aria-label="The split">
+        <span class="st"><small>Nadia</small><b>2 nights</b></span><span class="st-sep">·</span>
+        <span class="st"><small>Callum</small><b>2</b></span><span class="st-sep">·</span>
+        <span class="st"><small>Isla</small><b>1</b></span><span class="st-sep">·</span>
+        <span class="st"><small>Everyone</small><b>1</b></span><span class="st-sep">·</span>
+        <span class="st"><b>1 night off</b></span>
+      </div>
+
+      <ol class="rail" aria-label="The rail: seven tickets">
+        <li><article class="ticket">
+          <div class="stub"><span class="day">Mon 7</span><span class="mono">4 covers</span><span class="mono fire-t">Fire 5:55</span></div>
+          <div class="body"><h3 class="tk-dish">Sheet-pan chicken fajitas</h3>
+            <p class="tk-line"><b>Chef: Nadia</b> · 4 eating · 35 min</p><p class="tk-note">Mild for Theo</p></div>
+        </article></li>
+        <li><article class="ticket">
+          <div class="stub"><span class="day">Tue 8</span><span class="mono">4 covers</span><span class="mono fire-t">Fire 5:50</span></div>
+          <div class="body"><h3 class="tk-dish">Turkey meatballs and spaghetti</h3>
+            <p class="tk-line"><b>Chef: Callum</b> · 4 eating · 40 min</p><p class="tk-note">Cook double: 2 for Wednesday lunch</p></div>
+        </article></li>
+        <li><article class="ticket">
+          <div class="stub"><span class="day">Wed 9</span><span class="mono">3 covers</span><span class="mono fire-t">Fire 6:00</span></div>
+          <div class="body"><h3 class="tk-dish">Red lentil dal with rice</h3>
+            <p class="tk-line"><b>Chef: Nadia</b> · 3 eating · 30 min</p><p class="tk-note">Callum home late</p></div>
+        </article></li>
+        <li><article class="ticket">
+          <div class="stub"><span class="day">Thu 10</span><span class="mono">4 covers</span><span class="mono fire-t">Fire 6:00</span></div>
+          <div class="body"><h3 class="tk-dish">Salmon, potatoes and green beans</h3>
+            <p class="tk-line"><b>Chef: Callum</b> · 4 eating · 30 min</p><p class="tk-note">Prep on Wednesday: take the salmon out of the freezer</p></div>
+        </article></li>
+        <li><article class="ticket">
+          <div class="stub"><span class="day">Fri 11</span><span class="mono">5 covers</span><span class="mono fire-t">Fire 5:45</span></div>
+          <div class="body"><h3 class="tk-dish">Homemade pizza night</h3>
+            <p class="tk-line"><b>Chef: Everyone</b> · 5 eating · 45 min</p><p class="tk-note">June stays</p></div>
+        </article></li>
+        <li><article class="ticket off">
+          <div class="stub"><span class="day">Sat 12</span><span class="mono">0 covers</span><span class="mono fire-t">No fire</span></div>
+          <div class="body"><span class="stamp">Night off · At Grandma Ruth's</span>
+            <p class="tk-line">Nothing to buy</p></div>
+        </article></li>
+        <li><article class="ticket">
+          <div class="stub"><span class="day">Sun 13</span><span class="mono">4 covers</span><span class="mono fire-t">Fire 5:40</span></div>
+          <div class="body"><h3 class="tk-dish">Chicken noodle soup</h3>
+            <p class="tk-line"><b>Chef: Isla, Callum helps</b> · 4 eating · 50 min</p><p class="tk-note">Isla's first time cooking it</p></div>
+        </article></li>
+      </ol>
+
+      <section class="under desk-only">
+        <div class="stack">
+        <div class="panel">
+          <h2>Stations <small>THE SPLIT</small></h2>
+          <div class="stations" aria-label="The split">
+            <span class="st"><small>Nadia</small><b>2 nights</b></span><span class="st-sep">·</span>
+            <span class="st"><small>Callum</small><b>2</b></span><span class="st-sep">·</span>
+            <span class="st"><small>Isla</small><b>1</b></span><span class="st-sep">·</span>
+            <span class="st"><small>Everyone</small><b>1</b></span><span class="st-sep">·</span>
+            <span class="st"><small>Off</small><b>1 night off</b></span>
+          </div>
+        </div>
+        <div class="panel house">
+          <h2>The household <small>CREW</small></h2>
+          <ul>
+            <li>Nadia <span>Chef</span></li>
+            <li>Callum <span>Chef</span></li>
+            <li>Isla (11) <span>no mushrooms</span></li>
+            <li>Theo (7) <span>nothing spicy</span></li>
+          </ul>
+        </div>
+        </div>
+        <div class="panel shop">
+          <h2>Next week's shop <small>ORDER</small></h2>
+          <p class="big">17 to buy · 6 at home</p>
+          <p class="mono">Nadia: farmers market · Callum: supermarket</p>
+          <button class="fire"><svg class="icon icon-list-checks" width="24" height="24" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M228 128a12 12 0 0 1-12 12h-88a12 12 0 0 1 0-24h88a12 12 0 0 1 12 12M128 76h88a12 12 0 0 0 0-24h-88a12 12 0 0 0 0 24m88 104h-88a12 12 0 0 0 0 24h88a12 12 0 0 0 0-24M79.51 39.51L56 63l-7.51-7.52a12 12 0 0 0-17 17l16 16a12 12 0 0 0 17 0l32-32a12 12 0 0 0-17-17Zm0 64L56 127l-7.51-7.52a12 12 0 1 0-17 17l16 16a12 12 0 0 0 17 0l32-32a12 12 0 0 0-17-17Zm0 64L56 191l-7.51-7.52a12 12 0 1 0-17 17l16 16a12 12 0 0 0 17 0l32-32a12 12 0 0 0-17-17Z"/></svg>Make the shopping list (23 items)</button>
+          <p class="free">Free for the whole household</p>
+        </div>
+      </section>
+    </div>
+  </main>
+  <div class="pass"><button class="fire"><svg class="icon icon-list-checks" width="22" height="22" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M228 128a12 12 0 0 1-12 12h-88a12 12 0 0 1 0-24h88a12 12 0 0 1 12 12M128 76h88a12 12 0 0 0 0-24h-88a12 12 0 0 0 0 24m88 104h-88a12 12 0 0 0 0 24h88a12 12 0 0 0 0-24M79.51 39.51L56 63l-7.51-7.52a12 12 0 0 0-17 17l16 16a12 12 0 0 0 17 0l32-32a12 12 0 0 0-17-17Zm0 64L56 127l-7.51-7.52a12 12 0 1 0-17 17l16 16a12 12 0 0 0 17 0l32-32a12 12 0 0 0-17-17Zm0 64L56 191l-7.51-7.52a12 12 0 1 0-17 17l16 16a12 12 0 0 0 17 0l32-32a12 12 0 0 0-17-17Z"/></svg>Make the shopping list (23 items)</button></div>
+  <nav class="stationbar" aria-label="Stations"><a href="#" aria-current="page"><svg class="icon icon-receipt" width="22" height="22" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M68 100a12 12 0 0 1 12-12h96a12 12 0 0 1 0 24H80a12 12 0 0 1-12-12m12 52h96a12 12 0 0 0 0-24H80a12 12 0 0 0 0 24m156-96v152a12 12 0 0 1-17.37 10.73L192 205.42l-26.63 13.31a12 12 0 0 1-10.74 0L128 205.42l-26.63 13.31a12 12 0 0 1-10.74 0L64 205.42l-26.63 13.31A12 12 0 0 1 20 208V56a20 20 0 0 1 20-20h176a20 20 0 0 1 20 20m-24 4H44v128.58l14.63-7.31a12 12 0 0 1 10.74 0L96 194.58l26.63-13.31a12 12 0 0 1 10.74 0L160 194.58l26.63-13.31a12 12 0 0 1 10.74 0l14.63 7.31Z"/></svg>Week</a><a href="#"><svg class="icon icon-list-checks" width="22" height="22" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M228 128a12 12 0 0 1-12 12h-88a12 12 0 0 1 0-24h88a12 12 0 0 1 12 12M128 76h88a12 12 0 0 0 0-24h-88a12 12 0 0 0 0 24m88 104h-88a12 12 0 0 0 0 24h88a12 12 0 0 0 0-24M79.51 39.51L56 63l-7.51-7.52a12 12 0 0 0-17 17l16 16a12 12 0 0 0 17 0l32-32a12 12 0 0 0-17-17Zm0 64L56 127l-7.51-7.52a12 12 0 1 0-17 17l16 16a12 12 0 0 0 17 0l32-32a12 12 0 0 0-17-17Zm0 64L56 191l-7.51-7.52a12 12 0 1 0-17 17l16 16a12 12 0 0 0 17 0l32-32a12 12 0 0 0-17-17Z"/></svg>List</a><a href="#"><svg class="icon icon-cooking-pot" width="22" height="22" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M253.76 93A12 12 0 0 0 237 90.24l-9 6.44V80a12 12 0 0 0-12-12H40a12 12 0 0 0-12 12v16.68l-9-6.44a12 12 0 1 0-14 19.52l23 16.42V184a36 36 0 0 0 36 36h128a36 36 0 0 0 36-36v-57.82l23-16.42A12 12 0 0 0 253.76 93M204 184a12 12 0 0 1-12 12H64a12 12 0 0 1-12-12V92h152ZM76 40V16a12 12 0 0 1 24 0v24a12 12 0 0 1-24 0m40 0V16a12 12 0 0 1 24 0v24a12 12 0 0 1-24 0m40 0V16a12 12 0 0 1 24 0v24a12 12 0 0 1-24 0"/></svg>Dinners</a><a href="#"><svg class="icon icon-users" width="22" height="22" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M125.18 156.94a64 64 0 1 0-82.36 0a100.23 100.23 0 0 0-39.49 32a12 12 0 0 0 19.35 14.2a76 76 0 0 1 122.64 0a12 12 0 0 0 19.36-14.2a100.33 100.33 0 0 0-39.5-32M44 108a40 40 0 1 1 40 40a40 40 0 0 1-40-40m206.1 97.67a12 12 0 0 1-16.78-2.57A76.31 76.31 0 0 0 172 172a12 12 0 0 1 0-24a40 40 0 1 0-10.3-78.67a12 12 0 1 1-6.16-23.19a64 64 0 0 1 57.64 110.8a100.23 100.23 0 0 1 39.49 32a12 12 0 0 1-2.57 16.73"/></svg>Family</a></nav>
+</body>
+</html>

@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>All in the basket · Supper Table</title>
+  <link rel="stylesheet" href="../../../../styles/base.css">
+  <link rel="stylesheet" href="tokens.css">
+  <style>
+    /* ---------- Supper Table: shared parts ---------- */
+    .plate { position: relative; flex: none; width: 48px; height: 48px; border-radius: 50%;
+      background: var(--color-accent-soft); border: 3px solid var(--color-surface);
+      box-shadow: 0 0 0 1px var(--color-border), var(--shadow-sm); }
+    .plate img { width: 100%; height: 100%; border-radius: 50%; }
+    .plate-lg { width: 64px; height: 64px; border-width: 4px; }
+    .plate-sm { width: 32px; height: 32px; border-width: 2px; }
+    .plate .helper { position: absolute; right: -6px; bottom: -4px; width: 26px; height: 26px; border-radius: 50%;
+      border: 2px solid var(--color-surface); background: var(--color-accent-soft); }
+    .plate .helper img { width: 100%; height: 100%; border-radius: 50%; }
+    .plate-group { display: grid; grid-template-columns: 1fr 1fr; overflow: hidden; }
+    .plate-group img { border-radius: 0; }
+
+    .faces { display: flex; align-items: center; }
+    .faces img { width: 22px; height: 22px; border-radius: 50%; background: var(--color-accent-soft);
+      box-shadow: 0 0 0 2px var(--color-surface); }
+    .faces img + img { margin-left: -6px; }
+
+    .placecards { display: flex; gap: var(--space-2); }
+    .pc { flex: 1 1 0; min-width: 0; display: grid; justify-items: center; gap: 2px;
+      padding: var(--space-2) var(--space-1) var(--space-2);
+      background: var(--color-surface); border-radius: var(--radius-sm); box-shadow: var(--shadow-sm);
+      border-top: 3px solid var(--color-accent-soft); text-align: center; }
+    .pc-name { font-family: var(--font-display); font-size: var(--text-sm); line-height: 1.1; white-space: nowrap; }
+    .pc-count { font-size: var(--text-xs); color: var(--color-text-muted); line-height: 1.2; white-space: nowrap; }
+    .pc-off { background: transparent; box-shadow: none; border: var(--border-width) dashed var(--color-border); border-top-width: 3px; }
+    .pc .plate { width: 40px; height: 40px; }
+
+    .sync { display: flex; align-items: center; gap: var(--space-2); font-size: var(--text-sm); color: var(--color-text-muted); }
+    .sync strong { color: var(--color-text); font-weight: var(--weight-strong); }
+    .sync .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--color-positive); flex: none; }
+
+    .icon { flex: none; }
+    .btn-primary { display: flex; align-items: center; justify-content: center; gap: var(--space-2); width: 100%;
+      min-height: 56px; padding: 0 var(--space-5); border-radius: var(--radius-pill);
+      background: var(--color-accent); color: var(--color-accent-text);
+      font: var(--weight-strong) var(--text-md)/1.2 var(--font-body); box-shadow: var(--shadow-md); }
+    .btn-soft { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 40px; padding: 0 var(--space-4);
+      border-radius: var(--radius-pill); background: var(--color-surface); color: var(--color-text);
+      border: var(--border-width) solid var(--color-border); font-size: var(--text-sm); font-weight: var(--weight-strong); }
+    .btn-soft .icon { color: var(--color-accent-ink); }
+
+    /* desktop chrome */
+    .side { display: none; }
+    @media (min-width: 900px) {
+      .shell { display: grid; grid-template-columns: 248px 1fr; min-height: 100vh; }
+      .side { position: sticky; top: 0; height: 100vh; overflow: hidden; display: flex; flex-direction: column; gap: var(--space-5); padding: var(--space-6) var(--space-5);
+        background: var(--color-surface-2); border-right: var(--border-width) solid var(--color-border); }
+      .brand { display: flex; align-items: center; gap: var(--space-3); font-family: var(--font-display); font-size: var(--text-lg); white-space: nowrap; }
+      .brand svg { width: 36px; height: 36px; }
+      .nav { display: grid; gap: 2px; }
+      .nav a { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-2) var(--space-3);
+        border-radius: var(--radius-sm); text-decoration: none; font-weight: var(--weight-strong); color: var(--color-text-muted); }
+      .nav a.on { background: var(--color-surface); color: var(--color-text); box-shadow: var(--shadow-sm); }
+      .nav a.on .icon { color: var(--color-accent); }
+      .side-table { margin-top: auto; display: grid; gap: var(--space-2); }
+      .side-label { font-size: var(--text-xs); font-weight: var(--weight-strong); color: var(--color-text-muted); text-transform: uppercase; letter-spacing: 0.08em; }
+      .side-people { display: grid; gap: var(--space-2); }
+      .side-people .pc { display: flex; align-items: center; gap: var(--space-3); padding: 6px var(--space-3); text-align: left; }
+      .side-people .pc .plate { width: 36px; height: 36px; border-width: 2px; }
+      .side-people .pc-name { font-size: var(--text-md); }
+      .side-people .pc-count { margin-left: auto; }
+    }
+
+
+    /* full-screen flow pages: phone is a single column; desktop centres a wide card with the household beside it */
+    .fs { display: flex; flex-direction: column; gap: var(--space-4); min-height: 100vh; padding: var(--space-4) var(--space-4) var(--space-5); }
+    .fs-back { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--color-surface); box-shadow: var(--shadow-sm); color: var(--color-text); }
+    .fs-top { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
+    .fs-kicker { font-size: var(--text-sm); font-weight: var(--weight-strong); color: var(--color-accent-ink); }
+    .fs-actions { margin-top: auto; display: grid; gap: var(--space-2); }
+    .fs-actions .btn-soft { justify-content: center; min-height: 48px; }
+    .fs-aside { display: none; }
+    @media (min-width: 900px) {
+      .fs-page { min-height: 100vh; display: grid; place-items: center; padding: var(--space-6); }
+      .fs-wrap { width: min(1120px, 100%); display: grid; grid-template-columns: 1fr 280px; background: var(--color-surface); border-radius: var(--radius-lg); box-shadow: var(--shadow-md); overflow: hidden; border-top: 6px solid var(--color-accent-soft); }
+      .fs { min-height: 0; padding: var(--space-7) var(--space-8); gap: var(--space-5); }
+      .fs-aside { display: flex; flex-direction: column; gap: var(--space-5); padding: var(--space-6) var(--space-5); background: var(--color-surface-2); border-left: var(--border-width) solid var(--color-border); }
+      .fs-aside .side-label { font-size: var(--text-xs); font-weight: var(--weight-strong); color: var(--color-text-muted); text-transform: uppercase; letter-spacing: 0.08em; }
+      .fs-aside .side-table { margin-top: 0; }
+      .ax-card { display: grid; gap: var(--space-3); padding: var(--space-4); background: var(--color-surface); border-radius: var(--radius-md); box-shadow: var(--shadow-sm); }
+      .ax-card h2 { font-size: var(--text-lg); line-height: 1.1; }
+      .ax-row { display: grid; grid-template-columns: auto 1fr; gap: var(--space-3); align-items: center; }
+      .ax-row .plate { width: 40px; height: 40px; border-width: 2px; }
+      .ax-name { font-family: var(--font-display); font-size: var(--text-md); line-height: 1.15; }
+      .ax-meta { font-size: var(--text-xs); color: var(--color-text-muted); line-height: 1.35; }
+      .ax-week { display: grid; gap: 6px; }
+      .ax-week li { display: grid; grid-template-columns: 44px 32px 1fr auto; gap: var(--space-2); align-items: center; font-size: var(--text-sm); }
+      .ax-week .d { font-size: var(--text-xs); font-weight: var(--weight-strong); color: var(--color-accent-ink); }
+      .ax-week .plate { width: 32px; height: 32px; border-width: 2px; }
+      .ax-week .done { color: var(--color-positive); display: inline-flex; }
+      .ax-week .off { color: var(--color-text-muted); }
+      .fs-actions { margin-top: var(--space-2); grid-template-columns: minmax(0, 340px) auto; justify-content: start; align-items: center; }
+      .fs-actions .btn-soft { min-height: 56px; padding: 0 var(--space-6); }
+    }
+
+    .fs-center { margin-top: auto; }
+    .ld-hero { display: grid; justify-items: center; gap: var(--space-3); text-align: center; padding-top: var(--space-4); }
+    .ld-basket { position: relative; display: grid; place-items: center; width: 112px; height: 112px; border-radius: 50%; background: var(--color-accent-soft);
+      border: 5px solid var(--color-surface); box-shadow: 0 0 0 1px var(--color-border), var(--shadow-md); color: var(--color-accent-ink); }
+    .ld-basket .icon { width: 52px; height: 52px; }
+    .ld-basket .spark { position: absolute; top: -4px; right: -4px; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: var(--color-accent); color: var(--color-accent-text); border: 3px solid var(--color-surface); }
+    .ld-basket .spark .icon { width: 20px; height: 20px; }
+    .ld-hero h1 { font-size: var(--text-2xl); line-height: 1.1; }
+    .ld-line { font-size: var(--text-md); color: var(--color-text-muted); }
+    .ld-shoppers { display: grid; gap: var(--space-1); }
+    .ld-shoppers .placecards { justify-content: center; }
+    .ld-shoppers .pc { flex: 0 1 140px; padding: var(--space-3) var(--space-2); }
+    .ld-shoppers .pc .plate { width: 52px; height: 52px; }
+    .ld-shoppers .pc-name { font-size: var(--text-md); }
+    .ld-shoppers .pc-count { font-weight: var(--weight-strong); color: var(--color-accent-ink); }
+    .ld-split { font-size: var(--text-sm); color: var(--color-text-muted); text-align: center; }
+    .ld-week { display: grid; gap: var(--space-2); padding: var(--space-3) var(--space-3) var(--space-3); background: var(--color-surface); border-radius: var(--radius-md); box-shadow: var(--shadow-sm); }
+    .ld-week h2 { font-size: var(--text-md); }
+    .wd { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; }
+    .wd li { display: grid; justify-items: center; gap: 3px; text-align: center; }
+    .wd .plate { width: 44px; height: 44px; border-width: 2px; }
+    .wd .plate .helper { width: 20px; height: 20px; right: -7px; bottom: -5px; }
+    .wd-day { font-size: var(--text-xs); font-weight: var(--weight-strong); color: var(--color-accent-ink); }
+    .wd-dish { font-size: 0.6875rem; line-height: 1.15; color: var(--color-text-muted); }
+    .wd-off .plate { opacity: 0.7; box-shadow: 0 0 0 1px var(--color-border); border-style: dashed; }
+    @media (min-width: 900px) {
+      .ld-hero { justify-items: start; text-align: left; padding-top: 0; grid-template-columns: auto 1fr; column-gap: var(--space-5); align-items: center; }
+      .ld-hero .ld-basket { grid-row: span 2; width: 112px; height: 112px; }
+      .ld-hero h1 { font-size: var(--text-4xl); }
+      .ld-line { font-size: var(--text-lg); }
+      .ld-shoppers .placecards { justify-content: start; }
+      .ld-shoppers .pc { flex: 0 1 180px; grid-template-columns: auto 1fr; justify-items: start; align-items: center; column-gap: var(--space-3); row-gap: 0; text-align: left; }
+      .ld-shoppers .pc .plate { grid-row: span 2; }
+      .ld-split { text-align: left; }
+      .ld-week { padding: var(--space-4) var(--space-5); }
+      .ld-week h2 { font-size: var(--text-lg); }
+      .wd { gap: var(--space-3); }
+      .wd .plate { width: 56px; height: 56px; border-width: 3px; }
+      .wd .plate .helper { width: 24px; height: 24px; }
+      .wd-day { font-size: var(--text-sm); }
+      .wd-dish { font-size: var(--text-xs); }
+    }
+  </style>
+</head>
+<body>
+<div class="fs-page"><div class="fs-wrap">
+  <main class="fs">
+    <header class="ld-hero fs-center">
+      <span class="ld-basket"><svg class="icon icon-basket" width="20" height="20" viewBox="0 0 256 256" aria-hidden="true"><g fill="currentColor"><path d="m232 88l-15.07 113.06A8 8 0 0 1 209 208H47a8 8 0 0 1-7.93-6.94L24 88Z" opacity=".2"/><path d="M136 120v56a8 8 0 0 1-16 0v-56a8 8 0 0 1 16 0m36.84-.8l-5.6 56a8 8 0 0 0 7.16 8.8a7 7 0 0 0 .81 0a8 8 0 0 0 7.95-7.2l5.6-56a8 8 0 0 0-15.92-1.6m-89.68 0a8 8 0 0 0-15.92 1.6l5.6 56a8 8 0 0 0 8 7.2a7 7 0 0 0 .81 0a8 8 0 0 0 7.16-8.76Zm156.77-30.14l-15.07 113.06A16.06 16.06 0 0 1 209 216H47a16.06 16.06 0 0 1-15.86-13.88L16.07 89.06A8 8 0 0 1 24 80h44.37L122 18.73a8 8 0 0 1 12 0L187.63 80H232a8 8 0 0 1 7.93 9.06M89.63 80h76.74L128 36.15Zm133.23 16H33.14L47 200h162Z"/></g></svg><span class="spark"><svg class="icon icon-check" width="20" height="20" viewBox="0 0 256 256" aria-hidden="true"><g fill="currentColor"><path d="M232 56v144a16 16 0 0 1-16 16H40a16 16 0 0 1-16-16V56a16 16 0 0 1 16-16h176a16 16 0 0 1 16 16" opacity=".2"/><path d="m205.66 85.66l-96 96a8 8 0 0 1-11.32 0l-40-40a8 8 0 0 1 11.32-11.32L104 164.69l90.34-90.35a8 8 0 0 1 11.32 11.32"/></g></svg></span></span>
+      <h1>All 17 in the basket</h1>
+      <p class="ld-line">6 already at home. See you at six.</p>
+    </header>
+    <section class="ld-shoppers" aria-label="Who shopped">
+      <div class="placecards">
+        <div class="pc"><span class="plate "><img src="../../assets/supper-table/person-nadia.svg" alt="Nadia"></span><span class="pc-name">Nadia</span><span class="pc-count">7 items</span></div>
+        <div class="pc"><span class="plate "><img src="../../assets/supper-table/person-callum.svg" alt="Callum"></span><span class="pc-name">Callum</span><span class="pc-count">10 items</span></div>
+      </div>
+      <p class="ld-split">Nadia 7 · Callum 10</p>
+    </section>
+    <section class="ld-week" aria-label="This week's dinners">
+      <h2>Who's cooking this week</h2>
+      <ol class="wd"><li class=""><span class="wd-day">Mon</span><span class="plate"><img src="../../assets/supper-table/person-nadia.svg" alt="Nadia"></span><span class="wd-dish">Fajitas</span></li><li class=""><span class="wd-day">Tue</span><span class="plate"><img src="../../assets/supper-table/person-callum.svg" alt="Callum"></span><span class="wd-dish">Meatballs</span></li><li class=""><span class="wd-day">Wed</span><span class="plate"><img src="../../assets/supper-table/person-nadia.svg" alt="Nadia"></span><span class="wd-dish">Dal</span></li><li class=""><span class="wd-day">Thu</span><span class="plate"><img src="../../assets/supper-table/person-callum.svg" alt="Callum"></span><span class="wd-dish">Salmon</span></li><li class=""><span class="wd-day">Fri</span><span class="plate plate-group"><img src="../../assets/supper-table/person-nadia.svg" alt=""><img src="../../assets/supper-table/person-callum.svg" alt=""><img src="../../assets/supper-table/person-isla.svg" alt=""><img src="../../assets/supper-table/person-theo.svg" alt=""></span><span class="wd-dish">Pizza</span></li><li class="wd-off"><span class="wd-day">Sat</span><span class="plate"><img src="../../assets/supper-table/person-ruth.svg" alt="Ruth"></span><span class="wd-dish">Night off</span></li><li class=""><span class="wd-day">Sun</span><span class="plate"><img src="../../assets/supper-table/person-isla.svg" alt="Isla"><span class="helper"><img src="../../assets/supper-table/person-callum.svg" alt="Callum"></span></span><span class="wd-dish">Soup</span></li></ol>
+    </section>
+    <div class="fs-actions"><button class="btn-primary"><svg class="icon icon-calendar" width="20" height="20" viewBox="0 0 256 256" aria-hidden="true"><g fill="currentColor"><path d="M216 48v40H40V48a8 8 0 0 1 8-8h160a8 8 0 0 1 8 8" opacity=".2"/><path d="M208 32h-24v-8a8 8 0 0 0-16 0v8H88v-8a8 8 0 0 0-16 0v8H48a16 16 0 0 0-16 16v160a16 16 0 0 0 16 16h160a16 16 0 0 0 16-16V48a16 16 0 0 0-16-16M72 48v8a8 8 0 0 0 16 0v-8h80v8a8 8 0 0 0 16 0v-8h24v32H48V48Zm136 160H48V96h160zm-96-88v64a8 8 0 0 1-16 0v-51.06l-4.42 2.22a8 8 0 0 1-7.16-14.32l16-8A8 8 0 0 1 112 120m59.16 30.45L152 176h16a8 8 0 0 1 0 16h-32a8 8 0 0 1-6.4-12.8l28.78-38.37a8 8 0 1 0-13.31-8.83a8 8 0 1 1-13.85-8A24 24 0 0 1 176 136a23.76 23.76 0 0 1-4.84 14.45"/></g></svg>Back to the week</button><button class="btn-soft"><svg class="icon icon-paper-plane-tilt" width="20" height="20" viewBox="0 0 256 256" aria-hidden="true"><g fill="currentColor"><path d="m223.69 42.18l-58.22 192a8 8 0 0 1-14.92 1.25L108 148l-87.42-42.55a8 8 0 0 1 1.25-14.92l192-58.22a8 8 0 0 1 9.86 9.87" opacity=".2"/><path d="M227.32 28.68a16 16 0 0 0-15.66-4.08h-.15L19.57 82.84a16 16 0 0 0-2.49 29.8L102 154l41.3 84.87a15.86 15.86 0 0 0 14.44 9.13q.69 0 1.38-.06a15.88 15.88 0 0 0 14-11.51l58.2-191.94v-.15a16 16 0 0 0-4-15.66m-69.49 203.17l-.05.14v-.07l-40.06-82.3l48-48a8 8 0 0 0-11.31-11.31l-48 48l-82.33-40.06h-.07h.14L216 40Z"/></g></svg>Send list</button></div>
+  </main>
+  <aside class="fs-aside"><div class="brand"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" style="fill:var(--color-accent)"/><circle cx="32" cy="32" r="21" style="fill:var(--color-surface)"/><circle cx="32" cy="32" r="14" style="fill:var(--color-accent-soft)"/><circle cx="32" cy="32" r="5.5" style="fill:var(--color-chart-2)"/></svg>Whose Night</div><div class="side-table"><span class="side-label">At the table</span><div class="side-people"><div class="pc"><span class="plate"><img src="../../assets/supper-table/person-nadia.svg" alt=""></span><span class="pc-name">Nadia</span><span class="pc-count">2 nights</span></div><div class="pc"><span class="plate"><img src="../../assets/supper-table/person-callum.svg" alt=""></span><span class="pc-name">Callum</span><span class="pc-count">2 nights</span></div><div class="pc"><span class="plate"><img src="../../assets/supper-table/person-isla.svg" alt=""></span><span class="pc-name">Isla</span><span class="pc-count">1 night</span></div><div class="pc"><span class="plate"><img src="../../assets/supper-table/person-theo.svg" alt=""></span><span class="pc-name">Theo</span><span class="pc-count">nothing spicy</span></div></div></div><section class="ax-card"><h2>Tonight</h2><div class="ax-row"><span class="plate "><img src="../../assets/supper-table/person-nadia.svg" alt=""></span><div><p class="ax-name">Sheet-pan chicken fajitas</p><p class="ax-meta">Mon 7 · Nadia · 4 eating · Start by 5:55</p></div></div></section></aside>
+</div></div>
+</body>
+</html>

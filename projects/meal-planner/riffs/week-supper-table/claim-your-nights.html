@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Claim your nights · Supper Table</title>
+  <link rel="stylesheet" href="../../../../styles/base.css">
+  <link rel="stylesheet" href="../../styles/supper-table/tokens.css">
+  <style>
+    /* ---------- Supper Table: shared parts (from the explore screen) ---------- */
+    .plate { position: relative; flex: none; width: 48px; height: 48px; border-radius: 50%;
+      background: var(--color-accent-soft); border: 3px solid var(--color-surface);
+      box-shadow: 0 0 0 1px var(--color-border), var(--shadow-sm); }
+    .plate img { width: 100%; height: 100%; border-radius: 50%; }
+    .plate .helper { position: absolute; right: -6px; bottom: -4px; width: 24px; height: 24px; border-radius: 50%;
+      border: 2px solid var(--color-surface); background: var(--color-accent-soft); }
+    .plate .helper img { width: 100%; height: 100%; border-radius: 50%; }
+    .plate-group { display: grid; grid-template-columns: 1fr 1fr; overflow: hidden; }
+    .plate-group img { border-radius: 0; }
+    .faces { display: flex; align-items: center; }
+    .faces img { width: 16px; height: 16px; border-radius: 50%; background: var(--color-accent-soft);
+      box-shadow: 0 0 0 1.5px var(--color-surface); }
+    .faces img + img { margin-left: -5px; }
+    .faces-md img { width: 30px; height: 30px; box-shadow: 0 0 0 2px var(--color-bg); }
+    .faces-md img + img { margin-left: -8px; }
+    .pc { flex: 1 1 0; min-width: 0; display: grid; justify-items: center; gap: 2px; padding: 6px 2px;
+      background: var(--color-surface); border-radius: var(--radius-sm); box-shadow: var(--shadow-sm);
+      border-top: 3px solid var(--color-accent-soft); text-align: center; }
+    .pc .plate { width: 34px; height: 34px; border-width: 2px; }
+    .pc-name { font-family: var(--font-display); font-size: var(--text-sm); line-height: 1.1; white-space: nowrap; }
+    .pc-count { font-size: var(--text-xs); color: var(--color-text-muted); line-height: 1.2; white-space: nowrap; }
+    .pc-off { background: transparent; box-shadow: none; border: var(--border-width) dashed var(--color-border); border-top-width: 3px; }
+    .sync { display: flex; align-items: center; gap: 6px; font-size: var(--text-xs); color: var(--color-text-muted); }
+    .sync .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--color-positive); flex: none; }
+    .who { display: flex; align-items: center; gap: var(--space-3); }
+    .who-text { display: grid; line-height: 1.3; font-size: var(--text-sm); }
+    .icon { flex: none; }
+    .label { font-size: var(--text-xs); font-weight: var(--weight-strong); text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-accent-ink); }
+    .btn-primary { display: flex; align-items: center; justify-content: center; gap: var(--space-2); width: 100%;
+      min-height: 56px; padding: 0 var(--space-5); border-radius: var(--radius-pill);
+      background: var(--color-accent); color: var(--color-accent-text);
+      font: var(--weight-strong) var(--text-md)/1.2 var(--font-body); box-shadow: var(--shadow-md); }
+    .btn-soft { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 36px; padding: 0 var(--space-3);
+      border-radius: var(--radius-pill); background: var(--color-surface); color: var(--color-text);
+      border: var(--border-width) solid var(--color-border); font-size: var(--text-sm); font-weight: var(--weight-strong); }
+    .btn-soft .icon { color: var(--color-accent-ink); }
+    .top { display: grid; gap: var(--space-2); }
+    .title { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-3); }
+    .title h1 { font-size: var(--text-2xl); }
+    .dates { font-size: var(--text-sm); font-weight: var(--weight-strong); color: var(--color-accent-ink); }
+    .n-day { font-size: var(--text-xs); font-weight: var(--weight-strong); color: var(--color-accent-ink); letter-spacing: 0.02em; }
+    .n-eat { display: inline-flex; align-items: center; gap: 6px; font-size: var(--text-xs); font-weight: var(--weight-strong); white-space: nowrap; }
+    .n-dish { font-size: 1.0625rem; line-height: 1.15; }
+    .n-meta { font-size: var(--text-xs); color: var(--color-text-muted); line-height: 1.35; }
+    .n-meta b { color: var(--color-text); font-weight: var(--weight-strong); }
+    .n-tag { color: var(--color-accent-ink); font-weight: var(--weight-strong); }
+    .main { display: grid; gap: 10px; padding: var(--space-3) var(--space-3) 0; }
+
+    body { padding-bottom: 90px; }
+    /* the sign-up sheet */
+    .sheet { background: var(--color-surface); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); overflow: hidden; }
+    .row { display: grid; grid-template-columns: 34px 1fr 44px 44px; align-items: center; column-gap: 6px; padding: 6px var(--space-2) 6px var(--space-2);
+      border-top: var(--border-width) solid var(--color-border); }
+    .head { border-top: 0; padding-top: var(--space-2); padding-bottom: var(--space-2); background: var(--color-surface-2); }
+    .head .q { grid-column: 1 / 3;  font-family: var(--font-display); font-size: var(--text-md); line-height: 1.15; }
+    .col { display: grid; justify-items: center; gap: 1px; font-family: var(--font-display); font-size: var(--text-xs); }
+    .col .plate { width: 34px; height: 34px; border-width: 2px; }
+    .col small { font-family: var(--font-body); font-size: 0.625rem; font-weight: var(--weight-strong); color: var(--color-text-muted); }
+    .day { display: grid; justify-items: center; align-self: start; padding-top: 2px; font-size: var(--text-xs); font-weight: var(--weight-strong); color: var(--color-accent-ink); text-align: center; line-height: 1.15; width: min-content; justify-self: center; }
+    .r-body { min-width: 0; display: grid; gap: 1px; }
+    .r-top { display: flex; align-items: center; gap: 6px; }
+    .r-top .n-eat { margin-left: auto; font-weight: var(--weight-body); color: var(--color-text-muted); }
+    .n-dish { font-size: 1rem; }
+
+    /* tick cells */
+    .cell { justify-self: center; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center;
+      border: 2px dashed var(--color-border); background: var(--color-bg); color: var(--color-text-muted); }
+    .cell.on { border: 2px solid var(--color-accent); background: var(--color-accent-soft); padding: 1px; }
+    .cell.on img { width: 100%; height: 100%; border-radius: 50%; }
+    .cell.cant { border-style: solid; background: var(--color-surface-2); }
+    .span { grid-column: 3 / 5; justify-self: center; display: flex; align-items: center; gap: 6px; font-size: var(--text-xs); font-weight: var(--weight-strong); color: var(--color-text-muted); }
+    .span .plate { width: 32px; height: 32px; border-width: 2px; }
+
+    .says { display: flex; align-items: center; gap: 6px; margin-top: 2px; font-size: var(--text-xs); color: var(--color-text-muted); }
+    .says img { width: 18px; height: 18px; border-radius: 50%; background: var(--color-accent-soft); }
+    .says q { font-style: italic; color: var(--color-text); quotes: "\201C" "\201D"; }
+
+    /* clash and open nights, in beetroot */
+    .flag { background: var(--color-accent-soft); box-shadow: inset 4px 0 0 var(--color-accent); }
+    .flag .cell.on { border-color: var(--color-accent); }
+    .flag-line { grid-column: 2 / -1; display: flex; align-items: center; gap: var(--space-2); margin-top: 6px; flex-wrap: wrap; }
+    .flag-line > span { display: inline-flex; align-items: center; gap: 4px; font-size: var(--text-xs); font-weight: var(--weight-strong); color: var(--color-accent); }
+    .pill { display: inline-flex; align-items: center; gap: 4px; min-height: 30px; padding: 0 var(--space-3); border-radius: var(--radius-pill);
+      font-size: var(--text-xs); font-weight: var(--weight-strong); background: var(--color-surface); border: var(--border-width) solid var(--color-accent); color: var(--color-accent-ink); }
+    .pill img { width: 18px; height: 18px; border-radius: 50%; }
+    .off { background: var(--color-bg); }
+    .off .n-dish { color: var(--color-text-muted); }
+    .cell.helper-open { border-color: var(--color-accent); color: var(--color-accent); background: var(--color-surface); }
+
+    .cta { position: fixed; left: 0; right: 0; bottom: 0; display: grid; gap: 6px; padding: var(--space-2) var(--space-4) var(--space-4);
+      background: linear-gradient(to top, var(--color-bg) 75%, transparent); }
+    .tally { margin-top: 2px; font-family: var(--font-body); font-size: var(--text-xs); color: var(--color-text-muted); }
+    .tally b { color: var(--color-accent-ink); }
+  </style>
+</head>
+<body>
+  <main class="main">
+    <header class="top">
+      <div class="title"><h1>This week</h1><span class="dates">Mon 7 – Sun 13 Dec</span></div>
+      <div class="who">
+        <span class="faces faces-md"><img src="../../assets/supper-table/person-nadia.svg" alt="Nadia"><img src="../../assets/supper-table/person-callum.svg" alt="Callum"></span>
+        <div class="who-text"><strong>Nadia and Callum</strong><span class="sync"><span class="dot"></span>Callum added Thursday's salmon · 8 min ago</span></div>
+      </div>
+    </header>
+
+    <section class="sheet" aria-label="Sign-up sheet">
+      <div class="row head">
+        <div class="q">Tick the nights you can cook<p class="tally">Nadia 3 · Callum 2 · <b>1 clash · 1 needs help</b></p></div>
+        <span class="col"><span class="plate"><img src="../../assets/supper-table/person-nadia.svg" alt=""></span>Nadia<small>you · 3</small></span>
+        <span class="col"><span class="plate"><img src="../../assets/supper-table/person-callum.svg" alt=""></span>Callum<small>2</small></span>
+      </div>
+
+      <div class="row">
+        <span class="day">Mon 7</span>
+        <div class="r-body">
+          <h3 class="n-dish">Sheet-pan chicken fajitas</h3><p class="n-meta">4 eating · <b>35 min</b> · Mild for Theo</p></div>
+        <span class="cell on"><img src="../../assets/supper-table/person-nadia.svg" alt="Nadia ticked"></span><span class="cell"></span>
+      </div>
+
+      <div class="row">
+        <span class="day">Tue 8</span>
+        <div class="r-body">
+          <h3 class="n-dish">Turkey meatballs and spaghetti</h3><p class="n-meta">4 eating · <b>40 min</b> · <span class="n-tag">Cook double: 2 for Wednesday lunch</span></p></div>
+        <span class="cell"></span><span class="cell on"><img src="../../assets/supper-table/person-callum.svg" alt="Callum ticked"></span>
+      </div>
+
+      <div class="row">
+        <span class="day">Wed 9</span>
+        <div class="r-body">
+          <h3 class="n-dish">Red lentil dal with rice</h3><p class="n-meta">3 eating · <b>30 min</b> · Callum home late</p><p class="says"><img src="../../assets/supper-table/person-callum.svg" alt="Callum"><q>Can't do Wed, late meeting</q></p></div>
+        <span class="cell on"><img src="../../assets/supper-table/person-nadia.svg" alt="Nadia ticked"></span><span class="cell cant" aria-label="Callum can't"><svg class="icon icon-x" width="20" height="20" viewBox="0 0 256 256" aria-hidden="true"><g fill="currentColor"><path d="M216 56v144a16 16 0 0 1-16 16H56a16 16 0 0 1-16-16V56a16 16 0 0 1 16-16h144a16 16 0 0 1 16 16" opacity=".2"/><path d="M205.66 194.34a8 8 0 0 1-11.32 11.32L128 139.31l-66.34 66.35a8 8 0 0 1-11.32-11.32L116.69 128L50.34 61.66a8 8 0 0 1 11.32-11.32L128 116.69l66.34-66.35a8 8 0 0 1 11.32 11.32L139.31 128Z"/></g></svg></span>
+      </div>
+
+      <div class="row flag">
+        <span class="day">Thu 10</span>
+        <div class="r-body">
+          <h3 class="n-dish">Salmon, potatoes and green beans</h3><p class="n-meta">4 eating · <b>30 min</b> · <span class="n-tag">Prep on Wednesday: take the salmon out of the freezer</span></p></div>
+        <span class="cell on"><img src="../../assets/supper-table/person-nadia.svg" alt="Nadia ticked"></span><span class="cell on"><img src="../../assets/supper-table/person-callum.svg" alt="Callum ticked"></span>
+        <div class="flag-line"><span><svg class="icon icon-warning" width="20" height="20" viewBox="0 0 256 256" aria-hidden="true"><g fill="currentColor"><path d="M215.46 216H40.54c-12.62 0-20.54-13.21-14.41-23.91l87.46-151.87c6.3-11 22.52-11 28.82 0l87.46 151.87c6.13 10.7-1.79 23.91-14.41 23.91" opacity=".2"/><path d="M236.8 188.09L149.35 36.22a24.76 24.76 0 0 0-42.7 0L19.2 188.09a23.51 23.51 0 0 0 0 23.72A24.35 24.35 0 0 0 40.55 224h174.9a24.35 24.35 0 0 0 21.33-12.19a23.51 23.51 0 0 0 .02-23.72m-13.87 15.71a8.5 8.5 0 0 1-7.48 4.2H40.55a8.5 8.5 0 0 1-7.48-4.2a7.59 7.59 0 0 1 0-7.72l87.45-151.87a8.75 8.75 0 0 1 15 0l87.45 151.87a7.59 7.59 0 0 1-.04 7.72M120 144v-40a8 8 0 0 1 16 0v40a8 8 0 0 1-16 0m20 36a12 12 0 1 1-12-12a12 12 0 0 1 12 12"/></g></svg>You both ticked it</span><button class="pill"><img src="../../assets/supper-table/person-callum.svg" alt="">Give it to Callum</button></div>
+      </div>
+
+      <div class="row">
+        <span class="day">Fri 11</span>
+        <div class="r-body">
+          <h3 class="n-dish">Homemade pizza night</h3><p class="n-meta">5 eating · <b>45 min</b> · June stays</p></div>
+        <span class="span"><span class="plate plate-group"><img src="../../assets/supper-table/person-nadia.svg" alt=""><img src="../../assets/supper-table/person-callum.svg" alt=""><img src="../../assets/supper-table/person-isla.svg" alt=""><img src="../../assets/supper-table/person-theo.svg" alt=""></span>Everyone</span>
+      </div>
+
+      <div class="row off">
+        <span class="day">Sat 12</span>
+        <div class="r-body">
+          <h3 class="n-dish">At Grandma Ruth's</h3><p class="n-meta"><b>Night off</b> · Nothing to buy</p></div>
+        <span class="span"><span class="plate"><img src="../../assets/supper-table/person-ruth.svg" alt=""></span>Ruth's</span>
+      </div>
+
+      <div class="row flag">
+        <span class="day">Sun 13</span>
+        <div class="r-body">
+          <h3 class="n-dish">Chicken noodle soup</h3><p class="n-meta"><b class="n-tag">Isla cooks</b> · 4 eating · <b>50 min</b> · Isla's first time cooking it</p></div>
+        <span class="cell helper-open"></span><span class="cell helper-open"></span>
+        <div class="flag-line"><span><svg class="icon icon-hand-tap" width="20" height="20" viewBox="0 0 256 256" aria-hidden="true"><g fill="currentColor"><path d="M216 148v36c0 24-8 40-8 40H72l-29.32-50a20 20 0 0 1 34.64-20L96 184V76a20 20 0 0 1 40 0v56a20 20 0 0 1 40 0v16a20 20 0 0 1 40 0" opacity=".2"/><path d="M56 76a60 60 0 0 1 120 0a8 8 0 0 1-16 0a44 44 0 0 0-88 0a8 8 0 1 1-16 0m140 44a27.9 27.9 0 0 0-13.36 3.39A28 28 0 0 0 144 106.7V76a28 28 0 0 0-56 0v80l-3.82-6.13a28 28 0 0 0-48.41 28.17l29.32 50a8 8 0 1 0 13.8-8.04L49.6 170a12 12 0 1 1 20.78-12l.14.23l18.68 30A8 8 0 0 0 104 184V76a12 12 0 0 1 24 0v68a8 8 0 1 0 16 0v-12a12 12 0 0 1 24 0v20a8 8 0 0 0 16 0v-4a12 12 0 0 1 24 0v36c0 21.61-7.1 36.3-7.16 36.42a8 8 0 0 0 3.58 10.73a7.9 7.9 0 0 0 3.58.85a8 8 0 0 0 7.16-4.42c.37-.73 8.85-18 8.85-43.58v-36A28 28 0 0 0 196 120"/></g></svg>Isla needs a grown-up to help</span></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="cta">
+    <button class="btn-primary"><svg class="icon icon-arrow-bend-up-right" width="20" height="20" viewBox="0 0 256 256" aria-hidden="true"><g fill="currentColor"><path d="m224 104l-48 48V56Z" opacity=".2"/><path d="m229.66 98.34l-48-48A8 8 0 0 0 168 56v40h-40A104.11 104.11 0 0 0 24 200a8 8 0 0 0 16 0a88.1 88.1 0 0 1 88-88h40v40a8 8 0 0 0 13.66 5.66l48-48a8 8 0 0 0 0-11.32M184 132.69V75.31L212.69 104Z"/></g></svg>Pass Thursday and Sunday to Callum</button>
+  </div>
+</body>
+</html>

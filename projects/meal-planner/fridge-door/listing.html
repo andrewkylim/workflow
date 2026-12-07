@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Store listing · Fridge Door</title>
+  <link rel="stylesheet" href="../../../styles/base.css">
+  <link rel="stylesheet" href="../styles/fridge-door/tokens.css">
+  <style>
+
+    /* Cook colours: data, never actions */
+    .c-nadia { background: var(--color-chart-1); color: var(--color-accent-text); }
+    .c-callum { background: var(--color-chart-2); color: var(--color-text); }
+    .c-isla { background: var(--color-chart-3); color: var(--color-text); }
+    .c-all { background: repeating-linear-gradient(135deg, var(--color-chart-1) 0 6px, var(--color-chart-2) 6px 12px, var(--color-chart-3) 12px 18px); color: var(--color-text); }
+    .c-off { background: color-mix(in srgb, var(--color-chart-3) 28%, var(--color-surface)); color: var(--color-text); }
+
+    /* Signature: the magnet week strip */
+    .magnets { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+    .mag { position: relative; display: grid; place-items: center; height: 44px; border: var(--border-width) solid var(--color-border); border-radius: var(--radius-sm); box-shadow: var(--shadow-sm); font: 900 var(--text-lg)/1 var(--font-display); }
+    .mag.c-all span { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--color-surface); border: var(--border-width) solid var(--color-border); font-size: var(--text-sm); }
+    .mag.c-off { border-style: dashed; }
+    .mag.is-today { transform: translateY(-4px); box-shadow: var(--shadow-md); outline: 3px solid var(--color-surface); outline-offset: 0; }
+    .mag.is-today::after { content: attr(data-tag); position: absolute; top: -10px; left: 50%; transform: translateX(-50%); padding: 0 5px; border-radius: var(--radius-pill); background: var(--color-text); color: var(--color-surface); font: 700 9px/14px var(--font-display); letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap; }
+
+    .avatar { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; border: var(--border-width) solid var(--color-border); font: 800 var(--text-xs)/1 var(--font-display); flex: none; }
+    .avatars { display: flex; }
+    .avatars .avatar + .avatar { margin-left: -8px; }
+    .live { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--color-positive); border: 2px solid var(--color-border); flex: none; }
+
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); min-height: 44px; padding: 0 var(--space-4); border: var(--border-width) solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface); box-shadow: var(--shadow-sm); font: var(--weight-strong) var(--text-sm)/1 var(--font-body); color: var(--color-text); text-decoration: none; }
+    .primary { display: flex; align-items: center; justify-content: center; gap: var(--space-3); width: 100%; min-height: 56px; padding: var(--space-3) var(--space-4); border: var(--border-width) solid var(--color-border); border-radius: var(--radius-md); background: var(--color-accent); color: var(--color-accent-text); box-shadow: var(--shadow-md); font: 800 var(--text-sm)/1.2 var(--font-display); text-transform: uppercase; letter-spacing: 0.01em; text-decoration: none; }
+
+    /* Phone tab bar: chunky magnet tabs */
+    .tabs { position: fixed; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-2); padding: 6px var(--space-3) 14px; background: var(--color-surface); border-top: var(--border-width) solid var(--color-border); z-index: 5; }
+    .tabs a { display: grid; justify-items: center; gap: 2px; padding: 6px 0; border-radius: var(--radius-sm); color: var(--color-text); text-decoration: none; font: 700 11px/1 var(--font-display); text-transform: uppercase; }
+    .tabs a.is-on { background: var(--color-accent-soft); color: var(--color-accent-ink); outline: var(--border-width) solid var(--color-border); }
+    .tabs svg { width: 22px; height: 22px; }
+
+    /* Desktop top bar */
+    .topbar { display: none; }
+    @media (min-width: 900px) {
+      .tabs { display: none; }
+      .topbar { display: flex; align-items: center; gap: var(--space-6); height: 72px; padding: 0 var(--space-7); background: var(--color-surface); border-bottom: var(--border-width) solid var(--color-border); }
+      .brand { display: flex; align-items: center; gap: var(--space-3); font: 900 var(--text-md)/1 var(--font-display); text-transform: uppercase; text-decoration: none; color: var(--color-text); }
+      .brand i { display: grid; place-items: center; width: 36px; height: 36px; border: var(--border-width) solid var(--color-border); border-radius: var(--radius-sm); background: var(--color-accent); color: var(--color-accent-text); box-shadow: var(--shadow-sm); font-style: normal; }
+      .topbar nav { display: flex; gap: var(--space-2); }
+      .topbar nav a { padding: var(--space-2) var(--space-4); border: var(--border-width) solid transparent; border-radius: var(--radius-pill); color: var(--color-text); text-decoration: none; font-weight: var(--weight-strong); font-size: var(--text-sm); }
+      .topbar nav a.is-on { border-color: var(--color-border); background: var(--color-accent-soft); }
+      .topbar .who { margin-left: auto; display: flex; align-items: center; gap: var(--space-3); font-size: var(--text-sm); font-weight: var(--weight-strong); }
+    }
+
+
+    .store { display: flex; align-items: center; justify-content: space-between; padding: var(--space-3) var(--space-4); border-bottom: var(--border-width) solid var(--color-border); background: var(--color-surface); font-size: var(--text-sm); font-weight: var(--weight-strong); }
+    .store a { display: inline-flex; align-items: center; gap: 4px; text-decoration: none; color: var(--color-accent-ink); }
+    .wrap { padding: var(--space-4); }
+    .hero { display: grid; grid-template-columns: 104px 1fr; gap: var(--space-4); align-items: center; }
+    .app-icon { width: 104px; height: 104px; border-radius: 24px; border: var(--border-width) solid var(--color-border); box-shadow: var(--shadow-md); }
+    .hero h1 { font-size: var(--text-xl); text-transform: none; }
+    .tag { margin-top: 4px; font-size: var(--text-sm); line-height: 1.3; }
+    .cat { margin-top: 4px; font-size: var(--text-xs); color: var(--color-text-muted); font-weight: var(--weight-strong); }
+    .get-row { display: flex; align-items: center; gap: var(--space-3); margin-top: var(--space-4); }
+    .get { display: inline-flex; align-items: center; justify-content: center; min-width: 120px; min-height: 48px; padding: 0 var(--space-5); border: var(--border-width) solid var(--color-border); border-radius: var(--radius-md); background: var(--color-accent); color: var(--color-accent-text); box-shadow: var(--shadow-md); font: 900 var(--text-md)/1 var(--font-display); text-transform: uppercase; text-decoration: none; }
+    .get-row .magnets { flex: 1; gap: 4px; }
+    .get-row .mag { height: 30px; font-size: var(--text-xs); box-shadow: 2px 2px 0 var(--color-border); }
+    .get-row .mag.c-all span { width: 18px; height: 18px; font-size: 9px; }
+
+    .shots { display: flex; gap: var(--space-4); margin: var(--space-5) calc(var(--space-4) * -1) 0; padding: 0 var(--space-4) var(--space-3); overflow: hidden; }
+    .shot { flex: none; width: 164px; }
+    .shot figcaption { margin-bottom: var(--space-2); font: 800 var(--text-xs)/1.2 var(--font-display); text-transform: uppercase; min-height: 2.4em; }
+    .frame { position: relative; width: 164px; height: 300px; overflow: hidden; border: var(--border-width) solid var(--color-border); border-radius: 18px; background: var(--color-bg); box-shadow: var(--shadow-sm); }
+    .shot:nth-child(2) .frame { background: var(--color-bg); }
+    .screen { position: absolute; top: 0; left: 0; width: 390px; height: 714px; transform: scale(0.4205); transform-origin: 0 0; }
+
+    .lines { display: grid; gap: var(--space-3); margin-top: var(--space-4); }
+    .lines li { display: grid; grid-template-columns: 30px 1fr; gap: var(--space-3); align-items: start; font-size: var(--text-md); font-weight: var(--weight-strong); line-height: 1.3; }
+    .lines li > span { display: grid; place-items: center; width: 30px; height: 30px; border: var(--border-width) solid var(--color-border); border-radius: 8px; font: 900 var(--text-sm)/1 var(--font-display); box-shadow: 2px 2px 0 var(--color-border); }
+    .price { margin-top: var(--space-4); padding: var(--space-3); border: var(--border-width) dashed var(--color-border); border-radius: var(--radius-md); background: var(--color-surface); font-size: var(--text-sm); }
+
+    /* Mini screens */
+    .m-pad { padding: 18px 16px; }
+    .m-head { display: flex; justify-content: space-between; align-items: center; }
+    .m-h1 { font-size: 1.75rem; }
+    .m-h1.m-small { font-size: 1.4rem; margin-top: 6px; }
+    .m-sub { font-size: var(--text-md); font-weight: var(--weight-strong); margin-top: 4px; }
+    .m-strip { margin: 26px 0 14px; }
+    .m-week { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .m-night { position: relative; height: 150px; border: var(--border-width) solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface); box-shadow: var(--shadow-sm); }
+    .m-band { padding: 4px 10px; border-bottom: var(--border-width) solid var(--color-border); border-radius: 12px 12px 0 0; font: 700 var(--text-xs)/1.3 var(--font-display); }
+    .m-band b { font-size: var(--text-md); text-transform: uppercase; font-weight: 900; }
+    .m-band.c-all b { background: var(--color-surface); padding: 0 4px; border-radius: 4px; }
+    .m-dinner { padding: 6px 10px 0; font-weight: 600; font-size: var(--text-md); line-height: 1.15; }
+    .m-cook { position: absolute; left: 10px; bottom: 8px; display: flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 600; }
+    .m-dot { width: 11px; height: 11px; border-radius: 50%; border: var(--border-width) solid var(--color-border); }
+    .m-min { position: absolute; right: 6px; bottom: 6px; display: grid; place-items: center; align-content: center; width: 36px; height: 36px; border: var(--border-width) solid var(--color-border); border-radius: 50%; background: var(--color-chart-2); font: 900 var(--text-xs)/1 var(--font-display); }
+    .m-min small { font: 600 7px/1 var(--font-body); text-transform: uppercase; }
+    .m-night img { position: absolute; top: -8px; right: -6px; width: 36px; height: 36px; transform: rotate(10deg); }
+    .m-onit { display: flex; align-items: center; gap: 10px; margin-top: 12px; padding: 8px 10px; border: var(--border-width) solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface); font-size: 13px; font-weight: 600; }
+    .m-prog { font: 800 var(--text-sm)/1 var(--font-display); text-transform: uppercase; margin-bottom: 10px; }
+    .m-aisle { border: var(--border-width) solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface); overflow: hidden; }
+    .m-aisle-h { display: flex; justify-content: space-between; padding: 8px 12px; background: var(--color-text); color: var(--color-surface); font: 800 var(--text-sm)/1 var(--font-display); text-transform: uppercase; }
+    .m-aisle-h span { font: 600 12px/1 var(--font-body); text-transform: none; padding: 2px 8px; border-radius: var(--radius-pill); background: var(--color-chart-2); color: var(--color-text); }
+    .m-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; border-top: 1px solid color-mix(in srgb, var(--color-border) 14%, transparent); }
+    .m-name { font-size: var(--text-lg); font-weight: 600; }
+    .m-name b { padding: 1px 8px; border: var(--border-width) solid var(--color-border); border-radius: var(--radius-pill); background: var(--color-chart-2); font: 800 var(--text-xs)/1.5 var(--font-display); }
+    .m-for { font-size: 13px; color: var(--color-text-muted); }
+    .m-tick { display: grid; place-items: center; width: 30px; height: 30px; border: var(--border-width) solid var(--color-border); border-radius: 50%; }
+    .m-item.on .m-tick { background: var(--color-accent); color: var(--color-accent-text); }
+    .m-item.on .m-name span { text-decoration: line-through; color: var(--color-text-muted); }
+    .m-steptop { display: flex; align-items: center; gap: 12px; margin-top: 18px; font: 800 var(--text-sm)/1 var(--font-display); text-transform: uppercase; }
+    .m-num { display: grid; place-items: center; width: 64px; height: 64px; border: var(--border-width) solid var(--color-border); border-radius: var(--radius-lg); background: var(--color-accent); color: var(--color-accent-text); box-shadow: var(--shadow-md); font: 900 2.75rem/1 var(--font-display); transform: rotate(-4deg); }
+    .m-step { margin-top: 14px; font: 600 1.75rem/1.25 var(--font-body); }
+    .m-ings { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+    .m-ings span { padding: 4px 9px; border: var(--border-width) solid var(--color-border); border-radius: var(--radius-sm); background: var(--color-surface); font-size: var(--text-sm); font-weight: 700; }
+    .m-next { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 18px; min-height: 72px; border: var(--border-width) solid var(--color-border); border-radius: var(--radius-md); background: var(--color-accent); color: var(--color-accent-text); box-shadow: var(--shadow-md); font: 800 var(--text-lg)/1 var(--font-display); text-transform: uppercase; }
+
+    @media (min-width: 900px) {
+      .store { padding: var(--space-4) var(--space-8); font-size: var(--text-md); }
+      .wrap { max-width: 1280px; margin: 0 auto; padding: var(--space-6) var(--space-7); display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--space-8); }
+      .hero { grid-template-columns: 150px 1fr; gap: var(--space-5); }
+      .app-icon { width: 150px; height: 150px; border-radius: 34px; }
+      .hero h1 { font-size: var(--text-3xl); }
+      .tag { font-size: var(--text-lg); }
+      .cat { font-size: var(--text-sm); }
+      .left { grid-column: 1; }
+      .right { grid-column: 2; }
+      .lines { margin-top: 0; }
+      .lines li { font-size: var(--text-lg); }
+      .shots { grid-column: 1 / -1; margin: var(--space-6) 0 0; padding: 0; gap: var(--space-7); justify-content: space-between; padding: 0 var(--space-8); overflow: visible; }
+      .shot { width: 240px; }
+      .shot figcaption { font-size: var(--text-sm); min-height: 0; white-space: nowrap; }
+      .frame { width: 240px; height: 400px; border-radius: 24px; box-shadow: var(--shadow-md); }
+      .screen { transform: scale(0.6052); height: 712px; }
+      .wrap { padding-top: var(--space-5); }
+      .hero h1 { font-size: 2.75rem; white-space: nowrap; }
+    }
+
+  </style>
+</head>
+<body>
+<header class="store"><a href="#"><svg class="icon icon-caret-left" width="16" height="16" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M168 48v160a8 8 0 0 1-13.66 5.66l-80-80a8 8 0 0 1 0-11.32l80-80A8 8 0 0 1 168 48"/></svg>Food &amp; Drink</a><span>Store</span></header>
+<main class="wrap">
+  <div class="left">
+    <div class="hero">
+      <svg class="app-icon" viewBox="0 0 120 120" aria-label="Whose Night app icon" role="img">
+  <rect x="0" y="0" width="120" height="120" rx="28" style="fill:var(--color-accent)"/>
+  <g style="stroke:var(--color-text);stroke-width:4">
+    <rect x="18" y="22" width="40" height="40" rx="9" style="fill:var(--color-chart-2)" transform="rotate(-6 38 42)"/>
+    <rect x="62" y="22" width="40" height="40" rx="9" style="fill:var(--color-chart-3)" transform="rotate(5 82 42)"/>
+    <rect x="18" y="66" width="40" height="40" rx="9" style="fill:var(--color-surface)" transform="rotate(4 38 86)"/>
+    <rect x="62" y="66" width="40" height="40" rx="9" style="fill:var(--color-chart-2)" transform="rotate(-4 82 86)"/>
+  </g>
+  <g style="fill:var(--color-text);font-family:var(--font-display);font-weight:900;font-size:24px" text-anchor="middle">
+    <text x="38" y="51">M</text><text x="82" y="51">T</text><text x="38" y="95">W</text><text x="82" y="95">T</text>
+  </g>
+</svg>
+      <div>
+        <h1>Whose Night</h1>
+        <p class="tag">Every dinner this week has a cook and a headcount.</p>
+        <p class="cat">Food &amp; Drink · Free</p>
+      </div>
+    </div>
+    <div class="get-row"><a class="get" href="#">Get</a><nav class="magnets" aria-label="Mon 7 to Sun 13 Dec"><span class="mag c-nadia" title="Mon 7">M</span><span class="mag c-callum" title="Tue 8">T</span><span class="mag c-nadia" title="Wed 9">W</span><span class="mag c-callum" title="Thu 10">T</span><span class="mag c-all" title="Fri 11"><span>F</span></span><span class="mag c-off" title="Sat 12">S</span><span class="mag c-isla" title="Sun 13">S</span></nav></div>
+  </div>
+  <div class="right">
+    <ol class="lines">
+      <li><span class="c-nadia">1</span>Share out the week: who cooks each night, who's home, how many to feed.</li>
+      <li><span class="c-callum">2</span>One shopping list on two phones, merged by aisle, with the dinner each item is for.</li>
+      <li><span class="c-isla">3</span>Cook one step at a time, amounts included, big enough to read from the hob.</li>
+    </ol>
+    <p class="price">Free for the whole household. Whose Night Plus is $29.99 a year and adds recipe import from any website.</p>
+  </div>
+  <div class="shots">
+    <figure class="shot"><figcaption>Every night has a cook</figcaption><div class="frame"><div class="screen"><div class="m-pad">
+  <div class="m-head"><div><h3 class="m-h1">This week</h3><p class="m-sub">Mon 7 – Sun 13 Dec</p></div><span class="avatars"><span class="avatar c-nadia">N</span><span class="avatar c-callum">C</span></span></div>
+  <div class="m-strip"><nav class="magnets" aria-label="Mon 7 to Sun 13 Dec"><span class="mag c-nadia is-today" data-tag="Tmrw" title="Mon 7">M</span><span class="mag c-callum" title="Tue 8">T</span><span class="mag c-nadia" title="Wed 9">W</span><span class="mag c-callum" title="Thu 10">T</span><span class="mag c-all" title="Fri 11"><span>F</span></span><span class="mag c-off" title="Sat 12">S</span><span class="mag c-isla" title="Sun 13">S</span></nav></div>
+  <div class="m-week">
+    <div class="m-night"><div class="m-band c-nadia"><b>Mon</b> 7</div><p class="m-dinner">Sheet-pan chicken fajitas</p><p class="m-cook"><i class="m-dot c-nadia"></i>Nadia 4 eating</p><span class="m-min">35<small>min</small></span><img src="../assets/fridge-door/fajitas.svg" alt=""></div><div class="m-night"><div class="m-band c-callum"><b>Tue</b> 8</div><p class="m-dinner">Turkey meatballs and spaghetti</p><p class="m-cook"><i class="m-dot c-callum"></i>Callum 4 eating</p><span class="m-min">40<small>min</small></span><img src="../assets/fridge-door/meatballs.svg" alt=""></div><div class="m-night"><div class="m-band c-nadia"><b>Wed</b> 9</div><p class="m-dinner">Red lentil dal with rice</p><p class="m-cook"><i class="m-dot c-nadia"></i>Nadia 3 eating</p><span class="m-min">30<small>min</small></span><img src="../assets/fridge-door/dal.svg" alt=""></div><div class="m-night"><div class="m-band c-callum"><b>Thu</b> 10</div><p class="m-dinner">Salmon, potatoes and green beans</p><p class="m-cook"><i class="m-dot c-callum"></i>Callum 4 eating</p><span class="m-min">30<small>min</small></span><img src="../assets/fridge-door/salmon.svg" alt=""></div><div class="m-night"><div class="m-band c-all"><b>Fri</b> 11</div><p class="m-dinner">Homemade pizza night</p><p class="m-cook"><i class="m-dot c-all"></i>Everyone 5 eating</p><span class="m-min">45<small>min</small></span><img src="../assets/fridge-door/pizza.svg" alt=""></div><div class="m-night"><div class="m-band c-off"><b>Sat</b> 12</div><p class="m-dinner">At Grandma Ruth's</p><p class="m-cook"><i class="m-dot c-off"></i>Night off </p><img src="../assets/fridge-door/grandma.svg" alt=""></div>
+  </div>
+</div></div></div></figure>
+    <figure class="shot"><figcaption>One list, two phones</figcaption><div class="frame"><div class="screen"><div class="m-pad">
+  <h3 class="m-h1">Shopping list</h3><p class="m-sub">For Mon 7 – Sun 13 Dec</p>
+  <div class="m-onit"><span class="avatars"><span class="avatar c-nadia">N</span><span class="avatar c-callum">C</span></span><p>Nadia and Callum · synced just now</p></div>
+  <div class="m-strip"><nav class="magnets" aria-label="Mon 7 to Sun 13 Dec"><span class="mag c-nadia is-today" data-tag="Today" title="Mon 7">M</span><span class="mag c-callum" title="Tue 8">T</span><span class="mag c-nadia" title="Wed 9">W</span><span class="mag c-callum" title="Thu 10">T</span><span class="mag c-all" title="Fri 11"><span>F</span></span><span class="mag c-off" title="Sat 12">S</span><span class="mag c-isla" title="Sun 13">S</span></nav></div>
+  <p class="m-prog">4 of 17 in the basket</p>
+  <div class="m-aisle"><p class="m-aisle-h">Produce <span>6 to get</span></p>
+    <div class="m-item"><div><p class="m-name"><span>Onions</span> <b>3</b></p><p class="m-for">Mon fajitas · Wed dal · Sun soup</p></div><span class="m-tick"></span></div><div class="m-item"><div><p class="m-name"><span>Bell peppers</span> <b>3</b></p><p class="m-for">Mon fajitas</p></div><span class="m-tick"></span></div><div class="m-item"><div><p class="m-name"><span>Limes</span> <b>2</b></p><p class="m-for">Mon fajitas</p></div><span class="m-tick"></span></div><div class="m-item"><div><p class="m-name"><span>Green beans</span> <b>400 g</b></p><p class="m-for">Thu salmon</p></div><span class="m-tick"></span></div><div class="m-item on"><div><p class="m-name"><span>Carrots</span> <b>4</b></p><p class="m-for">Sun soup</p></div><span class="m-tick"><svg class="icon icon-check-fat" width="18" height="18" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="m243.31 90.91l-128.4 128.4a16 16 0 0 1-22.62 0l-71.62-72a16 16 0 0 1 0-22.61l20-20a16 16 0 0 1 22.58 0L104 144.22l96.76-95.57a16 16 0 0 1 22.59 0l19.95 19.54a16 16 0 0 1 .01 22.72"/></svg></span></div>
+  </div>
+</div></div></div></figure>
+    <figure class="shot"><figcaption>The step is the screen</figcaption><div class="frame"><div class="screen"><div class="m-pad">
+  <div class="m-strip"><nav class="magnets" aria-label="Mon 7 to Sun 13 Dec"><span class="mag c-nadia is-today" data-tag="Tonight" title="Mon 7">M</span><span class="mag c-callum" title="Tue 8">T</span><span class="mag c-nadia" title="Wed 9">W</span><span class="mag c-callum" title="Thu 10">T</span><span class="mag c-all" title="Fri 11"><span>F</span></span><span class="mag c-off" title="Sat 12">S</span><span class="mag c-isla" title="Sun 13">S</span></nav></div>
+  <h3 class="m-h1 m-small">Sheet-pan chicken fajitas</h3><p class="m-sub">Nadia cooking · 4 eating · Eat at 6:30</p>
+  <div class="m-steptop"><span class="m-num">3</span><b>Step 3 of 6</b></div>
+  <p class="m-step">Toss the chicken with the spices and oil, then lay it over the vegetables. Keep a quarter of the pan free of chilli flakes for Theo.</p>
+  <div class="m-ings"><span>800 g chicken thighs</span><span>2 tbsp olive oil</span><span>2 tsp cumin</span><span>1 tsp smoked paprika</span></div>
+  <div class="m-next">Next step <svg class="icon icon-arrow-right" width="24" height="24" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="m221.66 133.66l-72 72A8 8 0 0 1 136 200v-64H40a8 8 0 0 1 0-16h96V56a8 8 0 0 1 13.66-5.66l72 72a8 8 0 0 1 0 11.32"/></svg></div>
+</div></div></div></figure>
+  </div>
+</main>
+</body>
+</html>

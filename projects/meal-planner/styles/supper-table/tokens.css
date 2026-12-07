@@ -1,0 +1,58 @@
+@import url("https://fonts.googleapis.com/css2?family=Caprasimo&family=Albert+Sans:wght@400;500;600;700;800&family=Azeret+Mono:wght@400;500&display=swap");
+
+:root {
+  --color-bg: #f6efe8;
+  --color-surface: #fffaf5;
+  --color-surface-2: #efe3d8;
+  --color-text: #2e1f24;
+  --color-text-muted: #75616a;
+  --color-border: #e6d8cc;
+  --color-accent: #9b3b7b;
+  --color-accent-text: #fffaf5;
+  --color-accent-soft: #ecdce5;
+  --color-positive: #3f7a4f;
+  --color-negative: #b8432f;
+  --color-chart-1: #9b3b7b;
+  --color-chart-2: #d9a441;
+  --color-chart-3: #6f8f5a;
+  --color-chart-4: #c9876b;
+
+  --font-display: "Caprasimo", "Cooper Black", Georgia, serif;
+  --font-body: "Albert Sans", system-ui, sans-serif;
+  --font-mono: "Azeret Mono", ui-monospace, monospace;
+  --weight-body: 400;
+  --weight-strong: 700;
+  --weight-display: 400;
+  --case-display: none;
+  --tracking-display: 0;
+  --leading-tight: 1.15;
+  --leading-body: 1.5;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.1875rem;
+  --text-xl: 1.5rem;
+  --text-2xl: 1.875rem;
+  --text-3xl: 2.5rem;
+  --text-4xl: 3.5rem;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 44px;
+  --space-8: 60px;
+  --space-9: 88px;
+  --space-10: 120px;
+
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+  --border-width: 1px;
+  --shadow-sm: 0 1px 2px color-mix(in srgb, var(--color-text) 6%, transparent), 0 3px 10px color-mix(in srgb, var(--color-accent) 7%, transparent);
+  --shadow-md: 0 10px 30px color-mix(in srgb, var(--color-text) 12%, transparent);
+}

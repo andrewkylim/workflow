@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shopping list · Market Fresh</title>
+  <link rel="stylesheet" href="../../../styles/base.css">
+  <link rel="stylesheet" href="../styles/market-fresh/tokens.css">
+  <style>
+    body { margin: 0; background: var(--color-bg); color: var(--color-text); font-family: var(--font-body); font-weight: var(--weight-body); }
+    .icon { width: 20px; height: 20px; flex: none; display: inline-block; }
+    .mf-top, .chips, .side { display: none; }
+
+    .page { padding-bottom: 110px; }
+    .head { display: flex; justify-content: space-between; align-items: flex-start; padding: var(--space-4) var(--space-4) 0; }
+    h1 { margin: 0; font: var(--weight-display) var(--text-2xl)/1.1 var(--font-display); }
+    .sub { margin: 2px 0 0; color: var(--color-text-muted); font-size: var(--text-sm); }
+    .send { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: var(--radius-pill); border: var(--border-width) solid var(--color-border); color: var(--color-accent-ink); font-size: var(--text-sm); font-weight: 700; text-decoration: none; white-space: nowrap; }
+    .send .icon { width: 16px; height: 16px; }
+
+    .share { display: flex; align-items: center; gap: var(--space-2); margin: var(--space-3) var(--space-4) 0; font-size: var(--text-xs); color: var(--color-text-muted); }
+    .share p { margin: 0; line-height: 1.35; }
+    .share b { color: var(--color-text); font-weight: 600; }
+    .stack { display: flex; flex: none; }
+    .mf-ini { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--color-accent); color: var(--color-accent-text); font-size: 11px; font-weight: 700; border: 2px solid var(--color-bg); }
+    .stack .mf-ini + .mf-ini { margin-left: -8px; background: var(--color-chart-3); }
+    .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--color-positive); margin-right: 4px; }
+
+    .progress { margin: var(--space-3) var(--space-4) var(--space-2); }
+    .progress p { display: flex; justify-content: space-between; margin: 0 0 6px; font-size: var(--text-sm); font-weight: 600; }
+    .progress p span { color: var(--color-text-muted); font-weight: 400; }
+    .bar { height: 6px; border-radius: var(--radius-pill); background: var(--color-surface-2); overflow: hidden; }
+    .bar i { display: block; width: 23.5%; height: 100%; background: var(--color-accent); border-radius: inherit; }
+
+    .mf-aisle { display: flex; justify-content: space-between; margin: 0; padding: 6px var(--space-4); background: var(--color-surface); font-size: var(--text-xs); font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--color-text-muted); }
+    .items { margin: 0; padding: 0; list-style: none; }
+    .mf-item { display: grid; grid-template-columns: 24px 1fr auto auto; gap: var(--space-3); align-items: center; min-height: 52px; padding: 6px var(--space-4); border-bottom: var(--border-width) solid var(--color-border); }
+    .mf-check { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--color-border); color: var(--color-accent-text); box-sizing: border-box; }
+    .mf-check .icon { width: 14px; height: 14px; }
+    .txt b { display: block; font-size: var(--text-md); font-weight: 600; line-height: 1.25; }
+    .txt small { display: block; font-size: 12px; color: var(--color-text-muted); line-height: 1.35; }
+    .txt small a { color: inherit; text-decoration: none; }
+    .mf-item strong { font-size: var(--text-sm); font-weight: 700; white-space: nowrap; }
+    .mf-by { display: none; }
+    .mf-item.is-done { background: var(--color-bg); }
+    .mf-item.is-done .mf-check { background: var(--color-accent); border-color: var(--color-accent); }
+    .mf-item.is-done b, .mf-item.is-done strong { text-decoration: line-through; color: var(--color-text-muted); font-weight: 400; }
+    .mf-item.is-done .mf-by { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--color-surface-2); color: var(--color-text-muted); font-size: 11px; font-weight: 700; }
+    .mf-item:not(.is-done) { grid-template-columns: 24px 1fr auto; }
+
+    .home { display: flex; gap: var(--space-3); align-items: flex-start; padding: var(--space-3) var(--space-4); background: var(--color-surface); color: var(--color-text-muted); font-size: var(--text-sm); }
+    .home b { display: block; color: var(--color-text); font-weight: 700; }
+    .home .icon { margin-top: 2px; }
+
+    .add-desk { display: none; }
+    .add-row { display: flex; align-items: center; gap: var(--space-3); min-height: 48px; padding: 0 var(--space-4); border-top: var(--border-width) solid var(--color-border); color: var(--color-accent-ink); font-size: var(--text-md); font-weight: 600; text-decoration: none; }
+    .add-row span { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--color-accent); color: var(--color-accent-text); }
+    .add-row .icon { width: 14px; height: 14px; }
+    .tab-bar { position: fixed; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-around; padding: var(--space-1) var(--space-2) calc(var(--space-2) + 14px); background: var(--color-bg); border-top: var(--border-width) solid var(--color-border); }
+    .tab-bar a { display: grid; justify-items: center; gap: 2px; min-width: 64px; padding: var(--space-1) 0; color: var(--color-text-muted); text-decoration: none; font-size: 11px; font-weight: 600; }
+    .tab-bar a.is-active { color: var(--color-accent-ink); }
+    .tab-bar .icon { width: 24px; height: 24px; }
+
+    @media (min-width: 900px) {
+      .mf-top { display: flex; align-items: center; gap: var(--space-7); height: 64px; padding: 0 var(--space-7); border-bottom: var(--border-width) solid var(--color-border); }
+      .mf-logo { font: var(--weight-display) var(--text-xl) var(--font-display); color: var(--color-accent); }
+      .mf-top nav { display: flex; gap: var(--space-6); flex: 1; }
+      .mf-top nav a { padding: 21px 0; color: var(--color-text-muted); font-weight: 600; font-size: var(--text-sm); text-decoration: none; }
+      .mf-top nav a.is-active { color: var(--color-text); box-shadow: inset 0 -3px 0 var(--color-accent); }
+      .mf-top .mf-ini { width: 34px; height: 34px; font-size: var(--text-sm); }
+      .tab-bar { display: none; }
+      .wrap { display: grid; grid-template-columns: 1fr 320px; gap: var(--space-7); padding: var(--space-5) var(--space-7); }
+      .page { padding: 0; }
+      .head, .share, .progress { padding-left: 0; padding-right: 0; margin-left: 0; margin-right: 0; }
+      .head { padding-top: 0; align-items: center; }
+      h1 { font-size: var(--text-3xl); }
+      .head-actions { display: flex; gap: var(--space-2); }
+      .add-row { display: none; }
+      .add-desk { display: inline-flex; align-items: center; gap: 6px; height: 38px; padding: 0 var(--space-4); border: 0; border-radius: var(--radius-pill); background: var(--color-accent); color: var(--color-accent-text); font: var(--weight-strong) var(--text-sm) var(--font-body); }
+      .chips { display: flex; gap: var(--space-2); margin: var(--space-4) 0 var(--space-3); flex-wrap: wrap; }
+      .chips a { padding: 6px 14px; border-radius: var(--radius-pill); border: var(--border-width) solid var(--color-border); color: var(--color-text); font-size: var(--text-sm); text-decoration: none; }
+      .chips a b { color: var(--color-accent-ink); font-weight: 700; }
+      .chips a.off { color: var(--color-text-muted); background: var(--color-surface); }
+      .progress { display: none; }
+      .cols { column-count: 2; column-gap: var(--space-5); }
+      .aisle-group { break-inside: avoid; margin-bottom: var(--space-3); border: var(--border-width) solid var(--color-border); border-radius: var(--radius-md); overflow: hidden; }
+      .mf-item { min-height: 44px; padding: 4px var(--space-4); }
+      .items li:last-child { border-bottom: 0; }
+      .home { border-radius: var(--radius-md); break-inside: avoid; }
+      .side { display: grid; align-content: start; gap: var(--space-4); }
+      .panel { padding: var(--space-4) var(--space-5); border-radius: var(--radius-lg); background: var(--color-surface); }
+      .panel h2 { margin: 0 0 var(--space-3); font: var(--weight-strong) var(--text-md) var(--font-display); }
+      .shopper { display: flex; gap: var(--space-3); align-items: center; padding: var(--space-2) 0; font-size: var(--text-sm); }
+      .shopper .mf-ini { width: 36px; height: 36px; font-size: var(--text-sm); border-color: var(--color-surface); }
+      .shopper small { display: block; color: var(--color-text-muted); }
+      .panel .progress { display: block; margin: 0; }
+    }
+  </style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-calendar-blank" viewBox="0 0 256 256"><path fill="currentColor" d="M208 32h-24v-8a8 8 0 0 0-16 0v8H88v-8a8 8 0 0 0-16 0v8H48a16 16 0 0 0-16 16v160a16 16 0 0 0 16 16h160a16 16 0 0 0 16-16V48a16 16 0 0 0-16-16M72 48v8a8 8 0 0 0 16 0v-8h80v8a8 8 0 0 0 16 0v-8h24v32H48V48Zm136 160H48V96h160z"/></symbol>
+<symbol id="i-shopping-cart-simple" viewBox="0 0 256 256"><path fill="currentColor" d="M104 216a16 16 0 1 1-16-16a16 16 0 0 1 16 16m88-16a16 16 0 1 0 16 16a16 16 0 0 0-16-16m47.71-125.86l-25.64 92.28A24.06 24.06 0 0 1 191 184H92.16A24.06 24.06 0 0 1 69 166.42L33.92 40H16a8 8 0 0 1 0-16h24a8 8 0 0 1 7.71 5.86L57.19 64H232a8 8 0 0 1 7.71 10.14M221.47 80H61.64l22.81 82.14a8 8 0 0 0 7.71 5.86H191a8 8 0 0 0 7.71-5.86Z"/></symbol>
+<symbol id="i-cooking-pot" viewBox="0 0 256 256"><path fill="currentColor" d="M88 48V16a8 8 0 0 1 16 0v32a8 8 0 0 1-16 0m40 8a8 8 0 0 0 8-8V16a8 8 0 0 0-16 0v32a8 8 0 0 0 8 8m32 0a8 8 0 0 0 8-8V16a8 8 0 0 0-16 0v32a8 8 0 0 0 8 8m92.8 46.4L224 124v60a32 32 0 0 1-32 32H64a32 32 0 0 1-32-32v-60L3.2 102.4a8 8 0 0 1 9.6-12.8L32 104V80a8 8 0 0 1 8-8h176a8 8 0 0 1 8 8v24l19.2-14.4a8 8 0 0 1 9.6 12.8M208 88H48v96a16 16 0 0 0 16 16h128a16 16 0 0 0 16-16Z"/></symbol>
+<symbol id="i-users-three" viewBox="0 0 256 256"><path fill="currentColor" d="M244.8 150.4a8 8 0 0 1-11.2-1.6A51.6 51.6 0 0 0 192 128a8 8 0 0 1-7.37-4.89a8 8 0 0 1 0-6.22A8 8 0 0 1 192 112a24 24 0 1 0-23.24-30a8 8 0 1 1-15.5-4A40 40 0 1 1 219 117.51a67.94 67.94 0 0 1 27.43 21.68a8 8 0 0 1-1.63 11.21M190.92 212a8 8 0 1 1-13.84 8a57 57 0 0 0-98.16 0a8 8 0 1 1-13.84-8a72.06 72.06 0 0 1 33.74-29.92a48 48 0 1 1 58.36 0A72.06 72.06 0 0 1 190.92 212M128 176a32 32 0 1 0-32-32a32 32 0 0 0 32 32m-56-56a8 8 0 0 0-8-8a24 24 0 1 1 23.24-30a8 8 0 1 0 15.5-4A40 40 0 1 0 37 117.51a67.94 67.94 0 0 0-27.4 21.68a8 8 0 1 0 12.8 9.61A51.6 51.6 0 0 1 64 128a8 8 0 0 0 8-8"/></symbol>
+<symbol id="i-gear" viewBox="0 0 256 256"><path fill="currentColor" d="M128 80a48 48 0 1 0 48 48a48.05 48.05 0 0 0-48-48m0 80a32 32 0 1 1 32-32a32 32 0 0 1-32 32m88-29.84q.06-2.16 0-4.32l14.92-18.64a8 8 0 0 0 1.48-7.06a107.2 107.2 0 0 0-10.88-26.25a8 8 0 0 0-6-3.93l-23.72-2.64q-1.48-1.56-3-3L186 40.54a8 8 0 0 0-3.94-6a107.7 107.7 0 0 0-26.25-10.87a8 8 0 0 0-7.06 1.49L130.16 40h-4.32L107.2 25.11a8 8 0 0 0-7.06-1.48a107.6 107.6 0 0 0-26.25 10.88a8 8 0 0 0-3.93 6l-2.64 23.76q-1.56 1.49-3 3L40.54 70a8 8 0 0 0-6 3.94a107.7 107.7 0 0 0-10.87 26.25a8 8 0 0 0 1.49 7.06L40 125.84v4.32L25.11 148.8a8 8 0 0 0-1.48 7.06a107.2 107.2 0 0 0 10.88 26.25a8 8 0 0 0 6 3.93l23.72 2.64q1.49 1.56 3 3L70 215.46a8 8 0 0 0 3.94 6a107.7 107.7 0 0 0 26.25 10.87a8 8 0 0 0 7.06-1.49L125.84 216q2.16.06 4.32 0l18.64 14.92a8 8 0 0 0 7.06 1.48a107.2 107.2 0 0 0 26.25-10.88a8 8 0 0 0 3.93-6l2.64-23.72q1.56-1.48 3-3l23.78-2.8a8 8 0 0 0 6-3.94a107.7 107.7 0 0 0 10.87-26.25a8 8 0 0 0-1.49-7.06Zm-16.1-6.5a74 74 0 0 1 0 8.68a8 8 0 0 0 1.74 5.48l14.19 17.73a91.6 91.6 0 0 1-6.23 15l-22.6 2.56a8 8 0 0 0-5.1 2.64a74 74 0 0 1-6.14 6.14a8 8 0 0 0-2.64 5.1l-2.51 22.58a91.3 91.3 0 0 1-15 6.23l-17.74-14.19a8 8 0 0 0-5-1.75h-.48a74 74 0 0 1-8.68 0a8 8 0 0 0-5.48 1.74l-17.78 14.2a91.6 91.6 0 0 1-15-6.23L82.89 187a8 8 0 0 0-2.64-5.1a74 74 0 0 1-6.14-6.14a8 8 0 0 0-5.1-2.64l-22.58-2.52a91.3 91.3 0 0 1-6.23-15l14.19-17.74a8 8 0 0 0 1.74-5.48a74 74 0 0 1 0-8.68a8 8 0 0 0-1.74-5.48L40.2 100.45a91.6 91.6 0 0 1 6.23-15L69 82.89a8 8 0 0 0 5.1-2.64a74 74 0 0 1 6.14-6.14A8 8 0 0 0 82.89 69l2.51-22.57a91.3 91.3 0 0 1 15-6.23l17.74 14.19a8 8 0 0 0 5.48 1.74a74 74 0 0 1 8.68 0a8 8 0 0 0 5.48-1.74l17.77-14.19a91.6 91.6 0 0 1 15 6.23L173.11 69a8 8 0 0 0 2.64 5.1a74 74 0 0 1 6.14 6.14a8 8 0 0 0 5.1 2.64l22.58 2.51a91.3 91.3 0 0 1 6.23 15l-14.19 17.74a8 8 0 0 0-1.74 5.53Z"/></symbol>
+<symbol id="i-clock" viewBox="0 0 256 256"><path fill="currentColor" d="M128 24a104 104 0 1 0 104 104A104.11 104.11 0 0 0 128 24m0 192a88 88 0 1 1 88-88a88.1 88.1 0 0 1-88 88m64-88a8 8 0 0 1-8 8h-56a8 8 0 0 1-8-8V72a8 8 0 0 1 16 0v48h48a8 8 0 0 1 8 8"/></symbol>
+<symbol id="i-users" viewBox="0 0 256 256"><path fill="currentColor" d="M117.25 157.92a60 60 0 1 0-66.5 0a95.83 95.83 0 0 0-47.22 37.71a8 8 0 1 0 13.4 8.74a80 80 0 0 1 134.14 0a8 8 0 0 0 13.4-8.74a95.83 95.83 0 0 0-47.22-37.71M40 108a44 44 0 1 1 44 44a44.05 44.05 0 0 1-44-44m210.14 98.7a8 8 0 0 1-11.07-2.33A79.83 79.83 0 0 0 172 168a8 8 0 0 1 0-16a44 44 0 1 0-16.34-84.87a8 8 0 1 1-5.94-14.85a60 60 0 0 1 55.53 105.64a95.83 95.83 0 0 1 47.22 37.71a8 8 0 0 1-2.33 11.07"/></symbol>
+<symbol id="i-check" viewBox="0 0 256 256"><path fill="currentColor" d="m229.66 77.66l-128 128a8 8 0 0 1-11.32 0l-56-56a8 8 0 0 1 11.32-11.32L96 188.69L218.34 66.34a8 8 0 0 1 11.32 11.32"/></symbol>
+<symbol id="i-plus" viewBox="0 0 256 256"><path fill="currentColor" d="M224 128a8 8 0 0 1-8 8h-80v80a8 8 0 0 1-16 0v-80H40a8 8 0 0 1 0-16h80V40a8 8 0 0 1 16 0v80h80a8 8 0 0 1 8 8"/></symbol>
+<symbol id="i-export" viewBox="0 0 256 256"><path fill="currentColor" d="M216 112v96a16 16 0 0 1-16 16H56a16 16 0 0 1-16-16v-96a16 16 0 0 1 16-16h24a8 8 0 0 1 0 16H56v96h144v-96h-24a8 8 0 0 1 0-16h24a16 16 0 0 1 16 16M93.66 69.66L120 43.31V136a8 8 0 0 0 16 0V43.31l26.34 26.35a8 8 0 0 0 11.32-11.32l-40-40a8 8 0 0 0-11.32 0l-40 40a8 8 0 0 0 11.32 11.32"/></symbol>
+<symbol id="i-microphone" viewBox="0 0 256 256"><path fill="currentColor" d="M128 176a48.05 48.05 0 0 0 48-48V64a48 48 0 0 0-96 0v64a48.05 48.05 0 0 0 48 48M96 64a32 32 0 0 1 64 0v64a32 32 0 0 1-64 0Zm40 143.6V240a8 8 0 0 1-16 0v-32.4A80.11 80.11 0 0 1 48 128a8 8 0 0 1 16 0a64 64 0 0 0 128 0a8 8 0 0 1 16 0a80.11 80.11 0 0 1-72 79.6"/></symbol>
+<symbol id="i-timer" viewBox="0 0 256 256"><path fill="currentColor" d="M128 40a96 96 0 1 0 96 96a96.11 96.11 0 0 0-96-96m0 176a80 80 0 1 1 80-80a80.09 80.09 0 0 1-80 80m45.66-125.66a8 8 0 0 1 0 11.32l-40 40a8 8 0 0 1-11.32-11.32l40-40a8 8 0 0 1 11.32 0M96 16a8 8 0 0 1 8-8h48a8 8 0 0 1 0 16h-48a8 8 0 0 1-8-8"/></symbol>
+<symbol id="i-caret-left" viewBox="0 0 256 256"><path fill="currentColor" d="M165.66 202.34a8 8 0 0 1-11.32 11.32l-80-80a8 8 0 0 1 0-11.32l80-80a8 8 0 0 1 11.32 11.32L91.31 128Z"/></symbol>
+<symbol id="i-caret-right" viewBox="0 0 256 256"><path fill="currentColor" d="m181.66 133.66l-80 80a8 8 0 0 1-11.32-11.32L164.69 128L90.34 53.66a8 8 0 0 1 11.32-11.32l80 80a8 8 0 0 1 0 11.32"/></symbol>
+<symbol id="i-list-bullets" viewBox="0 0 256 256"><path fill="currentColor" d="M80 64a8 8 0 0 1 8-8h128a8 8 0 0 1 0 16H88a8 8 0 0 1-8-8m136 56H88a8 8 0 0 0 0 16h128a8 8 0 0 0 0-16m0 64H88a8 8 0 0 0 0 16h128a8 8 0 0 0 0-16M44 52a12 12 0 1 0 12 12a12 12 0 0 0-12-12m0 64a12 12 0 1 0 12 12a12 12 0 0 0-12-12m0 64a12 12 0 1 0 12 12a12 12 0 0 0-12-12"/></symbol>
+<symbol id="i-sun" viewBox="0 0 256 256"><path fill="currentColor" d="M120 40V16a8 8 0 0 1 16 0v24a8 8 0 0 1-16 0m72 88a64 64 0 1 1-64-64a64.07 64.07 0 0 1 64 64m-16 0a48 48 0 1 0-48 48a48.05 48.05 0 0 0 48-48M58.34 69.66a8 8 0 0 0 11.32-11.32l-16-16a8 8 0 0 0-11.32 11.32Zm0 116.68l-16 16a8 8 0 0 0 11.32 11.32l16-16a8 8 0 0 0-11.32-11.32M192 72a8 8 0 0 0 5.66-2.34l16-16a8 8 0 0 0-11.32-11.32l-16 16A8 8 0 0 0 192 72m5.66 114.34a8 8 0 0 0-11.32 11.32l16 16a8 8 0 0 0 11.32-11.32ZM48 128a8 8 0 0 0-8-8H16a8 8 0 0 0 0 16h24a8 8 0 0 0 8-8m80 80a8 8 0 0 0-8 8v24a8 8 0 0 0 16 0v-24a8 8 0 0 0-8-8m112-88h-24a8 8 0 0 0 0 16h24a8 8 0 0 0 0-16"/></symbol>
+<symbol id="i-arrow-right" viewBox="0 0 256 256"><path fill="currentColor" d="m221.66 133.66l-72 72a8 8 0 0 1-11.32-11.32L196.69 136H40a8 8 0 0 1 0-16h156.69l-58.35-58.34a8 8 0 0 1 11.32-11.32l72 72a8 8 0 0 1 0 11.32"/></symbol>
+<symbol id="i-magnifying-glass" viewBox="0 0 256 256"><path fill="currentColor" d="m229.66 218.34l-50.07-50.06a88.11 88.11 0 1 0-11.31 11.31l50.06 50.07a8 8 0 0 0 11.32-11.32M40 112a72 72 0 1 1 72 72a72.08 72.08 0 0 1-72-72"/></symbol>
+<symbol id="i-star" viewBox="0 0 256 256"><path fill="currentColor" d="M239.18 97.26A16.38 16.38 0 0 0 224.92 86l-59-4.76l-22.78-55.09a16.36 16.36 0 0 0-30.27 0L90.11 81.23L31.08 86a16.46 16.46 0 0 0-9.37 28.86l45 38.83L53 211.75a16.38 16.38 0 0 0 24.5 17.82l50.5-31.08l50.53 31.08A16.4 16.4 0 0 0 203 211.75l-13.76-58.07l45-38.83a16.43 16.43 0 0 0 4.94-17.59m-15.34 5.47l-48.7 42a8 8 0 0 0-2.56 7.91l14.88 62.8a.37.37 0 0 1-.17.48c-.18.14-.23.11-.38 0l-54.72-33.65a8 8 0 0 0-8.38 0l-54.72 33.67c-.15.09-.19.12-.38 0a.37.37 0 0 1-.17-.48l14.88-62.8a8 8 0 0 0-2.56-7.91l-48.7-42c-.12-.1-.23-.19-.13-.5s.18-.27.33-.29l63.92-5.16a8 8 0 0 0 6.72-4.94l24.62-59.61c.08-.17.11-.25.35-.25s.27.08.35.25L153 91.86a8 8 0 0 0 6.75 4.92l63.92 5.16c.15 0 .24 0 .33.29s0 .4-.16.5"/></symbol>
+<symbol id="i-house" viewBox="0 0 256 256"><path fill="currentColor" d="m219.31 108.68l-80-80a16 16 0 0 0-22.62 0l-80 80A15.87 15.87 0 0 0 32 120v96a8 8 0 0 0 8 8h64a8 8 0 0 0 8-8v-56h32v56a8 8 0 0 0 8 8h64a8 8 0 0 0 8-8v-96a15.87 15.87 0 0 0-4.69-11.32M208 208h-48v-56a8 8 0 0 0-8-8h-48a8 8 0 0 0-8 8v56H48v-88l80-80l80 80Z"/></symbol>
+<symbol id="i-user" viewBox="0 0 256 256"><path fill="currentColor" d="M230.92 212c-15.23-26.33-38.7-45.21-66.09-54.16a72 72 0 1 0-73.66 0c-27.39 8.94-50.86 27.82-66.09 54.16a8 8 0 1 0 13.85 8c18.84-32.56 52.14-52 89.07-52s70.23 19.44 89.07 52a8 8 0 1 0 13.85-8M72 96a56 56 0 1 1 56 56a56.06 56.06 0 0 1-56-56"/></symbol>
+<symbol id="i-notepad" viewBox="0 0 256 256"><path fill="currentColor" d="M168 128a8 8 0 0 1-8 8H96a8 8 0 0 1 0-16h64a8 8 0 0 1 8 8m-8 24H96a8 8 0 0 0 0 16h64a8 8 0 0 0 0-16m56-112v160a32 32 0 0 1-32 32H72a32 32 0 0 1-32-32V40a8 8 0 0 1 8-8h24v-8a8 8 0 0 1 16 0v8h32v-8a8 8 0 0 1 16 0v8h32v-8a8 8 0 0 1 16 0v8h24a8 8 0 0 1 8 8m-16 8h-16v8a8 8 0 0 1-16 0v-8h-32v8a8 8 0 0 1-16 0v-8H88v8a8 8 0 0 1-16 0v-8H56v152a16 16 0 0 0 16 16h112a16 16 0 0 0 16-16Z"/></symbol>
+<symbol id="i-fork-knife" viewBox="0 0 256 256"><path fill="currentColor" d="M72 88V40a8 8 0 0 1 16 0v48a8 8 0 0 1-16 0m144-48v184a8 8 0 0 1-16 0v-48h-48a8 8 0 0 1-8-8a268.8 268.8 0 0 1 7.22-56.88c9.78-40.49 28.32-67.63 53.63-78.47A8 8 0 0 1 216 40m-16 13.9c-32.17 24.57-38.47 84.42-39.7 106.1H200Zm-80.11-15.21a8 8 0 1 0-15.78 2.63L112 88.63a32 32 0 0 1-64 0l7.88-47.31a8 8 0 1 0-15.78-2.63l-8 48A8 8 0 0 0 32 88a48.07 48.07 0 0 0 40 47.32V224a8 8 0 0 0 16 0v-88.68A48.07 48.07 0 0 0 128 88a8 8 0 0 0-.11-1.31Z"/></symbol>
+<symbol id="i-bell" viewBox="0 0 256 256"><path fill="currentColor" d="M221.8 175.94c-5.55-9.56-13.8-36.61-13.8-71.94a80 80 0 1 0-160 0c0 35.34-8.26 62.38-13.81 71.94A16 16 0 0 0 48 200h40.81a40 40 0 0 0 78.38 0H208a16 16 0 0 0 13.8-24.06M128 216a24 24 0 0 1-22.62-16h45.24A24 24 0 0 1 128 216m-80-32c7.7-13.24 16-43.92 16-80a64 64 0 1 1 128 0c0 36.05 8.28 66.73 16 80Z"/></symbol>
+</svg>
+<header class="mf-top">
+  <b class="mf-logo">Whose Night</b>
+  <nav><a href="#">This week</a><a class="is-active" href="#">Shopping list</a><a href="#">Dinners</a><a href="#">Family</a><a href="#">Settings</a></nav>
+  <svg class="icon"><use href="#i-bell"/></svg>
+  <span class="mf-ini">C</span>
+</header>
+<div class="wrap">
+<main class="page">
+  <div class="head">
+    <div><h1>Shopping list</h1><p class="sub">For Mon 7 – Sun 13 Dec</p></div>
+    <div class="head-actions">
+      <a class="send" href="#"><svg class="icon"><use href="#i-export"/></svg>Send list</a>
+      <button class="add-desk"><svg class="icon"><use href="#i-plus"/></svg>Add item</button>
+    </div>
+  </div>
+  <div class="share">
+    <span class="stack"><span class="mf-ini">N</span><span class="mf-ini">C</span></span>
+    <p><b>Nadia and Callum</b> · <span class="dot"></span>synced just now<br>Callum ticked turkey mince · just now</p>
+  </div>
+  <nav class="chips">
+    <a href="#"><b>Mon</b> · Fajitas</a><a href="#"><b>Tue</b> · Meatballs</a><a href="#"><b>Wed</b> · Dal</a><a href="#"><b>Thu</b> · Salmon</a><a href="#"><b>Fri</b> · Pizza</a><a class="off" href="#"><b>Sat</b> · Night off</a><a href="#"><b>Sun</b> · Soup</a>
+  </nav>
+  <div class="progress"><p>4 of 17 in the basket <span>13 to go</span></p><div class="bar"><i></i></div></div>
+  <a class="add-row" href="#"><span><svg class="icon"><use href="#i-plus"/></svg></span>Add item</a>
+  <div class="cols">
+      <section class="aisle-group">
+        <h2 class="mf-aisle"><span>Produce</span><span>6 left</span></h2>
+        <ul class="items">
+          <li class="mf-item"><span class="mf-check"></span><div class="txt"><b>Onions</b><small><a href="#">Mon fajitas · Wed dal · Sun soup</a> · you need 2½</small></div><strong>3</strong></li>
+          <li class="mf-item"><span class="mf-check"></span><div class="txt"><b>Bell peppers</b><small><a href="#">Mon fajitas</a></small></div><strong>3</strong></li>
+          <li class="mf-item"><span class="mf-check"></span><div class="txt"><b>Limes</b><small><a href="#">Mon fajitas</a></small></div><strong>2</strong></li>
+          <li class="mf-item"><span class="mf-check"></span><div class="txt"><b>Green beans</b><small><a href="#">Thu salmon</a></small></div><strong>400 g</strong></li>
+          <li class="mf-item"><span class="mf-check"></span><div class="txt"><b>Baby potatoes</b><small><a href="#">Thu salmon</a> · you need 800 g</small></div><strong>1 kg</strong></li>
+          <li class="mf-item is-done"><span class="mf-check"><svg class="icon"><use href="#i-check"/></svg></span><div class="txt"><b>Carrots</b><small><a href="#">Sun soup</a></small></div><strong>4</strong><span class="mf-by" title="Ticked by Nadia">N</span></li>
+          <li class="mf-item"><span class="mf-check"></span><div class="txt"><b>Fresh basil</b><small><a href="#">Fri pizza</a></small></div><strong>1 bunch</strong></li>
+        </ul>
+      </section>
+      <section class="aisle-group">
+        <h2 class="mf-aisle"><span>Meat &amp; fish</span><span>1 left</span></h2>
+        <ul class="items">
+          <li class="mf-item is-done"><span class="mf-check"><svg class="icon"><use href="#i-check"/></svg></span><div class="txt"><b>Chicken thighs</b><small><a href="#">Mon fajitas · Sun soup</a> · 800 g + 400 g</small></div><strong>1.2 kg</strong><span class="mf-by" title="Ticked by Callum">C</span></li>
+          <li class="mf-item is-done"><span class="mf-check"><svg class="icon"><use href="#i-check"/></svg></span><div class="txt"><b>Turkey mince</b><small><a href="#">Tue meatballs</a></small></div><strong>750 g</strong><span class="mf-by" title="Ticked by Callum">C</span></li>
+          <li class="mf-item"><span class="mf-check"></span><div class="txt"><b>Salmon fillets</b><small><a href="#">Thu salmon</a></small></div><strong>4</strong></li>
+        </ul>
+      </section>
+      <section class="aisle-group">
+        <h2 class="mf-aisle"><span>Dairy</span><span>3 left</span></h2>
+        <ul class="items">
+          <li class="mf-item"><span class="mf-check"></span><div class="txt"><b>Mozzarella</b><small><a href="#">Fri pizza</a></small></div><strong>2 balls</strong></li>
+          <li class="mf-item"><span class="mf-check"></span><div class="txt"><b>Sour cream</b><small><a href="#">Mon fajitas</a></small></div><strong>1 tub</strong></li>
+          <li class="mf-item"><span class="mf-check"></span><div class="txt"><b>Parmesan</b><small><a href="#">Tue meatballs</a></small></div><strong>1 small block</strong></li>
+        </ul>
+      </section>
+      <section class="aisle-group">
+        <h2 class="mf-aisle"><span>Bakery</span><span>0 left</span></h2>
+        <ul class="items">
+          <li class="mf-item is-done"><span class="mf-check"><svg class="icon"><use href="#i-check"/></svg></span><div class="txt"><b>Tortillas</b><small><a href="#">Mon fajitas</a></small></div><strong>8 large</strong><span class="mf-by" title="Ticked by Callum">C</span></li>
+        </ul>
+      </section>
+      <section class="aisle-group">
+        <h2 class="mf-aisle"><span>Tins &amp; dry</span><span>3 left</span></h2>
+        <ul class="items">
+          <li class="mf-item"><span class="mf-check"></span><div class="txt"><b>Red lentils</b><small><a href="#">Wed dal</a></small></div><strong>500 g</strong></li>
+          <li class="mf-item"><span class="mf-check"></span><div class="txt"><b>Spaghetti</b><small><a href="#">Tue meatballs</a></small></div><strong>500 g</strong></li>
+          <li class="mf-item"><span class="mf-check"></span><div class="txt"><b>Egg noodles</b><small><a href="#">Sun soup</a></small></div><strong>250 g</strong></li>
+        </ul>
+      </section>
+      <div class="home">
+        <svg class="icon"><use href="#i-caret-right"/></svg>
+        <div><b>At home (6)</b>Olive oil · Rice · Cumin · Chopped tomatoes, 2 tins · Pizza flour · Chicken stock cubes</div>
+      </div>
+  </div>
+</main>
+<aside class="side">
+  <section class="panel">
+    <h2>Who's shopping</h2>
+    <div class="shopper"><span class="mf-ini">N</span><div>Nadia · Farmers market<small>Produce, 7 items</small></div></div>
+    <div class="shopper"><span class="mf-ini" style="background: var(--color-chart-3)">C</span><div>Callum · Supermarket<small>10 items</small></div></div>
+  </section>
+  <section class="panel">
+    <div class="progress"><p>4 of 17 in the basket <span>13 to go</span></p><div class="bar"><i></i></div></div>
+  </section>
+</aside>
+</div>
+<nav class="tab-bar">
+  <a href="#"><svg class="icon"><use href="#i-calendar-blank"/></svg><span>This week</span></a>
+  <a class="is-active" href="#"><svg class="icon"><use href="#i-shopping-cart-simple"/></svg><span>Shopping list</span></a>
+  <a href="#"><svg class="icon"><use href="#i-cooking-pot"/></svg><span>Dinners</span></a>
+  <a href="#"><svg class="icon"><use href="#i-users"/></svg><span>Family</span></a>
+</nav>
+</body>
+</html>

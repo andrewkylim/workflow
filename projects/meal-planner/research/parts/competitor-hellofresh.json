@@ -1,0 +1,159 @@
+{
+  "competitor": {
+    "id": "hellofresh",
+    "name": "HelloFresh",
+    "url": "https://www.hellofresh.com",
+    "kind": "adjacent",
+    "oneLiner": "A weekly meal-kit subscription: you choose recipes from the menu (or let it choose), and pre-portioned ingredients arrive on your delivery day.",
+    "audience": "Households who want dinner decided and shopped for, from singles to families of four or more",
+    "pricing": "Roughly $10.99 to $12.49 per serving depending on plan size, plus about $10.99 shipping per box (third-party figures; hellofresh.com shows prices only after a zip code is entered). Free app; the subscription is the product.",
+    "platforms": [
+      "iOS",
+      "Android",
+      "Web"
+    ],
+    "strengths": [
+      "Menu of 100+ weekly recipes with diet filters (high protein, vegetarian, low carb)",
+      "Onboarding asks how you like to eat before showing meals",
+      "Step-by-step cook mode with photo and voice control",
+      "Delivery day can be changed and a week paused or skipped from the cart"
+    ],
+    "weaknesses": [
+      "Skipping a week and cancelling are reported as buried or missing in the app, so people forget and get charged",
+      "Meal selection screens crash, refresh or jump back to the top for many reviewers",
+      "Constant upsell pop-ups and upcharges on recipes",
+      "Built for one household cook: no way to share the menu or let family vote on meals"
+    ],
+    "reviews": {
+      "rating": 4.7,
+      "count": "219k",
+      "store": "App Store",
+      "praise": [
+        {
+          "quote": "The recipe was easy to follow, RAVE REVIEWS from my fussy husband!",
+          "source": "hellofresh-s2"
+        },
+        {
+          "quote": "Love that everything is pre-measured!",
+          "source": "hellofresh-s2"
+        },
+        {
+          "quote": "I’ve loved hello fresh because I feel like they actually give a good portion.",
+          "source": "hellofresh-s2"
+        }
+      ],
+      "complaints": [
+        {
+          "quote": "HelloFresh updated their iOS app to remove the ability for users to “skip” a week.",
+          "source": "hellofresh-s2"
+        },
+        {
+          "quote": "The SKIP THIS WEEK functionality is so buried I haven’t been able to find it.",
+          "source": "hellofresh-s2"
+        },
+        {
+          "quote": "Their main strategy is waiting their customers to forget skipping delivery. Sneaky business.",
+          "source": "hellofresh-s2"
+        },
+        {
+          "quote": "Nonstop pop-ups and obscure instructions: everything feels like an ad.",
+          "source": "hellofresh-s2"
+        },
+        {
+          "quote": "The app was invented to sell more, not for you to cook",
+          "source": "hellofresh-s2"
+        },
+        {
+          "quote": "Considering I select my meals weeks in advance, it’s pretty confusing.",
+          "source": "hellofresh-s2"
+        }
+      ]
+    },
+    "position": {
+      "x": 0.55,
+      "y": 0.2
+    },
+    "brand": {
+      "logo": "images/hellofresh-logo.jpg",
+      "colors": [],
+      "fonts": []
+    },
+    "screenshots": [
+      {
+        "file": "images/hellofresh-1.jpg",
+        "source": "store",
+        "moment": "onboarding",
+        "device": "phone",
+        "caption": "\"Your daily food companion\""
+      },
+      {
+        "file": "images/hellofresh-2.jpg",
+        "source": "store",
+        "moment": "plan",
+        "device": "phone",
+        "caption": "\"100+ weekly recipes\" with skipped weeks and diet filters"
+      },
+      {
+        "file": "images/hellofresh-3.jpg",
+        "source": "store",
+        "moment": "onboarding",
+        "device": "phone",
+        "caption": "\"Personalize your menu\" (How do you like to eat?)"
+      },
+      {
+        "file": "images/hellofresh-4.jpg",
+        "source": "store",
+        "moment": "recipe",
+        "device": "phone",
+        "caption": "\"Swap proteins and portions\""
+      },
+      {
+        "file": "images/hellofresh-5.jpg",
+        "source": "store",
+        "moment": "shop",
+        "device": "phone",
+        "caption": "\"Choose your delivery schedule\""
+      },
+      {
+        "file": "images/hellofresh-6.jpg",
+        "source": "store",
+        "moment": "cook",
+        "device": "phone",
+        "caption": "\"Follow easy cooking instructions\" (Step 1/6)"
+      }
+    ],
+    "sources": [
+      "hellofresh-s1",
+      "hellofresh-s2",
+      "hellofresh-s3",
+      "hellofresh-s4"
+    ],
+    "checked": "2026-12-06"
+  },
+  "sources": [
+    {
+      "id": "hellofresh-s1",
+      "title": "HelloFresh app on the App Store (US)",
+      "url": "https://apps.apple.com/us/app/hellofresh-meal-kit-recipes/id970107419",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "hellofresh-s2",
+      "title": "HelloFresh app reviews on the App Store (US)",
+      "url": "https://apps.apple.com/us/app/hellofresh-meal-kit-recipes/id970107419?see-all=reviews",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "hellofresh-s3",
+      "title": "How Much Does HelloFresh Cost? (NerdWallet)",
+      "url": "https://www.nerdwallet.com/finance/learn/how-much-does-hello-fresh-cost",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "hellofresh-s4",
+      "title": "HelloFresh website",
+      "url": "https://www.hellofresh.com",
+      "checked": "2026-12-06"
+    }
+  ]
+}

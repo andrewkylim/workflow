@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cook · The Pass</title>
+  <link rel="stylesheet" href="../../../styles/base.css">
+  <link rel="stylesheet" href="../styles/the-pass/tokens.css">
+  <style>
+    /* ---- The Pass: shared parts (ticket, rail, stations, buttons, nav) ---- */
+    :root { --zz: 7px; --rail-steel: linear-gradient(180deg, var(--color-surface-2), var(--color-text-muted) 45%, var(--color-surface-2) 60%, var(--color-border)); }
+    body { background: var(--color-bg); }
+    .icon { flex: none; }
+    .mono { font-family: var(--font-mono); }
+    .caps { text-transform: uppercase; letter-spacing: 0.04em; }
+
+    /* The ticket: paper on steel, printer mono lines, Antonio dish, zigzag tear at the bottom */
+    .ticket { position: relative; background: var(--color-text); color: var(--color-bg);
+      padding: var(--space-2) var(--space-3) calc(var(--space-2) + var(--zz));
+      -webkit-mask: linear-gradient(var(--color-text) 0 0) top / 100% calc(100% - var(--zz) + 1px) no-repeat,
+        conic-gradient(from -45deg at bottom, transparent, var(--color-text) 1deg 89deg, transparent 90deg) bottom / calc(var(--zz) * 2) var(--zz) repeat-x;
+      mask: linear-gradient(var(--color-text) 0 0) top / 100% calc(100% - var(--zz) + 1px) no-repeat,
+        conic-gradient(from -45deg at bottom, transparent, var(--color-text) 1deg 89deg, transparent 90deg) bottom / calc(var(--zz) * 2) var(--zz) repeat-x; }
+    .tk-head { display: flex; justify-content: space-between; gap: var(--space-2); font: 500 var(--text-xs)/1.35 var(--font-mono);
+      text-transform: uppercase; letter-spacing: 0.04em; padding-bottom: var(--space-1); border-bottom: 1px dashed color-mix(in srgb, var(--color-bg) 45%, transparent); }
+    .tk-dish { font: var(--weight-display) var(--text-lg)/1.04 var(--font-display); text-transform: uppercase; letter-spacing: var(--tracking-display); margin: var(--space-1) 0 2px; }
+    .tk-line { font: 400 var(--text-xs)/1.45 var(--font-mono); }
+    .tk-line b { font-weight: 700; text-transform: uppercase; }
+    .tk-note { font: 500 var(--text-xs)/1.4 var(--font-mono); color: color-mix(in srgb, var(--color-bg) 78%, var(--color-text)); }
+    .tk-note::before { content: "\203A  "; font-weight: 700; color: var(--color-negative); }
+    .stamp { display: inline-block; border: 2px solid var(--color-negative); color: var(--color-negative); padding: 2px var(--space-2);
+      font: var(--weight-display) var(--text-md)/1.1 var(--font-display); text-transform: uppercase; letter-spacing: 0.06em; transform: rotate(-3deg); }
+    .ticket.off { background: color-mix(in srgb, var(--color-text) 86%, var(--color-text-muted)); }
+
+    /* The rail: a steel bar the tickets clip to */
+    .rail-bar { height: 12px; background: var(--rail-steel); border-top: 1px solid var(--color-text-muted); border-bottom: 2px solid var(--color-bg); }
+    .clip { position: relative; }
+    .clip::before { content: ""; position: absolute; z-index: 2; top: -8px; left: 50%; width: 30px; height: 14px; margin-left: -15px;
+      background: var(--color-surface-2); border: 2px solid var(--color-text-muted); border-radius: var(--radius-md); }
+
+    /* Initials as station tags */
+    .tag { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: var(--radius-md); font: 700 var(--text-sm)/1 var(--font-mono); }
+    .tag.n { background: var(--color-accent); color: var(--color-accent-text); }
+    .tag.c { background: var(--color-positive); color: var(--color-bg); }
+
+    /* Printer line: the sync log */
+    .printer { display: flex; gap: var(--space-2); align-items: baseline; font: 500 var(--text-xs)/1.4 var(--font-mono); text-transform: uppercase; letter-spacing: 0.03em; color: var(--color-text-muted); }
+    .printer time { color: var(--color-accent); font-weight: 700; }
+
+    /* Stations board: the split */
+    .stations { display: flex; flex-wrap: wrap; align-items: stretch; border: var(--border-width) solid var(--color-border); background: var(--color-surface); }
+    .st { flex: 1 1 auto; padding: var(--space-1) var(--space-2); display: flex; flex-direction: column; }
+    .st small { font: 500 var(--text-xs)/1.3 var(--font-mono); text-transform: uppercase; color: var(--color-text-muted); letter-spacing: 0.04em; }
+    .st b { font: var(--weight-display) var(--text-lg)/1.05 var(--font-display); text-transform: uppercase; color: var(--color-accent); }
+    .st-sep { align-self: center; color: var(--color-border); font-weight: 700; }
+
+    /* Buttons */
+    .fire { display: flex; align-items: center; justify-content: center; gap: var(--space-2); width: 100%; min-height: 64px; padding: 0 var(--space-4);
+      background: var(--color-accent); color: var(--color-accent-text); border-radius: var(--radius-md);
+      font: var(--weight-display) var(--text-xl)/1 var(--font-display); text-transform: uppercase; letter-spacing: 0.03em; }
+    .ghost { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 40px; padding: 0 var(--space-3);
+      border: var(--border-width) solid var(--color-border); border-radius: var(--radius-md); color: var(--color-text);
+      font: 700 var(--text-xs)/1 var(--font-mono); text-transform: uppercase; letter-spacing: 0.05em; }
+
+    /* Navigation: phone station bar, desktop station column */
+    .stationbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; display: grid; grid-template-columns: repeat(4, 1fr);
+      background: var(--color-bg); border-top: var(--border-width) solid var(--color-border); }
+    .stationbar a { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 0; text-decoration: none;
+      color: var(--color-text-muted); font: 700 var(--text-xs)/1 var(--font-mono); text-transform: uppercase; letter-spacing: 0.04em; }
+    .stationbar a[aria-current] { color: var(--color-accent); box-shadow: inset 0 3px 0 var(--color-accent); }
+    .side { display: none; }
+    @media (min-width: 900px) {
+      .stationbar { display: none; }
+      .side { display: flex; flex-direction: column; position: fixed; inset: 0 auto 0 0; width: 232px; background: var(--color-surface);
+        border-right: var(--border-width) solid var(--color-border); padding: var(--space-5) 0; }
+      .side .brand { padding: 0 var(--space-5) var(--space-5); font: var(--weight-display) var(--text-xl)/1 var(--font-display); text-transform: uppercase; letter-spacing: 0.03em; }
+      .side .brand small { display: block; margin-top: var(--space-1); font: 500 var(--text-xs)/1.3 var(--font-mono); color: var(--color-text-muted); letter-spacing: 0.06em; }
+      .side nav a { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-5); text-decoration: none;
+        color: var(--color-text-muted); font: 600 var(--text-md)/1.2 var(--font-body); border-left: 4px solid transparent; }
+      .side nav a span.no { font: 500 var(--text-xs)/1 var(--font-mono); color: var(--color-text-muted); margin-left: auto; }
+      .side nav a[aria-current] { color: var(--color-text); background: var(--color-accent-soft); border-left-color: var(--color-accent); }
+      .side nav a[aria-current] .icon { color: var(--color-accent); }
+      .side .foot { margin-top: auto; padding: var(--space-4) var(--space-5) 0; border-top: 1px solid var(--color-border); }
+      .main { margin-left: 232px; }
+    }
+
+    /* ---- Cook: the called ticket ---- */
+    body { min-height: 100vh; }
+    .cookbar { display: flex; align-items: center; justify-content: space-between; padding: var(--space-2) var(--space-3); }
+    .cookbar a { display: inline-flex; align-items: center; gap: var(--space-2); text-decoration: none; font: 700 var(--text-xs)/1 var(--font-mono); text-transform: uppercase; letter-spacing: 0.05em; color: var(--color-text-muted); }
+    .cookbar .on { display: inline-flex; align-items: center; gap: 6px; font: 500 var(--text-xs)/1 var(--font-mono); text-transform: uppercase; color: var(--color-accent); letter-spacing: 0.04em; }
+    .cookbar .on::before { content: ""; width: 8px; height: 8px; background: var(--color-accent); }
+    .desk-brand { display: none; }
+
+    .called { padding: 0 var(--space-3); }
+    .called .rail-bar { margin: 0 calc(-1 * var(--space-3)); }
+    .called .ticket { margin-top: -2px; }
+    .called .tk-dish { font-size: var(--text-xl); margin: var(--space-1) 0 2px; }
+    .stepno { background: var(--color-bg); color: var(--color-accent); padding: 0 6px; font-weight: 700; }
+
+    .step { padding: var(--space-4) var(--space-3) 0; }
+    .step .lbl { display: flex; align-items: center; gap: var(--space-2); font: 700 var(--text-xs)/1 var(--font-mono); text-transform: uppercase; letter-spacing: 0.06em; color: var(--color-accent); }
+    .step .lbl::after { content: ""; flex: 1; height: 2px; background: var(--color-accent-soft); }
+    .step p.say { margin-top: var(--space-2); font: var(--weight-display) 2.375rem/1.08 var(--font-display); text-transform: uppercase; letter-spacing: 0.015em; color: var(--color-text); }
+    .uses { margin: var(--space-3) var(--space-3) 0; }
+    .uses .ticket { padding: 6px var(--space-3) calc(6px + var(--zz)); }
+    .uses .tk-head { border: 0; padding: 0; }
+    .uses p.items { font: 700 var(--text-sm)/1.45 var(--font-mono); }
+
+    .next-up { display: grid; grid-template-columns: 1fr auto; gap: var(--space-3); align-items: center; margin: var(--space-3) var(--space-3) 0; padding: var(--space-2) var(--space-3);
+      background: var(--color-surface); border-left: 4px solid var(--color-border); }
+    .next-up small { display: block; font: 700 var(--text-xs)/1.2 var(--font-mono); text-transform: uppercase; letter-spacing: 0.05em; color: var(--color-text-muted); }
+    .next-up p { font: 600 var(--text-md)/1.3 var(--font-body); }
+    .timer { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; min-width: 84px; padding: var(--space-1) var(--space-2);
+      background: var(--color-accent); color: var(--color-accent-text); border-radius: var(--radius-md); }
+    .timer b { display: flex; align-items: center; gap: 4px; font: 700 var(--text-lg)/1.1 var(--font-mono); }
+    .timer span { font: 700 var(--text-xs)/1.2 var(--font-mono); text-transform: uppercase; }
+
+    .controls { position: fixed; left: 0; right: 0; bottom: 0; padding: var(--space-2) var(--space-3) var(--space-3); background: var(--color-bg); border-top: 1px solid var(--color-border); }
+    .row3 { display: grid; grid-template-columns: auto auto minmax(0, 1fr); gap: var(--space-2); margin-bottom: var(--space-2); }
+    .row3 .ghost { justify-content: center; min-height: 44px; padding: 0 10px; }
+    .mic { white-space: nowrap; padding: 0 var(--space-2) !important; justify-content: space-between !important; border-color: var(--color-accent) !important; color: var(--color-accent) !important; }
+    .switch { flex: none; width: 26px; height: 16px; background: var(--color-accent); position: relative; }
+    .switch::after { content: ""; position: absolute; right: 2px; top: 2px; width: 12px; height: 12px; background: var(--color-bg); }
+    .controls .fire { min-height: 72px; font-size: var(--text-2xl); }
+    .controls .stays { margin-top: var(--space-2); text-align: center; font: 500 var(--text-xs)/1 var(--font-mono); text-transform: uppercase; letter-spacing: 0.05em; color: var(--color-text-muted); }
+    .desk-only { display: none; }
+    .phone-pad { height: 180px; }
+
+    @media (min-width: 900px) {
+      .phone-pad, .cookbar .on { display: none; }
+      .desk-only { display: block; }
+      .cookbar { padding: var(--space-3) var(--space-6); border-bottom: var(--border-width) solid var(--color-border); background: var(--color-surface); }
+      .cookbar a { font-size: var(--text-sm); }
+      .desk-brand { display: block; font: var(--weight-display) var(--text-lg)/1 var(--font-display); text-transform: uppercase; letter-spacing: 0.04em; }
+      .desk-brand span { color: var(--color-accent); }
+      .cookbar .stays-d { font: 500 var(--text-xs)/1 var(--font-mono); text-transform: uppercase; color: var(--color-positive); letter-spacing: 0.05em; }
+      .grid { display: grid; grid-template-columns: 280px 1fr 320px; gap: var(--space-6); padding: var(--space-5) var(--space-6) 0; align-items: start; }
+      .centre { min-width: 0; }
+      .called, .step { padding-left: 0; padding-right: 0; }
+      .called .rail-bar { margin: 0; }
+      .called .tk-dish { font-size: var(--text-2xl); }
+      .step { padding-top: var(--space-5); }
+      .step p.say { font-size: 3.625rem; line-height: 1.02; }
+      .uses, .next-up { margin-left: 0; margin-right: 0; }
+      .uses p.items { font-size: var(--text-md); }
+      .controls { position: static; padding: 0; border: 0; margin-top: var(--space-4); background: none; display: grid; grid-template-columns: auto auto auto 1fr; gap: var(--space-3); align-items: center; }
+      .row3 { display: contents; }
+      .controls .fire { min-height: 72px; }
+      .controls .stays { display: none; }
+
+      /* Left: the prep list */
+      .prep .ticket { padding: var(--space-4) var(--space-4) calc(var(--space-4) + var(--zz)); }
+      .prep h2 { font-size: var(--text-xl); margin: var(--space-2) 0; }
+      .prep li { display: flex; gap: var(--space-2); align-items: center; padding: 6px 0; border-bottom: 1px dashed color-mix(in srgb, var(--color-bg) 30%, transparent); font: 500 var(--text-sm)/1.3 var(--font-mono); }
+      .prep li:last-child { border-bottom: 0; }
+      .prep .box { flex: none; width: 20px; height: 20px; border: 2px solid var(--color-bg); display: grid; place-items: center; }
+      .prep .done .box { background: var(--color-bg); color: var(--color-text); }
+      .prep .done span:last-child { text-decoration: line-through; color: color-mix(in srgb, var(--color-bg) 55%, var(--color-text)); }
+
+      /* Right: the steps, as tickets on an upright rail */
+      .steps h2 { font-size: var(--text-lg); margin-bottom: var(--space-3); color: var(--color-text-muted); }
+      .steps ol { position: relative; display: grid; gap: var(--space-2); padding-left: 16px; }
+      .steps ol::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 8px; background: linear-gradient(90deg, var(--color-surface-2), var(--color-text-muted) 45%, var(--color-surface-2) 60%, var(--color-border)); }
+      .steps li { padding: var(--space-2) var(--space-3); background: var(--color-surface); border: var(--border-width) solid var(--color-border); font: 500 var(--text-sm)/1.35 var(--font-body); }
+      .steps li b { display: flex; justify-content: space-between; font: 700 var(--text-xs)/1.4 var(--font-mono); text-transform: uppercase; letter-spacing: 0.05em; color: var(--color-text-muted); }
+      .steps li .amt { display: block; margin-top: 2px; font: 500 var(--text-xs)/1.4 var(--font-mono); color: var(--color-text-muted); }
+      .steps li.sent { opacity: 0.6; }
+      .steps li.sent p { text-decoration: line-through; }
+      .steps li.now { background: var(--color-accent-soft); border-color: var(--color-accent); }
+      .steps li.now b { color: var(--color-accent); }
+      .steps .chip { display: inline-block; margin-top: 4px; padding: 2px 6px; background: var(--color-accent); color: var(--color-accent-text); font: 700 var(--text-xs)/1.3 var(--font-mono); }
+    }
+  </style>
+</head>
+<body>
+  <header class="cookbar">
+    <a href="#"><svg class="icon icon-arrow-left" width="16" height="16" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M228 128a12 12 0 0 1-12 12H69l51.52 51.51a12 12 0 0 1-17 17l-72-72a12 12 0 0 1 0-17l72-72a12 12 0 0 1 17 17L69 116h147a12 12 0 0 1 12 12"/></svg>This week</a>
+    <p class="desk-brand">Whose Night · <span>Cook mode</span></p>
+    <p class="on">Cook mode</p>
+    <p class="stays-d desk-only">Screen stays on</p>
+  </header>
+
+  <div class="grid">
+    <aside class="prep desk-only">
+      <div class="ticket">
+        <div class="tk-head"><span>Prep list</span><span>4 covers</span></div>
+        <h2>All ingredients</h2>
+        <ul>
+          <li class="done"><span class="box"><svg class="icon icon-check" width="14" height="14" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="m232.49 80.49l-128 128a12 12 0 0 1-17 0l-56-56a12 12 0 1 1 17-17L96 183L215.51 63.51a12 12 0 0 1 17 17Z"/></svg></span><span>2 onions</span></li>
+          <li class="done"><span class="box"><svg class="icon icon-check" width="14" height="14" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="m232.49 80.49l-128 128a12 12 0 0 1-17 0l-56-56a12 12 0 1 1 17-17L96 183L215.51 63.51a12 12 0 0 1 17 17Z"/></svg></span><span>3 bell peppers</span></li>
+          <li class="done"><span class="box"><svg class="icon icon-check" width="14" height="14" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="m232.49 80.49l-128 128a12 12 0 0 1-17 0l-56-56a12 12 0 1 1 17-17L96 183L215.51 63.51a12 12 0 0 1 17 17Z"/></svg></span><span>800 g chicken thighs</span></li>
+          <li class="done"><span class="box"><svg class="icon icon-check" width="14" height="14" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="m232.49 80.49l-128 128a12 12 0 0 1-17 0l-56-56a12 12 0 1 1 17-17L96 183L215.51 63.51a12 12 0 0 1 17 17Z"/></svg></span><span>2 tbsp olive oil</span></li>
+          <li><span class="box"></span><span>2 tsp cumin</span></li>
+          <li><span class="box"></span><span>1 tsp smoked paprika</span></li>
+          <li><span class="box"></span><span>½ tsp chilli flakes</span></li>
+          <li><span class="box"></span><span>8 large tortillas</span></li>
+          <li><span class="box"></span><span>2 limes</span></li>
+          <li><span class="box"></span><span>1 tub sour cream</span></li>
+        </ul>
+      </div>
+    </aside>
+
+    <main class="centre">
+      <section class="called">
+        <div class="rail-bar"></div>
+        <article class="ticket clip">
+          <div class="tk-head"><span>Mon 7 · 4 covers · Fire 5:55</span><span class="stepno">Step 3 of 6</span></div>
+          <h1 class="tk-dish">Sheet-pan chicken fajitas</h1>
+          <p class="tk-line"><b>Nadia cooking</b> · 4 eating · Eat at 6:30</p>
+        </article>
+      </section>
+
+      <section class="step">
+        <p class="lbl">Calling step 3</p>
+        <p class="say">Toss the chicken with the spices and oil, then lay it over the vegetables. Keep a quarter of the pan free of chilli flakes for Theo.</p>
+      </section>
+      <div class="uses"><div class="ticket">
+        <p class="tk-head"><span>This step · for 4</span></p>
+        <p class="items">800 g chicken thighs · 2 tbsp olive oil · 2 tsp cumin · 1 tsp smoked paprika · ½ tsp chilli flakes</p>
+      </div></div>
+
+      <div class="next-up">
+        <div><small>Up next</small><p>Step 4 · Roast for 20 minutes, turning halfway</p></div>
+        <button class="timer"><svg class="icon icon-timer" width="18" height="18" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M128 44a96 96 0 1 0 96 96a96.11 96.11 0 0 0-96-96m0 168a72 72 0 1 1 72-72a72.08 72.08 0 0 1-72 72m36.49-112.49a12 12 0 0 1 0 17l-28 28a12 12 0 0 1-17-17l28-28a12 12 0 0 1 17 0M92 16a12 12 0 0 1 12-12h48a12 12 0 0 1 0 24h-48a12 12 0 0 1-12-12"/></svg><b>20:00</b><span>20 min</span></button>
+      </div>
+
+      <div class="controls">
+        <div class="row3">
+          <button class="ghost"><svg class="icon icon-arrow-left" width="16" height="16" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M228 128a12 12 0 0 1-12 12H69l51.52 51.51a12 12 0 0 1-17 17l-72-72a12 12 0 0 1 0-17l72-72a12 12 0 0 1 17 17L69 116h147a12 12 0 0 1 12 12"/></svg>Back</button>
+          <button class="ghost mic" aria-pressed="true"><svg class="icon icon-microphone" width="18" height="18" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M128 180a52.06 52.06 0 0 0 52-52V64a52 52 0 0 0-104 0v64a52.06 52.06 0 0 0 52 52M100 64a28 28 0 0 1 56 0v64a28 28 0 0 1-56 0Zm40 155.22V240a12 12 0 0 1-24 0v-20.78A92.14 92.14 0 0 1 36 128a12 12 0 0 1 24 0a68 68 0 0 0 136 0a12 12 0 0 1 24 0a92.14 92.14 0 0 1-80 91.22"/></svg>Say 'next'<span class="switch"></span></button>
+          <button class="ghost"><svg class="icon icon-list-checks" width="16" height="16" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M228 128a12 12 0 0 1-12 12h-88a12 12 0 0 1 0-24h88a12 12 0 0 1 12 12M128 76h88a12 12 0 0 0 0-24h-88a12 12 0 0 0 0 24m88 104h-88a12 12 0 0 0 0 24h88a12 12 0 0 0 0-24M79.51 39.51L56 63l-7.51-7.52a12 12 0 0 0-17 17l16 16a12 12 0 0 0 17 0l32-32a12 12 0 0 0-17-17Zm0 64L56 127l-7.51-7.52a12 12 0 1 0-17 17l16 16a12 12 0 0 0 17 0l32-32a12 12 0 0 0-17-17Zm0 64L56 191l-7.51-7.52a12 12 0 1 0-17 17l16 16a12 12 0 0 0 17 0l32-32a12 12 0 0 0-17-17Z"/></svg>All ingredients</button>
+        </div>
+        <button class="fire">Next step<svg class="icon icon-arrow-right" width="28" height="28" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="m224.49 136.49l-72 72a12 12 0 0 1-17-17L187 140H40a12 12 0 0 1 0-24h147l-51.49-51.52a12 12 0 0 1 17-17l72 72a12 12 0 0 1-.02 17.01"/></svg></button>
+        <p class="stays">Screen stays on</p>
+      </div>
+      <div class="phone-pad"></div>
+    </main>
+
+    <aside class="steps desk-only">
+      <h2>On the rail · 6 steps</h2>
+      <ol>
+        <li class="sent"><b><span>Step 1</span><span>Sent</span></b><p>Heat the oven to 220°C and line a large sheet pan.</p></li>
+        <li class="sent"><b><span>Step 2</span><span>Sent</span></b><p>Slice the onions and peppers into strips and spread them on the pan.</p><span class="amt">2 onions · 3 bell peppers</span></li>
+        <li class="now"><b><span>Step 3</span><span>Called</span></b><p>Toss the chicken with the spices and oil, then lay it over the vegetables. Keep a quarter of the pan free of chilli flakes for Theo.</p></li>
+        <li><b><span>Step 4</span><span>Waiting</span></b><p>Roast for 20 minutes, turning halfway.</p><span class="chip">20 min</span></li>
+        <li><b><span>Step 5</span><span>Waiting</span></b><p>Warm the tortillas in foil on the bottom shelf for the last 5 minutes.</p><span class="amt">8 large tortillas</span><span class="chip">5 min</span></li>
+        <li><b><span>Step 6</span><span>Waiting</span></b><p>Squeeze over the limes and serve with sour cream.</p><span class="amt">2 limes · 1 tub sour cream</span></li>
+      </ol>
+    </aside>
+  </div>
+</body>
+</html>

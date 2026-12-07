@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>List, Callum offline · Supper Table</title>
+  <link rel="stylesheet" href="../../../../styles/base.css">
+  <link rel="stylesheet" href="tokens.css">
+  <style>
+    /* ---------- Supper Table: shared parts ---------- */
+    .plate { position: relative; flex: none; width: 48px; height: 48px; border-radius: 50%;
+      background: var(--color-accent-soft); border: 3px solid var(--color-surface);
+      box-shadow: 0 0 0 1px var(--color-border), var(--shadow-sm); }
+    .plate img { width: 100%; height: 100%; border-radius: 50%; }
+    .plate-lg { width: 64px; height: 64px; border-width: 4px; }
+    .plate-sm { width: 32px; height: 32px; border-width: 2px; }
+    .plate .helper { position: absolute; right: -6px; bottom: -4px; width: 26px; height: 26px; border-radius: 50%;
+      border: 2px solid var(--color-surface); background: var(--color-accent-soft); }
+    .plate .helper img { width: 100%; height: 100%; border-radius: 50%; }
+    .plate-group { display: grid; grid-template-columns: 1fr 1fr; overflow: hidden; }
+    .plate-group img { border-radius: 0; }
+
+    .faces { display: flex; align-items: center; }
+    .faces img { width: 22px; height: 22px; border-radius: 50%; background: var(--color-accent-soft);
+      box-shadow: 0 0 0 2px var(--color-surface); }
+    .faces img + img { margin-left: -6px; }
+
+    .placecards { display: flex; gap: var(--space-2); }
+    .pc { flex: 1 1 0; min-width: 0; display: grid; justify-items: center; gap: 2px;
+      padding: var(--space-2) var(--space-1) var(--space-2);
+      background: var(--color-surface); border-radius: var(--radius-sm); box-shadow: var(--shadow-sm);
+      border-top: 3px solid var(--color-accent-soft); text-align: center; }
+    .pc-name { font-family: var(--font-display); font-size: var(--text-sm); line-height: 1.1; white-space: nowrap; }
+    .pc-count { font-size: var(--text-xs); color: var(--color-text-muted); line-height: 1.2; white-space: nowrap; }
+    .pc-off { background: transparent; box-shadow: none; border: var(--border-width) dashed var(--color-border); border-top-width: 3px; }
+    .pc .plate { width: 40px; height: 40px; }
+
+    .sync { display: flex; align-items: center; gap: var(--space-2); font-size: var(--text-sm); color: var(--color-text-muted); }
+    .sync strong { color: var(--color-text); font-weight: var(--weight-strong); }
+    .sync .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--color-positive); flex: none; }
+
+    .icon { flex: none; }
+    .btn-primary { display: flex; align-items: center; justify-content: center; gap: var(--space-2); width: 100%;
+      min-height: 56px; padding: 0 var(--space-5); border-radius: var(--radius-pill);
+      background: var(--color-accent); color: var(--color-accent-text);
+      font: var(--weight-strong) var(--text-md)/1.2 var(--font-body); box-shadow: var(--shadow-md); }
+    .btn-soft { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 40px; padding: 0 var(--space-4);
+      border-radius: var(--radius-pill); background: var(--color-surface); color: var(--color-text);
+      border: var(--border-width) solid var(--color-border); font-size: var(--text-sm); font-weight: var(--weight-strong); }
+    .btn-soft .icon { color: var(--color-accent-ink); }
+
+    /* desktop chrome */
+    .side { display: none; }
+    @media (min-width: 900px) {
+      .shell { display: grid; grid-template-columns: 248px 1fr; min-height: 100vh; }
+      .side { position: sticky; top: 0; height: 100vh; overflow: hidden; display: flex; flex-direction: column; gap: var(--space-5); padding: var(--space-6) var(--space-5);
+        background: var(--color-surface-2); border-right: var(--border-width) solid var(--color-border); }
+      .brand { display: flex; align-items: center; gap: var(--space-3); font-family: var(--font-display); font-size: var(--text-lg); white-space: nowrap; }
+      .brand svg { width: 36px; height: 36px; }
+      .nav { display: grid; gap: 2px; }
+      .nav a { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-2) var(--space-3);
+        border-radius: var(--radius-sm); text-decoration: none; font-weight: var(--weight-strong); color: var(--color-text-muted); }
+      .nav a.on { background: var(--color-surface); color: var(--color-text); box-shadow: var(--shadow-sm); }
+      .nav a.on .icon { color: var(--color-accent); }
+      .side-table { margin-top: auto; display: grid; gap: var(--space-2); }
+      .side-label { font-size: var(--text-xs); font-weight: var(--weight-strong); color: var(--color-text-muted); text-transform: uppercase; letter-spacing: 0.08em; }
+      .side-people { display: grid; gap: var(--space-2); }
+      .side-people .pc { display: flex; align-items: center; gap: var(--space-3); padding: 6px var(--space-3); text-align: left; }
+      .side-people .pc .plate { width: 36px; height: 36px; border-width: 2px; }
+      .side-people .pc-name { font-size: var(--text-md); }
+      .side-people .pc-count { margin-left: auto; }
+    }
+
+    .ls-top { display: grid; gap: var(--space-3); }
+    .ls-title { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-3); }
+    .ls-title h1 { font-size: var(--text-2xl); }
+    .ls-sub { font-size: var(--text-sm); color: var(--color-accent-ink); font-weight: var(--weight-strong); }
+    .ls-actions { display: flex; gap: var(--space-2); }
+    .ls-actions .btn-soft { flex: 1; justify-content: center; }
+    .btn-icon { padding: 0; width: 40px; justify-content: center; }
+    .btn-icon .lbl { display: none; }
+    .ls-who { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3); background: var(--color-surface); border-radius: var(--radius-md); box-shadow: var(--shadow-sm); }
+    .ls-who-text { display: grid; gap: 1px; min-width: 0; }
+    .ls-who .sync { color: var(--color-text); }
+    .ls-latest { font-size: var(--text-xs); color: var(--color-text-muted); padding-left: 16px; }
+    .ls-progress { display: grid; gap: 6px; font-size: var(--text-sm); }
+    .ls-progress b { font-family: var(--font-display); font-weight: var(--weight-display); font-size: var(--text-lg); }
+    .bar { display: block; height: 8px; border-radius: var(--radius-pill); background: var(--color-surface-2); overflow: hidden; }
+    .bar span { display: block; height: 100%; border-radius: inherit; background: var(--color-accent); }
+    .halves { display: grid; gap: var(--space-5); }
+    .half { background: var(--color-surface); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); padding: var(--space-3) var(--space-4) var(--space-2); }
+    .half-head { display: flex; align-items: center; gap: var(--space-3); padding-bottom: var(--space-3); border-bottom: 2px dotted var(--color-border); }
+    .half-head .plate { width: 52px; height: 52px; }
+    .half-name { font-family: var(--font-display); font-size: var(--text-lg); line-height: 1.15; }
+    .half-meta { font-size: var(--text-xs); color: var(--color-text-muted); }
+    .aisle { display: flex; justify-content: space-between; align-items: baseline; margin-top: var(--space-3); padding: var(--space-1) 0;
+      font-family: var(--font-body); font-weight: var(--weight-strong); font-size: var(--text-xs); letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-accent-ink); }
+    .aisle span { text-transform: none; letter-spacing: 0; font-weight: var(--weight-body); color: var(--color-text-muted); }
+    .items li { display: flex; align-items: center; gap: var(--space-3); min-height: 56px; padding: 6px 0; border-top: var(--border-width) solid var(--color-border); }
+    .items li:first-child { border-top: 0; }
+    .it-text { flex: 1; min-width: 0; }
+    .it-line { display: flex; align-items: baseline; gap: var(--space-2); flex-wrap: wrap; }
+    .it-name { font-size: var(--text-lg); font-weight: 600; line-height: 1.2; }
+    .it-qty { font-size: var(--text-md); font-weight: 800; }
+    .it-for { font-size: var(--text-xs); color: var(--color-text-muted); line-height: 1.3; }
+    .it-need { color: var(--color-text-muted); font-style: italic; }
+    .tick { flex: none; width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--color-border); background: var(--color-bg); }
+    .tick-by { border: 2px solid var(--color-accent); background: var(--color-accent-soft); padding: 1px; }
+    .tick-by img { width: 100%; height: 100%; border-radius: 50%; }
+    .item.done .it-name, .item.done .it-qty { text-decoration: line-through; text-decoration-color: var(--color-accent); text-decoration-thickness: 2px; color: var(--color-text-muted); }
+    .athome { margin-top: var(--space-4); }
+    .athome summary { list-style: none; display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-4);
+      border: var(--border-width) dashed var(--color-border); border-radius: var(--radius-md); cursor: pointer; }
+    .athome summary::-webkit-details-marker { display: none; }
+    .ah-title { flex: 1; font-family: var(--font-display); font-size: var(--text-md); }
+    .athome .icon { color: var(--color-accent-ink); }
+    .ah-list { margin-top: var(--space-2); padding: 0 var(--space-4); font-size: var(--text-sm); color: var(--color-text-muted); }
+
+    .main { display: grid; gap: var(--space-4); padding: var(--space-4) var(--space-3) 104px; }
+    .dinners, .panel { display: none; }
+    @media (min-width: 900px) {
+      .shell { grid-template-columns: 248px 1fr 296px; }
+      .main { padding: var(--space-6); gap: var(--space-4); align-content: start; }
+      .ls-top { grid-template-columns: 1fr auto; align-items: center; column-gap: var(--space-5); }
+      .ls-actions .btn-soft { flex: none; }
+      .ls-title h1 { font-size: var(--text-3xl); }
+      .ls-sub { font-size: var(--text-md); }
+      .ls-who { box-shadow: none; background: transparent; padding: 0; }
+      .ls-progress { min-width: 280px; }
+      .dinners { display: flex; gap: 5px; flex-wrap: wrap; }
+      .dinners a .grp { display: grid; place-items: center; color: var(--color-accent-ink); }
+      .dinners a .grp .icon { width: 16px; height: 16px; }
+      .dinners a { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 34px; padding: 0 10px 0 3px; border-radius: var(--radius-pill);
+        background: var(--color-surface); box-shadow: var(--shadow-sm); text-decoration: none; font-size: var(--text-xs); font-weight: var(--weight-strong); }
+      .dinners a img, .dinners a .grp { width: 26px; height: 26px; border-radius: 50%; background: var(--color-accent-soft); }
+      .dinners a.off { background: transparent; box-shadow: none; border: var(--border-width) dashed var(--color-border); color: var(--color-text-muted); }
+      .halves { grid-template-columns: 1fr 1fr; align-items: start; gap: var(--space-4); }
+      .main > .athome, .main > .ah-list { display: none; }
+      .panel { display: flex; flex-direction: column; gap: var(--space-4); padding: var(--space-6) var(--space-5); border-left: var(--border-width) solid var(--color-border); }
+      .card { background: var(--color-surface); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); padding: var(--space-5); display: grid; gap: var(--space-3); }
+      .card h2 { font-size: var(--text-xl); }
+      .shopper { display: flex; align-items: center; gap: var(--space-3); }
+      .shopper .plate { width: 56px; height: 56px; }
+      .shopper-name { font-family: var(--font-display); font-size: var(--text-lg); line-height: 1.15; color: var(--color-text); }
+      .shopper-meta { font-size: var(--text-sm); color: var(--color-text-muted); }
+      .panel .athome { margin-top: 0; }
+    }
+    /* offline sync state */
+    .ls-offline { display: flex; align-items: flex-start; gap: var(--space-3); padding: var(--space-3); border-radius: var(--radius-md);
+      background: color-mix(in srgb, var(--color-chart-2) 22%, var(--color-surface)); border: var(--border-width) solid color-mix(in srgb, var(--color-chart-2) 70%, var(--color-text)); }
+    .ls-offline .plate { width: 40px; height: 40px; border-width: 2px; }
+    .ls-offline .plate .badge { position: absolute; right: -6px; bottom: -4px; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center;
+      background: var(--color-text); color: var(--color-chart-2); border: 2px solid var(--color-surface); }
+    .ls-offline .plate .badge .icon { width: 12px; height: 12px; }
+    .ls-offline strong { display: block; font-size: var(--text-sm); line-height: 1.3; }
+    .ls-offline p { font-size: var(--text-xs); color: var(--color-text); line-height: 1.35; }
+    .it-sync { display: inline-flex; align-items: center; gap: 4px; margin-left: 6px; font-size: var(--text-xs); font-weight: var(--weight-strong); font-style: normal; white-space: nowrap; }
+    .it-sync .icon { width: 13px; height: 13px; }
+    .it-wait { color: color-mix(in srgb, var(--color-chart-2) 45%, var(--color-text)); }
+    .it-synced { color: var(--color-positive); }
+    .tick-wait { border-style: dashed; border-color: color-mix(in srgb, var(--color-chart-2) 70%, var(--color-text)); opacity: 0.85; }
+    @media (min-width: 900px) { .ls-offline { grid-column: 1 / -1; } }
+    /* phone tab bar */
+    .tabbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; display: flex; justify-content: space-around;
+      padding: 6px var(--space-2) 18px; background: var(--color-surface); border-top: var(--border-width) solid var(--color-border); }
+    .tabbar a { display: grid; justify-items: center; gap: 2px; min-width: 72px; text-decoration: none;
+      font-size: var(--text-xs); font-weight: var(--weight-strong); color: var(--color-text-muted); }
+    .tb-ic { display: grid; place-items: center; width: 48px; height: 28px; border-radius: var(--radius-pill); }
+    .tabbar a.on { color: var(--color-accent-ink); }
+    .tabbar a.on .tb-ic { background: var(--color-accent-soft); color: var(--color-accent); }
+    @media (min-width: 900px) { .tabbar { display: none; } }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <aside class="side"><div class="brand"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" style="fill:var(--color-accent)"/><circle cx="32" cy="32" r="21" style="fill:var(--color-surface)"/><circle cx="32" cy="32" r="14" style="fill:var(--color-accent-soft)"/><circle cx="32" cy="32" r="5.5" style="fill:var(--color-chart-2)"/></svg>Whose Night</div><nav class="nav"><a href="#" class=""><svg class="icon icon-calendar" width="20" height="20" viewBox="0 0 256 256" aria-hidden="true"><g fill="currentColor"><path d="M216 48v40H40V48a8 8 0 0 1 8-8h160a8 8 0 0 1 8 8" opacity=".2"/><path d="M208 32h-24v-8a8 8 0 0 0-16 0v8H88v-8a8 8 0 0 0-16 0v8H48a16 16 0 0 0-16 16v160a16 16 0 0 0 16 16h160a16 16 0 0 0 16-16V48a16 16 0 0 0-16-16M72 48v8a8 8 0 0 0 16 0v-8h80v8a8 8 0 0 0 16 0v-8h24v32H48V48Zm136 160H48V96h160zm-96-88v64a8 8 0 0 1-16 0v-51.06l-4.42 2.22a8 8 0 0 1-7.16-14.32l16-8A8 8 0 0 1 112 120m59.16 30.45L152 176h16a8 8 0 0 1 0 16h-32a8 8 0 0 1-6.4-12.8l28.78-38.37a8 8 0 1 0-13.31-8.83a8 8 0 1 1-13.85-8A24 24 0 0 1 176 136a23.76 23.76 0 0 1-4.84 14.45"/></g></svg>This week</a><a href="#" class="on"><svg class="icon icon-basket" width="20" height="20" viewBox="0 0 256 256" aria-hidden="true"><g fill="currentColor"><path d="m232 88l-15.07 113.06A8 8 0 0 1 209 208H47a8 8 0 0 1-7.93-6.94L24 88Z" opacity=".2"/><path d="M136 120v56a8 8 0 0 1-16 0v-56a8 8 0 0 1 16 0m36.84-.8l-5.6 56a8 8 0 0 0 7.16 8.8a7 7 0 0 0 .81 0a8 8 0 0 0 7.95-7.2l5.6-56a8 8 0 0 0-15.92-1.6m-89.68 0a8 8 0 0 0-15.92 1.6l5.6 56a8 8 0 0 0 8 7.2a7 7 0 0 0 .81 0a8 8 0 0 0 7.16-8.76Zm156.77-30.14l-15.07 113.06A16.06 16.06 0 0 1 209 216H47a16.06 16.06 0 0 1-15.86-13.88L16.07 89.06A8 8 0 0 1 24 80h44.37L122 18.73a8 8 0 0 1 12 0L187.63 80H232a8 8 0 0 1 7.93 9.06M89.63 80h76.74L128 36.15Zm133.23 16H33.14L47 200h162Z"/></g></svg>Shopping list</a><a href="#" class=""><svg class="icon icon-cooking-pot" width="20" height="20" viewBox="0 0 256 256" aria-hidden="true"><g fill="currentColor"><path d="M216 80v104a24 24 0 0 1-24 24H64a24 24 0 0 1-24-24V80Z" opacity=".2"/><path d="M88 48V16a8 8 0 0 1 16 0v32a8 8 0 0 1-16 0m40 8a8 8 0 0 0 8-8V16a8 8 0 0 0-16 0v32a8 8 0 0 0 8 8m32 0a8 8 0 0 0 8-8V16a8 8 0 0 0-16 0v32a8 8 0 0 0 8 8m92.8 46.4L224 124v60a32 32 0 0 1-32 32H64a32 32 0 0 1-32-32v-60L3.2 102.4a8 8 0 0 1 9.6-12.8L32 104V80a8 8 0 0 1 8-8h176a8 8 0 0 1 8 8v24l19.2-14.4a8 8 0 0 1 9.6 12.8M208 88H48v96a16 16 0 0 0 16 16h128a16 16 0 0 0 16-16Z"/></g></svg>Dinners</a><a href="#" class=""><svg class="icon icon-users" width="20" height="20" viewBox="0 0 256 256" aria-hidden="true"><g fill="currentColor"><path d="M136 108a52 52 0 1 1-52-52a52 52 0 0 1 52 52" opacity=".2"/><path d="M117.25 157.92a60 60 0 1 0-66.5 0a95.83 95.83 0 0 0-47.22 37.71a8 8 0 1 0 13.4 8.74a80 80 0 0 1 134.14 0a8 8 0 0 0 13.4-8.74a95.83 95.83 0 0 0-47.22-37.71M40 108a44 44 0 1 1 44 44a44.05 44.05 0 0 1-44-44m210.14 98.7a8 8 0 0 1-11.07-2.33A79.83 79.83 0 0 0 172 168a8 8 0 0 1 0-16a44 44 0 1 0-16.34-84.87a8 8 0 1 1-5.94-14.85a60 60 0 0 1 55.53 105.64a95.83 95.83 0 0 1 47.22 37.71a8 8 0 0 1-2.33 11.07"/></g></svg>Family</a><a href="#" class=""><svg class="icon icon-gear" width="20" height="20" viewBox="0 0 256 256" aria-hidden="true"><g fill="currentColor"><path d="m207.86 123.18l16.78-21a99 99 0 0 0-10.07-24.29l-26.7-3a81 81 0 0 0-6.81-6.81l-3-26.71a99.4 99.4 0 0 0-24.3-10l-21 16.77a82 82 0 0 0-9.64 0l-21-16.78a99 99 0 0 0-24.21 10.07l-3 26.7a81 81 0 0 0-6.81 6.81l-26.71 3a99.4 99.4 0 0 0-10 24.3l16.77 21a82 82 0 0 0 0 9.64l-16.78 21a99 99 0 0 0 10.07 24.29l26.7 3a81 81 0 0 0 6.81 6.81l3 26.71a99.4 99.4 0 0 0 24.3 10l21-16.77a82 82 0 0 0 9.64 0l21 16.78a99 99 0 0 0 24.29-10.07l3-26.7a81 81 0 0 0 6.81-6.81l26.71-3a99.4 99.4 0 0 0 10-24.3l-16.77-21a82 82 0 0 0-.08-9.64M128 168a40 40 0 1 1 40-40a40 40 0 0 1-40 40" opacity=".2"/><path d="M128 80a48 48 0 1 0 48 48a48.05 48.05 0 0 0-48-48m0 80a32 32 0 1 1 32-32a32 32 0 0 1-32 32m88-29.84q.06-2.16 0-4.32l14.92-18.64a8 8 0 0 0 1.48-7.06a107.6 107.6 0 0 0-10.88-26.25a8 8 0 0 0-6-3.93l-23.72-2.64q-1.48-1.56-3-3L186 40.54a8 8 0 0 0-3.94-6a107.3 107.3 0 0 0-26.25-10.86a8 8 0 0 0-7.06 1.48L130.16 40h-4.32L107.2 25.11a8 8 0 0 0-7.06-1.48a107.6 107.6 0 0 0-26.25 10.88a8 8 0 0 0-3.93 6l-2.64 23.76q-1.56 1.49-3 3L40.54 70a8 8 0 0 0-6 3.94a107.7 107.7 0 0 0-10.87 26.25a8 8 0 0 0 1.49 7.06L40 125.84v4.32L25.11 148.8a8 8 0 0 0-1.48 7.06a107.6 107.6 0 0 0 10.88 26.25a8 8 0 0 0 6 3.93l23.72 2.64q1.49 1.56 3 3L70 215.46a8 8 0 0 0 3.94 6a107.7 107.7 0 0 0 26.25 10.87a8 8 0 0 0 7.06-1.49L125.84 216q2.16.06 4.32 0l18.64 14.92a8 8 0 0 0 7.06 1.48a107.2 107.2 0 0 0 26.25-10.88a8 8 0 0 0 3.93-6l2.64-23.72q1.56-1.48 3-3l23.78-2.8a8 8 0 0 0 6-3.94a107.7 107.7 0 0 0 10.87-26.25a8 8 0 0 0-1.49-7.06Zm-16.1-6.5a74 74 0 0 1 0 8.68a8 8 0 0 0 1.74 5.48l14.19 17.73a91.6 91.6 0 0 1-6.23 15l-22.6 2.56a8 8 0 0 0-5.1 2.64a74 74 0 0 1-6.14 6.14a8 8 0 0 0-2.64 5.1l-2.51 22.58a91.3 91.3 0 0 1-15 6.23l-17.74-14.19a8 8 0 0 0-5-1.75h-.48a74 74 0 0 1-8.68 0a8.06 8.06 0 0 0-5.48 1.74l-17.78 14.2a91.6 91.6 0 0 1-15-6.23L82.89 187a8 8 0 0 0-2.64-5.1a74 74 0 0 1-6.14-6.14a8 8 0 0 0-5.1-2.64l-22.58-2.52a91.3 91.3 0 0 1-6.23-15l14.19-17.74a8 8 0 0 0 1.74-5.48a74 74 0 0 1 0-8.68a8 8 0 0 0-1.74-5.48L40.2 100.45a91.6 91.6 0 0 1 6.23-15L69 82.89a8 8 0 0 0 5.1-2.64a74 74 0 0 1 6.14-6.14A8 8 0 0 0 82.89 69l2.51-22.57a91.3 91.3 0 0 1 15-6.23l17.74 14.19a8 8 0 0 0 5.48 1.74a74 74 0 0 1 8.68 0a8.06 8.06 0 0 0 5.48-1.74l17.77-14.19a91.6 91.6 0 0 1 15 6.23L173.11 69a8 8 0 0 0 2.64 5.1a74 74 0 0 1 6.14 6.14a8 8 0 0 0 5.1 2.64l22.58 2.51a91.3 91.3 0 0 1 6.23 15l-14.19 17.74a8 8 0 0 0-1.74 5.53Z"/></g></svg>Settings</a></nav>
+    <div class="side-table"><span class="side-label">At the table</span><div class="side-people"><div class="pc"><span class="plate"><img src="../../assets/supper-table/person-nadia.svg" alt=""></span><span class="pc-name">Nadia</span><span class="pc-count">2 nights</span></div><div class="pc"><span class="plate"><img src="../../assets/supper-table/person-callum.svg" alt=""></span><span class="pc-name">Callum</span><span class="pc-count">2 nights</span></div><div class="pc"><span class="plate"><img src="../../assets/supper-table/person-isla.svg" alt=""></span><span class="pc-name">Isla</span><span class="pc-count">1 night</span></div><div class="pc"><span class="plate"><img src="../../assets/supper-table/person-theo.svg" alt=""></span><span class="pc-name">Theo</span><span class="pc-count">nothing spicy</span></div></div></div></aside>
+    <main class="main">
+      <nav class="dinners" aria-label="This week's dinners">
+        <a href="#"><img src="../../assets/supper-table/person-nadia.svg" alt="">Mon · Fajitas</a>
+        <a href="#"><img src="../../assets/supper-table/person-callum.svg" alt="">Tue · Meatballs</a>
+        <a href="#"><img src="../../assets/supper-table/person-nadia.svg" alt="">Wed · Dal</a>
+        <a href="#"><img src="../../assets/supper-table/person-callum.svg" alt="">Thu · Salmon</a>
+        <a href="#"><span class="grp"><svg class="icon icon-users-three" width="20" height="20" viewBox="0 0 256 256" aria-hidden="true"><g fill="currentColor"><path d="M168 144a40 40 0 1 1-40-40a40 40 0 0 1 40 40M64 56a32 32 0 1 0 32 32a32 32 0 0 0-32-32m128 0a32 32 0 1 0 32 32a32 32 0 0 0-32-32" opacity=".2"/><path d="M244.8 150.4a8 8 0 0 1-11.2-1.6A51.6 51.6 0 0 0 192 128a8 8 0 0 1 0-16a24 24 0 1 0-23.24-30a8 8 0 1 1-15.5-4A40 40 0 1 1 219 117.51a67.94 67.94 0 0 1 27.43 21.68a8 8 0 0 1-1.63 11.21M190.92 212a8 8 0 1 1-13.85 8a57 57 0 0 0-98.15 0a8 8 0 1 1-13.84-8a72.06 72.06 0 0 1 33.74-29.92a48 48 0 1 1 58.36 0A72.06 72.06 0 0 1 190.92 212M128 176a32 32 0 1 0-32-32a32 32 0 0 0 32 32m-56-56a8 8 0 0 0-8-8a24 24 0 1 1 23.24-30a8 8 0 1 0 15.5-4A40 40 0 1 0 37 117.51a67.94 67.94 0 0 0-27.4 21.68a8 8 0 1 0 12.8 9.61A51.6 51.6 0 0 1 64 128a8 8 0 0 0 8-8"/></g></svg></span>Fri · Pizza</a>
+        <a href="#" class="off"><img src="../../assets/supper-table/person-ruth.svg" alt="">Sat · Night off</a>
+        <a href="#"><img src="../../assets/supper-table/person-isla.svg" alt="">Sun · Soup</a>
+      </nav>
+      <header class="ls-top">
+        <div class="ls-title"><div><h1>Shopping list</h1><p class="ls-sub">For Mon 7 – Sun 13 Dec</p></div></div>
+          <div class="ls-actions"><button class="btn-soft"><svg class="icon icon-paper-plane-tilt" width="20" height="20" viewBox="0 0 256 256" aria-hidden="true"><g fill="currentColor"><path d="m223.69 42.18l-58.22 192a8 8 0 0 1-14.92 1.25L108 148l-87.42-42.55a8 8 0 0 1 1.25-14.92l192-58.22a8 8 0 0 1 9.86 9.87" opacity=".2"/><path d="M227.32 28.68a16 16 0 0 0-15.66-4.08h-.15L19.57 82.84a16 16 0 0 0-2.49 29.8L102 154l41.3 84.87a15.86 15.86 0 0 0 14.44 9.13q.69 0 1.38-.06a15.88 15.88 0 0 0 14-11.51l58.2-191.94v-.15a16 16 0 0 0-4-15.66m-69.49 203.17l-.05.14v-.07l-40.06-82.3l48-48a8 8 0 0 0-11.31-11.31l-48 48l-82.33-40.06h-.07h.14L216 40Z"/></g></svg>Send list</button><button class="btn-soft"><svg class="icon icon-plus-circle" width="20" height="20" viewBox="0 0 256 256" aria-hidden="true"><g fill="currentColor"><path d="M224 128a96 96 0 1 1-96-96a96 96 0 0 1 96 96" opacity=".2"/><path d="M128 24a104 104 0 1 0 104 104A104.11 104.11 0 0 0 128 24m0 192a88 88 0 1 1 88-88a88.1 88.1 0 0 1-88 88m48-88a8 8 0 0 1-8 8h-32v32a8 8 0 0 1-16 0v-32H88a8 8 0 0 1 0-16h32V88a8 8 0 0 1 16 0v32h32a8 8 0 0 1 8 8"/></g></svg>Add item</button></div>
+        <div class="ls-offline" role="status">
+          <span class="plate"><img src="../../assets/supper-table/person-callum.svg" alt="Callum"><span class="badge"><svg class="icon icon-cloud-slash" width="20" height="20" viewBox="0 0 256 256" aria-hidden="true"><g fill="currentColor"><path d="M240 128a80 80 0 0 1-80 80H72A56 56 0 1 1 85.92 97.74v.1A80 80 0 0 1 240 128" opacity=".2"/><path d="M53.92 34.62a8 8 0 1 0-11.84 10.76l39.24 43.17l-.06.12A65 65 0 0 0 72 88a64 64 0 0 0 0 128h88a87.3 87.3 0 0 0 31.8-5.93l10.28 11.31a8 8 0 1 0 11.84-10.76ZM160 200H72a48 48 0 0 1 0-96c1.1 0 2.2 0 3.3.12A88.4 88.4 0 0 0 72 128a8 8 0 0 0 16 0a72.3 72.3 0 0 1 5.06-26.54l87 95.7A71.7 71.7 0 0 1 160 200m88-72a87.9 87.9 0 0 1-22.35 58.61A8 8 0 0 1 213.71 176a72 72 0 0 0-96.34-106a8 8 0 0 1-9.48-12.89A88 88 0 0 1 248 128"/></g></svg></span></span>
+          <div><strong>Callum's phone is offline · last synced 9:02</strong><p>His ticks will appear when he's back</p></div>
+        </div>
+        <div class="ls-progress"><p><b>4 of 17</b> in the basket</p><span class="bar"><span style="width:23.5%"></span></span></div>
+      </header>
+      <div class="halves">
+      <section class="half">
+        <div class="half-head"><span class="plate "><img src="../../assets/supper-table/person-nadia.svg" alt="Nadia"></span><div><p class="half-name">Nadia · farmers market</p><p class="half-meta">Produce, 7 items · 1 in the basket</p></div></div>
+        <h2 class="aisle">Produce <span>6 left</span></h2>
+        <ul class="items">
+<li class="item"><div class="it-text"><p class="it-line"><span class="it-name">Onions</span> <b class="it-qty">3</b></p><p class="it-for">Mon fajitas · Wed dal · Sun soup <span class="it-need">· you need 2½</span></p></div><span class="tick"></span></li>
+<li class="item"><div class="it-text"><p class="it-line"><span class="it-name">Bell peppers</span> <b class="it-qty">3</b></p><p class="it-for">Mon fajitas</p></div><span class="tick"></span></li>
+<li class="item"><div class="it-text"><p class="it-line"><span class="it-name">Limes</span> <b class="it-qty">2</b></p><p class="it-for">Mon fajitas</p></div><span class="tick"></span></li>
+<li class="item"><div class="it-text"><p class="it-line"><span class="it-name">Green beans</span> <b class="it-qty">400 g</b></p><p class="it-for">Thu salmon</p></div><span class="tick"></span></li>
+<li class="item"><div class="it-text"><p class="it-line"><span class="it-name">Baby potatoes</span> <b class="it-qty">1 kg</b></p><p class="it-for">Thu salmon <span class="it-need">· you need 800 g</span></p></div><span class="tick"></span></li>
+<li class="item done"><div class="it-text"><p class="it-line"><span class="it-name">Carrots</span> <b class="it-qty">4</b></p><p class="it-for">Sun soup <span class="it-sync it-synced"><svg class="icon icon-check" width="20" height="20" viewBox="0 0 256 256" aria-hidden="true"><g fill="currentColor"><path d="M232 56v144a16 16 0 0 1-16 16H40a16 16 0 0 1-16-16V56a16 16 0 0 1 16-16h176a16 16 0 0 1 16 16" opacity=".2"/><path d="m205.66 85.66l-96 96a8 8 0 0 1-11.32 0l-40-40a8 8 0 0 1 11.32-11.32L104 164.69l90.34-90.35a8 8 0 0 1 11.32 11.32"/></g></svg>Synced</span></p></div><span class="tick tick-by"><img src="../../assets/supper-table/person-nadia.svg" alt="Ticked by nadia"></span></li>
+<li class="item"><div class="it-text"><p class="it-line"><span class="it-name">Fresh basil</span> <b class="it-qty">1 bunch</b></p><p class="it-for">Fri pizza</p></div><span class="tick"></span></li>
+        </ul>
+      </section>
+      <section class="half">
+        <div class="half-head"><span class="plate "><img src="../../assets/supper-table/person-callum.svg" alt="Callum"></span><div><p class="half-name">Callum · supermarket</p><p class="half-meta">10 items · 3 in the basket</p></div></div>
+        <h2 class="aisle">Meat &amp; fish <span>1 left</span></h2>
+        <ul class="items">
+<li class="item done"><div class="it-text"><p class="it-line"><span class="it-name">Chicken thighs</span> <b class="it-qty">1.2 kg</b></p><p class="it-for">Mon fajitas · Sun soup <span class="it-need">· 800 g + 400 g</span> <span class="it-sync it-wait"><svg class="icon icon-clock" width="20" height="20" viewBox="0 0 256 256" aria-hidden="true"><g fill="currentColor"><path d="M224 128a96 96 0 1 1-96-96a96 96 0 0 1 96 96" opacity=".2"/><path d="M128 24a104 104 0 1 0 104 104A104.11 104.11 0 0 0 128 24m0 192a88 88 0 1 1 88-88a88.1 88.1 0 0 1-88 88m64-88a8 8 0 0 1-8 8h-56a8 8 0 0 1-8-8V72a8 8 0 0 1 16 0v48h48a8 8 0 0 1 8 8"/></g></svg>Waiting to sync</span></p></div><span class="tick tick-by tick-wait"><img src="../../assets/supper-table/person-callum.svg" alt="Ticked by callum"></span></li>
+<li class="item done"><div class="it-text"><p class="it-line"><span class="it-name">Turkey mince</span> <b class="it-qty">750 g</b></p><p class="it-for">Tue meatballs <span class="it-sync it-wait"><svg class="icon icon-clock" width="20" height="20" viewBox="0 0 256 256" aria-hidden="true"><g fill="currentColor"><path d="M224 128a96 96 0 1 1-96-96a96 96 0 0 1 96 96" opacity=".2"/><path d="M128 24a104 104 0 1 0 104 104A104.11 104.11 0 0 0 128 24m0 192a88 88 0 1 1 88-88a88.1 88.1 0 0 1-88 88m64-88a8 8 0 0 1-8 8h-56a8 8 0 0 1-8-8V72a8 8 0 0 1 16 0v48h48a8 8 0 0 1 8 8"/></g></svg>Waiting to sync</span></p></div><span class="tick tick-by tick-wait"><img src="../../assets/supper-table/person-callum.svg" alt="Ticked by callum"></span></li>
+<li class="item"><div class="it-text"><p class="it-line"><span class="it-name">Salmon fillets</span> <b class="it-qty">4</b></p><p class="it-for">Thu salmon</p></div><span class="tick"></span></li>
+        </ul>
+        <h2 class="aisle">Dairy <span>3 left</span></h2>
+        <ul class="items">
+<li class="item"><div class="it-text"><p class="it-line"><span class="it-name">Mozzarella</span> <b class="it-qty">2 balls</b></p><p class="it-for">Fri pizza</p></div><span class="tick"></span></li>
+<li class="item"><div class="it-text"><p class="it-line"><span class="it-name">Sour cream</span> <b class="it-qty">1 tub</b></p><p class="it-for">Mon fajitas</p></div><span class="tick"></span></li>
+<li class="item"><div class="it-text"><p class="it-line"><span class="it-name">Parmesan</span> <b class="it-qty">1 small block</b></p><p class="it-for">Tue meatballs</p></div><span class="tick"></span></li>
+        </ul>
+        <h2 class="aisle">Bakery <span>done</span></h2>
+        <ul class="items">
+<li class="item done"><div class="it-text"><p class="it-line"><span class="it-name">Tortillas</span> <b class="it-qty">8 large</b></p><p class="it-for">Mon fajitas <span class="it-sync it-wait"><svg class="icon icon-clock" width="20" height="20" viewBox="0 0 256 256" aria-hidden="true"><g fill="currentColor"><path d="M224 128a96 96 0 1 1-96-96a96 96 0 0 1 96 96" opacity=".2"/><path d="M128 24a104 104 0 1 0 104 104A104.11 104.11 0 0 0 128 24m0 192a88 88 0 1 1 88-88a88.1 88.1 0 0 1-88 88m64-88a8 8 0 0 1-8 8h-56a8 8 0 0 1-8-8V72a8 8 0 0 1 16 0v48h48a8 8 0 0 1 8 8"/></g></svg>Waiting to sync</span></p></div><span class="tick tick-by tick-wait"><img src="../../assets/supper-table/person-callum.svg" alt="Ticked by callum"></span></li>
+        </ul>
+        <h2 class="aisle">Tins &amp; dry <span>3 left</span></h2>
+        <ul class="items">
+<li class="item"><div class="it-text"><p class="it-line"><span class="it-name">Red lentils</span> <b class="it-qty">500 g</b></p><p class="it-for">Wed dal</p></div><span class="tick"></span></li>
+<li class="item"><div class="it-text"><p class="it-line"><span class="it-name">Spaghetti</span> <b class="it-qty">500 g</b></p><p class="it-for">Tue meatballs</p></div><span class="tick"></span></li>
+<li class="item"><div class="it-text"><p class="it-line"><span class="it-name">Egg noodles</span> <b class="it-qty">250 g</b></p><p class="it-for">Sun soup</p></div><span class="tick"></span></li>
+        </ul>
+      </section>
+      </div>
+      <details class="athome"><summary><svg class="icon icon-house" width="20" height="20" viewBox="0 0 256 256" aria-hidden="true"><g fill="currentColor"><path d="M216 120v96h-64v-64h-48v64H40v-96a8 8 0 0 1 2.34-5.66l80-80a8 8 0 0 1 11.32 0l80 80A8 8 0 0 1 216 120" opacity=".2"/><path d="m219.31 108.68l-80-80a16 16 0 0 0-22.62 0l-80 80A15.87 15.87 0 0 0 32 120v96a8 8 0 0 0 8 8h64a8 8 0 0 0 8-8v-56h32v56a8 8 0 0 0 8 8h64a8 8 0 0 0 8-8v-96a15.87 15.87 0 0 0-4.69-11.32M208 208h-48v-56a8 8 0 0 0-8-8h-48a8 8 0 0 0-8 8v56H48v-88l80-80l80 80Z"/></g></svg><span class="ah-title">At home (6)</span><svg class="icon icon-caret-down" width="20" height="20" viewBox="0 0 256 256" aria-hidden="true"><g fill="currentColor"><path d="m208 96l-80 80l-80-80Z" opacity=".2"/><path d="M215.39 92.94A8 8 0 0 0 208 88H48a8 8 0 0 0-5.66 13.66l80 80a8 8 0 0 0 11.32 0l80-80a8 8 0 0 0 1.73-8.72M128 164.69L67.31 104h121.38Z"/></g></svg></summary></details>
+      <p class="ah-list">Olive oil · Rice · Cumin · Chopped tomatoes, 2 tins · Pizza flour · Chicken stock cubes</p>
+
+    </main>
+    <aside class="panel">
+      <section class="card">
+        <h2>Who's shopping</h2>
+        <div class="shopper"><span class="plate "><img src="../../assets/supper-table/person-nadia.svg" alt="Nadia"></span><p class="shopper-meta"><span class="shopper-name">Nadia</span> · Farmers market · Produce, 7 items</p></div>
+        <div class="shopper"><span class="plate "><img src="../../assets/supper-table/person-callum.svg" alt="Callum"></span><p class="shopper-meta"><span class="shopper-name">Callum</span> · Supermarket · 10 items</p></div>
+      </section>
+      <section class="card">
+        <details class="athome" open><summary><svg class="icon icon-house" width="20" height="20" viewBox="0 0 256 256" aria-hidden="true"><g fill="currentColor"><path d="M216 120v96h-64v-64h-48v64H40v-96a8 8 0 0 1 2.34-5.66l80-80a8 8 0 0 1 11.32 0l80 80A8 8 0 0 1 216 120" opacity=".2"/><path d="m219.31 108.68l-80-80a16 16 0 0 0-22.62 0l-80 80A15.87 15.87 0 0 0 32 120v96a8 8 0 0 0 8 8h64a8 8 0 0 0 8-8v-56h32v56a8 8 0 0 0 8 8h64a8 8 0 0 0 8-8v-96a15.87 15.87 0 0 0-4.69-11.32M208 208h-48v-56a8 8 0 0 0-8-8h-48a8 8 0 0 0-8 8v56H48v-88l80-80l80 80Z"/></g></svg><span class="ah-title">At home (6)</span><svg class="icon icon-caret-down" width="20" height="20" viewBox="0 0 256 256" aria-hidden="true"><g fill="currentColor"><path d="m208 96l-80 80l-80-80Z" opacity=".2"/><path d="M215.39 92.94A8 8 0 0 0 208 88H48a8 8 0 0 0-5.66 13.66l80 80a8 8 0 0 0 11.32 0l80-80a8 8 0 0 0 1.73-8.72M128 164.69L67.31 104h121.38Z"/></g></svg></summary></details>
+        <p class="ah-list">Olive oil · Rice · Cumin · Chopped tomatoes, 2 tins · Pizza flour · Chicken stock cubes</p>
+      </section>
+    </aside>
+  </div>
+  <nav class="tabbar" aria-label="Main"><a href="#"><span class="tb-ic"><svg class="icon icon-calendar" width="20" height="20" viewBox="0 0 256 256" aria-hidden="true"><g fill="currentColor"><path d="M216 48v40H40V48a8 8 0 0 1 8-8h160a8 8 0 0 1 8 8" opacity=".2"/><path d="M208 32h-24v-8a8 8 0 0 0-16 0v8H88v-8a8 8 0 0 0-16 0v8H48a16 16 0 0 0-16 16v160a16 16 0 0 0 16 16h160a16 16 0 0 0 16-16V48a16 16 0 0 0-16-16M72 48v8a8 8 0 0 0 16 0v-8h80v8a8 8 0 0 0 16 0v-8h24v32H48V48Zm136 160H48V96h160zm-96-88v64a8 8 0 0 1-16 0v-51.06l-4.42 2.22a8 8 0 0 1-7.16-14.32l16-8A8 8 0 0 1 112 120m59.16 30.45L152 176h16a8 8 0 0 1 0 16h-32a8 8 0 0 1-6.4-12.8l28.78-38.37a8 8 0 1 0-13.31-8.83a8 8 0 1 1-13.85-8A24 24 0 0 1 176 136a23.76 23.76 0 0 1-4.84 14.45"/></g></svg></span>This week</a><a href="#" class="on" aria-current="page"><span class="tb-ic"><svg class="icon icon-basket" width="20" height="20" viewBox="0 0 256 256" aria-hidden="true"><g fill="currentColor"><path d="m232 88l-15.07 113.06A8 8 0 0 1 209 208H47a8 8 0 0 1-7.93-6.94L24 88Z" opacity=".2"/><path d="M136 120v56a8 8 0 0 1-16 0v-56a8 8 0 0 1 16 0m36.84-.8l-5.6 56a8 8 0 0 0 7.16 8.8a7 7 0 0 0 .81 0a8 8 0 0 0 7.95-7.2l5.6-56a8 8 0 0 0-15.92-1.6m-89.68 0a8 8 0 0 0-15.92 1.6l5.6 56a8 8 0 0 0 8 7.2a7 7 0 0 0 .81 0a8 8 0 0 0 7.16-8.76Zm156.77-30.14l-15.07 113.06A16.06 16.06 0 0 1 209 216H47a16.06 16.06 0 0 1-15.86-13.88L16.07 89.06A8 8 0 0 1 24 80h44.37L122 18.73a8 8 0 0 1 12 0L187.63 80H232a8 8 0 0 1 7.93 9.06M89.63 80h76.74L128 36.15Zm133.23 16H33.14L47 200h162Z"/></g></svg></span>Shopping list</a><a href="#"><span class="tb-ic"><svg class="icon icon-cooking-pot" width="20" height="20" viewBox="0 0 256 256" aria-hidden="true"><g fill="currentColor"><path d="M216 80v104a24 24 0 0 1-24 24H64a24 24 0 0 1-24-24V80Z" opacity=".2"/><path d="M88 48V16a8 8 0 0 1 16 0v32a8 8 0 0 1-16 0m40 8a8 8 0 0 0 8-8V16a8 8 0 0 0-16 0v32a8 8 0 0 0 8 8m32 0a8 8 0 0 0 8-8V16a8 8 0 0 0-16 0v32a8 8 0 0 0 8 8m92.8 46.4L224 124v60a32 32 0 0 1-32 32H64a32 32 0 0 1-32-32v-60L3.2 102.4a8 8 0 0 1 9.6-12.8L32 104V80a8 8 0 0 1 8-8h176a8 8 0 0 1 8 8v24l19.2-14.4a8 8 0 0 1 9.6 12.8M208 88H48v96a16 16 0 0 0 16 16h128a16 16 0 0 0 16-16Z"/></g></svg></span>Dinners</a><a href="#"><span class="tb-ic"><svg class="icon icon-users" width="20" height="20" viewBox="0 0 256 256" aria-hidden="true"><g fill="currentColor"><path d="M136 108a52 52 0 1 1-52-52a52 52 0 0 1 52 52" opacity=".2"/><path d="M117.25 157.92a60 60 0 1 0-66.5 0a95.83 95.83 0 0 0-47.22 37.71a8 8 0 1 0 13.4 8.74a80 80 0 0 1 134.14 0a8 8 0 0 0 13.4-8.74a95.83 95.83 0 0 0-47.22-37.71M40 108a44 44 0 1 1 44 44a44.05 44.05 0 0 1-44-44m210.14 98.7a8 8 0 0 1-11.07-2.33A79.83 79.83 0 0 0 172 168a8 8 0 0 1 0-16a44 44 0 1 0-16.34-84.87a8 8 0 1 1-5.94-14.85a60 60 0 0 1 55.53 105.64a95.83 95.83 0 0 1 47.22 37.71a8 8 0 0 1-2.33 11.07"/></g></svg></span>Family</a></nav>
+</body>
+</html>

@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cook · Market Fresh</title>
+  <link rel="stylesheet" href="../../../styles/base.css">
+  <link rel="stylesheet" href="../styles/market-fresh/tokens.css">
+  <style>
+    body { margin: 0; background: var(--color-bg); color: var(--color-text); font-family: var(--font-body); font-weight: var(--weight-body); }
+    .icon { width: 20px; height: 20px; flex: none; display: inline-block; }
+    .mf-top, .side, .desk-only { display: none; }
+
+    .screen { display: flex; flex-direction: column; min-height: 100vh; }
+    .hero { position: relative; height: 150px; }
+    .hero img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .hero .close { position: absolute; top: var(--space-3); left: var(--space-3); display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--color-bg); color: var(--color-text); box-shadow: var(--shadow-sm); }
+    .hero .on { position: absolute; top: var(--space-3); right: var(--space-3); display: inline-flex; align-items: center; gap: 4px; padding: 5px 10px; border-radius: var(--radius-pill); background: var(--color-bg); font-size: 12px; font-weight: 600; box-shadow: var(--shadow-sm); }
+    .hero .on .icon { width: 14px; height: 14px; color: var(--color-accent-ink); }
+
+    .card { position: relative; flex: 1; display: flex; flex-direction: column; margin-top: -18px; padding: var(--space-4) var(--space-4) var(--space-3); border-radius: var(--radius-lg) var(--radius-lg) 0 0; background: var(--color-bg); }
+    .title { margin: 0; font: var(--weight-display) var(--text-lg)/1.2 var(--font-display); }
+    .meta { margin: 2px 0 0; font-size: 13px; color: var(--color-text-muted); }
+    .steps-dots { display: flex; gap: 4px; margin: var(--space-3) 0 var(--space-3); }
+    .steps-dots i { flex: 1; height: 4px; border-radius: var(--radius-pill); background: var(--color-surface-2); }
+    .steps-dots i.done { background: var(--color-accent); }
+    .mf-step-pill { align-self: flex-start; display: inline-block; padding: 4px var(--space-3); border-radius: var(--radius-pill); background: var(--color-accent-soft); color: var(--color-accent-ink); font-weight: 700; font-size: var(--text-sm); }
+    .mf-step { margin: var(--space-3) 0 var(--space-3); font: var(--weight-strong) 28px/1.3 var(--font-display); }
+    .ing { margin: 0; padding-left: 1.1em; font-size: var(--text-md); line-height: 1.55; }
+    .ing li::marker { color: var(--color-accent); }
+    .ing b { font-weight: 700; }
+
+    .next-up { display: flex; align-items: center; gap: var(--space-3); margin-top: auto; padding: var(--space-3); border-radius: var(--radius-md); background: var(--color-surface); font-size: var(--text-sm); }
+    .next-up p { margin: 0; flex: 1; line-height: 1.35; }
+    .next-up small { display: block; color: var(--color-text-muted); font-size: 12px; }
+    .timer { display: inline-flex; align-items: center; gap: 4px; padding: 6px 12px; border-radius: var(--radius-pill); background: var(--color-accent-soft); color: var(--color-accent-ink); font-weight: 700; font-size: var(--text-sm); white-space: nowrap; }
+    .timer .icon { width: 16px; height: 16px; }
+
+    .tools { display: flex; justify-content: space-between; align-items: center; margin: var(--space-3) 0 var(--space-2); }
+    .tool { display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; border-radius: var(--radius-pill); border: var(--border-width) solid var(--color-border); background: var(--color-bg); color: var(--color-text); font: 600 var(--text-sm) var(--font-body); }
+    .tool .icon { width: 18px; height: 18px; }
+    .tool.mic .icon { color: var(--color-accent-ink); }
+    .controls { display: grid; grid-template-columns: 64px 1fr; gap: var(--space-3); }
+    .back { display: grid; place-items: center; height: 64px; border: 0; border-radius: var(--radius-md); background: var(--color-surface-2); color: var(--color-text); font: 600 12px var(--font-body); }
+    .mf-next { display: flex; align-items: center; justify-content: center; gap: var(--space-2); min-height: 64px; border: 0; border-radius: var(--radius-pill); background: var(--color-accent); color: var(--color-accent-text); font: var(--weight-strong) var(--text-lg)/1 var(--font-body); box-shadow: var(--shadow-sm); }
+    .stays { margin: var(--space-2) 0 0; text-align: center; font-size: 12px; color: var(--color-text-muted); }
+
+    @media (min-width: 900px) {
+      .mf-top { display: flex; align-items: center; gap: var(--space-7); height: 64px; padding: 0 var(--space-7); border-bottom: var(--border-width) solid var(--color-border); }
+      .mf-logo { font: var(--weight-display) var(--text-xl) var(--font-display); color: var(--color-accent); }
+      .mf-top nav { display: flex; gap: var(--space-6); flex: 1; }
+      .mf-top nav a { padding: 21px 0; color: var(--color-text-muted); font-weight: 600; font-size: var(--text-sm); text-decoration: none; }
+      .mf-top nav a.is-active { color: var(--color-text); box-shadow: inset 0 -3px 0 var(--color-accent); }
+      .mf-ini { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--color-accent); color: var(--color-accent-text); font-size: var(--text-sm); font-weight: 700; }
+      .wrap { display: grid; grid-template-columns: 1fr 380px; gap: var(--space-7); padding: var(--space-5) var(--space-7); height: calc(100vh - 65px); box-sizing: border-box; }
+      .screen { min-height: 0; border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-md); border: var(--border-width) solid var(--color-border); }
+      .hero { height: 200px; }
+      .hero .close { display: none; }
+      .card { padding: var(--space-5) var(--space-7) var(--space-5); }
+      .title { font-size: var(--text-2xl); }
+      .meta { font-size: var(--text-md); }
+      .mf-step { font-size: 34px; max-width: 34ch; margin: var(--space-2) 0; }
+      .ing { columns: 2; max-width: 520px; }
+      .steps-dots { margin: var(--space-2) 0; }
+      .ing { font-size: var(--text-lg); }
+      .bottom { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); align-items: end; margin-top: auto; }
+      .next-up { margin: 0; }
+      .tools { margin: 0 0 var(--space-3); grid-column: 1 / -1; justify-content: flex-start; gap: var(--space-2); }
+      .controls { grid-column: 2; grid-row: 2; }
+      .next-up { grid-column: 1; grid-row: 2; }
+      .stays { grid-column: 1 / -1; text-align: right; }
+      .side { display: grid; align-content: start; gap: var(--space-4); overflow: hidden; }
+      .panel { padding: var(--space-4) var(--space-5); border-radius: var(--radius-lg); background: var(--color-surface); }
+      .panel h2 { display: flex; justify-content: space-between; margin: 0 0 var(--space-2); font: var(--weight-strong) var(--text-md) var(--font-display); }
+      .panel h2 span { font: 400 var(--text-sm) var(--font-body); color: var(--color-text-muted); }
+      .steplist { margin: 0; padding: 0; list-style: none; counter-reset: s; }
+      .steplist li { display: grid; grid-template-columns: 24px 1fr; gap: var(--space-2); padding: 3px 0; font-size: 13px; line-height: 1.4; color: var(--color-text-muted); }
+      .steplist li::before { counter-increment: s; content: counter(s); display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--color-surface-2); font-size: 11px; font-weight: 700; color: var(--color-text); }
+      .steplist li.done::before { background: var(--color-accent-soft); color: var(--color-accent-ink); }
+      .steplist small { display: block; color: var(--color-accent-ink); font-size: 12px; }
+      .steplist li.now { color: var(--color-text); font-weight: 600; }
+      .steplist li.now::before { background: var(--color-accent); color: var(--color-accent-text); }
+      .checklist { display: grid; grid-template-columns: 1fr 1fr; gap: 4px var(--space-3); margin: 0; padding: 0; list-style: none; font-size: 13px; }
+      .checklist li { display: flex; align-items: center; gap: 6px; }
+      .checklist .box { display: grid; place-items: center; width: 18px; height: 18px; flex: none; border-radius: 50%; border: 2px solid var(--color-border); box-sizing: border-box; }
+      .checklist .ok .box { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-text); }
+      .checklist .ok .box .icon { width: 11px; height: 11px; }
+      .checklist .ok span:last-child { color: var(--color-text-muted); text-decoration: line-through; }
+    }
+  </style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-calendar-blank" viewBox="0 0 256 256"><path fill="currentColor" d="M208 32h-24v-8a8 8 0 0 0-16 0v8H88v-8a8 8 0 0 0-16 0v8H48a16 16 0 0 0-16 16v160a16 16 0 0 0 16 16h160a16 16 0 0 0 16-16V48a16 16 0 0 0-16-16M72 48v8a8 8 0 0 0 16 0v-8h80v8a8 8 0 0 0 16 0v-8h24v32H48V48Zm136 160H48V96h160z"/></symbol>
+<symbol id="i-shopping-cart-simple" viewBox="0 0 256 256"><path fill="currentColor" d="M104 216a16 16 0 1 1-16-16a16 16 0 0 1 16 16m88-16a16 16 0 1 0 16 16a16 16 0 0 0-16-16m47.71-125.86l-25.64 92.28A24.06 24.06 0 0 1 191 184H92.16A24.06 24.06 0 0 1 69 166.42L33.92 40H16a8 8 0 0 1 0-16h24a8 8 0 0 1 7.71 5.86L57.19 64H232a8 8 0 0 1 7.71 10.14M221.47 80H61.64l22.81 82.14a8 8 0 0 0 7.71 5.86H191a8 8 0 0 0 7.71-5.86Z"/></symbol>
+<symbol id="i-cooking-pot" viewBox="0 0 256 256"><path fill="currentColor" d="M88 48V16a8 8 0 0 1 16 0v32a8 8 0 0 1-16 0m40 8a8 8 0 0 0 8-8V16a8 8 0 0 0-16 0v32a8 8 0 0 0 8 8m32 0a8 8 0 0 0 8-8V16a8 8 0 0 0-16 0v32a8 8 0 0 0 8 8m92.8 46.4L224 124v60a32 32 0 0 1-32 32H64a32 32 0 0 1-32-32v-60L3.2 102.4a8 8 0 0 1 9.6-12.8L32 104V80a8 8 0 0 1 8-8h176a8 8 0 0 1 8 8v24l19.2-14.4a8 8 0 0 1 9.6 12.8M208 88H48v96a16 16 0 0 0 16 16h128a16 16 0 0 0 16-16Z"/></symbol>
+<symbol id="i-users-three" viewBox="0 0 256 256"><path fill="currentColor" d="M244.8 150.4a8 8 0 0 1-11.2-1.6A51.6 51.6 0 0 0 192 128a8 8 0 0 1-7.37-4.89a8 8 0 0 1 0-6.22A8 8 0 0 1 192 112a24 24 0 1 0-23.24-30a8 8 0 1 1-15.5-4A40 40 0 1 1 219 117.51a67.94 67.94 0 0 1 27.43 21.68a8 8 0 0 1-1.63 11.21M190.92 212a8 8 0 1 1-13.84 8a57 57 0 0 0-98.16 0a8 8 0 1 1-13.84-8a72.06 72.06 0 0 1 33.74-29.92a48 48 0 1 1 58.36 0A72.06 72.06 0 0 1 190.92 212M128 176a32 32 0 1 0-32-32a32 32 0 0 0 32 32m-56-56a8 8 0 0 0-8-8a24 24 0 1 1 23.24-30a8 8 0 1 0 15.5-4A40 40 0 1 0 37 117.51a67.94 67.94 0 0 0-27.4 21.68a8 8 0 1 0 12.8 9.61A51.6 51.6 0 0 1 64 128a8 8 0 0 0 8-8"/></symbol>
+<symbol id="i-gear" viewBox="0 0 256 256"><path fill="currentColor" d="M128 80a48 48 0 1 0 48 48a48.05 48.05 0 0 0-48-48m0 80a32 32 0 1 1 32-32a32 32 0 0 1-32 32m88-29.84q.06-2.16 0-4.32l14.92-18.64a8 8 0 0 0 1.48-7.06a107.2 107.2 0 0 0-10.88-26.25a8 8 0 0 0-6-3.93l-23.72-2.64q-1.48-1.56-3-3L186 40.54a8 8 0 0 0-3.94-6a107.7 107.7 0 0 0-26.25-10.87a8 8 0 0 0-7.06 1.49L130.16 40h-4.32L107.2 25.11a8 8 0 0 0-7.06-1.48a107.6 107.6 0 0 0-26.25 10.88a8 8 0 0 0-3.93 6l-2.64 23.76q-1.56 1.49-3 3L40.54 70a8 8 0 0 0-6 3.94a107.7 107.7 0 0 0-10.87 26.25a8 8 0 0 0 1.49 7.06L40 125.84v4.32L25.11 148.8a8 8 0 0 0-1.48 7.06a107.2 107.2 0 0 0 10.88 26.25a8 8 0 0 0 6 3.93l23.72 2.64q1.49 1.56 3 3L70 215.46a8 8 0 0 0 3.94 6a107.7 107.7 0 0 0 26.25 10.87a8 8 0 0 0 7.06-1.49L125.84 216q2.16.06 4.32 0l18.64 14.92a8 8 0 0 0 7.06 1.48a107.2 107.2 0 0 0 26.25-10.88a8 8 0 0 0 3.93-6l2.64-23.72q1.56-1.48 3-3l23.78-2.8a8 8 0 0 0 6-3.94a107.7 107.7 0 0 0 10.87-26.25a8 8 0 0 0-1.49-7.06Zm-16.1-6.5a74 74 0 0 1 0 8.68a8 8 0 0 0 1.74 5.48l14.19 17.73a91.6 91.6 0 0 1-6.23 15l-22.6 2.56a8 8 0 0 0-5.1 2.64a74 74 0 0 1-6.14 6.14a8 8 0 0 0-2.64 5.1l-2.51 22.58a91.3 91.3 0 0 1-15 6.23l-17.74-14.19a8 8 0 0 0-5-1.75h-.48a74 74 0 0 1-8.68 0a8 8 0 0 0-5.48 1.74l-17.78 14.2a91.6 91.6 0 0 1-15-6.23L82.89 187a8 8 0 0 0-2.64-5.1a74 74 0 0 1-6.14-6.14a8 8 0 0 0-5.1-2.64l-22.58-2.52a91.3 91.3 0 0 1-6.23-15l14.19-17.74a8 8 0 0 0 1.74-5.48a74 74 0 0 1 0-8.68a8 8 0 0 0-1.74-5.48L40.2 100.45a91.6 91.6 0 0 1 6.23-15L69 82.89a8 8 0 0 0 5.1-2.64a74 74 0 0 1 6.14-6.14A8 8 0 0 0 82.89 69l2.51-22.57a91.3 91.3 0 0 1 15-6.23l17.74 14.19a8 8 0 0 0 5.48 1.74a74 74 0 0 1 8.68 0a8 8 0 0 0 5.48-1.74l17.77-14.19a91.6 91.6 0 0 1 15 6.23L173.11 69a8 8 0 0 0 2.64 5.1a74 74 0 0 1 6.14 6.14a8 8 0 0 0 5.1 2.64l22.58 2.51a91.3 91.3 0 0 1 6.23 15l-14.19 17.74a8 8 0 0 0-1.74 5.53Z"/></symbol>
+<symbol id="i-clock" viewBox="0 0 256 256"><path fill="currentColor" d="M128 24a104 104 0 1 0 104 104A104.11 104.11 0 0 0 128 24m0 192a88 88 0 1 1 88-88a88.1 88.1 0 0 1-88 88m64-88a8 8 0 0 1-8 8h-56a8 8 0 0 1-8-8V72a8 8 0 0 1 16 0v48h48a8 8 0 0 1 8 8"/></symbol>
+<symbol id="i-users" viewBox="0 0 256 256"><path fill="currentColor" d="M117.25 157.92a60 60 0 1 0-66.5 0a95.83 95.83 0 0 0-47.22 37.71a8 8 0 1 0 13.4 8.74a80 80 0 0 1 134.14 0a8 8 0 0 0 13.4-8.74a95.83 95.83 0 0 0-47.22-37.71M40 108a44 44 0 1 1 44 44a44.05 44.05 0 0 1-44-44m210.14 98.7a8 8 0 0 1-11.07-2.33A79.83 79.83 0 0 0 172 168a8 8 0 0 1 0-16a44 44 0 1 0-16.34-84.87a8 8 0 1 1-5.94-14.85a60 60 0 0 1 55.53 105.64a95.83 95.83 0 0 1 47.22 37.71a8 8 0 0 1-2.33 11.07"/></symbol>
+<symbol id="i-check" viewBox="0 0 256 256"><path fill="currentColor" d="m229.66 77.66l-128 128a8 8 0 0 1-11.32 0l-56-56a8 8 0 0 1 11.32-11.32L96 188.69L218.34 66.34a8 8 0 0 1 11.32 11.32"/></symbol>
+<symbol id="i-plus" viewBox="0 0 256 256"><path fill="currentColor" d="M224 128a8 8 0 0 1-8 8h-80v80a8 8 0 0 1-16 0v-80H40a8 8 0 0 1 0-16h80V40a8 8 0 0 1 16 0v80h80a8 8 0 0 1 8 8"/></symbol>
+<symbol id="i-export" viewBox="0 0 256 256"><path fill="currentColor" d="M216 112v96a16 16 0 0 1-16 16H56a16 16 0 0 1-16-16v-96a16 16 0 0 1 16-16h24a8 8 0 0 1 0 16H56v96h144v-96h-24a8 8 0 0 1 0-16h24a16 16 0 0 1 16 16M93.66 69.66L120 43.31V136a8 8 0 0 0 16 0V43.31l26.34 26.35a8 8 0 0 0 11.32-11.32l-40-40a8 8 0 0 0-11.32 0l-40 40a8 8 0 0 0 11.32 11.32"/></symbol>
+<symbol id="i-microphone" viewBox="0 0 256 256"><path fill="currentColor" d="M128 176a48.05 48.05 0 0 0 48-48V64a48 48 0 0 0-96 0v64a48.05 48.05 0 0 0 48 48M96 64a32 32 0 0 1 64 0v64a32 32 0 0 1-64 0Zm40 143.6V240a8 8 0 0 1-16 0v-32.4A80.11 80.11 0 0 1 48 128a8 8 0 0 1 16 0a64 64 0 0 0 128 0a8 8 0 0 1 16 0a80.11 80.11 0 0 1-72 79.6"/></symbol>
+<symbol id="i-timer" viewBox="0 0 256 256"><path fill="currentColor" d="M128 40a96 96 0 1 0 96 96a96.11 96.11 0 0 0-96-96m0 176a80 80 0 1 1 80-80a80.09 80.09 0 0 1-80 80m45.66-125.66a8 8 0 0 1 0 11.32l-40 40a8 8 0 0 1-11.32-11.32l40-40a8 8 0 0 1 11.32 0M96 16a8 8 0 0 1 8-8h48a8 8 0 0 1 0 16h-48a8 8 0 0 1-8-8"/></symbol>
+<symbol id="i-caret-left" viewBox="0 0 256 256"><path fill="currentColor" d="M165.66 202.34a8 8 0 0 1-11.32 11.32l-80-80a8 8 0 0 1 0-11.32l80-80a8 8 0 0 1 11.32 11.32L91.31 128Z"/></symbol>
+<symbol id="i-caret-right" viewBox="0 0 256 256"><path fill="currentColor" d="m181.66 133.66l-80 80a8 8 0 0 1-11.32-11.32L164.69 128L90.34 53.66a8 8 0 0 1 11.32-11.32l80 80a8 8 0 0 1 0 11.32"/></symbol>
+<symbol id="i-list-bullets" viewBox="0 0 256 256"><path fill="currentColor" d="M80 64a8 8 0 0 1 8-8h128a8 8 0 0 1 0 16H88a8 8 0 0 1-8-8m136 56H88a8 8 0 0 0 0 16h128a8 8 0 0 0 0-16m0 64H88a8 8 0 0 0 0 16h128a8 8 0 0 0 0-16M44 52a12 12 0 1 0 12 12a12 12 0 0 0-12-12m0 64a12 12 0 1 0 12 12a12 12 0 0 0-12-12m0 64a12 12 0 1 0 12 12a12 12 0 0 0-12-12"/></symbol>
+<symbol id="i-sun" viewBox="0 0 256 256"><path fill="currentColor" d="M120 40V16a8 8 0 0 1 16 0v24a8 8 0 0 1-16 0m72 88a64 64 0 1 1-64-64a64.07 64.07 0 0 1 64 64m-16 0a48 48 0 1 0-48 48a48.05 48.05 0 0 0 48-48M58.34 69.66a8 8 0 0 0 11.32-11.32l-16-16a8 8 0 0 0-11.32 11.32Zm0 116.68l-16 16a8 8 0 0 0 11.32 11.32l16-16a8 8 0 0 0-11.32-11.32M192 72a8 8 0 0 0 5.66-2.34l16-16a8 8 0 0 0-11.32-11.32l-16 16A8 8 0 0 0 192 72m5.66 114.34a8 8 0 0 0-11.32 11.32l16 16a8 8 0 0 0 11.32-11.32ZM48 128a8 8 0 0 0-8-8H16a8 8 0 0 0 0 16h24a8 8 0 0 0 8-8m80 80a8 8 0 0 0-8 8v24a8 8 0 0 0 16 0v-24a8 8 0 0 0-8-8m112-88h-24a8 8 0 0 0 0 16h24a8 8 0 0 0 0-16"/></symbol>
+<symbol id="i-arrow-right" viewBox="0 0 256 256"><path fill="currentColor" d="m221.66 133.66l-72 72a8 8 0 0 1-11.32-11.32L196.69 136H40a8 8 0 0 1 0-16h156.69l-58.35-58.34a8 8 0 0 1 11.32-11.32l72 72a8 8 0 0 1 0 11.32"/></symbol>
+<symbol id="i-magnifying-glass" viewBox="0 0 256 256"><path fill="currentColor" d="m229.66 218.34l-50.07-50.06a88.11 88.11 0 1 0-11.31 11.31l50.06 50.07a8 8 0 0 0 11.32-11.32M40 112a72 72 0 1 1 72 72a72.08 72.08 0 0 1-72-72"/></symbol>
+<symbol id="i-star" viewBox="0 0 256 256"><path fill="currentColor" d="M239.18 97.26A16.38 16.38 0 0 0 224.92 86l-59-4.76l-22.78-55.09a16.36 16.36 0 0 0-30.27 0L90.11 81.23L31.08 86a16.46 16.46 0 0 0-9.37 28.86l45 38.83L53 211.75a16.38 16.38 0 0 0 24.5 17.82l50.5-31.08l50.53 31.08A16.4 16.4 0 0 0 203 211.75l-13.76-58.07l45-38.83a16.43 16.43 0 0 0 4.94-17.59m-15.34 5.47l-48.7 42a8 8 0 0 0-2.56 7.91l14.88 62.8a.37.37 0 0 1-.17.48c-.18.14-.23.11-.38 0l-54.72-33.65a8 8 0 0 0-8.38 0l-54.72 33.67c-.15.09-.19.12-.38 0a.37.37 0 0 1-.17-.48l14.88-62.8a8 8 0 0 0-2.56-7.91l-48.7-42c-.12-.1-.23-.19-.13-.5s.18-.27.33-.29l63.92-5.16a8 8 0 0 0 6.72-4.94l24.62-59.61c.08-.17.11-.25.35-.25s.27.08.35.25L153 91.86a8 8 0 0 0 6.75 4.92l63.92 5.16c.15 0 .24 0 .33.29s0 .4-.16.5"/></symbol>
+<symbol id="i-house" viewBox="0 0 256 256"><path fill="currentColor" d="m219.31 108.68l-80-80a16 16 0 0 0-22.62 0l-80 80A15.87 15.87 0 0 0 32 120v96a8 8 0 0 0 8 8h64a8 8 0 0 0 8-8v-56h32v56a8 8 0 0 0 8 8h64a8 8 0 0 0 8-8v-96a15.87 15.87 0 0 0-4.69-11.32M208 208h-48v-56a8 8 0 0 0-8-8h-48a8 8 0 0 0-8 8v56H48v-88l80-80l80 80Z"/></symbol>
+<symbol id="i-user" viewBox="0 0 256 256"><path fill="currentColor" d="M230.92 212c-15.23-26.33-38.7-45.21-66.09-54.16a72 72 0 1 0-73.66 0c-27.39 8.94-50.86 27.82-66.09 54.16a8 8 0 1 0 13.85 8c18.84-32.56 52.14-52 89.07-52s70.23 19.44 89.07 52a8 8 0 1 0 13.85-8M72 96a56 56 0 1 1 56 56a56.06 56.06 0 0 1-56-56"/></symbol>
+<symbol id="i-notepad" viewBox="0 0 256 256"><path fill="currentColor" d="M168 128a8 8 0 0 1-8 8H96a8 8 0 0 1 0-16h64a8 8 0 0 1 8 8m-8 24H96a8 8 0 0 0 0 16h64a8 8 0 0 0 0-16m56-112v160a32 32 0 0 1-32 32H72a32 32 0 0 1-32-32V40a8 8 0 0 1 8-8h24v-8a8 8 0 0 1 16 0v8h32v-8a8 8 0 0 1 16 0v8h32v-8a8 8 0 0 1 16 0v8h24a8 8 0 0 1 8 8m-16 8h-16v8a8 8 0 0 1-16 0v-8h-32v8a8 8 0 0 1-16 0v-8H88v8a8 8 0 0 1-16 0v-8H56v152a16 16 0 0 0 16 16h112a16 16 0 0 0 16-16Z"/></symbol>
+<symbol id="i-fork-knife" viewBox="0 0 256 256"><path fill="currentColor" d="M72 88V40a8 8 0 0 1 16 0v48a8 8 0 0 1-16 0m144-48v184a8 8 0 0 1-16 0v-48h-48a8 8 0 0 1-8-8a268.8 268.8 0 0 1 7.22-56.88c9.78-40.49 28.32-67.63 53.63-78.47A8 8 0 0 1 216 40m-16 13.9c-32.17 24.57-38.47 84.42-39.7 106.1H200Zm-80.11-15.21a8 8 0 1 0-15.78 2.63L112 88.63a32 32 0 0 1-64 0l7.88-47.31a8 8 0 1 0-15.78-2.63l-8 48A8 8 0 0 0 32 88a48.07 48.07 0 0 0 40 47.32V224a8 8 0 0 0 16 0v-88.68A48.07 48.07 0 0 0 128 88a8 8 0 0 0-.11-1.31Z"/></symbol>
+<symbol id="i-bell" viewBox="0 0 256 256"><path fill="currentColor" d="M221.8 175.94c-5.55-9.56-13.8-36.61-13.8-71.94a80 80 0 1 0-160 0c0 35.34-8.26 62.38-13.81 71.94A16 16 0 0 0 48 200h40.81a40 40 0 0 0 78.38 0H208a16 16 0 0 0 13.8-24.06M128 216a24 24 0 0 1-22.62-16h45.24A24 24 0 0 1 128 216m-80-32c7.7-13.24 16-43.92 16-80a64 64 0 1 1 128 0c0 36.05 8.28 66.73 16 80Z"/></symbol>
+</svg>
+<header class="mf-top">
+  <b class="mf-logo">Whose Night</b>
+  <nav><a class="is-active" href="#">This week</a><a href="#">Shopping list</a><a href="#">Dinners</a><a href="#">Family</a><a href="#">Settings</a></nav>
+  <svg class="icon"><use href="#i-bell"/></svg>
+  <span class="mf-ini">N</span>
+</header>
+<div class="wrap">
+<main class="screen">
+  <div class="hero">
+    <img src="../assets/market-fresh/fajitas.jpg" alt="Chicken fajitas with limes and sour cream">
+    <span class="close"><svg class="icon"><use href="#i-caret-left"/></svg></span>
+    <span class="on"><svg class="icon"><use href="#i-sun"/></svg>Screen stays on</span>
+  </div>
+  <section class="card">
+    <h1 class="title">Sheet-pan chicken fajitas</h1>
+    <p class="meta">Nadia cooking · 4 eating · Eat at 6:30</p>
+    <div class="steps-dots"><i class="done"></i><i class="done"></i><i class="done"></i><i></i><i></i><i></i></div>
+    <span class="mf-step-pill">Step 3 of 6</span>
+    <p class="mf-step">Toss the chicken with the spices and oil, then lay it over the vegetables. Keep a quarter of the pan free of chilli flakes for Theo.</p>
+    <ul class="ing">
+      <li><b>800 g</b> chicken thighs</li>
+      <li><b>2 tbsp</b> olive oil</li>
+      <li><b>2 tsp</b> cumin</li>
+      <li><b>1 tsp</b> smoked paprika</li>
+      <li><b>½ tsp</b> chilli flakes</li>
+    </ul>
+    <div class="bottom">
+      <div class="next-up">
+        <p><small>Up next</small>Step 4 · Roast for 20 minutes, turning halfway</p>
+        <span class="timer"><svg class="icon"><use href="#i-timer"/></svg>20 min</span>
+      </div>
+      <div class="tools">
+        <span class="tool mic"><svg class="icon"><use href="#i-microphone"/></svg>Say 'next'</span>
+        <span class="tool"><svg class="icon"><use href="#i-list-bullets"/></svg>All ingredients</span>
+      </div>
+      <div class="controls">
+        <button class="back"><span><svg class="icon"><use href="#i-caret-left"/></svg><br>Back</span></button>
+        <button class="mf-next">Next step <svg class="icon"><use href="#i-arrow-right"/></svg></button>
+      </div>
+    </div>
+  </section>
+</main>
+<aside class="side">
+  <section class="panel">
+    <h2>Steps <span>6 steps · 35 min</span></h2>
+    <ol class="steplist">
+      <li class="done"><span>Heat the oven to 220°C and line a large sheet pan.</span></li>
+      <li class="done"><span>Slice the onions and peppers into strips and spread them on the pan. <small>2 onions · 3 bell peppers</small></span></li>
+      <li class="now"><span>Toss the chicken with the spices and oil, then lay it over the vegetables. Keep a quarter of the pan free of chilli flakes for Theo.</span></li>
+      <li><span>Roast for 20 minutes, turning halfway. <small>Timer 20 min</small></span></li>
+      <li><span>Warm the tortillas in foil on the bottom shelf for the last 5 minutes. <small>8 large tortillas · timer 5 min</small></span></li>
+      <li><span>Squeeze over the limes and serve with sour cream. <small>2 limes · 1 tub sour cream</small></span></li>
+    </ol>
+  </section>
+  <section class="panel">
+    <h2>Ingredients <span>for 4</span></h2>
+    <ul class="checklist">
+      <li class="ok"><span class="box"><svg class="icon"><use href="#i-check"/></svg></span><span>2 onions</span></li>
+      <li class="ok"><span class="box"><svg class="icon"><use href="#i-check"/></svg></span><span>3 bell peppers</span></li>
+      <li class="ok"><span class="box"><svg class="icon"><use href="#i-check"/></svg></span><span>800 g chicken thighs</span></li>
+      <li class="ok"><span class="box"><svg class="icon"><use href="#i-check"/></svg></span><span>2 tbsp olive oil</span></li>
+      <li><span class="box"></span><span>2 tsp cumin</span></li>
+      <li><span class="box"></span><span>1 tsp smoked paprika</span></li>
+      <li><span class="box"></span><span>½ tsp chilli flakes</span></li>
+      <li><span class="box"></span><span>8 large tortillas</span></li>
+      <li><span class="box"></span><span>2 limes</span></li>
+      <li><span class="box"></span><span>1 tub sour cream</span></li>
+    </ul>
+  </section>
+</aside>
+</div>
+</body>
+</html>

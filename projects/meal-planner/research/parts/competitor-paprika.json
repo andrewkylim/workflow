@@ -1,0 +1,149 @@
+{
+  "competitor": {
+    "id": "paprika",
+    "name": "Paprika Recipe Manager",
+    "url": "https://www.paprikaapp.com",
+    "kind": "direct",
+    "oneLiner": "A recipe collector with a day, week and month meal calendar, aisle-sorted grocery lists and hands-free cook mode. You bring the recipes.",
+    "audience": "Home cooks who collect recipes from websites and want to plan, shop and cook from one library; families can share via Premium",
+    "pricing": "Free to download: up to 50 recipes on one device, one grocery list. Paprika 4 Premium unlocks unlimited recipes, cloud sync and family sharing; US App Store lists $14.99, or $9.99 for Paprika 3 owners (price period not stated on the listing). New subscribers get a 1-week free trial. Paprika 3 was a one-time purchase per platform.",
+    "platforms": [
+      "iOS",
+      "macOS",
+      "Android",
+      "Windows",
+      "Apple Watch"
+    ],
+    "strengths": [
+      "Imports recipes from almost any website",
+      "Day, week and month meal calendar with reusable menus",
+      "Grocery list combines matching items and sorts by aisle",
+      "Cook mode with voice commands and kept-awake screen",
+      "Syncs across iPhone, iPad, Mac, Android and Windows"
+    ],
+    "weaknesses": [
+      "No suggestions: you choose and plan every meal yourself",
+      "Family sharing and sync sit behind the Premium subscription",
+      "Old one-time buyers resent the move to a subscription",
+      "Version 4 grocery list shows items under the wrong aisle for some users",
+      "Calendar shows small, truncated recipe names"
+    ],
+    "reviews": {
+      "rating": 4.9,
+      "count": "54.8k",
+      "store": "App Store (US)",
+      "praise": [
+        {
+          "quote": "It's super easy to populate a shopping list and it makes grocery shopping way less painful.",
+          "source": "paprika-s3"
+        },
+        {
+          "quote": "I love the new update and being able to tell it to advance to next steps while cooking.",
+          "source": "paprika-s3"
+        },
+        {
+          "quote": "We love this app. I use it almost every day and so does my husband.",
+          "source": "paprika-s3"
+        }
+      ],
+      "complaints": [
+        {
+          "quote": "I bought this app because it advertised family sharing. That's never worked and apple has no support to help with that.",
+          "source": "paprika-s3"
+        },
+        {
+          "quote": "I paid for this app for four devices and now they want a yearly subscription too?",
+          "source": "paprika-s3"
+        },
+        {
+          "quote": "They removed features from an app that I paid for and stuck it behind a yearly paywall.",
+          "source": "paprika-s3"
+        },
+        {
+          "quote": "when I check items off on the grocery list, other items shift between aisles, which is very annoying.",
+          "source": "paprika-s3"
+        },
+        {
+          "quote": "Calendar no longer shows full name of recipe evenings the tiny font. You have to open each day to see the name",
+          "source": "paprika-s3"
+        },
+        {
+          "quote": "Recipes are completely wrong from URL importing and I have to basically rewrite them all manually.",
+          "source": "paprika-s3"
+        }
+      ]
+    },
+    "position": {
+      "x": 0.05,
+      "y": 0.3
+    },
+    "brand": {
+      "logo": "images/paprika-logo.jpg",
+      "colors": [],
+      "fonts": []
+    },
+    "screenshots": [
+      {
+        "file": "images/paprika-1.jpg",
+        "source": "store",
+        "moment": "recipe",
+        "device": "phone",
+        "caption": "\"Save recipes\" (websites, social media, cookbooks, handwritten cards)"
+      },
+      {
+        "file": "images/paprika-2.jpg",
+        "source": "store",
+        "moment": "cook",
+        "device": "phone",
+        "caption": "\"Cook hands-free\" (cross off ingredients, scale servings)"
+      },
+      {
+        "file": "images/paprika-3.jpg",
+        "source": "store",
+        "moment": "shop",
+        "device": "phone",
+        "caption": "\"Go shopping\" (matching items combined, grocery list by aisle)"
+      },
+      {
+        "file": "images/paprika-4.jpg",
+        "source": "store",
+        "moment": "plan",
+        "device": "phone",
+        "caption": "\"Plan ahead\" (day, week and month views)"
+      },
+      {
+        "file": "images/paprika-5.jpg",
+        "source": "store",
+        "moment": "onboarding",
+        "device": "phone",
+        "caption": "\"Sync & share\" (family accounts, one subscription, all devices)"
+      }
+    ],
+    "sources": [
+      "paprika-s1",
+      "paprika-s2",
+      "paprika-s3"
+    ],
+    "checked": "2026-12-06"
+  },
+  "sources": [
+    {
+      "id": "paprika-s1",
+      "title": "Paprika Recipe Manager 4, App Store listing (price, in-app purchases, screenshots)",
+      "url": "https://apps.apple.com/us/app/paprika-recipe-manager-4/id1303222868",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "paprika-s2",
+      "title": "Paprika Recipe Manager, official site (features, free vs Premium)",
+      "url": "https://www.paprikaapp.com",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "paprika-s3",
+      "title": "Paprika Recipe Manager 4, App Store customer reviews (US, Oct to Dec 2026)",
+      "url": "https://apps.apple.com/us/app/paprika-recipe-manager-4/id1303222868?see-all=reviews",
+      "checked": "2026-12-06"
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+@import url("https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800;900&family=Lexend:wght@400;500;600;700&family=Red+Hat+Mono:wght@500;700&display=swap");
+
+:root {
+  --color-bg: #fff8e1;
+  --color-surface: #ffffff;
+  --color-surface-2: #fff0c2;
+  --color-text: #14142b;
+  --color-text-muted: #4a4a66;
+  --color-border: #14142b;
+  --color-accent: #335fff;
+  --color-accent-text: #ffffff;
+  --color-accent-soft: #dfe6ff;
+  --color-positive: #1f9d55;
+  --color-negative: #e0353d;
+  --color-chart-1: #335fff;
+  --color-chart-2: #ffd84d;
+  --color-chart-3: #ff8fb1;
+  --color-chart-4: #14142b;
+
+  --font-display: "Unbounded", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Lexend", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Red Hat Mono", ui-monospace, monospace;
+  --weight-body: 400;
+  --weight-strong: 600;
+  --weight-display: 800;
+  --case-display: uppercase;
+  --tracking-display: -0.01em;
+  --leading-tight: 1.05;
+  --leading-body: 1.4;
+
+  --text-xs: 0.8125rem;
+  --text-sm: 0.9375rem;
+  --text-md: 1.0625rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.625rem;
+  --text-2xl: 2.25rem;
+  --text-3xl: 3.25rem;
+  --text-4xl: 5rem;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --space-10: 128px;
+
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --radius-pill: 999px;
+  --border-width: 2px;
+  --shadow-sm: 3px 3px 0 var(--color-border);
+  --shadow-md: 5px 5px 0 var(--color-border);
+}

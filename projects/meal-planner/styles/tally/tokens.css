@@ -1,0 +1,58 @@
+@import url("https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@400;500;600;700&family=Atkinson+Hyperlegible:wght@400;700&display=swap");
+
+:root {
+  --color-bg: #f3efe4;
+  --color-surface: #fbf8f0;
+  --color-surface-2: #ebe5d4;
+  --color-text: #22211b;
+  --color-text-muted: #6b6656;
+  --color-border: #cfc7b0;
+  --color-accent: #6d6d17;
+  --color-accent-text: #fbf8f0;
+  --color-accent-soft: #e4e2c8;
+  --color-positive: #3f6b3a;
+  --color-negative: #a3402a;
+  --color-chart-1: #6d6d17;
+  --color-chart-2: #22211b;
+  --color-chart-3: #b9ad8e;
+  --color-chart-4: #e3dcc8;
+
+  --font-display: "Spline Sans Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --font-body: "Atkinson Hyperlegible", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "Spline Sans Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --weight-body: 400;
+  --weight-strong: 700;
+  --weight-display: 600;
+  --case-display: uppercase;
+  --tracking-display: 0.02em;
+  --leading-tight: 1.15;
+  --leading-body: 1.45;
+
+  --text-xs: 0.6875rem;
+  --text-sm: 0.8125rem;
+  --text-md: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.875rem;
+  --text-3xl: 2.5rem;
+  --text-4xl: 3.5rem;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --space-10: 128px;
+
+  --radius-sm: 2px;
+  --radius-md: 3px;
+  --radius-lg: 4px;
+  --radius-pill: 4px;
+  --border-width: 1px;
+  --shadow-sm: none;
+  --shadow-md: none;
+}

@@ -1,0 +1,158 @@
+{
+  "competitor": {
+    "id": "plan-to-eat",
+    "name": "Plan to Eat",
+    "url": "https://www.plantoeat.com",
+    "kind": "direct",
+    "oneLiner": "A recipe clipper, drag-and-drop meal calendar and auto-built shopping list, with step-by-step cooking and one account for the household.",
+    "audience": "Home cooks and families who already have favourite recipes and want to plan the week, shop and cook from one place",
+    "pricing": "14-day free trial, no card. $5.95 a month or $49 a year on plantoeat.com (50% off once a year); $54.99 one-year membership in the US App Store. One subscription covers every feature and device, and the household.",
+    "platforms": [
+      "iOS",
+      "Android",
+      "Web"
+    ],
+    "strengths": [
+      "Recipe clipper imports from websites, Instagram, TikTok and Pinterest",
+      "Meal calendar with reusable menus, leftovers and a plan note",
+      "Shopping list builds from the plan, by store and aisle, with grocery delivery",
+      "Step-by-step Cook View with named timers",
+      "One account shared across the household's devices"
+    ],
+    "weaknesses": [
+      "Planning starts from an empty calendar: no recipes or suggestions of its own",
+      "Subscription only after the trial; some users lost access to recipes when the trial ended",
+      "Free-text ingredients, so the list does not combine amounts unless units match",
+      "Mobile navigation changes slowed recipe import for some users",
+      "Shopping list cannot be exported or switched off per recipe"
+    ],
+    "reviews": {
+      "rating": 4.8,
+      "count": "6.1k",
+      "store": "App Store (US)",
+      "praise": [
+        {
+          "quote": "Plan to Eat has been a game changer for our family.",
+          "source": "plan-to-eat-s3"
+        },
+        {
+          "quote": "Add a recipe to the calendar and it adds the ingredients to your grocery list.",
+          "source": "plan-to-eat-s3"
+        },
+        {
+          "quote": "I love being able to choose my weekly menu and not having to make a grocery list.",
+          "source": "plan-to-eat-s3"
+        },
+        {
+          "quote": "Our young adult children now plan their meals on their own because they grew up with PTE",
+          "source": "plan-to-eat-s3"
+        }
+      ],
+      "complaints": [
+        {
+          "quote": "Was free until it wasn't. That's all I have to say. Lost my recipes bc of this.",
+          "source": "plan-to-eat-s3"
+        },
+        {
+          "quote": "I really dislike all the added steps to get to where I need to.",
+          "source": "plan-to-eat-s3"
+        },
+        {
+          "quote": "The calendar is so much smaller and the format does not flow as well as it used to.",
+          "source": "plan-to-eat-s3"
+        },
+        {
+          "quote": "there isn't a way to export the shopping list to something like iOS lists.",
+          "source": "plan-to-eat-s3"
+        },
+        {
+          "quote": "it automatically adds every recipe ingredient to the shopping list and there's no way to turn that off.",
+          "source": "plan-to-eat-s3"
+        },
+        {
+          "quote": "Every field is free text so you have to make sure that all of your units/item are uniform",
+          "source": "plan-to-eat-s3"
+        }
+      ]
+    },
+    "position": {
+      "x": 0.1,
+      "y": 0.5
+    },
+    "brand": {
+      "logo": "images/plan-to-eat-logo.jpg",
+      "colors": [],
+      "fonts": []
+    },
+    "screenshots": [
+      {
+        "file": "images/plan-to-eat-1.jpg",
+        "source": "store",
+        "moment": "plan",
+        "device": "phone",
+        "caption": "\"The Meal Planner trusted by 40,000+ families since 2009\""
+      },
+      {
+        "file": "images/plan-to-eat-2.jpg",
+        "source": "store",
+        "moment": "recipe",
+        "device": "phone",
+        "caption": "\"Save recipes from anywhere\""
+      },
+      {
+        "file": "images/plan-to-eat-3.jpg",
+        "source": "store",
+        "moment": "recipe",
+        "device": "phone",
+        "caption": "\"All your recipes in one place\""
+      },
+      {
+        "file": "images/plan-to-eat-4.jpg",
+        "source": "store",
+        "moment": "shop",
+        "device": "phone",
+        "caption": "\"An organized list made for you\""
+      },
+      {
+        "file": "images/plan-to-eat-5.jpg",
+        "source": "store",
+        "moment": "shop",
+        "device": "phone",
+        "caption": "\"Deliver groceries to your door\""
+      },
+      {
+        "file": "images/plan-to-eat-6.jpg",
+        "source": "store",
+        "moment": "cook",
+        "device": "phone",
+        "caption": "\"Cook smarter step-by-step\""
+      }
+    ],
+    "sources": [
+      "plan-to-eat-s1",
+      "plan-to-eat-s2",
+      "plan-to-eat-s3"
+    ],
+    "checked": "2026-12-06"
+  },
+  "sources": [
+    {
+      "id": "plan-to-eat-s1",
+      "title": "Plan to Eat pricing",
+      "url": "https://www.plantoeat.com/pricing",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "plan-to-eat-s2",
+      "title": "Plan to Eat, App Store listing (price, in-app purchase, screenshots)",
+      "url": "https://apps.apple.com/us/app/plan-to-eat/id1215348056",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "plan-to-eat-s3",
+      "title": "Plan to Eat, App Store customer reviews (US, 2026)",
+      "url": "https://apps.apple.com/us/app/plan-to-eat/id1215348056?see-all=reviews",
+      "checked": "2026-12-06"
+    }
+  ]
+}
