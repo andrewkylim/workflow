@@ -65,7 +65,7 @@ Once the styles are reviewed, two quick ways to keep exploring:
 Once a style stands out, map the whole product in it:
 
 ```
-/deep-dive lifting-tracker dark-athletic
+/deep-dive meal-planner supper-table
 ```
 
 The agent first writes a flow map (sections, screens and the actions that link them), which appears straight away as its own tab with placeholders, so you can adjust the map before anything is designed. It then forks the style's tokens into the deep dive, so refining it never changes the shared style, and generates the remaining screens section by section. On the canvas, sections are rows and arrows show the flow; "Phone only" switches to showing desktop layouts too.

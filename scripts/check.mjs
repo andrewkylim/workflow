@@ -452,7 +452,10 @@ async function checkDeepDives(slug, divesDir, projectStyles) {
         if (missing.length) fail(at('tokens.css'), `missing tokens ${missing.join(', ')}`);
       }
     } catch {
-      fail(at('tokens.css'), `missing; copy styles/${flow.fromStyle}/tokens.css here`);
+      // A map under review (flow.json and brief.md only) doesn't need the fork yet.
+      const hasScreens = (await fs.readdir(dd)).some((f) => f.endsWith('.html'));
+      if (hasScreens) fail(at('tokens.css'), `missing; copy styles/${flow.fromStyle}/tokens.css here`);
+      else console.log(`  · map only: copy the style's tokens.css here before generating screens`);
     }
 
     const ids = new Set();

@@ -255,7 +255,7 @@ Then stop and show the person the map: the canvas already draws it, with "not ge
 
 ### 2. Fork the style
 
-Copy `styles/<style-id>/tokens.css` and `style.md` (or the project style's, from `projects/<slug>/styles/<style-id>/`) into the deep-dive folder. The dive's screens use this copy, so refining the dive ("make the lime softer") changes only this file and never the shared style. Keep every token name.
+Once the visual review's fixes have landed, copy `styles/<style-id>/tokens.css` and `style.md` (or the project style's, from `projects/<slug>/styles/<style-id>/`) into the deep-dive folder. The dive's screens use this copy, so refining the dive ("make the lime softer") changes only this file and never the shared style. Keep every token name.
 
 ### 3. Bring in the explore screens
 
@@ -265,6 +265,8 @@ Copy each explore screen in `projects/<slug>/<style-id>/` into the dive folder, 
 <link rel="stylesheet" href="../../../../styles/base.css">
 <link rel="stylesheet" href="tokens.css">
 ```
+
+Images move one level deeper too: `../assets/<style-id>/` becomes `../../assets/<style-id>/`.
 
 These screens are the reference for the rest: new screens must match their components, spacing, navigation and tone.
 

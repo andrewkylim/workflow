@@ -78,7 +78,11 @@ for (const slug of slugs) {
   }
   for (const style of manifest.styles || []) {
     // A project's own style (projects/<slug>/styles/<id>/) or a shared one.
-    const tokens = (await mtime(path.join(ROOT, 'projects', slug, 'styles', style, 'tokens.css'))) || (await mtime(path.join(ROOT, 'styles', style, 'tokens.css')));
+    const tokenFile = (await mtime(path.join(ROOT, 'projects', slug, 'styles', style, 'tokens.css'))) || (await mtime(path.join(ROOT, 'styles', style, 'tokens.css')));
+    // A redrawn picture in the style's assets makes its screens stale too.
+    const assetDir = path.join(ROOT, 'projects', slug, 'assets', style);
+    const assets = await Promise.all((await fs.readdir(assetDir).catch(() => [])).map((f) => mtime(path.join(assetDir, f))));
+    const tokens = Math.max(tokenFile, ...assets);
     for (const screen of manifest.screens || []) {
       const html = path.join(ROOT, 'projects', slug, style, `${screen.id}.html`);
       const source = await mtime(html);

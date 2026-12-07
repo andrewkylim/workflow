@@ -133,7 +133,7 @@ if (kind === 'doodle') {
   const opts = { seed, ...(!argv.includes('--no-bg') ? { backgroundColor: [hex(soft)], backgroundType: ['solid'], radius: 50 } : {}) };
   if (set === 'open-peeps') {
     // Friendly faces only, and no masks, eyepatches or other props unless asked for.
-    Object.assign(opts, { clothingColor: [hex(accent)], face: ['calm', 'cheeky', 'cute', 'driven', 'explaining', 'smile', 'smileBig', 'smileLOL', 'smileTeethGap'], maskProbability: 0, accessoriesProbability: 0 });
+    Object.assign(opts, { clothingColor: [hex(accent)], face: ['calm', 'cheeky', 'cute', 'driven', 'explaining', 'smile', 'smileBig', 'smileTeethGap'], maskProbability: 0, accessoriesProbability: 0 });
   }
   if (set === 'notionists') Object.assign(opts, { gestureProbability: 0, bodyIconProbability: 0 });
   svg = createAvatar(style, opts).toString();
