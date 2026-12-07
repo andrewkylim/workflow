@@ -56,17 +56,19 @@ The control: Whose Night dressed as every meal planner in the store, white and g
   .mf-top nav a.is-active { color:var(--color-text); box-shadow:inset 0 -3px 0 var(--color-accent); }
   ```
 
-- **Dinner card** (`photo-first-recipe-cards`, `no-cook-or-headcount-per-night`, `effort-missing-from-the-plan`): the market's recipe row. Photo on the left (88px square, rounded 12px), day in small green caps, dinner name in Lato 700 wrapping in full, then one grey meta line: cook as plain grey text ("Nadia cooking"), "4 eating", minutes with a clock icon. The note below in a small grey line. The cook is a label, not a face, as the market would show it.
+- **Dinner card** (`photo-first-recipe-cards`, `no-cook-or-headcount-per-night`, `effort-missing-from-the-plan`): the market's recipe row, compact so all seven nights fit one phone screen above the button. Photo on the left (48px square on phone), day in small green caps running into the dinner name (Lato 700, 15px, wrapping in full), then one grey meta line: the cook's initial in a small grey 16px chip, the cook as grey text ("Nadia cooking"), "4 eating", minutes with a clock icon. The note below in one small grey line. The cook is an account initial, not a face, as the market would show it. Desktop keeps the big photo-on-top cards.
   ```html
   <article class="mf-dinner">
     <img src="../assets/market-fresh/fajitas.jpg" alt="">
     <div><p class="mf-day">Mon 7</p><h3>Sheet-pan chicken fajitas</h3>
-      <p class="mf-meta">Nadia cooking · 4 eating · 35 min</p><p class="mf-note">Mild for Theo</p></div>
+      <p class="mf-meta"><i class="mf-cook">N</i>Nadia cooking · 4 eating · 35 min</p><p class="mf-note">Mild for Theo</p></div>
   </article>
   ```
   ```css
-  .mf-dinner { display:grid; grid-template-columns:88px 1fr; gap:var(--space-3); align-items:start; padding:var(--space-3); background:var(--color-bg); border-radius:var(--radius-lg); box-shadow:var(--shadow-sm); }
-  .mf-dinner img { width:88px; height:88px; object-fit:cover; border-radius:var(--radius-md); }
+  .mf-dinner { display:grid; grid-template-columns:48px 1fr; gap:10px; align-items:start; padding:6px var(--space-2); background:var(--color-bg); border:var(--border-width) solid var(--color-border); border-radius:var(--radius-md); }
+  .mf-dinner img { width:48px; height:48px; object-fit:cover; border-radius:var(--radius-sm); }
+  .mf-dinner .mf-day { float:left; margin-right:6px; line-height:18px; }
+  .mf-cook { display:inline-grid; place-items:center; width:16px; height:16px; margin-right:4px; border-radius:50%; background:var(--color-surface-2); color:var(--color-text-muted); font-size:9px; font-weight:700; }
   .mf-day { margin:0; font-size:var(--text-xs); font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:var(--color-accent-ink); }
   .mf-dinner h3 { margin:2px 0; font:var(--weight-strong) var(--text-md)/var(--leading-tight) var(--font-display); }
   .mf-meta, .mf-note { margin:0; font-size:var(--text-sm); color:var(--color-text-muted); }
@@ -102,7 +104,7 @@ The control: Whose Night dressed as every meal planner in the store, white and g
   .mf-aisle { display:flex; justify-content:space-between; padding:var(--space-2) var(--space-4); background:var(--color-surface); font-size:var(--text-xs); font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:var(--color-text-muted); }
   ```
 - **At home row** (`cupboard-items-left-to-the-user`): a collapsed grey row with a caret, "At home (6)", the staples listed in one grey line.
-- **Add item** (`list-cannot-leave-the-app`): a green round floating button with a plus, 56px, bottom right above the tab bar, labelled "Add item". "Send list" is a text link with the export icon in the header.
+- **Add item** (`list-cannot-leave-the-app`): on phone an "Add item" row at the top of the list, a green plus circle and green label, never a floating button over the rows; on desktop a green pill beside "Send list". "Send list" is a text link with the export icon in the header.
 - **Cook step** (`step-text-is-the-biggest-thing`, `step-amounts-away-from-step`): recipe photo header (as Mealime's and Plan to Eat's recipe pages), a white card that overlaps it, "Step 3 of 6" in a green soft pill, step text in Lato 700 at 28px, ingredients as a bullet list under it (Mealime's layout).
   ```css
   .mf-step { font:var(--weight-strong) 28px/1.3 var(--font-display); }

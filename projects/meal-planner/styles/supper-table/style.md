@@ -141,7 +141,7 @@ Warm, sociable and homely, like a kitchen table laid for whoever's in tonight: c
 
 ## Imagery
 
-Open Peeps portraits by Pablo Stanley via DiceBear (CC0), made with `npm run art -- meal-planner supper-table person <seed> person-<name> --set open-peeps`, in `assets/supper-table/`: `person-nadia.svg`, `person-callum.svg`, `person-isla.svg`, `person-theo.svg`, `person-june.svg`, `person-ruth.svg`. Seeds were chosen by looking at candidates so each face fits the person (Isla 11, Theo 7, June a child, Ruth the grandmother): Nadia-a6, Callum-b4, Isla2, Theo, June8, Ruth8. Use the same file every time so faces match across screens. No food photos: portraits are the pictures.
+Open Peeps portraits by Pablo Stanley via DiceBear (CC0), made with `npm run art -- meal-planner supper-table person <seed> person-<name> --set open-peeps`, in `assets/supper-table/`: `person-nadia.svg`, `person-callum.svg`, `person-isla.svg`, `person-theo.svg`, `person-june.svg`, `person-ruth.svg`. Seeds were chosen by looking at candidates so each face fits the person (Isla 11, Theo 7, June a child, Ruth the grandmother): Nadia-95, Callum-b4, Isla2, Theo-89, June8, Ruth-251. Use the same file every time so faces match across screens. No food photos: portraits are the pictures. Ruth is in her seventies (grey hair, soft face); children are drawn with child proportions; no tears, frowns or open-mouth shouts.
 
 ## Desktop
 

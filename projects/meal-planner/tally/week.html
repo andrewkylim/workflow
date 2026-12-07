@@ -165,9 +165,10 @@ body { background: var(--color-bg); }
 .w-head { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-3); }
 .w-title h1 { font-size: var(--text-2xl); }
 .dates { font: 500 var(--text-sm)/1.4 var(--font-mono); margin-top: 2px; }
-.share { display: flex; gap: 4px; padding-top: 4px; }
+.share { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; padding-top: 4px; }
+.share .boxes { display: flex; gap: 4px; }
+.share .names { font: 500 var(--text-xs)/1.2 var(--font-mono); color: var(--color-text-muted); white-space: nowrap; }
 .sharing { margin: var(--space-2) 0 var(--space-3); }
-.sharing .names { display: none; }
 .working { display: none; }
 .side { display: none; }
 .cta { position: fixed; left: 0; right: 0; bottom: 61px; padding: var(--space-2) var(--space-4); background: var(--color-bg); border-top: var(--border-width) solid var(--color-border); z-index: 4; }
@@ -220,9 +221,9 @@ body { background: var(--color-bg); }
 <main class="main">
 <header class="w-head">
   <div class="w-title"><h1>This week</h1><p class="dates">Mon 7 – Sun 13 Dec</p></div>
-  <div class="share"><span class="who">N</span><span class="who">C</span></div>
+  <div class="share"><span class="boxes"><span class="who">N</span><span class="who">C</span></span><span class="names">Nadia and Callum</span></div>
 </header>
-<div class="sharing"><p class="names">Nadia and Callum</p><p class="entry"><time>19:32</time><span>Callum added Thursday's salmon · 8 min ago</span></p></div>
+<div class="sharing"><p class="entry"><time>19:32</time><span>Callum added Thursday's salmon · 8 min ago</span></p></div>
 <div class="tally">
   <p class="t-line"><span>7 nights</span><i></i><b>6 dinners · 1 off</b></p>
   <p class="t-line"><span>23 items</span><i></i><b><span class="acc">17 to buy</span> · 6 at home</b></p>

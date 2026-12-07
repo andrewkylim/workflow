@@ -61,24 +61,26 @@
     .sharing .avatars { grid-area: a; justify-self: end; } .sharing .names { grid-area: n; justify-self: end; font-size: var(--text-xs); font-weight: var(--weight-strong); }
     h1 { font-size: var(--text-xl); }
     .dates { margin-top: 4px; font-weight: var(--weight-strong); font-size: var(--text-sm); }
-    .phone-strip { margin-top: 18px; }
+    .phone-strip { margin-top: 15px; }
+    .phone-strip .mag { height: 38px; }
     .sync { display: flex; align-items: center; gap: var(--space-2); margin: 4px 0 0; white-space: nowrap; font-size: var(--text-xs); color: var(--color-text-muted); }
-    .key { margin: 10px 0 var(--space-3); font-size: 12px; font-weight: var(--weight-strong); line-height: 1.6; }
+    .key { margin: 8px 0 10px; font-size: 12px; font-weight: var(--weight-strong); line-height: 1.4; }
     .key span { white-space: nowrap; }
     .key i { display: inline-block; width: 14px; height: 14px; margin: 0 4px -2px 0; border: var(--border-width) solid var(--color-border); border-radius: 4px; }
     .key i.c-off { border-style: dashed; }
 
-    .week { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .week { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .night { position: relative; display: flex; flex-direction: column; min-height: 0; border: var(--border-width) solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface); box-shadow: var(--shadow-sm); }
     .band { display: flex; align-items: baseline; gap: 6px; padding: 4px var(--space-3) 3px; border-bottom: var(--border-width) solid var(--color-border); border-radius: calc(var(--radius-md) - 2px) calc(var(--radius-md) - 2px) 0 0; }
     .dname { font: 900 var(--text-md)/1 var(--font-display); text-transform: uppercase; }
     .dnum { font: 700 var(--text-xs)/1 var(--font-display); }
     .band.c-all .dname, .band.c-all .dnum { background: var(--color-surface); padding: 2px 4px; border-radius: 4px; }
-    .sticker { position: absolute; top: -9px; right: -6px; width: 36px; height: 36px; transform: rotate(10deg); }
-    .dinner { padding: 5px var(--space-3) 0; font: 600 15.5px/1.15 var(--font-body); text-transform: none; letter-spacing: 0; }
-    .note { padding: 2px var(--space-3) 0; font-size: 11px; line-height: 1.25; color: var(--color-text-muted); }
-    .foot { margin-top: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 0 8px; padding: 5px 40px 6px var(--space-3); font-size: 11px; font-weight: var(--weight-strong); }
-    .mins { position: absolute; right: 5px; bottom: 5px; display: grid; place-items: center; align-content: center; width: 34px; height: 34px; border: var(--border-width) solid var(--color-border); border-radius: 50%; background: var(--color-chart-2); font: 600 7px/1 var(--font-body); text-transform: uppercase; transform: rotate(-8deg); }
+    .band .chip { align-self: center; width: 22px; height: 22px; margin-left: 2px; }
+    .night > .sticker { display: none; }
+    .dinner { padding: 3px var(--space-3) 0; font: 600 15.5px/1.15 var(--font-body); text-transform: none; letter-spacing: 0; }
+    .note { padding: 1px var(--space-3) 0; font-size: 13px; line-height: 1.18; color: var(--color-text-muted); }
+    .foot { margin-top: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 0 8px; padding: 3px var(--space-3) 4px; font-size: 13px; font-weight: var(--weight-strong); }
+    .mins { position: absolute; top: -8px; right: 20px; display: grid; place-items: center; align-content: center; width: 38px; height: 38px; border: var(--border-width) solid var(--color-border); border-radius: 50%; background: var(--color-chart-2); font: 600 10px/1 var(--font-body); text-transform: uppercase; transform: rotate(-8deg); }
     .mins b { font: 900 var(--text-xs)/1 var(--font-display); }
     .mins.off { background: var(--color-chart-3); }
     .cook { display: inline-flex; align-items: center; gap: 5px; }
@@ -106,17 +108,17 @@
       .wrap { display: block; }
       .phone-strip { display: none; }
 
-      .planner { display: grid; grid-template-columns: repeat(7, 1fr); gap: var(--space-4); margin-top: var(--space-5); }
-      .col { display: grid; grid-template-rows: auto 1fr; gap: var(--space-4); }
-      .bigmag { display: grid; place-items: center; height: 84px; border: var(--border-width) solid var(--color-border); border-radius: var(--radius-lg); box-shadow: var(--shadow-md); font: 900 var(--text-3xl)/1 var(--font-display); }
-      .bigmag.c-all span { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--color-surface); border: var(--border-width) solid var(--color-border); font-size: var(--text-xl); }
-      .bigmag.c-off { border-style: dashed; }
-      .week { display: contents; }
+      .planner { margin-top: var(--space-6); }
+      .week { grid-template-columns: repeat(7, 1fr); gap: var(--space-4); }
       .night { box-shadow: var(--shadow-md); }
-      .band { padding: var(--space-2) var(--space-3); }
-      .dname { font-size: var(--text-lg); }
-      .dnum { font-size: var(--text-sm); }
-      .mins { top: 136px; bottom: auto; right: 12px; width: 58px; height: 58px; font-size: 10px; }
+      /* The magnet strip grows into the column heads: one magnet per night */
+      .band { justify-content: center; align-items: center; gap: var(--space-2); height: 72px; margin: -10px -6px 0; padding: 0 var(--space-2); border: var(--border-width) solid var(--color-border); border-radius: var(--radius-md); box-shadow: var(--shadow-md); transform: rotate(-1.5deg); }
+      .night:nth-child(even) .band { transform: rotate(1.5deg); }
+      .band.c-off { border-style: dashed; }
+      .dname { font-size: var(--text-xl); }
+      .dnum { font: 900 var(--text-xl)/1 var(--font-display); }
+      .band.c-all .dname, .band.c-all .dnum { padding: 4px 6px; border: var(--border-width) solid var(--color-border); }
+      .mins { top: 158px; bottom: auto; right: 12px; width: 58px; height: 58px; font-size: 10px; }
       .mins b { font-size: var(--text-lg); }
       .dinner { min-height: 84px; padding: var(--space-3) var(--space-3) 0; font-size: var(--text-lg); line-height: 1.2; }
 
@@ -125,7 +127,8 @@
       .note { font-size: var(--text-sm); }
       .dock .primary { min-height: 60px; font-size: var(--text-sm); }
       .dock .primary svg { display: block; }
-      .sticker { position: static; width: 68px; height: 68px; margin: var(--space-3) var(--space-3) 0; transform: rotate(-6deg); }
+      .band .chip { display: none; }
+      .night > .sticker { display: block; position: static; width: 68px; height: 68px; margin: var(--space-3) var(--space-3) 0; transform: rotate(-6deg); }
       .night { padding-bottom: 0; }
       .night .sticker { order: 3; }
       .night .note { order: 4; }
@@ -134,8 +137,7 @@
       .lower { display: grid; grid-template-columns: 1.3fr 1.2fr 1fr; gap: var(--space-5); margin-top: var(--space-6); }
       .aside { display: block; padding: var(--space-4) var(--space-5); border: var(--border-width) solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface); box-shadow: var(--shadow-sm); }
       .aside h3 { font-size: var(--text-sm); margin-bottom: var(--space-3); }
-      .key { margin: 0; display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-5); font-size: 0; }
-      .key span { font-size: var(--text-md); line-height: 1.2; }
+      .key { margin: 0; font-size: var(--text-md); line-height: 1.9; }
       .key i { width: 18px; height: 18px; }
       .people { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-2) var(--space-4); font-size: var(--text-sm); }
       .people li { display: flex; align-items: center; gap: var(--space-2); font-weight: var(--weight-strong); }
@@ -145,12 +147,8 @@
       .free { display: inline-block; margin-top: var(--space-3); padding: 3px 10px; border: var(--border-width) solid var(--color-border); border-radius: var(--radius-pill); background: var(--color-chart-2); font-size: var(--text-xs); font-weight: var(--weight-strong); }
     }
 
-    .bigmag { display: none; }
-    .col { display: contents; }
     .lower { display: none; }
     @media (min-width: 900px) {
-      .bigmag { display: grid; }
-      .col { display: grid; }
       .lower { display: grid; }
       .phone-key { display: none; }
     }
@@ -178,69 +176,62 @@
 
   <section class="planner">
     <div class="week">
-  <div class="col"><span class="bigmag c-nadia">M</span>
-  <article class="night">
-    <header class="band c-nadia"><span class="dname">Mon</span><span class="dnum">7</span></header>
+<article class="night">
+    <header class="band c-nadia"><span class="dname">Mon</span><span class="dnum">7</span><img class="chip" src="../assets/fridge-door/fajitas.svg" alt=""></header>
     <span class="mins"><b>35</b>min</span>
     <h2 class="dinner">Sheet-pan chicken fajitas</h2>
     <p class="note">Mild for Theo</p>
     <footer class="foot"><span class="cook"><i class="dot c-nadia"></i>Nadia</span><span class="eat">4 eating</span></footer>
     <img class="sticker" src="../assets/fridge-door/fajitas.svg" alt="">
-  </article></div>
-  <div class="col"><span class="bigmag c-callum">T</span>
-  <article class="night">
-    <header class="band c-callum"><span class="dname">Tue</span><span class="dnum">8</span></header>
+  </article>
+<article class="night">
+    <header class="band c-callum"><span class="dname">Tue</span><span class="dnum">8</span><img class="chip" src="../assets/fridge-door/meatballs.svg" alt=""></header>
     <span class="mins"><b>40</b>min</span>
     <h2 class="dinner">Turkey meatballs and spaghetti</h2>
     <p class="note">Cook double: 2 for Wednesday lunch</p>
     <footer class="foot"><span class="cook"><i class="dot c-callum"></i>Callum</span><span class="eat">4 eating</span></footer>
     <img class="sticker" src="../assets/fridge-door/meatballs.svg" alt="">
-  </article></div>
-  <div class="col"><span class="bigmag c-nadia">W</span>
-  <article class="night">
-    <header class="band c-nadia"><span class="dname">Wed</span><span class="dnum">9</span></header>
+  </article>
+<article class="night">
+    <header class="band c-nadia"><span class="dname">Wed</span><span class="dnum">9</span><img class="chip" src="../assets/fridge-door/dal.svg" alt=""></header>
     <span class="mins"><b>30</b>min</span>
     <h2 class="dinner">Red lentil dal with rice</h2>
     <p class="note">Callum home late</p>
     <footer class="foot"><span class="cook"><i class="dot c-nadia"></i>Nadia</span><span class="eat">3 eating</span></footer>
     <img class="sticker" src="../assets/fridge-door/dal.svg" alt="">
-  </article></div>
-  <div class="col"><span class="bigmag c-callum">T</span>
-  <article class="night">
-    <header class="band c-callum"><span class="dname">Thu</span><span class="dnum">10</span></header>
+  </article>
+<article class="night">
+    <header class="band c-callum"><span class="dname">Thu</span><span class="dnum">10</span><img class="chip" src="../assets/fridge-door/salmon.svg" alt=""></header>
     <span class="mins"><b>30</b>min</span>
     <h2 class="dinner">Salmon, potatoes and green beans</h2>
     <p class="note">Prep on Wednesday: take the salmon out of the freezer</p>
     <footer class="foot"><span class="cook"><i class="dot c-callum"></i>Callum</span><span class="eat">4 eating</span></footer>
     <img class="sticker" src="../assets/fridge-door/salmon.svg" alt="">
-  </article></div>
-  <div class="col"><span class="bigmag c-all"><span>F</span></span>
-  <article class="night">
-    <header class="band c-all"><span class="dname">Fri</span><span class="dnum">11</span></header>
+  </article>
+<article class="night">
+    <header class="band c-all"><span class="dname">Fri</span><span class="dnum">11</span><img class="chip" src="../assets/fridge-door/pizza.svg" alt=""></header>
     <span class="mins"><b>45</b>min</span>
     <h2 class="dinner">Homemade pizza night</h2>
     <p class="note">June stays</p>
     <footer class="foot"><span class="cook"><i class="dot c-all"></i>Everyone</span><span class="eat">5 eating</span></footer>
     <img class="sticker" src="../assets/fridge-door/pizza.svg" alt="">
-  </article></div>
-  <div class="col"><span class="bigmag c-off">S</span>
-  <article class="night is-off">
-    <header class="band c-off"><span class="dname">Sat</span><span class="dnum">12</span></header>
+  </article>
+<article class="night is-off">
+    <header class="band c-off"><span class="dname">Sat</span><span class="dnum">12</span><img class="chip" src="../assets/fridge-door/grandma.svg" alt=""></header>
     <span class="mins off"><svg class="icon icon-moon-stars" width="18" height="18" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M240 96a8 8 0 0 1-8 8h-16v16a8 8 0 0 1-16 0v-16h-16a8 8 0 0 1 0-16h16V72a8 8 0 0 1 16 0v16h16a8 8 0 0 1 8 8m-96-40h8v8a8 8 0 0 0 16 0v-8h8a8 8 0 0 0 0-16h-8v-8a8 8 0 0 0-16 0v8h-8a8 8 0 0 0 0 16m65.14 94.33A88.07 88.07 0 0 1 105.67 46.86a8 8 0 0 0-10.6-9.06A96 96 0 1 0 218.2 160.93a8 8 0 0 0-9.06-10.6"/></svg></span>
     <h2 class="dinner">At Grandma Ruth's</h2>
     <p class="note">Night off · Nothing to buy</p>
     <footer class="foot"><span class="cook"><i class="dot c-off"></i>Night off</span></footer>
     <img class="sticker" src="../assets/fridge-door/grandma.svg" alt="">
-  </article></div>
-  <div class="col"><span class="bigmag c-isla">S</span>
-  <article class="night">
-    <header class="band c-isla"><span class="dname">Sun</span><span class="dnum">13</span></header>
+  </article>
+<article class="night">
+    <header class="band c-isla"><span class="dname">Sun</span><span class="dnum">13</span><img class="chip" src="../assets/fridge-door/soup.svg" alt=""></header>
     <span class="mins"><b>50</b>min</span>
     <h2 class="dinner">Chicken noodle soup</h2>
     <p class="note">Isla's first time cooking it</p>
     <footer class="foot"><span class="cook"><i class="dot c-isla"></i>Isla, Callum helps</span><span class="eat">4 eating</span></footer>
     <img class="sticker" src="../assets/fridge-door/soup.svg" alt="">
-  </article></div>
+  </article>
       <a class="cta-tile" href="#"><svg class="icon icon-shopping-cart" width="30" height="30" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M230.14 58.87A8 8 0 0 0 224 56H62.68L56.6 22.57A8 8 0 0 0 48.73 16H24a8 8 0 0 0 0 16h18l25.56 140.29a24 24 0 0 0 5.33 11.27a28 28 0 1 0 44.4 8.44h45.42a27.75 27.75 0 0 0-2.71 12a28 28 0 1 0 28-28H91.17a8 8 0 0 1-7.87-6.57L80.13 152h116a24 24 0 0 0 23.61-19.71l12.16-66.86a8 8 0 0 0-1.76-6.56M104 204a12 12 0 1 1-12-12a12 12 0 0 1 12 12m96 0a12 12 0 1 1-12-12a12 12 0 0 1 12 12"/></svg><span>Make the shopping list (23 items)</span></a>
     </div>
   </section>

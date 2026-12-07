@@ -1,0 +1,12 @@
+{
+  "screen": "week",
+  "style": "supper-table",
+  "question": "How should sharing out the week's nights work?",
+  "created": "2026-12-07",
+  "variants": [
+    { "id": "deal-the-nights", "name": "Deal the nights", "idea": "The family's place cards sit in a hand at the bottom; drag a face onto a night to make them the cook. Unassigned nights glow until someone is dealt in." },
+    { "id": "claim-your-nights", "name": "Claim your nights", "idea": "A sign-up sheet: each adult taps the nights they can cook, and clashes or empty nights show in beetroot for the other to pick up. Invented: Callum's \"Can't do Wed, late meeting\" note." },
+    { "id": "fair-share", "name": "Fair share", "idea": "Who has cooked how much over the last four weeks, as a stack of plates per person, with next week's suggested split beneath it; accept the split with one tap. Invented: last four weeks' counts, Nadia 11, Callum 9, Isla 3, Everyone 4." },
+    { "id": "tonight-first", "name": "Tonight first", "idea": "Opens on tonight only: the cook's face, the dinner and who's eating, with tomorrow below and the rest of the week folded into a strip of faces. Sharing out happens one night at a time. Invented: the screen is seen on Mon 7 Dec, and Callum has confirmed Tuesday (\"Callum's on it\")." }
+  ]
+}

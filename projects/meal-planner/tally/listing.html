@@ -174,7 +174,6 @@ body { background: var(--color-bg); }
 .screen .back-link { display: inline-flex; gap: 6px; align-items: center; font: 500 var(--text-xs) var(--font-mono); text-transform: uppercase; text-decoration: none; }
 .screen .dish { margin-top: var(--space-2); font: 700 var(--text-xl)/1.15 var(--font-body); text-transform: none; letter-spacing: 0; }
 .screen .who-line { margin: 4px 0 var(--space-3); font: 500 var(--text-sm)/1.4 var(--font-mono); }
-.screen .sr { display: none; }
 .shot figcaption { margin-top: var(--space-2); font: 600 var(--text-xs)/1.3 var(--font-mono); text-transform: uppercase; letter-spacing: 0.04em; }
 .lines { margin-top: var(--space-5); }
 .lines li { display: grid; grid-template-columns: 30px 1fr; gap: var(--space-2); padding: var(--space-2) 0; border-top: var(--border-width) dotted var(--color-border); }
@@ -230,9 +229,9 @@ body { background: var(--color-bg); }
 <div class="shots">
   <figure class="shot"><div class="frame"><div class="screen s-week"><header class="w-head">
   <div class="w-title"><h1>This week</h1><p class="dates">Mon 7 – Sun 13 Dec</p></div>
-  <div class="share"><span class="who">N</span><span class="who">C</span></div>
+  <div class="share"><span class="boxes"><span class="who">N</span><span class="who">C</span></span><span class="names">Nadia and Callum</span></div>
 </header>
-<div class="sharing"><p class="names">Nadia and Callum</p><p class="entry"><time>19:32</time><span>Callum added Thursday's salmon · 8 min ago</span></p></div><div class="tally">
+<div class="sharing"><p class="entry"><time>19:32</time><span>Callum added Thursday's salmon · 8 min ago</span></p></div><div class="tally">
   <p class="t-line"><span>7 nights</span><i></i><b>6 dinners · 1 off</b></p>
   <p class="t-line"><span>23 items</span><i></i><b><span class="acc">17 to buy</span> · 6 at home</b></p>
   <p class="t-split"><span>Split</span> Nadia 2 nights · Callum 2 · Isla 1 · Everyone 1 · 1 night off</p>
@@ -283,8 +282,7 @@ body { background: var(--color-bg); }
 </div><section class="now">
   <p class="step-no">Now</p>
   <p class="step-text">Toss the chicken with the spices and oil, then lay it over the vegetables. Keep a quarter of the pan free of chilli flakes for Theo.</p>
-  <div class="mini"><p class="mini-head"><span>This step</span><span>For 4</span></p><ul><li><span class="amt">800 g</span><span class="ing">chicken thighs</span></li><li><span class="amt">2 tbsp</span><span class="ing">olive oil</span></li><li><span class="amt">2 tsp</span><span class="ing">cumin</span></li><li><span class="amt">1 tsp</span><span class="ing">smoked paprika</span></li><li><span class="amt">½ tsp</span><span class="ing">chilli flakes</span></li></ul>
-    <p class="sr">800 g chicken thighs · 2 tbsp olive oil · 2 tsp cumin · 1 tsp smoked paprika · ½ tsp chilli flakes</p></div>
+  <div class="mini"><p class="mini-head"><span>This step</span><span>For 4</span></p><ul><li><span class="amt">800 g</span><span class="ing">chicken thighs</span></li><li><span class="amt">2 tbsp</span><span class="ing">olive oil</span></li><li><span class="amt">2 tsp</span><span class="ing">cumin</span></li><li><span class="amt">1 tsp</span><span class="ing">smoked paprika</span></li><li><span class="amt">½ tsp</span><span class="ing">chilli flakes</span></li></ul></div>
   <div class="next-up"><p><b>Up next</b><br>Step 4 · Roast for 20 minutes, turning halfway</p><span class="timer"><svg class="icon icon-timer" width="16" height="16" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M128 44a92 92 0 1 0 92 92a92.1 92.1 0 0 0-92-92m0 176a84 84 0 1 1 84-84a84.09 84.09 0 0 1-84 84m42.83-126.83a4 4 0 0 1 0 5.66l-40 40a4 4 0 1 1-5.66-5.66l40-40a4 4 0 0 1 5.66 0M100 16a4 4 0 0 1 4-4h48a4 4 0 0 1 0 8h-48a4 4 0 0 1-4-4"/></svg>20 min</span></div>
 </section></div></div><figcaption>The step is the screen</figcaption></figure>
 </div>
@@ -299,7 +297,6 @@ body { background: var(--color-bg); }
     <p class="t-line"><span>Category</span><i></i><b>Food &amp; Drink</b></p>
     <p class="t-line"><span>Price</span><i></i><b>Free</b></p>
     <p class="t-line"><span>Sharing</span><i></i><b>Free</b></p>
-    <p class="t-line"><span>Whose Night Plus</span><i></i><b>$29.99 a year</b></p>
   </div>
 </section>
 </div>

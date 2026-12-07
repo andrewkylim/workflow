@@ -72,11 +72,11 @@ Brisk, punchy and backstage: a home kitchen run like a restaurant line, where ev
   .rail li::before { content: ""; position: absolute; z-index: 2; left: -12px; top: 12px; width: 18px; height: 12px;
     background: var(--color-surface-2); border: 2px solid var(--color-text-muted); border-radius: var(--radius-md); }
   ```
-- **Night off** (`leftovers-and-prep-on-the-calendar`): a greyer ticket with a red stamp; the brief's line sits under it so the night reads as planned, not as a gap.
+- **Night off** (`leftovers-and-prep-on-the-calendar`): a greyer ticket with a red stamp ("NIGHT OFF · AT GRANDMA RUTH'S") and only "Nothing to buy" under it, so the night reads as planned without saying it twice.
   ```html
   <article class="ticket off"><div class="stub">…<span class="mono">No fire</span></div>
     <div class="body"><span class="stamp">Night off · At Grandma Ruth's</span>
-    <p class="tk-line">At Grandma Ruth's · <b>Night off</b> · Nothing to buy</p></div></article>
+    <p class="tk-line">Nothing to buy</p></div></article>
   ```
   ```css
   .ticket.off { background: color-mix(in srgb, var(--color-text) 86%, var(--color-text-muted)); }

@@ -1,0 +1,57 @@
+{
+  "name": "Supper Table deep dive",
+  "fromStyle": "supper-table",
+  "created": "2026-12-07",
+  "sections": [
+    { "id": "start", "name": "Getting started", "screens": [
+      { "id": "listing", "name": "Store listing" },
+      { "id": "welcome", "name": "Welcome" },
+      { "id": "household", "name": "Who's at the table?" },
+      { "id": "invite-partner", "name": "Who else plans dinner?" }
+    ] },
+    { "id": "plan", "name": "Planning the week", "screens": [
+      { "id": "week-empty", "name": "First week, empty" },
+      { "id": "week", "name": "This week" },
+      { "id": "night", "name": "Edit a night" },
+      { "id": "dinners", "name": "Dinners" },
+      { "id": "recipe", "name": "Recipe" }
+    ] },
+    { "id": "shop", "name": "Shopping", "screens": [
+      { "id": "cupboard-check", "name": "Already in the cupboard?" },
+      { "id": "list", "name": "Shopping list" },
+      { "id": "list-offline", "name": "List, Callum offline" },
+      { "id": "list-done", "name": "All in the basket" }
+    ] },
+    { "id": "cook", "name": "Cooking", "screens": [
+      { "id": "tonight", "name": "Tonight" },
+      { "id": "cook", "name": "Cook" },
+      { "id": "cook-done", "name": "Dinner's on the table" }
+    ] },
+    { "id": "family", "name": "Family and settings", "screens": [
+      { "id": "family", "name": "Family" },
+      { "id": "person", "name": "Isla" },
+      { "id": "settings", "name": "Settings and plan" }
+    ] }
+  ],
+  "links": [
+    { "from": "listing", "to": "welcome", "label": "Get" },
+    { "from": "welcome", "to": "household", "label": "Set the table" },
+    { "from": "household", "to": "invite-partner", "label": "Next" },
+    { "from": "invite-partner", "to": "week-empty", "label": "Send invite to Callum" },
+    { "from": "week-empty", "to": "night", "label": "Fill Monday" },
+    { "from": "night", "to": "dinners", "label": "Choose a dinner" },
+    { "from": "dinners", "to": "recipe", "label": "Red lentil dal with rice" },
+    { "from": "recipe", "to": "night", "label": "Add to Wednesday" },
+    { "from": "night", "to": "week", "label": "Save night" },
+    { "from": "week", "to": "night", "label": "Tap a night" },
+    { "from": "week", "to": "cupboard-check", "label": "Make the shopping list (23 items)" },
+    { "from": "cupboard-check", "to": "list", "label": "Show the list (17 to buy)" },
+    { "from": "list", "to": "list-offline", "label": "Callum's phone drops signal" },
+    { "from": "list", "to": "list-done", "label": "Last item ticked" },
+    { "from": "list-done", "to": "tonight", "label": "Monday, 5:30 pm" },
+    { "from": "tonight", "to": "cook", "label": "Start cooking" },
+    { "from": "cook", "to": "cook-done", "label": "Serve" },
+    { "from": "cook-done", "to": "week", "label": "Back to the week" },
+    { "from": "family", "to": "person", "label": "Isla" }
+  ]
+}

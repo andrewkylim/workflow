@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cook · Supper Table</title>
+  <link rel="stylesheet" href="../../../../styles/base.css">
+  <link rel="stylesheet" href="tokens.css">
+  <style>
+    /* ---------- Supper Table: shared parts ---------- */
+    .plate { position: relative; flex: none; width: 48px; height: 48px; border-radius: 50%;
+      background: var(--color-accent-soft); border: 3px solid var(--color-surface);
+      box-shadow: 0 0 0 1px var(--color-border), var(--shadow-sm); }
+    .plate img { width: 100%; height: 100%; border-radius: 50%; }
+    .plate-lg { width: 64px; height: 64px; border-width: 4px; }
+    .plate-sm { width: 32px; height: 32px; border-width: 2px; }
+    .plate .helper { position: absolute; right: -6px; bottom: -4px; width: 26px; height: 26px; border-radius: 50%;
+      border: 2px solid var(--color-surface); background: var(--color-accent-soft); }
+    .plate .helper img { width: 100%; height: 100%; border-radius: 50%; }
+    .plate-group { display: grid; grid-template-columns: 1fr 1fr; overflow: hidden; }
+    .plate-group img { border-radius: 0; }
+
+    .faces { display: flex; align-items: center; }
+    .faces img { width: 22px; height: 22px; border-radius: 50%; background: var(--color-accent-soft);
+      box-shadow: 0 0 0 2px var(--color-surface); }
+    .faces img + img { margin-left: -6px; }
+
+    .placecards { display: flex; gap: var(--space-2); }
+    .pc { flex: 1 1 0; min-width: 0; display: grid; justify-items: center; gap: 2px;
+      padding: var(--space-2) var(--space-1) var(--space-2);
+      background: var(--color-surface); border-radius: var(--radius-sm); box-shadow: var(--shadow-sm);
+      border-top: 3px solid var(--color-accent-soft); text-align: center; }
+    .pc-name { font-family: var(--font-display); font-size: var(--text-sm); line-height: 1.1; white-space: nowrap; }
+    .pc-count { font-size: var(--text-xs); color: var(--color-text-muted); line-height: 1.2; white-space: nowrap; }
+    .pc-off { background: transparent; box-shadow: none; border: var(--border-width) dashed var(--color-border); border-top-width: 3px; }
+    .pc .plate { width: 40px; height: 40px; }
+
+    .sync { display: flex; align-items: center; gap: var(--space-2); font-size: var(--text-sm); color: var(--color-text-muted); }
+    .sync strong { color: var(--color-text); font-weight: var(--weight-strong); }
+    .sync .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--color-positive); flex: none; }
+
+    .icon { flex: none; }
+    .btn-primary { display: flex; align-items: center; justify-content: center; gap: var(--space-2); width: 100%;
+      min-height: 56px; padding: 0 var(--space-5); border-radius: var(--radius-pill);
+      background: var(--color-accent); color: var(--color-accent-text);
+      font: var(--weight-strong) var(--text-md)/1.2 var(--font-body); box-shadow: var(--shadow-md); }
+    .btn-soft { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 40px; padding: 0 var(--space-4);
+      border-radius: var(--radius-pill); background: var(--color-surface); color: var(--color-text);
+      border: var(--border-width) solid var(--color-border); font-size: var(--text-sm); font-weight: var(--weight-strong); }
+    .btn-soft .icon { color: var(--color-accent-ink); }
+
+    /* desktop chrome */
+    .side { display: none; }
+    @media (min-width: 900px) {
+      .shell { display: grid; grid-template-columns: 248px 1fr; min-height: 100vh; }
+      .side { position: sticky; top: 0; height: 100vh; overflow: hidden; display: flex; flex-direction: column; gap: var(--space-5); padding: var(--space-6) var(--space-5);
+        background: var(--color-surface-2); border-right: var(--border-width) solid var(--color-border); }
+      .brand { display: flex; align-items: center; gap: var(--space-3); font-family: var(--font-display); font-size: var(--text-lg); white-space: nowrap; }
+      .brand svg { width: 36px; height: 36px; }
+      .nav { display: grid; gap: 2px; }
+      .nav a { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-2) var(--space-3);
+        border-radius: var(--radius-sm); text-decoration: none; font-weight: var(--weight-strong); color: var(--color-text-muted); }
+      .nav a.on { background: var(--color-surface); color: var(--color-text); box-shadow: var(--shadow-sm); }
+      .nav a.on .icon { color: var(--color-accent); }
+      .side-table { margin-top: auto; display: grid; gap: var(--space-2); }
+      .side-label { font-size: var(--text-xs); font-weight: var(--weight-strong); color: var(--color-text-muted); text-transform: uppercase; letter-spacing: 0.08em; }
+      .side-people { display: grid; gap: var(--space-2); }
+      .side-people .pc { display: flex; align-items: center; gap: var(--space-3); padding: 6px var(--space-3); text-align: left; }
+      .side-people .pc .plate { width: 36px; height: 36px; border-width: 2px; }
+      .side-people .pc-name { font-size: var(--text-md); }
+      .side-people .pc-count { margin-left: auto; }
+    }
+
+    .ck-head { display: flex; align-items: flex-start; gap: var(--space-3); }
+    .ck-back { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--color-surface); box-shadow: var(--shadow-sm); color: var(--color-text); }
+    .ck-titles h1 { font-size: var(--text-xl); }
+    .ck-meta { font-size: var(--text-sm); color: var(--color-text-muted); font-weight: var(--weight-strong); }
+    .ck-table { display: flex; gap: var(--space-2); }
+    .ck-seat { display: flex; align-items: center; gap: 6px; padding: 3px var(--space-2) 3px 3px; border-radius: var(--radius-pill);
+      background: var(--color-surface); box-shadow: var(--shadow-sm); font-family: var(--font-display); font-size: var(--text-xs); }
+    .ck-seat .plate { width: 28px; height: 28px; border-width: 2px; box-shadow: none; }
+    .ck-cook { background: var(--color-accent-soft); }
+    .ck-progress { display: flex; align-items: center; justify-content: space-between; }
+    .ck-stepno { font-size: var(--text-sm); font-weight: var(--weight-strong); color: var(--color-accent-ink); }
+    .ck-dots { display: flex; gap: 5px; }
+    .ck-dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--color-surface-2); }
+    .ck-dots i.on { background: color-mix(in srgb, var(--color-accent) 45%, var(--color-surface)); }
+    .ck-dots i.now { width: 22px; border-radius: var(--radius-pill); background: var(--color-accent); }
+    .ck-card { display: grid; gap: var(--space-3); padding: var(--space-4); background: var(--color-surface); border-radius: var(--radius-lg); box-shadow: var(--shadow-md);
+      border-top: 6px solid var(--color-accent-soft); }
+    .ck-from { display: flex; align-items: center; gap: var(--space-2); font-family: var(--font-display); font-size: var(--text-md); color: var(--color-accent-ink); }
+    .ck-from .plate-sm { width: 40px; height: 40px; }
+    .ck-step { font-size: 1.75rem; line-height: 1.3; font-weight: 600; letter-spacing: -0.01em; }
+    .ck-ings { display: flex; flex-wrap: wrap; gap: 6px; }
+    .ck-ings li { padding: 4px var(--space-3); border-radius: var(--radius-pill); background: var(--color-accent-soft); font-size: var(--text-sm); font-weight: var(--weight-strong); }
+
+    .cook { display: flex; flex-direction: column; gap: var(--space-3); min-height: 100vh; padding: var(--space-4) var(--space-4) var(--space-4); }
+    .ck-next-up { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-3) var(--space-3) var(--space-4);
+      border-radius: var(--radius-md); border: var(--border-width) dashed var(--color-border); }
+    .ck-next-up p { flex: 1; font-size: var(--text-sm); line-height: 1.35; }
+    .ck-next-up b { color: var(--color-accent-ink); }
+    .timer { display: inline-flex; align-items: center; gap: 6px; flex: none; min-height: 40px; padding: 0 var(--space-3) 0 var(--space-2); border-radius: var(--radius-pill);
+      background: var(--color-text); color: var(--color-surface); font-weight: var(--weight-strong); font-size: var(--text-sm); }
+    .timer .icon { color: var(--color-chart-2); }
+    .ck-controls { margin-top: auto; display: grid; grid-template-columns: 76px 1fr; gap: var(--space-3); }
+    .ck-backbtn { display: grid; place-content: center; justify-items: center; gap: 2px; height: 68px; border-radius: var(--radius-pill); background: var(--color-surface); box-shadow: var(--shadow-sm); font-size: var(--text-xs); font-weight: var(--weight-strong); }
+    .ck-nextbtn { min-height: 68px; font-size: var(--text-lg); }
+    .ck-extras { display: flex; justify-content: space-between; align-items: center; gap: var(--space-2); }
+    .mic { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 40px; padding: 0 var(--space-3) 0 var(--space-1); border-radius: var(--radius-pill);
+      background: var(--color-surface); border: var(--border-width) solid var(--color-border); font-size: var(--text-sm); font-weight: var(--weight-strong); }
+    .mic .sw { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--color-accent-soft); color: var(--color-accent-ink); }
+    .linkbtn { display: inline-flex; align-items: center; gap: 6px; font-size: var(--text-sm); font-weight: var(--weight-strong); color: var(--color-accent-ink); }
+    .awake { display: flex; justify-content: center; align-items: center; gap: 6px; font-size: var(--text-xs); color: var(--color-text-muted); }
+    .awake .icon { width: 14px; height: 14px; }
+    .ck-topbar, .ck-steps, .ck-all { display: none; }
+
+    @media (min-width: 900px) {
+      .ck-topbar { display: flex; align-items: center; gap: var(--space-5); padding: var(--space-4) var(--space-6); border-bottom: var(--border-width) solid var(--color-border); background: var(--color-surface-2); }
+      .brand { display: flex; align-items: center; gap: var(--space-3); font-family: var(--font-display); font-size: var(--text-lg); }
+      .brand svg { width: 32px; height: 32px; }
+      .ck-crumbs { display: flex; gap: var(--space-5); }
+      .ck-crumbs a { display: inline-flex; align-items: center; gap: var(--space-2); text-decoration: none; font-weight: var(--weight-strong); color: var(--color-text-muted); font-size: var(--text-sm); }
+      .ck-crumbs a.on { color: var(--color-text); }
+      .ck-crumbs a.on .icon { color: var(--color-accent); }
+      .ck-topbar .awake { margin-left: auto; font-size: var(--text-sm); }
+      .page { display: grid; grid-template-columns: 300px 1fr 320px; gap: var(--space-6); padding: var(--space-5) var(--space-6); align-items: start; }
+      .cook { min-height: 0; padding: 0; gap: var(--space-4); }
+      .cook > .awake { display: none; }
+      .ck-head .ck-back { display: none; }
+      .ck-titles h1 { font-size: var(--text-3xl); }
+      .ck-meta { font-size: var(--text-md); }
+      .ck-table .plate { width: 32px; height: 32px; }
+      .ck-seat { font-size: var(--text-sm); }
+      .ck-card { padding: var(--space-5) var(--space-6); }
+      .ck-step { font-size: 2.375rem; }
+      .ck-ings li { font-size: var(--text-md); }
+      .ck-controls { margin-top: 0; grid-template-columns: 120px 1fr; }
+      .ck-backbtn { grid-auto-flow: column; gap: var(--space-2); font-size: var(--text-md); }
+      .ck-steps, .ck-all { display: grid; gap: var(--space-3); padding: var(--space-5); background: var(--color-surface); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); }
+      .ck-steps h2, .ck-all h2 { font-size: var(--text-xl); }
+      .ck-steps ol { display: grid; gap: var(--space-1); }
+      .ck-steps li { display: grid; grid-template-columns: 28px 1fr; gap: var(--space-3); padding: var(--space-2); border-radius: var(--radius-sm); font-size: var(--text-sm); line-height: 1.4; }
+      .ck-steps li .n { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--color-surface-2); font-weight: var(--weight-strong); font-size: var(--text-xs); }
+      .ck-steps li.done { color: var(--color-text-muted); }
+      .ck-steps li.done .n { background: color-mix(in srgb, var(--color-accent) 30%, var(--color-surface)); }
+      .ck-steps li.now { background: var(--color-accent-soft); font-weight: var(--weight-strong); }
+      .ck-steps li.now .n { background: var(--color-accent); color: var(--color-accent-text); }
+      .ck-steps small { display: block; color: var(--color-text-muted); font-weight: var(--weight-body); }
+      .ck-all ul { display: grid; gap: 2px; }
+      .ck-all li { display: flex; align-items: center; gap: var(--space-3); padding: 6px 0; border-top: var(--border-width) solid var(--color-border); font-size: var(--text-sm); }
+      .ck-all li:first-child { border-top: 0; }
+      .ck-all .box { width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--color-border); flex: none; display: grid; place-items: center; }
+      .ck-all li.got .box { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-text); }
+      .ck-all li.got .box .icon { width: 14px; height: 14px; }
+      .ck-all li.got span { color: var(--color-text-muted); text-decoration: line-through; }
+      .ck-all-sub { font-size: var(--text-sm); color: var(--color-text-muted); }
+      .ck-extras .linkbtn { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ck-topbar">
+    <div class="brand"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" style="fill:var(--color-accent)"/><circle cx="32" cy="32" r="21" style="fill:var(--color-surface)"/><circle cx="32" cy="32" r="14" style="fill:var(--color-accent-soft)"/><circle cx="32" cy="32" r="5.5" style="fill:var(--color-chart-2)"/></svg>Whose Night</div>
+    <nav class="ck-crumbs"><a href="#" class="on"><svg class="icon icon-calendar" width="20" height="20" viewBox="0 0 256 256" aria-hidden="true"><g fill="currentColor"><path d="M216 48v40H40V48a8 8 0 0 1 8-8h160a8 8 0 0 1 8 8" opacity=".2"/><path d="M208 32h-24v-8a8 8 0 0 0-16 0v8H88v-8a8 8 0 0 0-16 0v8H48a16 16 0 0 0-16 16v160a16 16 0 0 0 16 16h160a16 16 0 0 0 16-16V48a16 16 0 0 0-16-16M72 48v8a8 8 0 0 0 16 0v-8h80v8a8 8 0 0 0 16 0v-8h24v32H48V48Zm136 160H48V96h160zm-96-88v64a8 8 0 0 1-16 0v-51.06l-4.42 2.22a8 8 0 0 1-7.16-14.32l16-8A8 8 0 0 1 112 120m59.16 30.45L152 176h16a8 8 0 0 1 0 16h-32a8 8 0 0 1-6.4-12.8l28.78-38.37a8 8 0 1 0-13.31-8.83a8 8 0 1 1-13.85-8A24 24 0 0 1 176 136a23.76 23.76 0 0 1-4.84 14.45"/></g></svg>This week</a><a href="#"><svg class="icon icon-basket" width="20" height="20" viewBox="0 0 256 256" aria-hidden="true"><g fill="currentColor"><path d="m232 88l-15.07 113.06A8 8 0 0 1 209 208H47a8 8 0 0 1-7.93-6.94L24 88Z" opacity=".2"/><path d="M136 120v56a8 8 0 0 1-16 0v-56a8 8 0 0 1 16 0m36.84-.8l-5.6 56a8 8 0 0 0 7.16 8.8a7 7 0 0 0 .81 0a8 8 0 0 0 7.95-7.2l5.6-56a8 8 0 0 0-15.92-1.6m-89.68 0a8 8 0 0 0-15.92 1.6l5.6 56a8 8 0 0 0 8 7.2a7 7 0 0 0 .81 0a8 8 0 0 0 7.16-8.76Zm156.77-30.14l-15.07 113.06A16.06 16.06 0 0 1 209 216H47a16.06 16.06 0 0 1-15.86-13.88L16.07 89.06A8 8 0 0 1 24 80h44.37L122 18.73a8 8 0 0 1 12 0L187.63 80H232a8 8 0 0 1 7.93 9.06M89.63 80h76.74L128 36.15Zm133.23 16H33.14L47 200h162Z"/></g></svg>Shopping list</a><a href="#"><svg class="icon icon-cooking-pot" width="20" height="20" viewBox="0 0 256 256" aria-hidden="true"><g fill="currentColor"><path d="M216 80v104a24 24 0 0 1-24 24H64a24 24 0 0 1-24-24V80Z" opacity=".2"/><path d="M88 48V16a8 8 0 0 1 16 0v32a8 8 0 0 1-16 0m40 8a8 8 0 0 0 8-8V16a8 8 0 0 0-16 0v32a8 8 0 0 0 8 8m32 0a8 8 0 0 0 8-8V16a8 8 0 0 0-16 0v32a8 8 0 0 0 8 8m92.8 46.4L224 124v60a32 32 0 0 1-32 32H64a32 32 0 0 1-32-32v-60L3.2 102.4a8 8 0 0 1 9.6-12.8L32 104V80a8 8 0 0 1 8-8h176a8 8 0 0 1 8 8v24l19.2-14.4a8 8 0 0 1 9.6 12.8M208 88H48v96a16 16 0 0 0 16 16h128a16 16 0 0 0 16-16Z"/></g></svg>Dinners</a><a href="#"><svg class="icon icon-users" width="20" height="20" viewBox="0 0 256 256" aria-hidden="true"><g fill="currentColor"><path d="M136 108a52 52 0 1 1-52-52a52 52 0 0 1 52 52" opacity=".2"/><path d="M117.25 157.92a60 60 0 1 0-66.5 0a95.83 95.83 0 0 0-47.22 37.71a8 8 0 1 0 13.4 8.74a80 80 0 0 1 134.14 0a8 8 0 0 0 13.4-8.74a95.83 95.83 0 0 0-47.22-37.71M40 108a44 44 0 1 1 44 44a44.05 44.05 0 0 1-44-44m210.14 98.7a8 8 0 0 1-11.07-2.33A79.83 79.83 0 0 0 172 168a8 8 0 0 1 0-16a44 44 0 1 0-16.34-84.87a8 8 0 1 1-5.94-14.85a60 60 0 0 1 55.53 105.64a95.83 95.83 0 0 1 47.22 37.71a8 8 0 0 1-2.33 11.07"/></g></svg>Family</a><a href="#"><svg class="icon icon-gear" width="20" height="20" viewBox="0 0 256 256" aria-hidden="true"><g fill="currentColor"><path d="m207.86 123.18l16.78-21a99 99 0 0 0-10.07-24.29l-26.7-3a81 81 0 0 0-6.81-6.81l-3-26.71a99.4 99.4 0 0 0-24.3-10l-21 16.77a82 82 0 0 0-9.64 0l-21-16.78a99 99 0 0 0-24.21 10.07l-3 26.7a81 81 0 0 0-6.81 6.81l-26.71 3a99.4 99.4 0 0 0-10 24.3l16.77 21a82 82 0 0 0 0 9.64l-16.78 21a99 99 0 0 0 10.07 24.29l26.7 3a81 81 0 0 0 6.81 6.81l3 26.71a99.4 99.4 0 0 0 24.3 10l21-16.77a82 82 0 0 0 9.64 0l21 16.78a99 99 0 0 0 24.29-10.07l3-26.7a81 81 0 0 0 6.81-6.81l26.71-3a99.4 99.4 0 0 0 10-24.3l-16.77-21a82 82 0 0 0-.08-9.64M128 168a40 40 0 1 1 40-40a40 40 0 0 1-40 40" opacity=".2"/><path d="M128 80a48 48 0 1 0 48 48a48.05 48.05 0 0 0-48-48m0 80a32 32 0 1 1 32-32a32 32 0 0 1-32 32m88-29.84q.06-2.16 0-4.32l14.92-18.64a8 8 0 0 0 1.48-7.06a107.6 107.6 0 0 0-10.88-26.25a8 8 0 0 0-6-3.93l-23.72-2.64q-1.48-1.56-3-3L186 40.54a8 8 0 0 0-3.94-6a107.3 107.3 0 0 0-26.25-10.86a8 8 0 0 0-7.06 1.48L130.16 40h-4.32L107.2 25.11a8 8 0 0 0-7.06-1.48a107.6 107.6 0 0 0-26.25 10.88a8 8 0 0 0-3.93 6l-2.64 23.76q-1.56 1.49-3 3L40.54 70a8 8 0 0 0-6 3.94a107.7 107.7 0 0 0-10.87 26.25a8 8 0 0 0 1.49 7.06L40 125.84v4.32L25.11 148.8a8 8 0 0 0-1.48 7.06a107.6 107.6 0 0 0 10.88 26.25a8 8 0 0 0 6 3.93l23.72 2.64q1.49 1.56 3 3L70 215.46a8 8 0 0 0 3.94 6a107.7 107.7 0 0 0 26.25 10.87a8 8 0 0 0 7.06-1.49L125.84 216q2.16.06 4.32 0l18.64 14.92a8 8 0 0 0 7.06 1.48a107.2 107.2 0 0 0 26.25-10.88a8 8 0 0 0 3.93-6l2.64-23.72q1.56-1.48 3-3l23.78-2.8a8 8 0 0 0 6-3.94a107.7 107.7 0 0 0 10.87-26.25a8 8 0 0 0-1.49-7.06Zm-16.1-6.5a74 74 0 0 1 0 8.68a8 8 0 0 0 1.74 5.48l14.19 17.73a91.6 91.6 0 0 1-6.23 15l-22.6 2.56a8 8 0 0 0-5.1 2.64a74 74 0 0 1-6.14 6.14a8 8 0 0 0-2.64 5.1l-2.51 22.58a91.3 91.3 0 0 1-15 6.23l-17.74-14.19a8 8 0 0 0-5-1.75h-.48a74 74 0 0 1-8.68 0a8.06 8.06 0 0 0-5.48 1.74l-17.78 14.2a91.6 91.6 0 0 1-15-6.23L82.89 187a8 8 0 0 0-2.64-5.1a74 74 0 0 1-6.14-6.14a8 8 0 0 0-5.1-2.64l-22.58-2.52a91.3 91.3 0 0 1-6.23-15l14.19-17.74a8 8 0 0 0 1.74-5.48a74 74 0 0 1 0-8.68a8 8 0 0 0-1.74-5.48L40.2 100.45a91.6 91.6 0 0 1 6.23-15L69 82.89a8 8 0 0 0 5.1-2.64a74 74 0 0 1 6.14-6.14A8 8 0 0 0 82.89 69l2.51-22.57a91.3 91.3 0 0 1 15-6.23l17.74 14.19a8 8 0 0 0 5.48 1.74a74 74 0 0 1 8.68 0a8.06 8.06 0 0 0 5.48-1.74l17.77-14.19a91.6 91.6 0 0 1 15 6.23L173.11 69a8 8 0 0 0 2.64 5.1a74 74 0 0 1 6.14 6.14a8 8 0 0 0 5.1 2.64l22.58 2.51a91.3 91.3 0 0 1 6.23 15l-14.19 17.74a8 8 0 0 0-1.74 5.53Z"/></g></svg>Settings</a></nav>
+    <p class="awake"><svg class="icon icon-sun" width="20" height="20" viewBox="0 0 256 256" aria-hidden="true"><g fill="currentColor"><path d="M184 128a56 56 0 1 1-56-56a56 56 0 0 1 56 56" opacity=".2"/><path d="M120 40V16a8 8 0 0 1 16 0v24a8 8 0 0 1-16 0m72 88a64 64 0 1 1-64-64a64.07 64.07 0 0 1 64 64m-16 0a48 48 0 1 0-48 48a48.05 48.05 0 0 0 48-48M58.34 69.66a8 8 0 0 0 11.32-11.32l-16-16a8 8 0 0 0-11.32 11.32Zm0 116.68l-16 16a8 8 0 0 0 11.32 11.32l16-16a8 8 0 0 0-11.32-11.32M192 72a8 8 0 0 0 5.66-2.34l16-16a8 8 0 0 0-11.32-11.32l-16 16A8 8 0 0 0 192 72m5.66 114.34a8 8 0 0 0-11.32 11.32l16 16a8 8 0 0 0 11.32-11.32ZM48 128a8 8 0 0 0-8-8H16a8 8 0 0 0 0 16h24a8 8 0 0 0 8-8m80 80a8 8 0 0 0-8 8v24a8 8 0 0 0 16 0v-24a8 8 0 0 0-8-8m112-88h-24a8 8 0 0 0 0 16h24a8 8 0 0 0 0-16"/></g></svg>Screen stays on</p>
+  </div>
+  <div class="page">
+    <section class="ck-steps" aria-label="All six steps">
+      <h2>Six steps</h2>
+      <ol>
+        <li class="done"><span class="n">1</span><span>Heat the oven to 220°C and line a large sheet pan.</span></li>
+        <li class="done"><span class="n">2</span><span>Slice the onions and peppers into strips and spread them on the pan.<small>2 onions · 3 bell peppers</small></span></li>
+        <li class="now"><span class="n">3</span><span>Toss the chicken with the spices and oil, then lay it over the vegetables. Keep a quarter of the pan free of chilli flakes for Theo.</span></li>
+        <li><span class="n">4</span><span>Roast for 20 minutes, turning halfway.<small>timer 20 min</small></span></li>
+        <li><span class="n">5</span><span>Warm the tortillas in foil on the bottom shelf for the last 5 minutes.<small>8 large tortillas · timer 5 min</small></span></li>
+        <li><span class="n">6</span><span>Squeeze over the limes and serve with sour cream.<small>2 limes · 1 tub sour cream</small></span></li>
+      </ol>
+    </section>
+    <main class="cook">
+      <header class="ck-head">
+          <a href="#" class="ck-back" aria-label="Back to this week"><svg class="icon icon-arrow-left" width="20" height="20" viewBox="0 0 256 256" aria-hidden="true"><g fill="currentColor"><path d="M112 56v144l-72-72Z" opacity=".2"/><path d="M216 120h-96V56a8 8 0 0 0-13.66-5.66l-72 72a8 8 0 0 0 0 11.32l72 72A8 8 0 0 0 120 200v-64h96a8 8 0 0 0 0-16m-112 60.69L51.31 128L104 75.31Z"/></g></svg></a>
+          <div class="ck-titles"><h1>Sheet-pan chicken fajitas</h1><p class="ck-meta">Nadia cooking · 4 eating · Eat at 6:30</p></div>
+        </header>
+        <div class="ck-table" aria-label="Who's eating">
+          <div class="ck-seat ck-cook"><span class="plate "><img src="../../assets/supper-table/person-nadia.svg" alt="Nadia"></span><span>Nadia</span></div>
+          <div class="ck-seat"><span class="plate "><img src="../../assets/supper-table/person-callum.svg" alt="Callum"></span><span>Callum</span></div>
+          <div class="ck-seat"><span class="plate "><img src="../../assets/supper-table/person-isla.svg" alt="Isla"></span><span>Isla</span></div>
+          <div class="ck-seat"><span class="plate "><img src="../../assets/supper-table/person-theo.svg" alt="Theo"></span><span>Theo</span></div>
+        </div>
+        <div class="ck-progress"><span class="ck-stepno">Step 3 of 6</span><span class="ck-dots"><i class="on"></i><i class="on"></i><i class="now"></i><i></i><i></i><i></i></span></div>
+        <article class="ck-card">
+          <p class="ck-from"><span class="plate plate-sm"><img src="../../assets/supper-table/person-nadia.svg" alt="Nadia"></span>from Nadia's kitchen</p>
+          <p class="ck-step">Toss the chicken with the spices and oil, then lay it over the vegetables. Keep a quarter of the pan free of chilli flakes for Theo.</p>
+          <ul class="ck-ings">
+            <li>800 g chicken thighs</li><li>2 tbsp olive oil</li><li>2 tsp cumin</li><li>1 tsp smoked paprika</li><li>½ tsp chilli flakes</li>
+          </ul>
+        </article>
+
+      <div class="ck-next-up"><p><b>Up next</b><br>Step 4 · Roast for 20 minutes, turning halfway</p><button class="timer"><svg class="icon icon-timer" width="20" height="20" viewBox="0 0 256 256" aria-hidden="true"><g fill="currentColor"><path d="M216 136a88 88 0 1 1-88-88a88 88 0 0 1 88 88" opacity=".2"/><path d="M128 40a96 96 0 1 0 96 96a96.11 96.11 0 0 0-96-96m0 176a80 80 0 1 1 80-80a80.09 80.09 0 0 1-80 80m45.66-125.66a8 8 0 0 1 0 11.32l-40 40a8 8 0 0 1-11.32-11.32l40-40a8 8 0 0 1 11.32 0M96 16a8 8 0 0 1 8-8h48a8 8 0 0 1 0 16h-48a8 8 0 0 1-8-8"/></g></svg>20 min</button></div>
+      <div class="ck-controls">
+        <button class="ck-backbtn"><svg class="icon icon-arrow-left" width="20" height="20" viewBox="0 0 256 256" aria-hidden="true"><g fill="currentColor"><path d="M112 56v144l-72-72Z" opacity=".2"/><path d="M216 120h-96V56a8 8 0 0 0-13.66-5.66l-72 72a8 8 0 0 0 0 11.32l72 72A8 8 0 0 0 120 200v-64h96a8 8 0 0 0 0-16m-112 60.69L51.31 128L104 75.31Z"/></g></svg><span>Back</span></button>
+        <button class="btn-primary ck-nextbtn">Next step<svg class="icon icon-arrow-right" width="20" height="20" viewBox="0 0 256 256" aria-hidden="true"><g fill="currentColor"><path d="m216 128l-72 72V56Z" opacity=".2"/><path d="m221.66 122.34l-72-72A8 8 0 0 0 136 56v64H40a8 8 0 0 0 0 16h96v64a8 8 0 0 0 13.66 5.66l72-72a8 8 0 0 0 0-11.32M152 180.69V75.31L204.69 128Z"/></g></svg></button>
+      </div>
+      <div class="ck-extras">
+        <button class="mic"><span class="sw"><svg class="icon icon-microphone" width="20" height="20" viewBox="0 0 256 256" aria-hidden="true"><g fill="currentColor"><path d="M168 64v64a40 40 0 0 1-40 40a40 40 0 0 1-40-40V64a40 40 0 0 1 40-40a40 40 0 0 1 40 40" opacity=".2"/><path d="M128 176a48.05 48.05 0 0 0 48-48V64a48 48 0 0 0-96 0v64a48.05 48.05 0 0 0 48 48M96 64a32 32 0 0 1 64 0v64a32 32 0 0 1-64 0Zm40 143.6V240a8 8 0 0 1-16 0v-32.4A80.11 80.11 0 0 1 48 128a8 8 0 0 1 16 0a64 64 0 0 0 128 0a8 8 0 0 1 16 0a80.11 80.11 0 0 1-72 79.6"/></g></svg></span>Say 'next'</button>
+        <button class="linkbtn"><svg class="icon icon-list-checks" width="20" height="20" viewBox="0 0 256 256" aria-hidden="true"><g fill="currentColor"><path d="M216 64v128h-88V64Z" opacity=".2"/><path d="M224 128a8 8 0 0 1-8 8h-88a8 8 0 0 1 0-16h88a8 8 0 0 1 8 8m-96-56h88a8 8 0 0 0 0-16h-88a8 8 0 0 0 0 16m88 112h-88a8 8 0 0 0 0 16h88a8 8 0 0 0 0-16M82.34 42.34L56 68.69L45.66 58.34a8 8 0 0 0-11.32 11.32l16 16a8 8 0 0 0 11.32 0l32-32a8 8 0 0 0-11.32-11.32m0 64L56 132.69l-10.34-10.35a8 8 0 0 0-11.32 11.32l16 16a8 8 0 0 0 11.32 0l32-32a8 8 0 0 0-11.32-11.32m0 64L56 196.69l-10.34-10.35a8 8 0 0 0-11.32 11.32l16 16a8 8 0 0 0 11.32 0l32-32a8 8 0 0 0-11.32-11.32"/></g></svg>All ingredients</button>
+      </div>
+      <p class="awake"><svg class="icon icon-sun" width="20" height="20" viewBox="0 0 256 256" aria-hidden="true"><g fill="currentColor"><path d="M184 128a56 56 0 1 1-56-56a56 56 0 0 1 56 56" opacity=".2"/><path d="M120 40V16a8 8 0 0 1 16 0v24a8 8 0 0 1-16 0m72 88a64 64 0 1 1-64-64a64.07 64.07 0 0 1 64 64m-16 0a48 48 0 1 0-48 48a48.05 48.05 0 0 0 48-48M58.34 69.66a8 8 0 0 0 11.32-11.32l-16-16a8 8 0 0 0-11.32 11.32Zm0 116.68l-16 16a8 8 0 0 0 11.32 11.32l16-16a8 8 0 0 0-11.32-11.32M192 72a8 8 0 0 0 5.66-2.34l16-16a8 8 0 0 0-11.32-11.32l-16 16A8 8 0 0 0 192 72m5.66 114.34a8 8 0 0 0-11.32 11.32l16 16a8 8 0 0 0 11.32-11.32ZM48 128a8 8 0 0 0-8-8H16a8 8 0 0 0 0 16h24a8 8 0 0 0 8-8m80 80a8 8 0 0 0-8 8v24a8 8 0 0 0 16 0v-24a8 8 0 0 0-8-8m112-88h-24a8 8 0 0 0 0 16h24a8 8 0 0 0 0-16"/></g></svg>Screen stays on</p>
+    </main>
+    <section class="ck-all" aria-label="All ingredients">
+      <h2>All ingredients</h2>
+      <p class="ck-all-sub">For 4 · Nadia, Callum, Isla and Theo</p>
+      <ul>
+        <li class="got"><span class="box"><svg class="icon icon-check" width="20" height="20" viewBox="0 0 256 256" aria-hidden="true"><g fill="currentColor"><path d="M232 56v144a16 16 0 0 1-16 16H40a16 16 0 0 1-16-16V56a16 16 0 0 1 16-16h176a16 16 0 0 1 16 16" opacity=".2"/><path d="m205.66 85.66l-96 96a8 8 0 0 1-11.32 0l-40-40a8 8 0 0 1 11.32-11.32L104 164.69l90.34-90.35a8 8 0 0 1 11.32 11.32"/></g></svg></span><span>2 onions</span></li>
+        <li class="got"><span class="box"><svg class="icon icon-check" width="20" height="20" viewBox="0 0 256 256" aria-hidden="true"><g fill="currentColor"><path d="M232 56v144a16 16 0 0 1-16 16H40a16 16 0 0 1-16-16V56a16 16 0 0 1 16-16h176a16 16 0 0 1 16 16" opacity=".2"/><path d="m205.66 85.66l-96 96a8 8 0 0 1-11.32 0l-40-40a8 8 0 0 1 11.32-11.32L104 164.69l90.34-90.35a8 8 0 0 1 11.32 11.32"/></g></svg></span><span>3 bell peppers</span></li>
+        <li class="got"><span class="box"><svg class="icon icon-check" width="20" height="20" viewBox="0 0 256 256" aria-hidden="true"><g fill="currentColor"><path d="M232 56v144a16 16 0 0 1-16 16H40a16 16 0 0 1-16-16V56a16 16 0 0 1 16-16h176a16 16 0 0 1 16 16" opacity=".2"/><path d="m205.66 85.66l-96 96a8 8 0 0 1-11.32 0l-40-40a8 8 0 0 1 11.32-11.32L104 164.69l90.34-90.35a8 8 0 0 1 11.32 11.32"/></g></svg></span><span>800 g chicken thighs</span></li>
+        <li class="got"><span class="box"><svg class="icon icon-check" width="20" height="20" viewBox="0 0 256 256" aria-hidden="true"><g fill="currentColor"><path d="M232 56v144a16 16 0 0 1-16 16H40a16 16 0 0 1-16-16V56a16 16 0 0 1 16-16h176a16 16 0 0 1 16 16" opacity=".2"/><path d="m205.66 85.66l-96 96a8 8 0 0 1-11.32 0l-40-40a8 8 0 0 1 11.32-11.32L104 164.69l90.34-90.35a8 8 0 0 1 11.32 11.32"/></g></svg></span><span>2 tbsp olive oil</span></li>
+        <li><span class="box"></span><span>2 tsp cumin</span></li>
+        <li><span class="box"></span><span>1 tsp smoked paprika</span></li>
+        <li><span class="box"></span><span>½ tsp chilli flakes</span></li>
+        <li><span class="box"></span><span>8 large tortillas</span></li>
+        <li><span class="box"></span><span>2 limes</span></li>
+        <li><span class="box"></span><span>1 tub sour cream</span></li>
+      </ul>
+    </section>
+  </div>
+</body>
+</html>

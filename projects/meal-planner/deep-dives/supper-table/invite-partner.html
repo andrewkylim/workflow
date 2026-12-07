@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Who else plans dinner? · Supper Table</title>
+  <link rel="stylesheet" href="../../../../styles/base.css">
+  <link rel="stylesheet" href="tokens.css">
+  <style>
+    /* ---------- Supper Table: shared parts ---------- */
+    .plate { position: relative; flex: none; width: 48px; height: 48px; border-radius: 50%;
+      background: var(--color-accent-soft); border: 3px solid var(--color-surface);
+      box-shadow: 0 0 0 1px var(--color-border), var(--shadow-sm); }
+    .plate img { width: 100%; height: 100%; border-radius: 50%; }
+    .plate-lg { width: 64px; height: 64px; border-width: 4px; }
+    .plate-sm { width: 32px; height: 32px; border-width: 2px; }
+    .plate .helper { position: absolute; right: -6px; bottom: -4px; width: 26px; height: 26px; border-radius: 50%;
+      border: 2px solid var(--color-surface); background: var(--color-accent-soft); }
+    .plate .helper img { width: 100%; height: 100%; border-radius: 50%; }
+    .plate-group { display: grid; grid-template-columns: 1fr 1fr; overflow: hidden; }
+    .plate-group img { border-radius: 0; }
+
+    .faces { display: flex; align-items: center; }
+    .faces img { width: 22px; height: 22px; border-radius: 50%; background: var(--color-accent-soft);
+      box-shadow: 0 0 0 2px var(--color-surface); }
+    .faces img + img { margin-left: -6px; }
+
+    .placecards { display: flex; gap: var(--space-2); }
+    .pc { flex: 1 1 0; min-width: 0; display: grid; justify-items: center; gap: 2px;
+      padding: var(--space-2) var(--space-1) var(--space-2);
+      background: var(--color-surface); border-radius: var(--radius-sm); box-shadow: var(--shadow-sm);
+      border-top: 3px solid var(--color-accent-soft); text-align: center; }
+    .pc-name { font-family: var(--font-display); font-size: var(--text-sm); line-height: 1.1; white-space: nowrap; }
+    .pc-count { font-size: var(--text-xs); color: var(--color-text-muted); line-height: 1.2; white-space: nowrap; }
+    .pc-off { background: transparent; box-shadow: none; border: var(--border-width) dashed var(--color-border); border-top-width: 3px; }
+    .pc .plate { width: 40px; height: 40px; }
+
+    .sync { display: flex; align-items: center; gap: var(--space-2); font-size: var(--text-sm); color: var(--color-text-muted); }
+    .sync strong { color: var(--color-text); font-weight: var(--weight-strong); }
+    .sync .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--color-positive); flex: none; }
+
+    .icon { flex: none; }
+    .btn-primary { display: flex; align-items: center; justify-content: center; gap: var(--space-2); width: 100%;
+      min-height: 56px; padding: 0 var(--space-5); border-radius: var(--radius-pill);
+      background: var(--color-accent); color: var(--color-accent-text);
+      font: var(--weight-strong) var(--text-md)/1.2 var(--font-body); box-shadow: var(--shadow-md); }
+    .btn-soft { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 40px; padding: 0 var(--space-4);
+      border-radius: var(--radius-pill); background: var(--color-surface); color: var(--color-text);
+      border: var(--border-width) solid var(--color-border); font-size: var(--text-sm); font-weight: var(--weight-strong); }
+    .btn-soft .icon { color: var(--color-accent-ink); }
+
+    /* desktop chrome */
+    .side { display: none; }
+    @media (min-width: 900px) {
+      .shell { display: grid; grid-template-columns: 248px 1fr; min-height: 100vh; }
+      .side { position: sticky; top: 0; height: 100vh; overflow: hidden; display: flex; flex-direction: column; gap: var(--space-5); padding: var(--space-6) var(--space-5);
+        background: var(--color-surface-2); border-right: var(--border-width) solid var(--color-border); }
+      .brand { display: flex; align-items: center; gap: var(--space-3); font-family: var(--font-display); font-size: var(--text-lg); white-space: nowrap; }
+      .brand svg { width: 36px; height: 36px; }
+      .nav { display: grid; gap: 2px; }
+      .nav a { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-2) var(--space-3);
+        border-radius: var(--radius-sm); text-decoration: none; font-weight: var(--weight-strong); color: var(--color-text-muted); }
+      .nav a.on { background: var(--color-surface); color: var(--color-text); box-shadow: var(--shadow-sm); }
+      .nav a.on .icon { color: var(--color-accent); }
+      .side-table { margin-top: auto; display: grid; gap: var(--space-2); }
+      .side-label { font-size: var(--text-xs); font-weight: var(--weight-strong); color: var(--color-text-muted); text-transform: uppercase; letter-spacing: 0.08em; }
+      .side-people { display: grid; gap: var(--space-2); }
+      .side-people .pc { display: flex; align-items: center; gap: var(--space-3); padding: 6px var(--space-3); text-align: left; }
+      .side-people .pc .plate { width: 36px; height: 36px; border-width: 2px; }
+      .side-people .pc-name { font-size: var(--text-md); }
+      .side-people .pc-count { margin-left: auto; }
+    }
+
+
+
+    /* ---------- full-screen onboarding ---------- */
+    .fs { min-height: 100vh; display: flex; flex-direction: column; padding: var(--space-4) var(--space-4) 0; }
+    .fs-content { flex: 1; display: flex; flex-direction: column; gap: var(--space-4); }
+    .fs-main { flex: 1; display: grid; align-content: start; gap: var(--space-4); }
+    .fs-foot { position: sticky; bottom: 0; display: grid; gap: var(--space-1); justify-items: center; margin: 0 calc(var(--space-4) * -1);
+      padding: var(--space-5) var(--space-4) var(--space-4); background: linear-gradient(to top, var(--color-bg) 78%, transparent); }
+    .btn-text { min-height: 44px; padding: 0 var(--space-4); font-weight: var(--weight-strong); font-size: var(--text-md); color: var(--color-accent-ink); }
+    .fs-aside { display: none; }
+    .fs-step { display: flex; align-items: center; gap: var(--space-3); }
+    .ck-back { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--color-surface); box-shadow: var(--shadow-sm); color: var(--color-text); }
+    .ck-stepno { font-size: var(--text-sm); font-weight: var(--weight-strong); color: var(--color-accent-ink); }
+    .ck-dots { display: flex; gap: 5px; margin-left: auto; }
+    .ck-dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--color-surface-2); }
+    .ck-dots i.on { background: color-mix(in srgb, var(--color-accent) 45%, var(--color-surface)); }
+    .ck-dots i.now { width: 22px; border-radius: var(--radius-pill); background: var(--color-accent); }
+    .fs-h1 { font-size: var(--text-2xl); line-height: 1.1; }
+    .note { display: flex; align-items: center; gap: var(--space-2); font-size: var(--text-sm); color: var(--color-text-muted); }
+    .note .icon { color: var(--color-accent-ink); }
+
+    /* the laid table: plates around a linen table */
+    .table { display: grid; grid-template-columns: repeat(3, auto); justify-content: center; align-items: start; gap: var(--space-2) var(--space-4); }
+    .table-top { grid-column: 1 / -1; height: 48px; display: grid; place-items: center; font-family: var(--font-display); font-size: var(--text-sm); color: var(--color-accent-ink); border-radius: var(--radius-pill); background: var(--color-surface-2);
+      border: var(--border-width) solid var(--color-border); box-shadow: inset 0 0 0 6px color-mix(in srgb, var(--color-surface) 45%, transparent); }
+    .seat { display: grid; justify-items: center; gap: 4px; }
+    .seat-name { min-height: 1.1em; font-family: var(--font-display); font-size: var(--text-xs); line-height: 1.1; white-space: nowrap; }
+    .seat-sub { font-size: 0.6875rem; color: var(--color-text-muted); white-space: nowrap; margin-top: -2px; }
+    .setting { width: 56px; height: 56px; border-radius: 50%; background: var(--color-surface);
+      box-shadow: 0 0 0 1px var(--color-border), var(--shadow-sm); display: grid; place-items: center; }
+    .setting.empty { box-shadow: 0 0 0 1px var(--color-border), var(--shadow-sm), inset 0 0 0 7px var(--color-surface), inset 0 0 0 8px var(--color-border); color: var(--color-accent-ink); }
+    .setting.empty .icon { width: 42%; height: 42%; opacity: 0.6; }
+    .setting.has { padding: 4px; }
+    .setting img { width: 100%; height: 100%; border-radius: 50%; background: var(--color-accent-soft); }
+    .setting.wait { background: transparent; box-shadow: none; border: 2px dashed var(--color-text-muted); padding: 3px; }
+    .setting.wait img { opacity: 0.55; }
+    .table-cap { text-align: center; }
+
+    @media (min-width: 900px) {
+      body { display: grid; place-items: center; min-height: 100vh; padding: var(--space-6); }
+      .fs { width: 100%; max-width: 1160px; min-height: 760px; display: grid; grid-template-columns: 1fr 440px; padding: 0;
+        background: var(--color-surface); border-radius: 28px; box-shadow: var(--shadow-md); overflow: hidden; }
+      .fs-content { padding: var(--space-7) var(--space-8); gap: var(--space-5); }
+      .fs-foot { position: static; margin: 0; padding: 0; background: none; display: flex; align-items: center; gap: var(--space-4); justify-items: start; }
+      .fs-foot .btn-primary { width: auto; min-width: 260px; }
+      .fs-aside { display: flex; flex-direction: column; justify-content: center; gap: var(--space-5); padding: var(--space-7);
+        background: var(--color-surface-2); border-left: var(--border-width) solid var(--color-border); }
+      .aside-label { font-size: var(--text-xs); font-weight: var(--weight-strong); letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-accent-ink); }
+      .aside-cap { font-size: var(--text-sm); color: var(--color-text-muted); }
+      .fs-aside .table-top { background: var(--color-bg); }
+      .fs-aside .setting { width: 84px; height: 84px; }
+      .fs-aside .table-top { height: 72px; font-size: var(--text-lg); }
+      .fs-aside .seat-name { font-size: var(--text-sm); }
+      .fs-aside .seat-sub { font-size: var(--text-xs); }
+      .fs-content { justify-content: center; }
+      .fs-main { flex: none; }
+      .fs-foot { margin-top: var(--space-5); }
+      .ph-table { display: none; }
+      .fs-h1 { font-size: var(--text-3xl); }
+      .fs-step .ck-back { display: none; }
+      .fs-step .ck-dots { margin-left: var(--space-3); }
+    }
+
+    .iv-card { display: flex; align-items: center; gap: var(--space-4); padding: var(--space-4); background: var(--color-surface);
+      border-radius: var(--radius-md); box-shadow: var(--shadow-sm); border-top: 3px solid var(--color-accent-soft); }
+    .iv-card .plate { width: 72px; height: 72px; border-width: 4px; }
+    .iv-name { font-family: var(--font-display); font-size: var(--text-xl); line-height: 1.1; }
+    .iv-status { display: flex; align-items: center; gap: 6px; margin-top: 4px; font-size: var(--text-sm); color: var(--color-text-muted); }
+    .iv-status .ring { width: 9px; height: 9px; border-radius: 50%; border: 2px solid var(--color-text-muted); }
+    .opts { display: grid; gap: var(--space-2); }
+    .opt { display: flex; align-items: center; gap: var(--space-3); min-height: 60px; padding: 0 var(--space-4); background: var(--color-surface);
+      border-radius: var(--radius-md); border: 2px solid transparent; box-shadow: var(--shadow-sm); font-weight: 600; font-size: var(--text-md); }
+    .opt .oi { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--color-accent-soft); color: var(--color-accent-ink); }
+    .opt .radio { margin-left: auto; width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--color-border); }
+    .opt.on { border-color: var(--color-accent); }
+    .opt.on .radio { border: 7px solid var(--color-accent); }
+    .free { display: flex; gap: var(--space-2); align-items: flex-start; font-size: var(--text-sm); line-height: 1.45; }
+    .free .icon { color: var(--color-positive); margin-top: 1px; }
+    .free b { color: var(--color-positive); }
+    .fs-foot .btn-soft { min-height: 48px; }
+    @media (min-width: 900px) {
+      .iv-card { background: var(--color-bg); box-shadow: none; border: var(--border-width) solid var(--color-border); border-top: 3px solid var(--color-accent-soft); max-width: 480px; }
+      .opts { grid-template-columns: 1fr 1fr; }
+      .opt { background: var(--color-bg); box-shadow: none; border-color: var(--color-border); }
+      .opt.on { border-color: var(--color-accent); background: var(--color-surface); }
+      .free { font-size: var(--text-md); }
+      .aside-people { display: grid; gap: var(--space-2); }
+      .aside-people .pc { display: flex; align-items: center; gap: var(--space-3); padding: 6px var(--space-3); text-align: left; }
+      .aside-people .pc .plate { width: 36px; height: 36px; border-width: 2px; }
+      .aside-people .pc-name { font-size: var(--text-md); }
+      .aside-people .pc-count { margin-left: auto; }
+      .aside-people .pc-off .plate img { opacity: 0.6; }
+    }
+
+  </style>
+</head>
+<body>
+  <div class="fs">
+    <div class="fs-content">
+      <div class="fs-main">
+        <div class="fs-step">
+          <a href="#" class="ck-back" aria-label="Back"><svg class="icon icon-arrow-left" width="20" height="20" viewBox="0 0 256 256" aria-hidden="true"><g fill="currentColor"><path d="M112 56v144l-72-72Z" opacity=".2"/><path d="M216 120h-96V56a8 8 0 0 0-13.66-5.66l-72 72a8 8 0 0 0 0 11.32l72 72A8 8 0 0 0 120 200v-64h96a8 8 0 0 0 0-16m-112 60.69L51.31 128L104 75.31Z"/></g></svg></a>
+          <span class="ck-stepno">2 of 2</span>
+          <span class="ck-dots"><i class="on"></i><i class="now"></i></span>
+        </div>
+        <h1 class="fs-h1">Who else plans dinner?</h1>
+        <div class="iv-card"><span class="plate "><img src="../../assets/supper-table/person-callum.svg" alt="Callum"></span><div><p class="iv-name">Callum</p><p class="iv-status"><span class="ring"></span>Not joined yet</p></div></div>
+        <div class="opts" role="radiogroup">
+          <button class="opt on" role="radio" aria-checked="true"><span class="oi"><svg class="icon icon-chat-circle-dots" width="20" height="20" viewBox="0 0 256 256" aria-hidden="true"><g fill="currentColor"><path d="M224 128a96 96 0 0 1-144.07 83.11l-37.39 12.47a8 8 0 0 1-10.12-10.12l12.47-37.39A96 96 0 1 1 224 128" opacity=".2"/><path d="M128 24a104 104 0 0 0-91.82 152.88l-11.35 34.05a16 16 0 0 0 20.24 20.24l34.05-11.35A104 104 0 1 0 128 24m0 192a87.87 87.87 0 0 1-44.06-11.81a8 8 0 0 0-4-1.08a7.9 7.9 0 0 0-2.53.42L40 216l12.47-37.4a8 8 0 0 0-.66-6.54A88 88 0 1 1 128 216m12-88a12 12 0 1 1-12-12a12 12 0 0 1 12 12m-44 0a12 12 0 1 1-12-12a12 12 0 0 1 12 12m88 0a12 12 0 1 1-12-12a12 12 0 0 1 12 12"/></g></svg></span>Send a link by message<span class="radio"></span></button>
+          <button class="opt" role="radio" aria-checked="false"><span class="oi"><svg class="icon icon-copy" width="20" height="20" viewBox="0 0 256 256" aria-hidden="true"><g fill="currentColor"><path d="M216 40v128h-48V88H88V40Z" opacity=".2"/><path d="M216 32H88a8 8 0 0 0-8 8v40H40a8 8 0 0 0-8 8v128a8 8 0 0 0 8 8h128a8 8 0 0 0 8-8v-40h40a8 8 0 0 0 8-8V40a8 8 0 0 0-8-8m-56 176H48V96h112Zm48-48h-32V88a8 8 0 0 0-8-8H96V48h112Z"/></g></svg></span>Copy link<span class="radio"></span></button>
+        </div>
+        <p class="free"><svg class="icon icon-check" width="20" height="20" viewBox="0 0 256 256" aria-hidden="true"><g fill="currentColor"><path d="M232 56v144a16 16 0 0 1-16 16H40a16 16 0 0 1-16-16V56a16 16 0 0 1 16-16h176a16 16 0 0 1 16 16" opacity=".2"/><path d="m205.66 85.66l-96 96a8 8 0 0 1-11.32 0l-40-40a8 8 0 0 1 11.32-11.32L104 164.69l90.34-90.35a8 8 0 0 1 11.32 11.32"/></g></svg><span><b>Free.</b> Callum gets his own login and sees the same week and list.</span></p>
+        <div class="ph-table" aria-hidden="true"><div class="table">
+        <span class="seat"><span class="setting has"><img src="../../assets/supper-table/person-nadia.svg" alt=""></span><span class="seat-name">Nadia</span></span>
+        <span class="seat"><span class="setting wait"><img src="../../assets/supper-table/person-callum.svg" alt=""></span><span class="seat-name">Callum</span><span class="seat-sub">Not joined yet</span></span>
+        <span class="seat"><span class="setting empty"><svg class="icon icon-fork-knife" width="20" height="20" viewBox="0 0 256 256" aria-hidden="true"><g fill="currentColor"><path d="M208 40v128h-56s0-104 56-128" opacity=".2"/><path d="M72 88V40a8 8 0 0 1 16 0v48a8 8 0 0 1-16 0m144-48v184a8 8 0 0 1-16 0v-48h-48a8 8 0 0 1-8-8a268.8 268.8 0 0 1 7.22-56.88c9.78-40.49 28.32-67.63 53.63-78.47A8 8 0 0 1 216 40m-16 13.9c-32.17 24.57-38.47 84.42-39.7 106.1H200Zm-80.11-15.21a8 8 0 1 0-15.78 2.63L112 88.63a32 32 0 0 1-64 0l7.88-47.31a8 8 0 1 0-15.78-2.63l-8 48A8 8 0 0 0 32 88a48.07 48.07 0 0 0 40 47.32V224a8 8 0 0 0 16 0v-88.68A48.07 48.07 0 0 0 128 88a8 8 0 0 0-.11-1.31Z"/></g></svg></span><span class="seat-name"></span></span>
+        <span class="table-top">4 at the table</span>
+        <span class="seat"><span class="setting has"><img src="../../assets/supper-table/person-isla.svg" alt=""></span><span class="seat-name">Isla</span></span><span class="seat"><span class="setting has"><img src="../../assets/supper-table/person-theo.svg" alt=""></span><span class="seat-name">Theo</span></span><span class="seat"><span class="setting empty"><svg class="icon icon-fork-knife" width="20" height="20" viewBox="0 0 256 256" aria-hidden="true"><g fill="currentColor"><path d="M208 40v128h-56s0-104 56-128" opacity=".2"/><path d="M72 88V40a8 8 0 0 1 16 0v48a8 8 0 0 1-16 0m144-48v184a8 8 0 0 1-16 0v-48h-48a8 8 0 0 1-8-8a268.8 268.8 0 0 1 7.22-56.88c9.78-40.49 28.32-67.63 53.63-78.47A8 8 0 0 1 216 40m-16 13.9c-32.17 24.57-38.47 84.42-39.7 106.1H200Zm-80.11-15.21a8 8 0 1 0-15.78 2.63L112 88.63a32 32 0 0 1-64 0l7.88-47.31a8 8 0 1 0-15.78-2.63l-8 48A8 8 0 0 0 32 88a48.07 48.07 0 0 0 40 47.32V224a8 8 0 0 0 16 0v-88.68A48.07 48.07 0 0 0 128 88a8 8 0 0 0-.11-1.31Z"/></g></svg></span><span class="seat-name"></span></span>
+      </div></div>
+      </div>
+      <div class="fs-foot">
+        <button class="btn-primary"><svg class="icon icon-paper-plane-tilt" width="20" height="20" viewBox="0 0 256 256" aria-hidden="true"><g fill="currentColor"><path d="m223.69 42.18l-58.22 192a8 8 0 0 1-14.92 1.25L108 148l-87.42-42.55a8 8 0 0 1 1.25-14.92l192-58.22a8 8 0 0 1 9.86 9.87" opacity=".2"/><path d="M227.32 28.68a16 16 0 0 0-15.66-4.08h-.15L19.57 82.84a16 16 0 0 0-2.49 29.8L102 154l41.3 84.87a15.86 15.86 0 0 0 14.44 9.13q.69 0 1.38-.06a15.88 15.88 0 0 0 14-11.51l58.2-191.94v-.15a16 16 0 0 0-4-15.66m-69.49 203.17l-.05.14v-.07l-40.06-82.3l48-48a8 8 0 0 0-11.31-11.31l-48 48l-82.33-40.06h-.07h.14L216 40Z"/></g></svg>Send invite to Callum</button>
+        <button class="btn-text">Skip for now</button>
+      </div>
+    </div>
+    <aside class="fs-aside">
+      <span class="aside-label">At the table</span>
+      <div class="table">
+        <span class="seat"><span class="setting has"><img src="../../assets/supper-table/person-nadia.svg" alt=""></span><span class="seat-name">Nadia</span></span>
+        <span class="seat"><span class="setting wait"><img src="../../assets/supper-table/person-callum.svg" alt=""></span><span class="seat-name">Callum</span><span class="seat-sub">Not joined yet</span></span>
+        <span class="seat"><span class="setting empty"><svg class="icon icon-fork-knife" width="20" height="20" viewBox="0 0 256 256" aria-hidden="true"><g fill="currentColor"><path d="M208 40v128h-56s0-104 56-128" opacity=".2"/><path d="M72 88V40a8 8 0 0 1 16 0v48a8 8 0 0 1-16 0m144-48v184a8 8 0 0 1-16 0v-48h-48a8 8 0 0 1-8-8a268.8 268.8 0 0 1 7.22-56.88c9.78-40.49 28.32-67.63 53.63-78.47A8 8 0 0 1 216 40m-16 13.9c-32.17 24.57-38.47 84.42-39.7 106.1H200Zm-80.11-15.21a8 8 0 1 0-15.78 2.63L112 88.63a32 32 0 0 1-64 0l7.88-47.31a8 8 0 1 0-15.78-2.63l-8 48A8 8 0 0 0 32 88a48.07 48.07 0 0 0 40 47.32V224a8 8 0 0 0 16 0v-88.68A48.07 48.07 0 0 0 128 88a8 8 0 0 0-.11-1.31Z"/></g></svg></span><span class="seat-name"></span></span>
+        <span class="table-top">4 at the table</span>
+        <span class="seat"><span class="setting has"><img src="../../assets/supper-table/person-isla.svg" alt=""></span><span class="seat-name">Isla</span></span><span class="seat"><span class="setting has"><img src="../../assets/supper-table/person-theo.svg" alt=""></span><span class="seat-name">Theo</span></span><span class="seat"><span class="setting empty"><svg class="icon icon-fork-knife" width="20" height="20" viewBox="0 0 256 256" aria-hidden="true"><g fill="currentColor"><path d="M208 40v128h-56s0-104 56-128" opacity=".2"/><path d="M72 88V40a8 8 0 0 1 16 0v48a8 8 0 0 1-16 0m144-48v184a8 8 0 0 1-16 0v-48h-48a8 8 0 0 1-8-8a268.8 268.8 0 0 1 7.22-56.88c9.78-40.49 28.32-67.63 53.63-78.47A8 8 0 0 1 216 40m-16 13.9c-32.17 24.57-38.47 84.42-39.7 106.1H200Zm-80.11-15.21a8 8 0 1 0-15.78 2.63L112 88.63a32 32 0 0 1-64 0l7.88-47.31a8 8 0 1 0-15.78-2.63l-8 48A8 8 0 0 0 32 88a48.07 48.07 0 0 0 40 47.32V224a8 8 0 0 0 16 0v-88.68A48.07 48.07 0 0 0 128 88a8 8 0 0 0-.11-1.31Z"/></g></svg></span><span class="seat-name"></span></span>
+      </div>
+    </aside>
+  </div>
+</body>
+</html>

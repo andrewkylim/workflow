@@ -1,0 +1,59 @@
+/* Remix: Tally's layouts with Supper Table's colours (npm run remix). */
+@import url("https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@400;500;600;700&family=Atkinson+Hyperlegible:wght@400;700&display=swap");
+
+:root {
+  --color-bg: #f6efe8;
+  --color-surface: #fffaf5;
+  --color-surface-2: #efe3d8;
+  --color-text: #2e1f24;
+  --color-text-muted: #75616a;
+  --color-border: #e6d8cc;
+  --color-accent: #9b3b7b;
+  --color-accent-text: #fffaf5;
+  --color-accent-soft: #ecdce5;
+  --color-positive: #3f7a4f;
+  --color-negative: #b8432f;
+  --color-chart-1: #9b3b7b;
+  --color-chart-2: #d9a441;
+  --color-chart-3: #6f8f5a;
+  --color-chart-4: #c9876b;
+
+  --font-display: "Spline Sans Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --font-body: "Atkinson Hyperlegible", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "Spline Sans Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --weight-body: 400;
+  --weight-strong: 700;
+  --weight-display: 600;
+  --case-display: uppercase;
+  --tracking-display: 0.02em;
+  --leading-tight: 1.15;
+  --leading-body: 1.45;
+
+  --text-xs: 0.6875rem;
+  --text-sm: 0.8125rem;
+  --text-md: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.875rem;
+  --text-3xl: 2.5rem;
+  --text-4xl: 3.5rem;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --space-10: 128px;
+
+  --radius-sm: 2px;
+  --radius-md: 3px;
+  --radius-lg: 4px;
+  --radius-pill: 4px;
+  --border-width: 1px;
+  --shadow-sm: none;
+  --shadow-md: none;
+}

@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fair share · Supper Table</title>
+  <link rel="stylesheet" href="../../../../styles/base.css">
+  <link rel="stylesheet" href="../../styles/supper-table/tokens.css">
+  <style>
+    /* ---------- Supper Table: shared parts (from the explore screen) ---------- */
+    .plate { position: relative; flex: none; width: 48px; height: 48px; border-radius: 50%;
+      background: var(--color-accent-soft); border: 3px solid var(--color-surface);
+      box-shadow: 0 0 0 1px var(--color-border), var(--shadow-sm); }
+    .plate img { width: 100%; height: 100%; border-radius: 50%; }
+    .plate .helper { position: absolute; right: -6px; bottom: -4px; width: 24px; height: 24px; border-radius: 50%;
+      border: 2px solid var(--color-surface); background: var(--color-accent-soft); }
+    .plate .helper img { width: 100%; height: 100%; border-radius: 50%; }
+    .plate-group { display: grid; grid-template-columns: 1fr 1fr; overflow: hidden; }
+    .plate-group img { border-radius: 0; }
+    .faces { display: flex; align-items: center; }
+    .faces img { width: 16px; height: 16px; border-radius: 50%; background: var(--color-accent-soft);
+      box-shadow: 0 0 0 1.5px var(--color-surface); }
+    .faces img + img { margin-left: -5px; }
+    .faces-md img { width: 30px; height: 30px; box-shadow: 0 0 0 2px var(--color-bg); }
+    .faces-md img + img { margin-left: -8px; }
+    .pc { flex: 1 1 0; min-width: 0; display: grid; justify-items: center; gap: 2px; padding: 6px 2px;
+      background: var(--color-surface); border-radius: var(--radius-sm); box-shadow: var(--shadow-sm);
+      border-top: 3px solid var(--color-accent-soft); text-align: center; }
+    .pc .plate { width: 34px; height: 34px; border-width: 2px; }
+    .pc-name { font-family: var(--font-display); font-size: var(--text-sm); line-height: 1.1; white-space: nowrap; }
+    .pc-count { font-size: var(--text-xs); color: var(--color-text-muted); line-height: 1.2; white-space: nowrap; }
+    .pc-off { background: transparent; box-shadow: none; border: var(--border-width) dashed var(--color-border); border-top-width: 3px; }
+    .sync { display: flex; align-items: center; gap: 6px; font-size: var(--text-xs); color: var(--color-text-muted); }
+    .sync .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--color-positive); flex: none; }
+    .who { display: flex; align-items: center; gap: var(--space-3); }
+    .who-text { display: grid; line-height: 1.3; font-size: var(--text-sm); }
+    .icon { flex: none; }
+    .label { font-size: var(--text-xs); font-weight: var(--weight-strong); text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-accent-ink); }
+    .btn-primary { display: flex; align-items: center; justify-content: center; gap: var(--space-2); width: 100%;
+      min-height: 56px; padding: 0 var(--space-5); border-radius: var(--radius-pill);
+      background: var(--color-accent); color: var(--color-accent-text);
+      font: var(--weight-strong) var(--text-md)/1.2 var(--font-body); box-shadow: var(--shadow-md); }
+    .btn-soft { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 36px; padding: 0 var(--space-3);
+      border-radius: var(--radius-pill); background: var(--color-surface); color: var(--color-text);
+      border: var(--border-width) solid var(--color-border); font-size: var(--text-sm); font-weight: var(--weight-strong); }
+    .btn-soft .icon { color: var(--color-accent-ink); }
+    .top { display: grid; gap: var(--space-2); }
+    .title { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-3); }
+    .title h1 { font-size: var(--text-2xl); }
+    .dates { font-size: var(--text-sm); font-weight: var(--weight-strong); color: var(--color-accent-ink); }
+    .n-day { font-size: var(--text-xs); font-weight: var(--weight-strong); color: var(--color-accent-ink); letter-spacing: 0.02em; }
+    .n-eat { display: inline-flex; align-items: center; gap: 6px; font-size: var(--text-xs); font-weight: var(--weight-strong); white-space: nowrap; }
+    .n-dish { font-size: 1.0625rem; line-height: 1.15; }
+    .n-meta { font-size: var(--text-xs); color: var(--color-text-muted); line-height: 1.35; }
+    .n-meta b { color: var(--color-text); font-weight: var(--weight-strong); }
+    .n-tag { color: var(--color-accent-ink); font-weight: var(--weight-strong); }
+    .main { display: grid; gap: 10px; padding: var(--space-3) var(--space-3) 0; }
+
+    body { padding-bottom: 96px; }
+    .main { gap: 8px; }
+    .card { background: var(--color-surface); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); padding: var(--space-2) var(--space-3); }
+    .card-head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-2); }
+    .card-head h2 { font-size: var(--text-md); }
+    .card-head span { font-size: var(--text-xs); color: var(--color-text-muted); }
+
+    /* stacks of plates: one plate per night cooked */
+    .stacks { display: grid; grid-template-columns: repeat(4, 1fr); align-items: end; margin-top: 4px;
+      padding-bottom: var(--space-2); border-bottom: 3px solid var(--color-surface-2); }
+    .stack { display: grid; justify-items: center; }
+    .stack .plate { width: 30px; height: 30px; border-width: 2px; margin-bottom: 3px; z-index: 1; }
+    .dish { width: 54px; height: 9px; border-radius: 50%; background: var(--color-surface);
+      border: 1.5px solid var(--color-border); box-shadow: inset 0 -3px 0 var(--color-accent-soft); }
+    .dish + .dish { margin-top: -5.5px; }
+    .dish.next { background: var(--color-accent-soft); border: 1.5px dashed var(--color-accent); box-shadow: none; }
+    .count { display: grid; justify-items: center; gap: 0; margin-top: var(--space-2); }
+    .names { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 4px; text-align: center; }
+    .names p { font-family: var(--font-display); font-size: var(--text-sm); line-height: 1.1; }
+    .names span { display: block; font-family: var(--font-body); font-size: var(--text-xs); color: var(--color-text-muted); }
+    .names b { color: var(--color-accent-ink); }
+    .key { display: flex; gap: var(--space-3); white-space: nowrap; font-size: var(--text-xs); color: var(--color-text-muted); }
+    .key i { display: inline-block; width: 18px; height: 8px; border-radius: 50%; vertical-align: middle; margin-right: 4px;
+      background: var(--color-surface); border: 1.5px solid var(--color-border); }
+    .key i.k-next { background: var(--color-accent-soft); border: 1.5px dashed var(--color-accent); }
+
+    /* the suggested split */
+    .split-line { margin-top: 2px; font-size: var(--text-xs); color: var(--color-text-muted); }
+    .rows { margin-top: 6px; }
+    .rows .n-meta { line-height: 1.25; }
+    .rows li { display: grid; grid-template-columns: 34px 1fr; gap: var(--space-2); align-items: center; padding: 2px 0;
+      border-top: var(--border-width) solid var(--color-border); }
+    .rows .plate { width: 34px; height: 34px; border-width: 2px; }
+    .rows .plate .helper { width: 18px; height: 18px; right: -6px; bottom: -4px; }
+    .r-top { display: flex; justify-content: space-between; gap: var(--space-2); }
+    .rows .n-dish { font-size: 1.0625rem; }
+    .off-line { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+    .off-dish { font-family: var(--font-display); font-weight: var(--weight-display); font-size: var(--text-md); color: var(--color-text-muted); }
+
+    .cta { position: fixed; left: 0; right: 0; bottom: 0; display: grid; gap: 4px; padding: var(--space-2) var(--space-4) var(--space-3);
+      background: linear-gradient(to top, var(--color-bg) 75%, transparent); }
+    .cta small { text-align: center; font-size: var(--text-xs); color: var(--color-text-muted); }
+    .cta small u { color: var(--color-accent-ink); font-weight: var(--weight-strong); }
+  </style>
+</head>
+<body>
+  <main class="main">
+    <header class="top">
+      <div class="title"><h1>This week</h1><span class="dates">Mon 7 – Sun 13 Dec</span></div>
+      <div class="who">
+        <span class="faces faces-md"><img src="../../assets/supper-table/person-nadia.svg" alt="Nadia"><img src="../../assets/supper-table/person-callum.svg" alt="Callum"></span>
+        <div class="who-text"><strong>Nadia and Callum</strong><span class="sync"><span class="dot"></span>Callum added Thursday's salmon · 8 min ago</span></div>
+      </div>
+    </header>
+
+    <section class="card" aria-label="Who has cooked">
+      <div class="card-head"><h2>Last 4 weeks</h2><span class="key"><span><i></i>cooked</span><span><i class="k-next"></i>next week</span></span></div>
+      <div class="stacks">
+        <div class="stack"><span class="plate"><img src="../../assets/supper-table/person-nadia.svg" alt="Nadia"></span>
+          <i class="dish next"></i><i class="dish next"></i><i class="dish"></i><i class="dish"></i><i class="dish"></i><i class="dish"></i><i class="dish"></i><i class="dish"></i><i class="dish"></i><i class="dish"></i><i class="dish"></i><i class="dish"></i><i class="dish"></i></div>
+        <div class="stack"><span class="plate"><img src="../../assets/supper-table/person-callum.svg" alt="Callum"></span>
+          <i class="dish next"></i><i class="dish next"></i><i class="dish"></i><i class="dish"></i><i class="dish"></i><i class="dish"></i><i class="dish"></i><i class="dish"></i><i class="dish"></i><i class="dish"></i><i class="dish"></i></div>
+        <div class="stack"><span class="plate"><img src="../../assets/supper-table/person-isla.svg" alt="Isla"></span>
+          <i class="dish next"></i><i class="dish"></i><i class="dish"></i><i class="dish"></i></div>
+        <div class="stack"><span class="plate plate-group"><img src="../../assets/supper-table/person-nadia.svg" alt=""><img src="../../assets/supper-table/person-callum.svg" alt=""><img src="../../assets/supper-table/person-isla.svg" alt=""><img src="../../assets/supper-table/person-theo.svg" alt=""></span>
+          <i class="dish next"></i><i class="dish"></i><i class="dish"></i><i class="dish"></i><i class="dish"></i></div>
+      </div>
+      <div class="names">
+        <p>Nadia<span>11 <b>+ 2</b></span></p>
+        <p>Callum<span>9 <b>+ 2</b></span></p>
+        <p>Isla<span>3 <b>+ 1</b></span></p>
+        <p>Everyone<span>4 <b>+ 1</b></span></p>
+      </div>
+    </section>
+
+    <section class="card" aria-label="Suggested split">
+      <div class="card-head"><h2>Suggested split</h2><span>tap a night to change it</span></div>
+      <p class="split-line">Nadia 2 nights · Callum 2 · Isla 1 · Everyone 1 · 1 night off</p>
+      <ol class="rows">
+        <li><span class="plate"><img src="../../assets/supper-table/person-nadia.svg" alt="Nadia"></span><div><div class="r-top"><span class="n-day">Mon 7 · Nadia</span><span class="n-eat">4 eating</span></div>
+          <h3 class="n-dish">Sheet-pan chicken fajitas</h3><p class="n-meta"><b>35 min</b> · Mild for Theo</p></div></li>
+        <li><span class="plate"><img src="../../assets/supper-table/person-callum.svg" alt="Callum"></span><div><div class="r-top"><span class="n-day">Tue 8 · Callum</span><span class="n-eat">4 eating</span></div>
+          <h3 class="n-dish">Turkey meatballs and spaghetti</h3><p class="n-meta"><b>40 min</b> · <span class="n-tag">Cook double: 2 for Wednesday lunch</span></p></div></li>
+        <li><span class="plate"><img src="../../assets/supper-table/person-nadia.svg" alt="Nadia"></span><div><div class="r-top"><span class="n-day">Wed 9 · Nadia</span><span class="n-eat">3 eating</span></div>
+          <h3 class="n-dish">Red lentil dal with rice</h3><p class="n-meta"><b>30 min</b> · Callum home late</p></div></li>
+        <li><span class="plate"><img src="../../assets/supper-table/person-callum.svg" alt="Callum"></span><div><div class="r-top"><span class="n-day">Thu 10 · Callum</span><span class="n-eat">4 eating</span></div>
+          <h3 class="n-dish">Salmon, potatoes and green beans</h3><p class="n-meta"><b>30 min</b> · <span class="n-tag">Prep on Wednesday: take the salmon out of the freezer</span></p></div></li>
+        <li><span class="plate plate-group"><img src="../../assets/supper-table/person-nadia.svg" alt=""><img src="../../assets/supper-table/person-callum.svg" alt=""><img src="../../assets/supper-table/person-isla.svg" alt=""><img src="../../assets/supper-table/person-theo.svg" alt=""></span><div><div class="r-top"><span class="n-day">Fri 11 · Everyone</span><span class="n-eat">5 eating</span></div>
+          <h3 class="n-dish">Homemade pizza night</h3><p class="n-meta"><b>45 min</b> · June stays</p></div></li>
+        <li class="off"><span class="plate"><img src="../../assets/supper-table/person-ruth.svg" alt="Ruth"></span><p class="off-line"><span class="n-day">Sat 12</span> <b class="off-dish">At Grandma Ruth's</b> <span class="n-meta"><b>Night off</b> · Nothing to buy</span></p></li>
+        <li><span class="plate"><img src="../../assets/supper-table/person-isla.svg" alt="Isla"><span class="helper"><img src="../../assets/supper-table/person-callum.svg" alt="Callum"></span></span><div><div class="r-top"><span class="n-day">Sun 13 · Isla, Callum helps</span><span class="n-eat">4 eating</span></div>
+          <h3 class="n-dish">Chicken noodle soup</h3><p class="n-meta"><b>50 min</b> · Isla's first time cooking it</p></div></li>
+      </ol>
+    </section>
+  </main>
+
+  <div class="cta">
+    <button class="btn-primary"><svg class="icon icon-check" width="20" height="20" viewBox="0 0 256 256" aria-hidden="true"><g fill="currentColor"><path d="M232 56v144a16 16 0 0 1-16 16H40a16 16 0 0 1-16-16V56a16 16 0 0 1 16-16h176a16 16 0 0 1 16 16" opacity=".2"/><path d="m205.66 85.66l-96 96a8 8 0 0 1-11.32 0l-40-40a8 8 0 0 1 11.32-11.32L104 164.69l90.34-90.35a8 8 0 0 1 11.32 11.32"/></g></svg>Accept the split</button>
+  </div>
+</body>
+</html>

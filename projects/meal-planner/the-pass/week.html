@@ -142,18 +142,20 @@
       .body .tk-note { margin-top: var(--space-2); font-size: var(--text-md); line-height: 1.3; }
       .off .body .stamp { font-size: var(--text-lg); margin: var(--space-2) 0; }
 
-      .under.desk-only { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: var(--space-4); margin-top: var(--space-4); align-items: start; }
+      .under.desk-only { display: grid; grid-template-columns: 1.6fr 1fr; gap: var(--space-4); margin-top: var(--space-4); align-items: stretch; }
+      .under .stack { display: grid; gap: var(--space-4); align-content: start; }
       .panel { border: var(--border-width) solid var(--color-border); background: var(--color-surface); padding: var(--space-4); }
       .panel h2 { font-size: var(--text-lg); margin-bottom: var(--space-3); color: var(--color-text); }
       .panel h2 small { font: 500 var(--text-xs)/1 var(--font-mono); color: var(--color-text-muted); letter-spacing: 0.06em; margin-left: var(--space-2); }
       .under .stations { margin: 0; border: 0; background: none; }
-      .under .st b { font-size: var(--text-xl); white-space: nowrap; }
+      .under .st b { font-size: var(--text-lg); white-space: nowrap; }
       .shop .fire { font-size: var(--text-lg); }
       .under .stations { flex-wrap: wrap; row-gap: var(--space-2); }
+      .house ul { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--space-6); }
       .house li { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px dashed var(--color-border); font-weight: 600; }
-      .house li:last-child { border-bottom: 0; }
+      .house li:nth-last-child(-n+2) { border-bottom: 0; }
       .house li span { font: 500 var(--text-xs)/1.6 var(--font-mono); color: var(--color-text-muted); text-transform: uppercase; }
-      .shop .big { font: var(--weight-display) var(--text-2xl)/1 var(--font-display); text-transform: uppercase; color: var(--color-accent); }
+      .shop .big { font: var(--weight-display) var(--text-xl)/1 var(--font-display); text-transform: uppercase; color: var(--color-accent); white-space: nowrap; }
       .shop p.mono { font-size: var(--text-sm); color: var(--color-text-muted); margin: var(--space-2) 0 var(--space-4); }
       .shop .free { margin-top: var(--space-3); font: 600 var(--text-sm)/1.3 var(--font-body); color: var(--color-text-muted); text-align: center; }
       .pass, .phone-split { display: none; }
@@ -214,7 +216,7 @@
         <li><article class="ticket off">
           <div class="stub"><span class="day">Sat 12</span><span class="mono">0 covers</span><span class="mono fire-t">No fire</span></div>
           <div class="body"><span class="stamp">Night off · At Grandma Ruth's</span>
-            <p class="tk-line">At Grandma Ruth's · <b>Night off</b> · Nothing to buy</p></div>
+            <p class="tk-line">Nothing to buy</p></div>
         </article></li>
         <li><article class="ticket">
           <div class="stub"><span class="day">Sun 13</span><span class="mono">4 covers</span><span class="mono fire-t">Fire 5:40</span></div>
@@ -224,6 +226,7 @@
       </ol>
 
       <section class="under desk-only">
+        <div class="stack">
         <div class="panel">
           <h2>Stations <small>THE SPLIT</small></h2>
           <div class="stations" aria-label="The split">
@@ -242,6 +245,7 @@
             <li>Isla (11) <span>no mushrooms</span></li>
             <li>Theo (7) <span>nothing spicy</span></li>
           </ul>
+        </div>
         </div>
         <div class="panel shop">
           <h2>Next week's shop <small>ORDER</small></h2>
