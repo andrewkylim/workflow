@@ -221,7 +221,8 @@ const ring = el('div', { class: 'select-ring', hidden: '' });
 const bar = el('div', { class: 'frame-bar', hidden: '' });
 const tryButton = el('button', { type: 'button' });
 const openLink = el('a', { target: '_blank', rel: 'noopener' }, 'Open ↗');
-bar.append(tryButton, openLink);
+// Open (the screen in its own tab) works better than Try it on every device, so it's the only action.
+bar.append(openLink);
 viewport.append(ring, bar);
 tryButton.addEventListener('click', () => (trying ? stopTrying() : startTrying(selected)));
 

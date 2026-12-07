@@ -35,7 +35,7 @@ Other agents (Codex, Cursor and so on) read `AGENTS.md`, so "design an app for a
 
 Only the mockups are generated. Everything else is fixed code in the repo:
 
-- `app/`: the canvas (pan, zoom, grid layout, device frames, Try it) and the Research and Mood pages.
+- `app/`: the canvas (pan, zoom, grid layout, device frames) and the Research and Mood pages.
 - `styles/`: the style library. Each style is a set of design tokens with the same names, plus written rules. "Dark Athletic" looks the same on every machine because it's a file, not a prompt.
 - `registry/`: the parts screens are built from, in the spirit of [shadcn/ui](https://ui.shadcn.com): 19 copy-paste components on the style tokens (`npm run component`), Phosphor icons in six weights, one per style (`npm run icon`), and openly licensed people, scenes and 1,500 Fluent Emoji recoloured to a style (`npm run art`). A smaller model building a screen copies tested parts instead of drawing its own. The **Components** tab shows every component in a project's styles. See `registry/README.md`.
 - `scripts/check.mjs`: rejects screens that use colours or fonts outside their style's tokens, or that break the file format.
@@ -72,7 +72,7 @@ The agent first writes a flow map (sections, screens and the actions that link t
 
 ## Controls
 
-The canvas opens on **Projects**: every project as a card with a preview, its idea and which stages are done. The **workflow** logo or the project menu's "All projects" brings you back. Inside a project, the bar shows the stages in order (1 Research, 2 Concepts, 3 Mood, 4 Explore; ones not done yet are greyed out), then the tools (Riffs, Components and deep dives). Phones get the same as a menu. Zoom controls sit in the bottom-right corner of the canvas. Drag or scroll to pan. Pinch, or hold ⌘/Ctrl and scroll, to zoom. Click a frame to select it, double-click to zoom into it, and press `0` to fit everything. A selected frame shows **▶ Try it**, which locks onto that screen so you can scroll and click inside it (Done, Esc or a click outside returns to the canvas), and **Open ↗** to view it on its own.
+The canvas opens on **Projects**: every project as a card with a preview, its idea and which stages are done. The **workflow** logo or the project menu's "All projects" brings you back. Inside a project, the bar shows the stages in order (1 Research, 2 Concepts, 3 Mood, 4 Explore; ones not done yet are greyed out), then the tools (Riffs, Components and deep dives). Phones get the same as a menu. Zoom controls sit in the bottom-right corner of the canvas. Drag or scroll to pan. Pinch, or hold ⌘/Ctrl and scroll, to zoom. Click a frame to select it, double-click to zoom into it, and press `0` to fit everything. A selected frame shows **Open ↗**, which opens the screen in its own tab so you can scroll and click through it.
 
 ## Preview images
 
