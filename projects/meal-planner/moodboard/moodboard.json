@@ -1,0 +1,744 @@
+{
+  "title": "Whose Night",
+  "created": "2026-12-06",
+  "summary": "A weeknight family kitchen seen four ways: the table where everyone sits, the shop tally that adds it up, the fridge door the week is pinned to, and a restaurant's ticket rail where every dinner is called with its covers and its cook.",
+  "boards": [
+    {
+      "id": "shared",
+      "name": "Weeknights at home",
+      "feeling": [
+        "half past five",
+        "elbows on the counter",
+        "who's in tonight"
+      ],
+      "note": "The world every direction shares: a real family kitchen on a Tuesday, not a styled overhead plate."
+    },
+    {
+      "id": "supper-table",
+      "name": "Supper Table",
+      "feeling": [
+        "warm",
+        "sociable",
+        "homely"
+      ],
+      "note": "Leads with every-night-has-a-cook: the family's faces and names are the most visible thing on every screen."
+    },
+    {
+      "id": "tally",
+      "name": "Tally",
+      "feeling": [
+        "exact",
+        "thrifty",
+        "calm"
+      ],
+      "note": "Leads with one-row-per-thing-to-buy: the shop's tally, merged quantities and who ticked what, set like a good receipt."
+    },
+    {
+      "id": "fridge-door",
+      "name": "Fridge Door",
+      "feeling": [
+        "bold",
+        "graphic",
+        "sunny"
+      ],
+      "note": "Leads with week-in-one-glance: the week as a printed planner on the fridge, readable from across the kitchen."
+    },
+    {
+      "id": "the-pass",
+      "name": "The Pass",
+      "feeling": [
+        "brisk",
+        "punchy",
+        "backstage"
+      ],
+      "note": "Wildcard. Borrows the restaurant kitchen's ticket rail: each dinner a ticket with covers, a cook and a fire time; cook mode calls one step at a time."
+    }
+  ],
+  "pins": [
+    {
+      "id": "shared-b1fb945a",
+      "board": "shared",
+      "kind": "photo",
+      "file": "images/shared-b1fb945a.jpg",
+      "caption": "A weeknight pie in its own tin: dinner as it leaves the oven, not styled for a magazine",
+      "credit": "Piersey · CC BY 2.0",
+      "source": "https://www.flickr.com/photos/201676878@N03/54592652446",
+      "license": "cc-by",
+      "openverse": "b1fb945a-bd9c-4e97-a764-ab239b019878"
+    },
+    {
+      "id": "shared-6b11d86e",
+      "board": "shared",
+      "kind": "photo",
+      "file": "images/shared-6b11d86e.jpg",
+      "caption": "A lived-in kitchen mid-lasagne: the counter every direction is designed for",
+      "credit": "Muffet · CC BY 2.0",
+      "source": "https://www.flickr.com/photos/53133240@N00/3998983910",
+      "license": "cc-by",
+      "openverse": "6b11d86e-533c-44ba-a39f-6eb4bd5e08f0"
+    },
+    {
+      "id": "shared-47efa407",
+      "board": "shared",
+      "kind": "photo",
+      "file": "images/shared-47efa407.jpg",
+      "caption": "Open shelves, one steel counter, everything within reach: the scale of a home kitchen",
+      "credit": "Maggie Hoffman · CC BY 2.0",
+      "source": "https://www.flickr.com/photos/8830972@N08/3397431012",
+      "license": "cc-by",
+      "openverse": "47efa407-28af-4f89-b53a-d5d08a2e858f"
+    },
+    {
+      "id": "shared-2c881cbb",
+      "board": "shared",
+      "kind": "photo",
+      "file": "images/shared-2c881cbb.jpg",
+      "caption": "The real planning tool: a fridge door of lists, schedules and notes",
+      "credit": "striatic · CC BY 2.0",
+      "source": "https://www.flickr.com/photos/34427466731@N01/794759",
+      "license": "cc-by",
+      "openverse": "2c881cbb-0a2f-442d-a0db-f01802b50c7a",
+      "size": "l"
+    },
+    {
+      "id": "shared-b0887bd1",
+      "board": "shared",
+      "kind": "photo",
+      "file": "images/shared-b0887bd1.jpg",
+      "caption": "Magnets holding the week together",
+      "credit": "Mitya Ku · CC BY-ND 2.0",
+      "source": "https://www.flickr.com/photos/35924887@N02/4583948608",
+      "license": "cc-by-nd",
+      "openverse": "b0887bd1-dc46-419e-a0a5-49b2be51be4a"
+    },
+    {
+      "id": "shared-2b66ce57",
+      "board": "shared",
+      "kind": "photo",
+      "file": "images/shared-2b66ce57.jpg",
+      "caption": "A list under a magnet: the shared list as families already keep it",
+      "credit": "Mr Thinktank · CC BY 2.0",
+      "source": "https://www.flickr.com/photos/34621580@N00/4048840714",
+      "license": "cc-by",
+      "openverse": "2b66ce57-2180-4cf8-90eb-7fbfb5f65807"
+    },
+    {
+      "id": "supper-table-0944cfa3",
+      "board": "supper-table",
+      "kind": "photo",
+      "file": "images/supper-table-0944cfa3.jpg",
+      "caption": "Hands reaching across a crowded candlelit table: dinner as company",
+      "credit": "Shoshanah · CC BY 2.0",
+      "source": "https://www.flickr.com/photos/68737200@N00/67655624",
+      "license": "cc-by",
+      "openverse": "0944cfa3-581f-4f16-a7a1-af6335302e16",
+      "size": "l"
+    },
+    {
+      "id": "supper-table-3bcf6d82",
+      "board": "supper-table",
+      "kind": "photo",
+      "file": "images/supper-table-3bcf6d82.jpg",
+      "caption": "Beetroot bleeding into beans: the colour the accent comes from",
+      "credit": "avlxyz · CC BY-SA 2.0",
+      "source": "https://www.flickr.com/photos/10559879@N00/2695730538",
+      "license": "cc-by-sa",
+      "openverse": "3bcf6d82-347c-4aac-a0b3-5d8059a261cd"
+    },
+    {
+      "id": "supper-table-f20bab32",
+      "board": "supper-table",
+      "kind": "photo",
+      "file": "images/supper-table-f20bab32.jpg",
+      "caption": "Spaghetti on a patterned plate: the meatball night, homely not plated",
+      "credit": "avlxyz · CC BY-SA 2.0",
+      "source": "https://www.flickr.com/photos/10559879@N00/279944133",
+      "license": "cc-by-sa",
+      "openverse": "f20bab32-0a7b-4cd2-bc1e-c33df681e461"
+    },
+    {
+      "id": "supper-table-3087ce2d",
+      "board": "supper-table",
+      "kind": "photo",
+      "file": "images/supper-table-3087ce2d.jpg",
+      "caption": "Dal, saffron rice and beetroot on one tray: Wednesday's dinner",
+      "credit": "avlxyz · CC BY-SA 2.0",
+      "source": "https://www.flickr.com/photos/10559879@N00/2145655460",
+      "license": "cc-by-sa",
+      "openverse": "3087ce2d-5373-43bc-8b6a-c648bd004963"
+    },
+    {
+      "id": "supper-table-ed56c847",
+      "board": "supper-table",
+      "kind": "photo",
+      "file": "images/supper-table-ed56c847.jpg",
+      "caption": "A full plate on grey linen: the warm, slightly muted ground",
+      "credit": "Didriks · CC BY 2.0",
+      "source": "https://www.flickr.com/photos/49889671@N03/6379023771",
+      "license": "cc-by",
+      "openverse": "ed56c847-0052-4a92-93f3-cc024604d1fa"
+    },
+    {
+      "id": "supper-table-f1f69880",
+      "board": "supper-table",
+      "kind": "photo",
+      "file": "images/supper-table-f1f69880.jpg",
+      "caption": "A round wooden table laid for five: everyone has a seat",
+      "credit": "Didriks · CC BY 2.0",
+      "source": "https://www.flickr.com/photos/49889671@N03/7852278226",
+      "license": "cc-by",
+      "openverse": "f1f69880-553d-47d8-bd04-edbb9ebae25e"
+    },
+    {
+      "id": "tally-6e368177",
+      "board": "tally",
+      "kind": "photo",
+      "file": "images/tally-6e368177.jpg",
+      "caption": "A list on a sticky note, items boxed and crossed: tally marks as interface",
+      "credit": "Pittigrilli · CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/w/index.php?curid=117825036",
+      "license": "cc-by-sa",
+      "openverse": "6e368177-dc9e-4400-a879-2d255689e450",
+      "size": "l"
+    },
+    {
+      "id": "tally-2a3bc976",
+      "board": "tally",
+      "kind": "photo",
+      "file": "images/tally-2a3bc976.jpg",
+      "caption": "Ballpoint on ruled paper: the calm, exact feel of a good list",
+      "credit": "MStewartPhotography · CC BY 2.0",
+      "source": "https://www.flickr.com/photos/54272203@N03/6196231178",
+      "license": "cc-by",
+      "openverse": "2a3bc976-4fbd-4d22-8bfd-fa3e67870843"
+    },
+    {
+      "id": "tally-37df4b8b",
+      "board": "tally",
+      "kind": "photo",
+      "file": "images/tally-37df4b8b.jpg",
+      "caption": "Capitals, one item per line, ruled: rows set to be read in an aisle",
+      "credit": "Eljay · CC BY 2.0",
+      "source": "https://www.flickr.com/photos/74534949@N00/6983083233",
+      "license": "cc-by",
+      "openverse": "37df4b8b-ec0c-412c-a586-73887f662e4c"
+    },
+    {
+      "id": "tally-8e70afda",
+      "board": "tally",
+      "kind": "photo",
+      "file": "images/tally-8e70afda.jpg",
+      "caption": "A shopping list with a note circled in the margin: the dinner a row is for",
+      "credit": "cogdogblog · CC BY 2.0",
+      "source": "https://www.flickr.com/photos/37996646802@N01/8474404423",
+      "license": "cc-by",
+      "openverse": "8e70afda-4aa2-4963-a31f-75f602201ea2"
+    },
+    {
+      "id": "tally-b27e0836",
+      "board": "tally",
+      "kind": "photo",
+      "file": "images/tally-b27e0836.jpg",
+      "caption": "Hand-lettered price card over a stall: a quantity you can read at a glance",
+      "credit": "PattayaPatrol · CC BY-SA 2.0",
+      "source": "https://www.flickr.com/photos/194424926@N05/54534185597",
+      "license": "cc-by-sa",
+      "openverse": "b27e0836-52fd-4da0-bacc-56e31e8e5cb3"
+    },
+    {
+      "id": "tally-daa008ba",
+      "board": "tally",
+      "kind": "photo",
+      "file": "images/tally-daa008ba.jpg",
+      "caption": "A brown paper grocery bag: the ground colour and its honest print",
+      "credit": "Robert Stinnett · CC BY 2.0",
+      "source": "https://www.flickr.com/photos/93732749@N00/607579481",
+      "license": "cc-by",
+      "openverse": "daa008ba-2128-44f8-b21b-71a4c9bd5c2c"
+    },
+    {
+      "id": "tally-bdeb8ec8",
+      "board": "tally",
+      "kind": "photo",
+      "file": "images/tally-bdeb8ec8.jpg",
+      "caption": "Olive jars in rows: the olive accent, and things in their aisle",
+      "credit": "ButterflySha · CC BY 2.0",
+      "source": "https://www.flickr.com/photos/56013895@N00/98802216",
+      "license": "cc-by",
+      "openverse": "bdeb8ec8-559c-4954-9987-1ca8ee55381d"
+    },
+    {
+      "id": "fridge-door-8dc3bc01",
+      "board": "fridge-door",
+      "kind": "photo",
+      "file": "images/fridge-door-8dc3bc01.jpg",
+      "caption": "Letter magnets spelling days on a white door: the week from across the room",
+      "credit": "rocknroll_guitar · CC BY 2.0",
+      "source": "https://www.flickr.com/photos/11301657@N02/2927758457",
+      "license": "cc-by",
+      "openverse": "8dc3bc01-4e57-462e-b310-c0639bc54b57",
+      "size": "l"
+    },
+    {
+      "id": "fridge-door-94315ce2",
+      "board": "fridge-door",
+      "kind": "photo",
+      "file": "images/fridge-door-94315ce2.jpg",
+      "caption": "Loud printed magnets on black: the hot magenta and bold outlines",
+      "credit": "aeneastudio · CC BY 2.0",
+      "source": "https://www.flickr.com/photos/90282319@N00/3077518574",
+      "license": "cc-by",
+      "openverse": "94315ce2-c395-4de3-9f83-5b6c83282a14"
+    },
+    {
+      "id": "fridge-door-6b1db533",
+      "board": "fridge-door",
+      "kind": "photo",
+      "file": "images/fridge-door-6b1db533.jpg",
+      "caption": "Baked aubergine in tomato: graphic shapes in one tray",
+      "credit": "jules:stonesoup · CC BY 2.0",
+      "source": "https://www.flickr.com/photos/58367355@N00/4324068491",
+      "license": "cc-by",
+      "openverse": "6b1db533-9522-49b6-83f4-54ddedef500c"
+    },
+    {
+      "id": "fridge-door-e1b7265b",
+      "board": "fridge-door",
+      "kind": "photo",
+      "file": "images/fridge-door-e1b7265b.jpg",
+      "caption": "Two aubergines: a single bold colour shape on a pale ground",
+      "credit": "jules:stonesoup · CC BY 2.0",
+      "source": "https://www.flickr.com/photos/58367355@N00/5112842591",
+      "license": "cc-by",
+      "openverse": "e1b7265b-4e4e-4285-bcf8-8eb295a1746a"
+    },
+    {
+      "id": "the-pass-326ae5bf",
+      "board": "the-pass",
+      "kind": "photo",
+      "file": "images/the-pass-326ae5bf.jpg",
+      "caption": "Tickets spiked after service: every dinner was a ticket",
+      "credit": "Tavallai · CC BY-ND 2.0",
+      "source": "https://www.flickr.com/photos/54201263@N00/6123283836",
+      "license": "cc-by-nd",
+      "openverse": "326ae5bf-b75d-4742-a137-4a7aed32bced",
+      "size": "l"
+    },
+    {
+      "id": "the-pass-4adce775",
+      "board": "the-pass",
+      "kind": "photo",
+      "file": "images/the-pass-4adce775.jpg",
+      "caption": "A steel kitchen under bright light: the dark, hard surfaces",
+      "credit": "ghahnroyal · CC BY 2.0",
+      "source": "https://www.flickr.com/photos/11615637@N05/2510869663",
+      "license": "cc-by",
+      "openverse": "4adce775-a918-4a98-8b78-4b46b4370e80"
+    },
+    {
+      "id": "the-pass-08643406",
+      "board": "the-pass",
+      "kind": "photo",
+      "file": "images/the-pass-08643406.jpg",
+      "caption": "Plating on the line: one cook, one plate, called at the pass",
+      "credit": "julesjulesjules m · CC BY 2.0",
+      "source": "https://www.flickr.com/photos/66419320@N00/5096823849",
+      "license": "cc-by",
+      "openverse": "08643406-97e4-4aeb-bcbd-b27b6fc59146"
+    },
+    {
+      "id": "the-pass-1bdc4d4b",
+      "board": "the-pass",
+      "kind": "photo",
+      "file": "images/the-pass-1bdc4d4b.jpg",
+      "caption": "The pass: chef at the counter, plates going out, a ticket in view",
+      "credit": "USDAgov · CC BY 2.0",
+      "source": "https://www.flickr.com/photos/41284017@N08/7170155123",
+      "license": "cc-by",
+      "openverse": "1bdc4d4b-e3a9-4548-a4c2-91d442557964"
+    },
+    {
+      "id": "the-pass-77122ac9",
+      "board": "the-pass",
+      "kind": "photo",
+      "file": "images/the-pass-77122ac9.jpg",
+      "caption": "The line at full tilt: brisk, backstage, nothing decorative",
+      "credit": "USDAgov · CC BY 2.0",
+      "source": "https://www.flickr.com/photos/41284017@N08/7170162053",
+      "license": "cc-by",
+      "openverse": "77122ac9-a98c-4d9c-838c-36dcdf0d1719"
+    },
+    {
+      "id": "shared-1dccf78c",
+      "board": "shared",
+      "kind": "photo",
+      "file": "images/shared-1dccf78c.jpg",
+      "caption": "A sack of onions: the one ingredient every dinner this week shares",
+      "credit": "Svadilfari · CC BY-ND 2.0",
+      "source": "https://www.flickr.com/photos/22280677@N07/2253636008",
+      "license": "cc-by-nd",
+      "openverse": "1dccf78c-232b-4519-afce-79c566389564"
+    },
+    {
+      "id": "shared-0e525429",
+      "board": "shared",
+      "kind": "photo",
+      "file": "images/shared-0e525429.jpg",
+      "caption": "Saturday's market: buying for the week in baskets",
+      "credit": "MyStockPhotos · CC0 1.0",
+      "source": "https://www.flickr.com/photos/136375272@N05/32321896827",
+      "license": "cc-cc0",
+      "openverse": "0e525429-5431-4d34-b8d5-1ebbe290d0bb"
+    },
+    {
+      "id": "the-pass-af4f5d33",
+      "board": "the-pass",
+      "kind": "photo",
+      "file": "images/the-pass-af4f5d33.jpg",
+      "caption": "Steel tread plate: the texture under the tickets",
+      "credit": "L.C.Nøttaasen · CC BY 2.0",
+      "source": "https://www.flickr.com/photos/35166455@N00/3567239145",
+      "license": "cc-by",
+      "openverse": "af4f5d33-4c75-454b-92da-22b69dbf005d"
+    },
+    {
+      "id": "the-pass-8ada4424",
+      "board": "the-pass",
+      "kind": "photo",
+      "file": "images/the-pass-8ada4424.jpg",
+      "caption": "Fork tines in black and white: the hard, graphic contrast",
+      "credit": "kevin dooley · CC BY 2.0",
+      "source": "https://www.flickr.com/photos/12836528@N00/1965708320",
+      "license": "cc-by",
+      "openverse": "8ada4424-976e-4d7e-ad25-950cd4b75dd4"
+    },
+    {
+      "id": "the-pass-d1f1055d",
+      "board": "the-pass",
+      "kind": "photo",
+      "file": "images/the-pass-d1f1055d.jpg",
+      "caption": "A wind-up kitchen timer: timers you can see across the kitchen",
+      "credit": "AndyRobertsPhotos · CC BY 2.0",
+      "source": "https://www.flickr.com/photos/21372046@N00/6332067642",
+      "license": "cc-by",
+      "openverse": "d1f1055d-56cd-4d14-b272-d873ae82ac1c"
+    },
+    {
+      "id": "the-pass-dbad9594",
+      "board": "the-pass",
+      "kind": "photo",
+      "file": "images/the-pass-dbad9594.jpg",
+      "caption": "A burger timer: the one playful object in a serious kitchen",
+      "credit": "pasukaru76 · CC0 1.0",
+      "source": "https://www.flickr.com/photos/38451115@N04/3596632316",
+      "license": "cc-cc0",
+      "openverse": "dbad9594-6800-4409-8fa2-9e6e4e828ae6"
+    },
+    {
+      "id": "fridge-door-604612be",
+      "board": "fridge-door",
+      "kind": "photo",
+      "file": "images/fridge-door-604612be.jpg",
+      "caption": "Word magnets and letters: labels as chunky tiles",
+      "credit": "Lyn Lomasi · CC BY 2.0",
+      "source": "https://www.flickr.com/photos/61350948@N03/7956999330",
+      "license": "cc-by",
+      "openverse": "604612be-a5b1-4317-a3a1-a00ad9d5669d"
+    },
+    {
+      "id": "fridge-door-50bb4eb0",
+      "board": "fridge-door",
+      "kind": "photo",
+      "file": "images/fridge-door-50bb4eb0.jpg",
+      "caption": "Primary letter magnets: the cobalt the accent comes from",
+      "credit": "Lyn Lomasi · CC BY 2.0",
+      "source": "https://www.flickr.com/photos/61350948@N03/7956980608",
+      "license": "cc-by",
+      "openverse": "50bb4eb0-4ec4-436a-ab76-f4c9cae92537"
+    },
+    {
+      "id": "fridge-door-51dc690f",
+      "board": "fridge-door",
+      "kind": "photo",
+      "file": "images/fridge-door-51dc690f.jpg",
+      "caption": "Foam letters in a heap: chunky shapes and sunny colours",
+      "credit": "nojhan · CC BY-SA 2.0",
+      "source": "https://www.flickr.com/photos/25891376@N00/3391214387",
+      "license": "cc-by-sa",
+      "openverse": "51dc690f-0a25-4922-9878-e22807c9a4a1"
+    },
+    {
+      "id": "supper-table-e83598ae",
+      "board": "supper-table",
+      "kind": "photo",
+      "file": "images/supper-table-e83598ae.jpg",
+      "caption": "A grandmother serving at the table: Saturday at Grandma Ruth's",
+      "credit": "achichi · CC BY 2.0",
+      "source": "https://www.flickr.com/photos/19906991@N00/98007901",
+      "license": "cc-by",
+      "openverse": "e83598ae-73c9-4c66-b8ab-71a29b1f9ba6"
+    },
+    {
+      "id": "shared-week-words",
+      "board": "shared",
+      "kind": "copy",
+      "text": "Who's in tonight?",
+      "caption": "The question asked in every family kitchen at half past five"
+    },
+    {
+      "id": "shared-palette",
+      "board": "shared",
+      "kind": "palette",
+      "colors": [
+        "#f4efe6",
+        "#c9b48a",
+        "#6b5638",
+        "#2b2620",
+        "#8f9a6a"
+      ],
+      "caption": "Counter, cupboard and onion skin: the neutral every direction starts from"
+    },
+    {
+      "id": "supper-palette",
+      "board": "supper-table",
+      "kind": "palette",
+      "colors": [
+        "#f6efe8",
+        "#e9dccf",
+        "#9b3b7b",
+        "#2e1f24",
+        "#d9a441"
+      ],
+      "caption": "Beetroot on cream linen with a saffron spark: the accent is #9b3b7b, from the beetroot salad"
+    },
+    {
+      "id": "supper-type-caprasimo",
+      "board": "supper-table",
+      "kind": "type",
+      "font": "Caprasimo",
+      "sample": "Callum's night: meatballs for four",
+      "caption": "Round, soft serif that sounds like a person talking"
+    },
+    {
+      "id": "supper-type-gelasio",
+      "board": "supper-table",
+      "kind": "type",
+      "font": "Gelasio",
+      "sample": "Tuesday · Turkey meatballs and spaghetti",
+      "caption": "Quieter text serif, a fallback if Caprasimo shouts"
+    },
+    {
+      "id": "supper-type-albert",
+      "board": "supper-table",
+      "kind": "type",
+      "font": "Albert Sans",
+      "sample": "4 eating · 40 min · makes 6",
+      "caption": "Friendly body sans for counts and times"
+    },
+    {
+      "id": "supper-copy",
+      "board": "supper-table",
+      "kind": "copy",
+      "text": "Nadia's cooking. June's staying. That's five.",
+      "caption": "Names first, numbers second"
+    },
+    {
+      "id": "tally-palette",
+      "board": "tally",
+      "kind": "palette",
+      "colors": [
+        "#f3efe4",
+        "#e3dcc8",
+        "#6d6d17",
+        "#22211b",
+        "#b9ad8e"
+      ],
+      "caption": "Brown-paper ground and olive-jar green: the accent is #6d6d17"
+    },
+    {
+      "id": "tally-type-spline",
+      "board": "tally",
+      "kind": "type",
+      "font": "Spline Sans Mono",
+      "sample": "ONIONS ........ 3   fajitas, dal, soup",
+      "caption": "Receipt mono for quantities and totals, set like a till roll"
+    },
+    {
+      "id": "tally-type-atkinson",
+      "board": "tally",
+      "kind": "type",
+      "font": "Atkinson Hyperlegible",
+      "sample": "Chicken thighs, 1.2 kg",
+      "caption": "Built for legibility: item names read in a bright aisle"
+    },
+    {
+      "id": "tally-type-overpass",
+      "board": "tally",
+      "kind": "type",
+      "font": "Overpass Mono",
+      "sample": "23 to buy · 9 in the basket",
+      "caption": "A rounder mono, if Spline feels too cold"
+    },
+    {
+      "id": "tally-copy",
+      "board": "tally",
+      "kind": "copy",
+      "text": "Onions, 3. One for each of Monday, Wednesday and Sunday.",
+      "caption": "Exact, and it shows its working"
+    },
+    {
+      "id": "fridge-palette",
+      "board": "fridge-door",
+      "kind": "palette",
+      "colors": [
+        "#fff8e1",
+        "#ffd84d",
+        "#335fff",
+        "#14142b",
+        "#ff8fb1"
+      ],
+      "caption": "Cobalt letter magnet on a sunny cream door: the accent is #335fff"
+    },
+    {
+      "id": "fridge-type-unbounded",
+      "board": "fridge-door",
+      "kind": "type",
+      "font": "Unbounded",
+      "sample": "MON  TUE  WED",
+      "caption": "Wide, chunky letters like magnets, readable from the sink"
+    },
+    {
+      "id": "fridge-type-lexend",
+      "board": "fridge-door",
+      "kind": "type",
+      "font": "Lexend",
+      "sample": "Red lentil dal with rice",
+      "caption": "Plain, open body text that doesn't compete"
+    },
+    {
+      "id": "fridge-type-dela",
+      "board": "fridge-door",
+      "kind": "type",
+      "font": "Dela Gothic One",
+      "sample": "PIZZA FRIDAY",
+      "caption": "Louder still, for one word per day"
+    },
+    {
+      "id": "fridge-copy",
+      "board": "fridge-door",
+      "kind": "copy",
+      "text": "Fri: PIZZA. Everyone cooks.",
+      "caption": "One glance, one line per day"
+    },
+    {
+      "id": "pass-palette",
+      "board": "the-pass",
+      "kind": "palette",
+      "colors": [
+        "#16181b",
+        "#25292e",
+        "#c7b56b",
+        "#f2efe6",
+        "#e2553a"
+      ],
+      "caption": "Steel in the dark under a heat lamp: the accent is #c7b56b, the lamp's glow"
+    },
+    {
+      "id": "pass-type-antonio",
+      "board": "the-pass",
+      "kind": "type",
+      "font": "Antonio",
+      "sample": "TUE 8 · 4 COVERS · FIRE 6:20",
+      "caption": "Tall, condensed caps, like a ticket header"
+    },
+    {
+      "id": "pass-type-sometype",
+      "board": "the-pass",
+      "kind": "type",
+      "font": "Sometype Mono",
+      "sample": "1x turkey meatballs  CHEF: CALLUM",
+      "caption": "Ticket-printer mono for the lines under the header"
+    },
+    {
+      "id": "pass-type-barlow",
+      "board": "the-pass",
+      "kind": "type",
+      "font": "Barlow",
+      "sample": "Brown the meatballs in two batches",
+      "caption": "Plain body sans for steps, so cook mode stays readable"
+    },
+    {
+      "id": "pass-copy",
+      "board": "the-pass",
+      "kind": "copy",
+      "text": "Order in: Tuesday, four covers. Callum on the pan. Fire at 6:20.",
+      "caption": "The kitchen's call, turned into a family's dinner"
+    },
+    {
+      "id": "shared-cda50af0",
+      "board": "shared",
+      "kind": "photo",
+      "file": "images/shared-cda50af0.jpg",
+      "caption": "For Market Fresh (control): the Mon dinner card photo, Sheet-pan chicken fajitas",
+      "credit": "jeffreyw · CC BY 2.0",
+      "source": "https://www.flickr.com/photos/7927684@N03/4872538626",
+      "license": "cc-by",
+      "openverse": "cda50af0-ea1b-415c-87a8-189963f5e6eb"
+    },
+    {
+      "id": "shared-0f2ede76",
+      "board": "shared",
+      "kind": "photo",
+      "file": "images/shared-0f2ede76.jpg",
+      "caption": "For Market Fresh (control): the Tue dinner card photo, Turkey meatballs and spaghetti",
+      "credit": "Unsound Media · CC BY 2.0",
+      "source": "https://www.flickr.com/photos/39714654@N07/5953485010",
+      "license": "cc-by",
+      "openverse": "0f2ede76-be0e-4916-86e6-bb5a6cefe1de"
+    },
+    {
+      "id": "shared-e5bf4655",
+      "board": "shared",
+      "kind": "photo",
+      "file": "images/shared-e5bf4655.jpg",
+      "caption": "For Market Fresh (control): the Wed dinner card photo, Red lentil dal with rice",
+      "credit": "thepinkpeppercorn · CC BY 2.0",
+      "source": "https://www.flickr.com/photos/33904751@N04/4958059823",
+      "license": "cc-by",
+      "openverse": "e5bf4655-fbdf-4874-9773-aab18fdefc36"
+    },
+    {
+      "id": "shared-395d3579",
+      "board": "shared",
+      "kind": "photo",
+      "file": "images/shared-395d3579.jpg",
+      "caption": "For Market Fresh (control): the Thu dinner card photo, Salmon, potatoes and green beans",
+      "credit": "Prayitno / Thank you for (12 millions +) view · CC BY 2.0",
+      "source": "https://www.flickr.com/photos/34128007@N04/15950616571",
+      "license": "cc-by",
+      "openverse": "395d3579-9579-437b-ae89-604cc414e775"
+    },
+    {
+      "id": "shared-964493a6",
+      "board": "shared",
+      "kind": "photo",
+      "file": "images/shared-964493a6.jpg",
+      "caption": "For Market Fresh (control): the Fri dinner card photo, Homemade pizza night",
+      "credit": "sonstroem · CC BY 2.0",
+      "source": "https://www.flickr.com/photos/96964826@N05/14010702703",
+      "license": "cc-by",
+      "openverse": "964493a6-4e6d-4702-ae54-277f5944fb14"
+    },
+    {
+      "id": "shared-c1fc7f05",
+      "board": "shared",
+      "kind": "photo",
+      "file": "images/shared-c1fc7f05.jpg",
+      "caption": "For Market Fresh (control): the Sun dinner card photo, Chicken noodle soup",
+      "credit": "jeffreyw · CC BY 2.0",
+      "source": "https://www.flickr.com/photos/7927684@N03/4797686690",
+      "license": "cc-by",
+      "openverse": "c1fc7f05-93e3-44a0-9522-2a3e4fbbe34b"
+    }
+  ]
+}

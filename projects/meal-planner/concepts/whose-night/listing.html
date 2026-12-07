@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Store listing · Whose Night</title>
+  <link rel="stylesheet" href="../../../../styles/base.css">
+  <link rel="stylesheet" href="../../../../styles/swiss/tokens.css">
+  <style>
+    .screen { width: 100%; min-height: 844px; background: var(--color-bg); padding: var(--space-6) 0 var(--space-7); }
+    .top { display: flex; gap: var(--space-4); align-items: center; padding: 0 var(--space-5); }
+    .app-icon { width: 88px; height: 88px; flex: none; }
+    .app-icon .tile { fill: var(--color-accent); }
+    .app-icon .ink { fill: var(--color-accent-text); }
+    .app-icon .line { fill: none; stroke: var(--color-accent-text); stroke-width: 3; stroke-linecap: round; }
+    .app-icon .faint { fill: color-mix(in srgb, var(--color-accent-text) 45%, var(--color-accent)); }
+    .app-name { font-size: var(--text-2xl); }
+    .pitch { margin-top: var(--space-2); font-size: var(--text-sm); color: var(--color-text-muted); line-height: 1.35; }
+    .cat { margin-top: var(--space-2); font-size: var(--text-xs); color: var(--color-text-muted); }
+    .get { display: block; width: calc(100% - 2 * var(--space-5)); margin: var(--space-5) var(--space-5) 0; height: 44px; border-radius: var(--radius-md); background: var(--color-accent); color: var(--color-accent-text); font-weight: var(--weight-strong); font-size: var(--text-md); }
+    .points { margin: var(--space-6) var(--space-5) 0; border-top: var(--border-width) solid var(--color-border); }
+    .points li { display: grid; grid-template-columns: 32px 1fr; padding: var(--space-4) 0; border-bottom: var(--border-width) solid var(--color-border); font-size: var(--text-sm); line-height: 1.4; }
+    .points .n { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-text-muted); padding-top: 2px; }
+    .label { margin: var(--space-6) var(--space-5) var(--space-3); font-size: var(--text-xs); color: var(--color-text-muted); }
+    .frame { margin: 0 var(--space-5); height: 290px; overflow: hidden; border: var(--border-width) solid var(--color-border); border-radius: var(--radius-lg); }
+    .frame-inner { width: 390px; background: var(--color-bg); transform: scale(0.876); transform-origin: 0 0; }
+    /* Preview: the top of the core screen (week.html), same markup */
+    .frame-inner .bar { display: flex; justify-content: space-between; align-items: baseline; padding: var(--space-5) var(--space-5) 0; }
+    .frame-inner .brand { font-family: var(--font-display); font-weight: var(--weight-display); font-size: var(--text-md); letter-spacing: var(--tracking-display); }
+    .frame-inner .meta { font-size: var(--text-xs); color: var(--color-text-muted); }
+    .frame-inner h1 { margin: var(--space-4) var(--space-5) 0; font-size: var(--text-3xl); }
+    .frame-inner .dates { margin: var(--space-2) var(--space-5) 0; font-size: var(--text-sm); color: var(--color-text-muted); }
+    .frame-inner .split { margin: var(--space-5) var(--space-5) 0; }
+    .frame-inner .split-bar { display: grid; grid-template-columns: 2fr 2fr 1fr 1fr; gap: 2px; height: 8px; }
+    .frame-inner .split-bar span { border-radius: 1px; }
+    .frame-inner .s-nadia { background: var(--color-accent); }
+    .frame-inner .s-callum { background: var(--color-chart-2); }
+    .frame-inner .s-isla { background: var(--color-chart-3); }
+    .frame-inner .s-all { background: var(--color-chart-4); }
+    .frame-inner .split-key { display: grid; grid-template-columns: 2fr 2fr 1fr 1fr; gap: 2px; margin-top: var(--space-2); font-size: var(--text-xs); line-height: 1.25; }
+    .frame-inner .split-key b { display: block; font-weight: var(--weight-strong); }
+    .frame-inner .split-key span { color: var(--color-text-muted); white-space: nowrap; }
+    .frame-inner .split-key .k-nadia b { color: var(--color-accent-ink); }
+    .frame-inner .nights { margin: var(--space-5) var(--space-5) 0; border-top: var(--border-width) solid var(--color-text); }
+    .frame-inner .night { display: grid; grid-template-columns: 40px 1fr 44px; gap: var(--space-3); align-items: center; padding: 9px 0; border-bottom: var(--border-width) solid var(--color-border); }
+    .frame-inner .day { font-size: var(--text-xs); color: var(--color-text-muted); line-height: 1.1; }
+    .frame-inner .day b { display: block; font-family: var(--font-display); font-size: var(--text-lg); font-weight: var(--weight-display); letter-spacing: var(--tracking-display); color: var(--color-text); }
+    .frame-inner .dish { min-width: 0; }
+    .frame-inner .dish h2 { font-family: var(--font-body); font-size: var(--text-sm); font-weight: var(--weight-strong); letter-spacing: 0; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .frame-inner .cook { display: flex; align-items: center; gap: 6px; margin-top: 3px; font-size: var(--text-xs); color: var(--color-text-muted); white-space: nowrap; }
+    .frame-inner .cook img { width: 20px; height: 20px; border-radius: 50%; flex: none; }
+    .frame-inner .cook .who { color: var(--color-text); font-weight: var(--weight-strong); }
+    .frame-inner .stack { display: flex; }
+    .frame-inner .stack img + img { margin-left: -6px; }
+    .frame-inner .stack img { box-shadow: 0 0 0 1.5px var(--color-bg); }
+    .frame-inner .note { color: var(--color-accent-ink); }
+    .frame-inner .count { text-align: right; font-size: var(--text-xs); color: var(--color-text-muted); line-height: 1.1; }
+    .frame-inner .count b { display: block; font-family: var(--font-display); font-size: var(--text-xl); font-weight: var(--weight-display); letter-spacing: var(--tracking-display); color: var(--color-text); }
+    .frame-inner .night.off .day b, .frame-inner .night.off h2 { color: var(--color-text-muted); font-weight: var(--weight-body); }
+    .frame-inner .night.off .count svg { width: 20px; height: 20px; margin-left: auto; color: var(--color-text-muted); }
+  </style>
+</head>
+<body>
+  <main class="screen">
+    <header class="top">
+      <svg class="app-icon" viewBox="0 0 88 88" aria-hidden="true">
+        <rect class="tile" width="88" height="88" rx="20"/>
+        <rect class="ink" x="16" y="52" width="6" height="20" rx="1"/>
+        <rect class="ink" x="24" y="52" width="6" height="20" rx="1"/>
+        <rect class="faint" x="32" y="52" width="6" height="20" rx="1"/>
+        <rect class="ink" x="40" y="52" width="6" height="20" rx="1"/>
+        <rect class="ink" x="48" y="52" width="6" height="20" rx="1"/>
+        <rect class="faint" x="56" y="52" width="6" height="20" rx="1"/>
+        <rect class="ink" x="64" y="52" width="6" height="20" rx="1"/>
+        <circle class="ink" cx="43" cy="30" r="10"/>
+      </svg>
+      <div>
+        <h1 class="app-name">Whose Night</h1>
+        <p class="pitch">Every dinner this week has a cook and a headcount.</p>
+        <p class="cat">Food &amp; Drink · Free</p>
+      </div>
+    </header>
+
+    <button class="get" type="button">Get</button>
+
+    <ol class="points">
+      <li><span class="n">01</span><span>Share out the week's dinners on Sunday: who cooks which night, and who is home to eat.</span></li>
+      <li><span class="n">02</span><span>Portions follow the headcount, so a night with a friend over or someone home late still comes out right.</span></li>
+      <li><span class="n">03</span><span>One tap turns the week into a single shopping list you both can tick off.</span></li>
+    </ol>
+
+    <p class="label">Preview</p>
+    <div class="frame">
+      <div class="frame-inner">
+        <header class="bar">
+          <span class="brand">Whose Night</span>
+          <span class="meta">The Ferris family</span>
+        </header>
+
+        <h1>This week</h1>
+        <p class="dates">Mon 7 to Sun 13 Dec 2026 · 6 dinners at home</p>
+
+        <section class="split" aria-label="Who cooks">
+          <div class="split-bar"><span class="s-nadia"></span><span class="s-callum"></span><span class="s-isla"></span><span class="s-all"></span></div>
+          <div class="split-key">
+            <div class="k-nadia"><b>Nadia</b><span>2 nights</span></div>
+            <div><b>Callum</b><span>2</span></div>
+            <div><b>Isla</b><span>1</span></div>
+            <div><b>Everyone</b><span>1</span></div>
+          </div>
+        </section>
+
+        <ol class="nights">
+          <li class="night">
+            <div class="day">Mon<b>7</b></div>
+            <div class="dish"><h2>Sheet-pan chicken fajitas</h2><p class="cook"><img src="../../assets/swiss/person-nadia.svg" alt=""><span class="who">Nadia cooks</span> · 35 min</p></div>
+            <div class="count"><b>4</b>eating</div>
+          </li>
+          <li class="night">
+            <div class="day">Tue<b>8</b></div>
+            <div class="dish"><h2>Turkey meatballs and spaghetti</h2><p class="cook"><img src="../../assets/swiss/person-callum.svg" alt=""><span class="who">Callum</span> · 40 min · <span class="note">2 left for Wed lunch</span></p></div>
+            <div class="count"><b>4</b>eating</div>
+          </li>
+          <li class="night">
+            <div class="day">Wed<b>9</b></div>
+            <div class="dish"><h2>Red lentil dal with rice</h2><p class="cook"><img src="../../assets/swiss/person-nadia.svg" alt=""><span class="who">Nadia</span> · 30 min · <span class="note">Callum home late</span></p></div>
+            <div class="count"><b>3</b>eating</div>
+          </li>
+
+          </ol>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

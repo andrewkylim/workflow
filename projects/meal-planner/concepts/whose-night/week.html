@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>This week · Whose Night</title>
+  <link rel="stylesheet" href="../../../../styles/base.css">
+  <link rel="stylesheet" href="../../../../styles/swiss/tokens.css">
+  <style>
+    .screen { width: 100%; min-height: 844px; display: flex; flex-direction: column; background: var(--color-bg); }
+    .bar { display: flex; justify-content: space-between; align-items: baseline; padding: var(--space-5) var(--space-5) 0; }
+    .brand { font-family: var(--font-display); font-weight: var(--weight-display); font-size: var(--text-md); letter-spacing: var(--tracking-display); }
+    .meta { font-size: var(--text-xs); color: var(--color-text-muted); }
+    h1 { margin: var(--space-4) var(--space-5) 0; font-size: var(--text-3xl); }
+    .dates { margin: var(--space-2) var(--space-5) 0; font-size: var(--text-sm); color: var(--color-text-muted); }
+
+    .split { margin: var(--space-5) var(--space-5) 0; }
+    .split-bar { display: grid; grid-template-columns: 2fr 2fr 1fr 1fr; gap: 2px; height: 8px; }
+    .split-bar span { border-radius: 1px; }
+    .s-nadia { background: var(--color-accent); }
+    .s-callum { background: var(--color-chart-2); }
+    .s-isla { background: var(--color-chart-3); }
+    .s-all { background: var(--color-chart-4); }
+    .split-key { display: grid; grid-template-columns: 2fr 2fr 1fr 1fr; gap: 2px; margin-top: var(--space-2); font-size: var(--text-xs); line-height: 1.25; }
+    .split-key b { display: block; font-weight: var(--weight-strong); }
+    .split-key span { color: var(--color-text-muted); white-space: nowrap; }
+    .split-key .k-nadia b { color: var(--color-accent-ink); }
+
+    .nights { margin: var(--space-5) var(--space-5) 0; border-top: var(--border-width) solid var(--color-text); }
+    .night { display: grid; grid-template-columns: 40px 1fr 44px; gap: var(--space-3); align-items: center; padding: 9px 0; border-bottom: var(--border-width) solid var(--color-border); }
+    .day { font-size: var(--text-xs); color: var(--color-text-muted); line-height: 1.1; }
+    .day b { display: block; font-family: var(--font-display); font-size: var(--text-lg); font-weight: var(--weight-display); letter-spacing: var(--tracking-display); color: var(--color-text); }
+    .dish { min-width: 0; }
+    .dish h2 { font-family: var(--font-body); font-size: var(--text-sm); font-weight: var(--weight-strong); letter-spacing: 0; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .cook { display: flex; align-items: center; gap: 6px; margin-top: 3px; font-size: var(--text-xs); color: var(--color-text-muted); white-space: nowrap; }
+    .cook img { width: 20px; height: 20px; border-radius: 50%; flex: none; }
+    .cook .who { color: var(--color-text); font-weight: var(--weight-strong); }
+    .stack { display: flex; }
+    .stack img + img { margin-left: -6px; }
+    .stack img { box-shadow: 0 0 0 1.5px var(--color-bg); }
+    .note { color: var(--color-accent-ink); }
+    .count { text-align: right; font-size: var(--text-xs); color: var(--color-text-muted); line-height: 1.1; }
+    .count b { display: block; font-family: var(--font-display); font-size: var(--text-xl); font-weight: var(--weight-display); letter-spacing: var(--tracking-display); color: var(--color-text); }
+    .night.off .day b, .night.off h2 { color: var(--color-text-muted); font-weight: var(--weight-body); }
+    .night.off .count svg { width: 20px; height: 20px; margin-left: auto; color: var(--color-text-muted); }
+
+    .action { margin: var(--space-5) var(--space-5) var(--space-4); }
+    .primary { display: flex; align-items: center; justify-content: center; gap: var(--space-2); width: 100%; height: 48px; border-radius: var(--radius-md); background: var(--color-accent); color: var(--color-accent-text); font-weight: var(--weight-strong); font-size: var(--text-md); }
+    .primary svg { width: 20px; height: 20px; }
+
+    .tabbar { margin-top: auto; display: grid; grid-template-columns: repeat(4, 1fr); border-top: var(--border-width) solid var(--color-border); padding: var(--space-2) 0 var(--space-5); font-size: var(--text-xs); color: var(--color-text-muted); text-align: center; }
+    .tabbar .on { color: var(--color-accent-ink); font-weight: var(--weight-strong); }
+    .tabbar svg { width: 22px; height: 22px; margin: 0 auto 2px; }
+  </style>
+</head>
+<body>
+  <main class="screen">
+    <header class="bar">
+      <span class="brand">Whose Night</span>
+      <span class="meta">The Ferris family</span>
+    </header>
+
+    <h1>This week</h1>
+    <p class="dates">Mon 7 to Sun 13 Dec 2026 · 6 dinners at home</p>
+
+    <section class="split" aria-label="Who cooks">
+      <div class="split-bar"><span class="s-nadia"></span><span class="s-callum"></span><span class="s-isla"></span><span class="s-all"></span></div>
+      <div class="split-key">
+        <div class="k-nadia"><b>Nadia</b><span>2 nights</span></div>
+        <div><b>Callum</b><span>2</span></div>
+        <div><b>Isla</b><span>1</span></div>
+        <div><b>Everyone</b><span>1</span></div>
+      </div>
+    </section>
+
+    <ol class="nights">
+      <li class="night">
+        <div class="day">Mon<b>7</b></div>
+        <div class="dish"><h2>Sheet-pan chicken fajitas</h2><p class="cook"><img src="../../assets/swiss/person-nadia.svg" alt=""><span class="who">Nadia cooks</span> · 35 min</p></div>
+        <div class="count"><b>4</b>eating</div>
+      </li>
+      <li class="night">
+        <div class="day">Tue<b>8</b></div>
+        <div class="dish"><h2>Turkey meatballs and spaghetti</h2><p class="cook"><img src="../../assets/swiss/person-callum.svg" alt=""><span class="who">Callum</span> · 40 min · <span class="note">2 left for Wed lunch</span></p></div>
+        <div class="count"><b>4</b>eating</div>
+      </li>
+      <li class="night">
+        <div class="day">Wed<b>9</b></div>
+        <div class="dish"><h2>Red lentil dal with rice</h2><p class="cook"><img src="../../assets/swiss/person-nadia.svg" alt=""><span class="who">Nadia</span> · 30 min · <span class="note">Callum home late</span></p></div>
+        <div class="count"><b>3</b>eating</div>
+      </li>
+      <!-- /preview -->
+      <li class="night">
+        <div class="day">Thu<b>10</b></div>
+        <div class="dish"><h2>Salmon, potatoes and green beans</h2><p class="cook"><img src="../../assets/swiss/person-callum.svg" alt=""><span class="who">Callum</span> · 30 min</p></div>
+        <div class="count"><b>4</b>eating</div>
+      </li>
+      <li class="night">
+        <div class="day">Fri<b>11</b></div>
+        <div class="dish"><h2>Homemade pizza night</h2><p class="cook"><span class="stack"><img src="../../assets/swiss/person-nadia.svg" alt=""><img src="../../assets/swiss/person-callum.svg" alt=""><img src="../../assets/swiss/person-isla.svg" alt=""><img src="../../assets/swiss/person-theo.svg" alt=""></span><span class="who">Everyone</span> · 45 min · <span class="note">June stays</span></p></div>
+        <div class="count"><b>5</b>eating</div>
+      </li>
+      <li class="night off">
+        <div class="day">Sat<b>12</b></div>
+        <div class="dish"><h2>At Grandma Ruth's</h2><p class="cook">Night off · nobody cooks</p></div>
+        <div class="count"><svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M232.13 143.64a6 6 0 0 0-6-1.490a90.07 90.07 0 0 1-112.27-112.3a6 6 0 0 0-7.490-7.480a102.88 102.88 0 0 0-51.89 36.31a102 102 0 0 0 142.84 142.84a102.88 102.88 0 0 0 36.31-51.89a6 6 0 0 0-1.5-5.99m-42 48.29a90 90 0 0 1-126-126a90.9 90.9 0 0 1 35.52-28.27a102.06 102.06 0 0 0 118.69 118.69a90.9 90.9 0 0 1-28.24 35.58Z"/></svg></div>
+      </li>
+      <li class="night">
+        <div class="day">Sun<b>13</b></div>
+        <div class="dish"><h2>Chicken noodle soup</h2><p class="cook"><span class="stack"><img src="../../assets/swiss/person-isla.svg" alt=""><img src="../../assets/swiss/person-callum.svg" alt=""></span><span class="who">Isla cooks,</span> Callum helps · 50 min</p></div>
+        <div class="count"><b>4</b>eating</div>
+      </li>
+    </ol>
+
+    <div class="action">
+      <button class="primary" type="button"><svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M228.61 60.16A6 6 0 0 0 224 58H61l-6.37-35.07a6 6 0 0 0-5.9-4.93H24a6 6 0 0 0 0 12h19.72l25.81 141.94a21.93 21.93 0 0 0 6.24 11.77a26 26 0 1 0 38.12 6.29h52.22A26 26 0 1 0 188 178H91.17a10 10 0 0 1-9.84-8.21L77.73 150H196.1a22 22 0 0 0 21.65-18.06l12.15-66.87a6 6 0 0 0-1.29-4.91M106 204a14 14 0 1 1-14-14a14 14 0 0 1 14 14m96 0a14 14 0 1 1-14-14a14 14 0 0 1 14 14m3.94-74.21a10 10 0 0 1-9.84 8.21H75.55L63.19 70h153.62Z"/></svg>Make the shopping list (23 items)</button>
+    </div>
+
+    <nav class="tabbar" aria-label="Main">
+      <span class="on"><svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M208 34h-26V24a6 6 0 0 0-12 0v10H86V24a6 6 0 0 0-12 0v10H48a14 14 0 0 0-14 14v160a14 14 0 0 0 14 14h160a14 14 0 0 0 14-14V48a14 14 0 0 0-14-14M48 46h26v10a6 6 0 0 0 12 0V46h84v10a6 6 0 0 0 12 0V46h26a2 2 0 0 1 2 2v34H46V48a2 2 0 0 1 2-2m160 164H48a2 2 0 0 1-2-2V94h164v114a2 2 0 0 1-2 2"/></svg>Week</span>
+      <span><svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M228.61 60.16A6 6 0 0 0 224 58H61l-6.370-35.07a6 6 0 0 0-5.9-4.93H24a6 6 0 0 0 0 12h19.72l25.81 141.94a21.930 21.930 0 0 0 6.24 11.77a26 26 0 1 0 38.12 6.29h52.22A26 26 0 1 0 188 178H91.17a10 10 0 0 1-9.84-8.21L77.73 150H196.1a22 22 0 0 0 21.65-18.06l12.15-66.87a6 6 0 0 0-1.29-4.91M106 204a14 14 0 1 1-14-14a14 14 0 0 1 14 14m96 0a14 14 0 1 1-14-14a14 14 0 0 1 14 14m3.94-74.21a10 10 0 0 1-9.84 8.21H75.55L63.19 70h153.62Z"/></svg>List</span>
+      <span><svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M90 48V16a6 6 0 0 1 12 0v32a6 6 0 0 1-12 0m38 6a6 6 0 0 0 6-6V16a6 6 0 0 0-12 0v32a6 6 0 0 0 6 6m32 0a6 6 0 0 0 6-6V16a6 6 0 0 0-12 0v32a6 6 0 0 0 6 6m91.6 46.8L222 123v61a30 30 0 0 1-30 30H64a30 30 0 0 1-30-30v-61L4.4 100.8a6 6 0 0 1 7.2-9.6L34 108V80a6 6 0 0 1 6-6h176a6 6 0 0 1 6 6v28l22.4-16.8a6 6 0 0 1 7.2 9.6M210 86H46v98a18 18 0 0 0 18 18h128a18 18 0 0 0 18-18Z"/></svg>Dinners</span>
+      <span><svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M112.6 158.43a58 58 0 1 0-57.2 0a93.83 93.83 0 0 0-50.19 38.29a6 6 0 0 0 10.050 6.56a82 82 0 0 1 137.48 0a6 6 0 0 0 10-6.56a93.83 93.83 0 0 0-50.14-38.29M38 108a46 46 0 1 1 46 46a46.06 46.06 0 0 1-46-46m211 97a6 6 0 0 1-8.3-1.74A81.8 81.8 0 0 0 172 166a6 6 0 0 1 0-12a46 46 0 1 0-17.08-88.73a6 6 0 1 1-4.46-11.14a58 58 0 0 1 50.14 104.3a93.83 93.83 0 0 1 50.19 38.29A6 6 0 0 1 249 205"/></svg>Family</span>
+    </nav>
+  </main>
+</body>
+</html>

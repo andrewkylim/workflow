@@ -1,0 +1,60 @@
+@import url("https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Open+Sans:wght@400;600;700&family=Roboto+Mono:wght@400;500&display=swap");
+
+/* Market Fresh: the control. Copies the market's measured look (Mealime, HelloFresh, Plan to Eat, Cozi):
+   white ground, one fresh green accent, Lato headings, Open Sans body, rounded photo cards. */
+:root {
+  --color-bg: #ffffff;
+  --color-surface: #f5f7f5;
+  --color-surface-2: #eceff0;
+  --color-text: #222222;
+  --color-text-muted: #6d6d6d;
+  --color-border: #e3e6e4;
+  --color-accent: #2f8f3a;
+  --color-accent-text: #ffffff;
+  --color-accent-soft: #e3f2e5;
+  --color-positive: #067a46;
+  --color-negative: #d64933;
+  --color-chart-1: #2f8f3a;
+  --color-chart-2: #ff9838;
+  --color-chart-3: #216283;
+  --color-chart-4: #ea6752;
+
+  --font-display: "Lato", system-ui, sans-serif;
+  --font-body: "Open Sans", system-ui, sans-serif;
+  --font-mono: "Roboto Mono", ui-monospace, monospace;
+  --weight-body: 400;
+  --weight-strong: 700;
+  --weight-display: 900;
+  --case-display: none;
+  --tracking-display: -0.005em;
+  --leading-tight: 1.2;
+  --leading-body: 1.5;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.75rem;
+  --text-3xl: 2.25rem;
+  --text-4xl: 3rem;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 32px;
+  --space-8: 48px;
+  --space-9: 64px;
+  --space-10: 96px;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+  --border-width: 1px;
+  --shadow-sm: 0 1px 3px color-mix(in srgb, var(--color-text) 10%, transparent);
+  --shadow-md: 0 4px 16px color-mix(in srgb, var(--color-text) 10%, transparent);
+}

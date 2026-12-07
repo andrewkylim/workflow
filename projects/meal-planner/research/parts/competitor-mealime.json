@@ -1,0 +1,159 @@
+{
+  "competitor": {
+    "id": "mealime",
+    "name": "Mealime",
+    "url": "https://www.mealime.com",
+    "kind": "direct",
+    "oneLiner": "A dinner planner that builds a week of 30-minute recipes around your diet and one organised grocery list. It shut down on 21 October 2026.",
+    "audience": "Busy singles, couples and families who want recipes chosen for them, with allergies and dislikes respected",
+    "pricing": "Free to download. Meal Planner Pro was $2.99 a month in the US App Store (Pro unlocked more recipes and your own recipes). Pro was made free for everyone before the shutdown.",
+    "platforms": [
+      "iOS",
+      "Android",
+      "Web"
+    ],
+    "strengths": [
+      "Personalised weekly plan with allergy and dislike filters (200+ options)",
+      "One grocery list built from the plan, sorted by category, with a grocery delivery option",
+      "Hands-free step-by-step cooking mode",
+      "Nutrition facts on every recipe"
+    ],
+    "weaknesses": [
+      "Closed on 21 October 2026; accounts, plans and favourites were deleted",
+      "Servings were capped (reviewers ask for family-size portions)",
+      "One login per household, no shared plan",
+      "Recipes often use many pots and bowls for a weeknight",
+      "Pro recipes were locked behind a subscription"
+    ],
+    "reviews": {
+      "rating": 4.8,
+      "count": "53.9k",
+      "store": "App Store (US), as listed in August 2026, before delisting",
+      "praise": [
+        {
+          "quote": "10 minutes and I have my week planned, including grocery list, which makes shopping so easy!!",
+          "source": "mealime-s2"
+        },
+        {
+          "quote": "We used to struggle with figuring out what to make for dinner, but not anymore!",
+          "source": "mealime-s2"
+        },
+        {
+          "quote": "it will auto compose a grocery list- yay!",
+          "source": "mealime-s3"
+        }
+      ],
+      "complaints": [
+        {
+          "quote": "it doesn't adjust recipes for families. I have a family of five, and we like to have leftovers.",
+          "source": "mealime-s3"
+        },
+        {
+          "quote": "I have a family, last thing I want to do is use a ton of extra pots/pans/bowls",
+          "source": "mealime-s3"
+        },
+        {
+          "quote": "Show the nutrition on the front page instead of making me dig into a drop down menu.",
+          "source": "mealime-s3"
+        },
+        {
+          "quote": "We each have our own Mealime on our phones and I cook 4 days of the week while my husband covers the other three.",
+          "source": "mealime-s3"
+        }
+      ]
+    },
+    "position": {
+      "x": 0.65,
+      "y": 0.2
+    },
+    "brand": {
+      "logo": "images/mealime-logo.jpg",
+      "colors": [],
+      "fonts": []
+    },
+    "screenshots": [
+      {
+        "file": "images/mealime-1.jpg",
+        "source": "store",
+        "moment": "plan",
+        "device": "phone",
+        "caption": "\"Simple meal planner\""
+      },
+      {
+        "file": "images/mealime-2.jpg",
+        "source": "store",
+        "moment": "cook",
+        "device": "phone",
+        "caption": "\"Hands-free cooking mode\""
+      },
+      {
+        "file": "images/mealime-3.jpg",
+        "source": "store",
+        "moment": "recipe",
+        "device": "phone",
+        "caption": "\"Powerful recipe search\""
+      },
+      {
+        "file": "images/mealime-4.jpg",
+        "source": "store",
+        "moment": "shop",
+        "device": "phone",
+        "caption": "\"Effortless grocery delivery\""
+      },
+      {
+        "file": "images/mealime-5.jpg",
+        "source": "store",
+        "moment": "onboarding",
+        "device": "phone",
+        "caption": "\"Personalized for your diet\""
+      },
+      {
+        "file": "images/mealime-6.jpg",
+        "source": "store",
+        "moment": "recipe",
+        "device": "phone",
+        "caption": "\"Nutrition facts for every recipe\""
+      }
+    ],
+    "sources": [
+      "mealime-s1",
+      "mealime-s2",
+      "mealime-s3",
+      "mealime-s4",
+      "mealime-s5"
+    ],
+    "checked": "2026-12-06"
+  },
+  "sources": [
+    {
+      "id": "mealime-s1",
+      "title": "Mealime homepage: shutdown notice",
+      "url": "https://www.mealime.com/",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "mealime-s2",
+      "title": "Mealime Meal Plans & Recipes, App Store listing (Wayback Machine copy, 24 Aug 2026)",
+      "url": "http://web.archive.org/web/20260824214816/https://apps.apple.com/us/app/mealime-meal-plans-recipes/id1079999103",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "mealime-s3",
+      "title": "Mealime Meal Plans & Recipes reviews (Justuseapp, App Store reviews 2022 to 2024)",
+      "url": "https://justuseapp.com/en/app/1079999103/mealime-meal-plans-recipes/reviews",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "mealime-s4",
+      "title": "Mealime has shut down: what happened to your recipes (WeeknightBite, competitor blog)",
+      "url": "https://weeknightbiteapp.com/blog/mealime-shutting-down/",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "mealime-s5",
+      "title": "Mealime Meal Plans & Recipes, App Store listing (store images, price)",
+      "url": "https://apps.apple.com/us/app/mealime-meal-plans-recipes/id1079999103",
+      "checked": "2026-12-06"
+    }
+  ]
+}

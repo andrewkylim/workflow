@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your draft week · Sunday Draft</title>
+  <link rel="stylesheet" href="../../../../styles/base.css">
+  <link rel="stylesheet" href="../../../../styles/swiss/tokens.css">
+  <style>
+    .screen { width: 100%; min-height: 844px; display: flex; flex-direction: column; background: var(--color-bg); }
+    .bar { display: flex; justify-content: space-between; align-items: baseline; padding: var(--space-5) var(--space-5) 0; }
+    .brand { font-family: var(--font-display); font-weight: var(--weight-display); font-size: var(--text-md); letter-spacing: var(--tracking-display); }
+    .meta { font-size: var(--text-xs); color: var(--color-text-muted); }
+    h1 { margin: var(--space-4) var(--space-5) 0; font-size: var(--text-3xl); }
+    .lede { margin: var(--space-2) var(--space-5) 0; font-size: var(--text-sm); color: var(--color-text-muted); }
+    .tally { display: flex; justify-content: space-between; align-items: baseline; margin: var(--space-5) var(--space-5) 0; padding-bottom: var(--space-2); border-bottom: var(--border-width) solid var(--color-text); font-size: var(--text-xs); color: var(--color-text-muted); }
+    .tally b { color: var(--color-text); font-weight: var(--weight-strong); }
+    .drafts { margin: 0 var(--space-5); }
+    .draft { display: grid; grid-template-columns: 40px 1fr auto; gap: var(--space-3); align-items: center; padding: var(--space-3) 0; border-bottom: var(--border-width) solid var(--color-border); }
+    .day { font-size: var(--text-xs); color: var(--color-text-muted); line-height: 1.1; }
+    .day b { display: block; font-family: var(--font-display); font-size: var(--text-lg); font-weight: var(--weight-display); letter-spacing: var(--tracking-display); color: var(--color-text); }
+    .dish h2 { font-family: var(--font-body); font-size: var(--text-md); font-weight: var(--weight-strong); letter-spacing: 0; line-height: 1.25; }
+    .why { display: flex; align-items: center; gap: 6px; margin-top: 3px; font-size: var(--text-xs); color: var(--color-accent-ink); }
+    .why::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--color-accent); flex: none; }
+    .facts { margin-top: 2px; font-size: var(--text-xs); color: var(--color-text-muted); }
+    .swap { display: flex; align-items: center; gap: 4px; height: 32px; padding: 0 var(--space-3); border: var(--border-width) solid var(--color-border); border-radius: var(--radius-sm); font-size: var(--text-xs); font-weight: var(--weight-strong); }
+    .swap svg { width: 16px; height: 16px; }
+    .weekend { margin: var(--space-5) var(--space-5) var(--space-5); }
+    .weekend h3 { font-family: var(--font-body); font-size: var(--text-xs); font-weight: var(--weight-strong); letter-spacing: 0; color: var(--color-text-muted); padding-bottom: var(--space-2); border-bottom: var(--border-width) solid var(--color-border); }
+    .weekend li { display: grid; grid-template-columns: 40px 1fr; gap: var(--space-3); padding: var(--space-2) 0; border-bottom: var(--border-width) solid var(--color-border); font-size: var(--text-sm); color: var(--color-text-muted); }
+    .weekend li span:first-child { font-size: var(--text-xs); padding-top: 2px; }
+
+    .dock { position: sticky; bottom: 0; margin-top: auto; background: var(--color-bg); }
+    .action { display: grid; grid-template-columns: 1fr; gap: var(--space-2); padding: var(--space-3) var(--space-5); border-top: var(--border-width) solid var(--color-border); }
+    .primary { display: flex; align-items: center; justify-content: center; gap: var(--space-2); width: 100%; height: 48px; border-radius: var(--radius-md); background: var(--color-accent); color: var(--color-accent-text); font-weight: var(--weight-strong); font-size: var(--text-md); }
+    .primary svg { width: 20px; height: 20px; }
+    .primary-note { font-size: var(--text-xs); color: var(--color-text-muted); }
+
+    .tabbar { display: grid; grid-template-columns: repeat(4, 1fr); border-top: var(--border-width) solid var(--color-border); padding: var(--space-2) 0 var(--space-5); font-size: var(--text-xs); color: var(--color-text-muted); text-align: center; }
+    .tabbar .on { color: var(--color-accent-ink); font-weight: var(--weight-strong); }
+    .tabbar svg { width: 22px; height: 22px; margin: 0 auto 2px; }
+  </style>
+</head>
+<body>
+  <main class="screen">
+    <header class="bar">
+      <span class="brand">Sunday Draft</span>
+      <span class="meta">Drafted Sunday 6 Dec, 6:00 pm</span>
+    </header>
+
+    <h1>Your draft week</h1>
+    <p class="lede">Five dinners for the Ferris family, Mon 7 to Fri 11 Dec.</p>
+
+    <p class="tally"><span><b>5 drafted</b> · 0 swapped</span><span>From your 20 favourites</span></p>
+    <ol class="drafts">
+      <li class="draft">
+        <div class="day">Mon<b>7</b></div>
+        <div class="dish"><h2>Sheet-pan chicken fajitas</h2><p class="why">A favourite, cooked 9 times</p><p class="facts">Nadia · 4 eating · 35 min</p></div>
+        <button class="swap" type="button"><svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M212.24 171.76a6 6 0 0 1 0 8.48l-32 32a6 6 0 0 1-8.48-8.48L193.51 182H48a6 6 0 0 1 0-12h145.51l-21.75-21.76a6 6 0 0 1 8.48-8.48ZM75.76 116.24a6 6 0 0 0 8.48-8.48L62.49 86H208a6 6 0 0 0 0-12H62.490l21.75-21.76a6 6 0 0 0-8.48-8.48l-32 32a6 6 0 0 0 0 8.48Z"/></svg>Swap</button>
+      </li>
+      <li class="draft">
+        <div class="day">Tue<b>8</b></div>
+        <div class="dish"><h2>Turkey meatballs and spaghetti</h2><p class="why">Theo asked for it</p><p class="facts">Callum · 4 eating · 40 min · makes 6</p></div>
+        <button class="swap" type="button"><svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M212.24 171.76a6 6 0 0 1 0 8.48l-32 32a6 6 0 0 1-8.48-8.48L193.51 182H48a6 6 0 0 1 0-12h145.51l-21.75-21.76a6 6 0 0 1 8.48-8.48ZM75.76 116.24a6 6 0 0 0 8.48-8.48L62.49 86H208a6 6 0 0 0 0-12H62.490l21.75-21.76a6 6 0 0 0-8.48-8.48l-32 32a6 6 0 0 0 0 8.48Z"/></svg>Swap</button>
+      </li>
+      <!-- /preview -->
+      <li class="draft">
+        <div class="day">Wed<b>9</b></div>
+        <div class="dish"><h2>Red lentil dal with rice</h2><p class="why">Meat-free Wednesday</p><p class="facts">Nadia · 3 eating · 30 min</p></div>
+        <button class="swap" type="button"><svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M212.24 171.76a6 6 0 0 1 0 8.48l-32 32a6 6 0 0 1-8.48-8.48L193.51 182H48a6 6 0 0 1 0-12h145.51l-21.75-21.76a6 6 0 0 1 8.48-8.48ZM75.76 116.24a6 6 0 0 0 8.48-8.48L62.49 86H208a6 6 0 0 0 0-12H62.490l21.75-21.76a6 6 0 0 0-8.48-8.48l-32 32a6 6 0 0 0 0 8.48Z"/></svg>Swap</button>
+      </li>
+      <li class="draft">
+        <div class="day">Thu<b>10</b></div>
+        <div class="dish"><h2>Salmon, potatoes and green beans</h2><p class="why">Fish once a week</p><p class="facts">Callum · 4 eating · 30 min</p></div>
+        <button class="swap" type="button"><svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M212.24 171.76a6 6 0 0 1 0 8.48l-32 32a6 6 0 0 1-8.48-8.48L193.51 182H48a6 6 0 0 1 0-12h145.51l-21.75-21.76a6 6 0 0 1 8.48-8.48ZM75.76 116.24a6 6 0 0 0 8.48-8.48L62.49 86H208a6 6 0 0 0 0-12H62.490l21.75-21.76a6 6 0 0 0-8.48-8.48l-32 32a6 6 0 0 0 0 8.48Z"/></svg>Swap</button>
+      </li>
+      <li class="draft">
+        <div class="day">Fri<b>11</b></div>
+        <div class="dish"><h2>Homemade pizza night</h2><p class="why">Friday is pizza</p><p class="facts">Everyone · 5 eating · 45 min</p></div>
+        <button class="swap" type="button"><svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M212.24 171.76a6 6 0 0 1 0 8.48l-32 32a6 6 0 0 1-8.48-8.48L193.51 182H48a6 6 0 0 1 0-12h145.51l-21.75-21.76a6 6 0 0 1 8.48-8.48ZM75.76 116.24a6 6 0 0 0 8.48-8.48L62.49 86H208a6 6 0 0 0 0-12H62.490l21.75-21.76a6 6 0 0 0-8.48-8.48l-32 32a6 6 0 0 0 0 8.48Z"/></svg>Swap</button>
+      </li>
+    </ol>
+
+    <section class="weekend">
+      <h3>Weekend, planned by you</h3>
+      <ul>
+        <li><span>Sat 12</span><span>At Grandma Ruth's</span></li>
+        <li><span>Sun 13</span><span>Chicken noodle soup · Isla cooks</span></li>
+      </ul>
+    </section>
+
+    <div class="dock">
+    <div class="action">
+      <button class="primary" type="button"><svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="m228.24 76.24l-128 128a6 6 0 0 1-8.48 0l-56-56a6 6 0 0 1 8.48-8.48L96 191.51L219.76 67.76a6 6 0 0 1 8.48 8.48"/></svg>Keep this week</button>
+      <p class="primary-note">Keeping it puts 23 items on the shopping list.</p>
+    </div>
+
+    <nav class="tabbar" aria-label="Main">
+      <span class="on"><svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M208 34h-26V24a6 6 0 0 0-12 0v10H86V24a6 6 0 0 0-12 0v10H48a14 14 0 0 0-14 14v160a14 14 0 0 0 14 14h160a14 14 0 0 0 14-14V48a14 14 0 0 0-14-14M48 46h26v10a6 6 0 0 0 12 0V46h84v10a6 6 0 0 0 12 0V46h26a2 2 0 0 1 2 2v34H46V48a2 2 0 0 1 2-2m160 164H48a2 2 0 0 1-2-2V94h164v114a2 2 0 0 1-2 2"/></svg>Week</span>
+      <span><svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M228.61 60.16A6 6 0 0 0 224 58H61l-6.370-35.07a6 6 0 0 0-5.9-4.93H24a6 6 0 0 0 0 12h19.72l25.81 141.94a21.930 21.930 0 0 0 6.24 11.77a26 26 0 1 0 38.12 6.29h52.22A26 26 0 1 0 188 178H91.17a10 10 0 0 1-9.84-8.21L77.73 150H196.1a22 22 0 0 0 21.65-18.06l12.15-66.87a6 6 0 0 0-1.29-4.91M106 204a14 14 0 1 1-14-14a14 14 0 0 1 14 14m96 0a14 14 0 1 1-14-14a14 14 0 0 1 14 14m3.94-74.21a10 10 0 0 1-9.84 8.21H75.55L63.19 70h153.62Z"/></svg>List</span>
+      <span><svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M90 48V16a6 6 0 0 1 12 0v32a6 6 0 0 1-12 0m38 6a6 6 0 0 0 6-6V16a6 6 0 0 0-12 0v32a6 6 0 0 0 6 6m32 0a6 6 0 0 0 6-6V16a6 6 0 0 0-12 0v32a6 6 0 0 0 6 6m91.6 46.8L222 123v61a30 30 0 0 1-30 30H64a30 30 0 0 1-30-30v-61L4.4 100.8a6 6 0 0 1 7.2-9.6L34 108V80a6 6 0 0 1 6-6h176a6 6 0 0 1 6 6v28l22.4-16.8a6 6 0 0 1 7.2 9.6M210 86H46v98a18 18 0 0 0 18 18h128a18 18 0 0 0 18-18Z"/></svg>Dinners</span>
+      <span><svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M112.6 158.43a58 58 0 1 0-57.2 0a93.83 93.83 0 0 0-50.19 38.29a6 6 0 0 0 10.050 6.56a82 82 0 0 1 137.48 0a6 6 0 0 0 10-6.56a93.83 93.83 0 0 0-50.14-38.29M38 108a46 46 0 1 1 46 46a46.06 46.06 0 0 1-46-46m211 97a6 6 0 0 1-8.3-1.74A81.8 81.8 0 0 0 172 166a6 6 0 0 1 0-12a46 46 0 1 0-17.08-88.73a6 6 0 1 1-4.46-11.14a58 58 0 0 1 50.14 104.3a93.83 93.83 0 0 1 50.19 38.29A6 6 0 0 1 249 205"/></svg>Family</span>
+    </nav>
+    </div>
+  </main>
+</body>
+</html>

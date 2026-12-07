@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Store listing · The Pass</title>
+  <link rel="stylesheet" href="../../../styles/base.css">
+  <link rel="stylesheet" href="../styles/the-pass/tokens.css">
+  <style>
+    /* ---- The Pass: shared parts (ticket, rail, stations, buttons, nav) ---- */
+    :root { --zz: 7px; --rail-steel: linear-gradient(180deg, var(--color-surface-2), var(--color-text-muted) 45%, var(--color-surface-2) 60%, var(--color-border)); }
+    body { background: var(--color-bg); }
+    .icon { flex: none; }
+    .mono { font-family: var(--font-mono); }
+    .caps { text-transform: uppercase; letter-spacing: 0.04em; }
+
+    /* The ticket: paper on steel, printer mono lines, Antonio dish, zigzag tear at the bottom */
+    .ticket { position: relative; background: var(--color-text); color: var(--color-bg);
+      padding: var(--space-2) var(--space-3) calc(var(--space-2) + var(--zz));
+      -webkit-mask: linear-gradient(var(--color-text) 0 0) top / 100% calc(100% - var(--zz) + 1px) no-repeat,
+        conic-gradient(from -45deg at bottom, transparent, var(--color-text) 1deg 89deg, transparent 90deg) bottom / calc(var(--zz) * 2) var(--zz) repeat-x;
+      mask: linear-gradient(var(--color-text) 0 0) top / 100% calc(100% - var(--zz) + 1px) no-repeat,
+        conic-gradient(from -45deg at bottom, transparent, var(--color-text) 1deg 89deg, transparent 90deg) bottom / calc(var(--zz) * 2) var(--zz) repeat-x; }
+    .tk-head { display: flex; justify-content: space-between; gap: var(--space-2); font: 500 var(--text-xs)/1.35 var(--font-mono);
+      text-transform: uppercase; letter-spacing: 0.04em; padding-bottom: var(--space-1); border-bottom: 1px dashed color-mix(in srgb, var(--color-bg) 45%, transparent); }
+    .tk-dish { font: var(--weight-display) var(--text-lg)/1.04 var(--font-display); text-transform: uppercase; letter-spacing: var(--tracking-display); margin: var(--space-1) 0 2px; }
+    .tk-line { font: 400 var(--text-xs)/1.45 var(--font-mono); }
+    .tk-line b { font-weight: 700; text-transform: uppercase; }
+    .tk-note { font: 500 var(--text-xs)/1.4 var(--font-mono); color: color-mix(in srgb, var(--color-bg) 78%, var(--color-text)); }
+    .tk-note::before { content: "\203A  "; font-weight: 700; color: var(--color-negative); }
+    .stamp { display: inline-block; border: 2px solid var(--color-negative); color: var(--color-negative); padding: 2px var(--space-2);
+      font: var(--weight-display) var(--text-md)/1.1 var(--font-display); text-transform: uppercase; letter-spacing: 0.06em; transform: rotate(-3deg); }
+    .ticket.off { background: color-mix(in srgb, var(--color-text) 86%, var(--color-text-muted)); }
+
+    /* The rail: a steel bar the tickets clip to */
+    .rail-bar { height: 12px; background: var(--rail-steel); border-top: 1px solid var(--color-text-muted); border-bottom: 2px solid var(--color-bg); }
+    .clip { position: relative; }
+    .clip::before { content: ""; position: absolute; z-index: 2; top: -8px; left: 50%; width: 30px; height: 14px; margin-left: -15px;
+      background: var(--color-surface-2); border: 2px solid var(--color-text-muted); border-radius: var(--radius-md); }
+
+    /* Initials as station tags */
+    .tag { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: var(--radius-md); font: 700 var(--text-sm)/1 var(--font-mono); }
+    .tag.n { background: var(--color-accent); color: var(--color-accent-text); }
+    .tag.c { background: var(--color-positive); color: var(--color-bg); }
+
+    /* Printer line: the sync log */
+    .printer { display: flex; gap: var(--space-2); align-items: baseline; font: 500 var(--text-xs)/1.4 var(--font-mono); text-transform: uppercase; letter-spacing: 0.03em; color: var(--color-text-muted); }
+    .printer time { color: var(--color-accent); font-weight: 700; }
+
+    /* Stations board: the split */
+    .stations { display: flex; flex-wrap: wrap; align-items: stretch; border: var(--border-width) solid var(--color-border); background: var(--color-surface); }
+    .st { flex: 1 1 auto; padding: var(--space-1) var(--space-2); display: flex; flex-direction: column; }
+    .st small { font: 500 var(--text-xs)/1.3 var(--font-mono); text-transform: uppercase; color: var(--color-text-muted); letter-spacing: 0.04em; }
+    .st b { font: var(--weight-display) var(--text-lg)/1.05 var(--font-display); text-transform: uppercase; color: var(--color-accent); }
+    .st-sep { align-self: center; color: var(--color-border); font-weight: 700; }
+
+    /* Buttons */
+    .fire { display: flex; align-items: center; justify-content: center; gap: var(--space-2); width: 100%; min-height: 64px; padding: 0 var(--space-4);
+      background: var(--color-accent); color: var(--color-accent-text); border-radius: var(--radius-md);
+      font: var(--weight-display) var(--text-xl)/1 var(--font-display); text-transform: uppercase; letter-spacing: 0.03em; }
+    .ghost { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 40px; padding: 0 var(--space-3);
+      border: var(--border-width) solid var(--color-border); border-radius: var(--radius-md); color: var(--color-text);
+      font: 700 var(--text-xs)/1 var(--font-mono); text-transform: uppercase; letter-spacing: 0.05em; }
+
+    /* Navigation: phone station bar, desktop station column */
+    .stationbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; display: grid; grid-template-columns: repeat(4, 1fr);
+      background: var(--color-bg); border-top: var(--border-width) solid var(--color-border); }
+    .stationbar a { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 0; text-decoration: none;
+      color: var(--color-text-muted); font: 700 var(--text-xs)/1 var(--font-mono); text-transform: uppercase; letter-spacing: 0.04em; }
+    .stationbar a[aria-current] { color: var(--color-accent); box-shadow: inset 0 3px 0 var(--color-accent); }
+    .side { display: none; }
+    @media (min-width: 900px) {
+      .stationbar { display: none; }
+      .side { display: flex; flex-direction: column; position: fixed; inset: 0 auto 0 0; width: 232px; background: var(--color-surface);
+        border-right: var(--border-width) solid var(--color-border); padding: var(--space-5) 0; }
+      .side .brand { padding: 0 var(--space-5) var(--space-5); font: var(--weight-display) var(--text-xl)/1 var(--font-display); text-transform: uppercase; letter-spacing: 0.03em; }
+      .side .brand small { display: block; margin-top: var(--space-1); font: 500 var(--text-xs)/1.3 var(--font-mono); color: var(--color-text-muted); letter-spacing: 0.06em; }
+      .side nav a { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-5); text-decoration: none;
+        color: var(--color-text-muted); font: 600 var(--text-md)/1.2 var(--font-body); border-left: 4px solid transparent; }
+      .side nav a span.no { font: 500 var(--text-xs)/1 var(--font-mono); color: var(--color-text-muted); margin-left: auto; }
+      .side nav a[aria-current] { color: var(--color-text); background: var(--color-accent-soft); border-left-color: var(--color-accent); }
+      .side nav a[aria-current] .icon { color: var(--color-accent); }
+      .side .foot { margin-top: auto; padding: var(--space-4) var(--space-5) 0; border-top: 1px solid var(--color-border); }
+      .main { margin-left: 232px; }
+    }
+
+    /* ---- Listing: the store page ---- */
+    .storebar { display: flex; align-items: center; justify-content: space-between; padding: var(--space-2) var(--space-4); border-bottom: 1px solid var(--color-border);
+      font: 700 var(--text-xs)/1 var(--font-mono); text-transform: uppercase; letter-spacing: 0.05em; color: var(--color-text-muted); }
+    .storebar a { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; }
+    .storebar nav { display: none; }
+    .wrap { padding: var(--space-4); }
+    .head { display: grid; grid-template-columns: 112px 1fr; gap: var(--space-4); align-items: start; }
+    .appicon { width: 112px; height: 112px; }
+    .appicon .bg { fill: var(--color-surface); }
+    .appicon .steel { fill: var(--color-text-muted); }
+    .appicon .paper { fill: var(--color-text); }
+    .appicon .ink { fill: var(--color-bg); }
+    .appicon .lamp { fill: var(--color-accent); }
+    .appicon .edge { fill: none; stroke: var(--color-border); stroke-width: 2; }
+    .head h1 { font-size: var(--text-2xl); }
+    .head .subt { font: 500 var(--text-md)/1.3 var(--font-body); color: var(--color-text); margin-top: var(--space-1); }
+    .head .cat { font: 500 var(--text-xs)/1.3 var(--font-mono); text-transform: uppercase; letter-spacing: 0.05em; color: var(--color-text-muted); margin-top: var(--space-2); }
+    .get { display: inline-flex; align-items: center; justify-content: center; min-width: 96px; min-height: 40px; margin-top: var(--space-3); padding: 0 var(--space-4);
+      background: var(--color-accent); color: var(--color-accent-text); border-radius: var(--radius-md); font: var(--weight-display) var(--text-lg)/1 var(--font-display); text-transform: uppercase; letter-spacing: 0.05em; }
+
+    /* Screenshots: framed copies of the top of each screen */
+    .shots-wrap { margin: var(--space-5) calc(-1 * var(--space-4)) 0; overflow: hidden; }
+    .shots { display: flex; gap: var(--space-3); padding: 0 var(--space-4); width: max-content; }
+    figure { margin: 0; width: 200px; }
+    figcaption { font: var(--weight-display) var(--text-md)/1.15 var(--font-display); text-transform: uppercase; letter-spacing: 0.03em; color: var(--color-accent); margin-bottom: var(--space-2); min-height: 2.3em; }
+    .frame { width: 200px; height: 400px; overflow: hidden; border: var(--border-width) solid var(--color-border); background: var(--color-bg); position: relative; }
+    .inner { width: 390px; height: 780px; overflow: hidden; transform: scale(0.5128); transform-origin: top left; padding: var(--space-3); }
+
+    /* mini week */
+    .m-h1 { font-size: 1.875rem; }
+    .m-dates { font: 500 var(--text-sm)/1.3 var(--font-mono); color: var(--color-text-muted); text-transform: uppercase; margin-bottom: var(--space-2); }
+    .m-top { display: flex; justify-content: space-between; align-items: flex-end; }
+    .m-rail { position: relative; padding-left: 16px; display: grid; gap: 3px; margin-top: var(--space-2); }
+    .m-rail::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 10px; background: linear-gradient(90deg, var(--color-surface-2), var(--color-text-muted) 45%, var(--color-surface-2) 60%, var(--color-border)); }
+    .m-rail .ticket { display: grid; grid-template-columns: 66px 1fr; column-gap: 10px; padding: 6px var(--space-3) calc(4px + var(--zz)); }
+    .stub { border-right: 1px dashed color-mix(in srgb, var(--color-bg) 45%, transparent); display: flex; flex-direction: column; }
+    .stub .day { font: var(--weight-display) var(--text-lg)/1 var(--font-display); text-transform: uppercase; }
+    .stub .mono { font-size: var(--text-xs); line-height: 1.25; text-transform: uppercase; }
+    .m-rail .tk-dish { margin: 0; font-size: 1.0625rem; }
+    .m-rail .tk-note { font: 500 0.8125rem/1.3 var(--font-body); }
+    /* mini list */
+    .m-prog { font: var(--weight-display) var(--text-xl)/1 var(--font-display); text-transform: uppercase; color: var(--color-accent); margin: var(--space-3) 0; }
+    .m-sheet .ticket { padding: var(--space-3) var(--space-3) calc(var(--space-3) + var(--zz)); }
+    .m-station { margin-top: var(--space-2); padding: 3px var(--space-2); background: var(--color-bg); color: var(--color-text); font: var(--weight-display) var(--text-md)/1.2 var(--font-display); text-transform: uppercase; }
+    .m-row { display: grid; grid-template-columns: 26px 1fr auto; gap: var(--space-2); padding: var(--space-2) 0; border-bottom: 1px dashed color-mix(in srgb, var(--color-bg) 35%, transparent); }
+    .m-row .box { width: 24px; height: 24px; border: 2px solid var(--color-bg); display: grid; place-items: center; }
+    .m-row.done .box { background: var(--color-bg); color: var(--color-text); }
+    .m-row b { font: 600 1.0625rem/1.3 var(--font-body); }
+    .m-row .q { font: 700 0.9375rem/1.3 var(--font-mono); margin-right: 4px; }
+    .m-row small { display: block; font: 500 var(--text-xs)/1.35 var(--font-mono); }
+    .m-row.done b, .m-row.done .q { text-decoration: line-through; }
+    /* mini cook */
+    .m-say { margin-top: var(--space-3); font: var(--weight-display) 2.375rem/1.08 var(--font-display); text-transform: uppercase; }
+    .m-lbl { margin-top: var(--space-4); font: 700 var(--text-xs)/1 var(--font-mono); text-transform: uppercase; color: var(--color-accent); letter-spacing: 0.06em; }
+    .m-next { margin-top: var(--space-4); min-height: 72px; }
+    .m-uses { margin-top: var(--space-3); }
+    .m-uses .tk-line { font-size: var(--text-sm); }
+    .m-rail .stamp { font-size: var(--text-sm); margin-bottom: 3px; }
+
+    /* What it does: a printed ticket */
+    .does { margin-top: var(--space-5); }
+    .does .ticket { padding: var(--space-3) var(--space-4) calc(var(--space-4) + var(--zz)); }
+    .does ol { counter-reset: n; }
+    .does li { counter-increment: n; display: grid; grid-template-columns: 32px 1fr; gap: var(--space-2); padding: var(--space-2) 0; border-bottom: 1px dashed color-mix(in srgb, var(--color-bg) 35%, transparent);
+      font: 600 var(--text-md)/1.35 var(--font-body); }
+    .does li::before { content: "0" counter(n); font: 700 var(--text-sm)/1.5 var(--font-mono); }
+    .does .total { padding-top: var(--space-3); font: 500 var(--text-sm)/1.45 var(--font-mono); }
+    .does .total b { display: block; font: var(--weight-display) var(--text-lg)/1.1 var(--font-display); text-transform: uppercase; margin-bottom: 2px; }
+
+    @media (min-width: 900px) {
+      .storebar { padding: var(--space-3) var(--space-7); font-size: var(--text-sm); }
+      .storebar nav { display: flex; gap: var(--space-5); }
+      .wrap { max-width: 1440px; padding: var(--space-6) var(--space-7); display: grid; grid-template-columns: 1fr 400px; column-gap: var(--space-7); }
+      .head { grid-column: 1 / -1; grid-template-columns: 136px 1fr auto; align-items: center; gap: var(--space-5); padding-bottom: var(--space-5); border-bottom: 1px solid var(--color-border); }
+      .appicon { width: 136px; height: 136px; }
+      .head h1 { font-size: var(--text-3xl); }
+      .head .subt { font-size: var(--text-lg); }
+      .get { min-width: 160px; min-height: 56px; font-size: var(--text-xl); margin: 0; }
+      .shots-wrap { margin: var(--space-5) 0 0; overflow: visible; }
+      .shots { padding: 0; gap: var(--space-4); }
+      figure { width: 272px; }
+      .frame { width: 272px; height: 520px; }
+      .inner { height: 746px; transform: scale(0.6974); }
+      .does { margin-top: var(--space-5); }
+      .does li { font-size: var(--text-lg); }
+    }
+  </style>
+</head>
+<body>
+  <header class="storebar">
+    <a href="#"><svg class="icon icon-arrow-left" width="16" height="16" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M228 128a12 12 0 0 1-12 12H69l51.52 51.51a12 12 0 0 1-17 17l-72-72a12 12 0 0 1 0-17l72-72a12 12 0 0 1 17 17L69 116h147a12 12 0 0 1 12 12"/></svg>Food &amp; Drink</a>
+    <nav><span>Today</span><span>Apps</span><span>Categories</span></nav>
+    <span>App store</span>
+  </header>
+  <main class="wrap">
+    <section class="head">
+      <svg class="appicon" viewBox="0 0 120 120" role="img" aria-label="Whose Night icon: a ticket on a steel rail">
+        <rect class="bg" width="120" height="120" rx="27"/>
+        <rect class="edge" x="1" y="1" width="118" height="118" rx="26"/>
+        <rect class="steel" x="10" y="24" width="100" height="8"/>
+        <polygon class="paper" points="34,32 86,32 86,94 81.7,99 77.4,94 73.1,99 68.8,94 64.5,99 60.2,94 55.9,99 51.6,94 47.3,99 43,94 38.7,99 34,94"/>
+        <rect class="ink" x="52" y="27" width="16" height="10" rx="1"/>
+        <rect class="ink" x="41" y="44" width="22" height="4"/>
+        <rect class="ink" x="68" y="44" width="11" height="4"/>
+        <rect class="ink" x="41" y="55" width="38" height="9"/>
+        <rect class="ink" x="41" y="68" width="30" height="9"/>
+        <rect class="lamp" x="41" y="82" width="18" height="5"/>
+      </svg>
+      <div>
+        <h1>Whose Night</h1>
+        <p class="subt">Every dinner this week has a cook and a headcount.</p>
+        <p class="cat">Food &amp; Drink · Free</p>
+        <button class="get phone-get">Get</button>
+      </div>
+    </section>
+
+    <div class="shots-wrap">
+      <div class="shots">
+        <figure>
+          <figcaption>Every night has a cook</figcaption>
+          <div class="frame"><div class="inner">
+            <div class="m-top"><div><h2 class="m-h1">This week</h2><p class="m-dates">Mon 7 – Sun 13 Dec</p></div><div><span class="tag n">N</span> <span class="tag c">C</span></div></div>
+            <p class="printer"><time>19:32</time><span>Callum added Thursday's salmon · 8 min ago</span></p>
+            <ol class="m-rail">
+              <li class="ticket"><div class="stub"><span class="day">Mon 7</span><span class="mono">4 covers</span><span class="mono">Fire 5:55</span></div><div><h3 class="tk-dish">Sheet-pan chicken fajitas</h3><p class="tk-line"><b>Chef: Nadia</b> · 4 eating · 35 min</p><p class="tk-note">Mild for Theo</p></div></li>
+              <li class="ticket"><div class="stub"><span class="day">Tue 8</span><span class="mono">4 covers</span><span class="mono">Fire 5:50</span></div><div><h3 class="tk-dish">Turkey meatballs and spaghetti</h3><p class="tk-line"><b>Chef: Callum</b> · 4 eating · 40 min</p><p class="tk-note">Cook double: 2 for Wednesday lunch</p></div></li>
+              <li class="ticket"><div class="stub"><span class="day">Wed 9</span><span class="mono">3 covers</span><span class="mono">Fire 6:00</span></div><div><h3 class="tk-dish">Red lentil dal with rice</h3><p class="tk-line"><b>Chef: Nadia</b> · 3 eating · 30 min</p><p class="tk-note">Callum home late</p></div></li>
+              <li class="ticket"><div class="stub"><span class="day">Thu 10</span><span class="mono">4 covers</span><span class="mono">Fire 6:00</span></div><div><h3 class="tk-dish">Salmon, potatoes and green beans</h3><p class="tk-line"><b>Chef: Callum</b> · 4 eating · 30 min</p><p class="tk-note">Prep on Wednesday: take the salmon out of the freezer</p></div></li>
+              <li class="ticket"><div class="stub"><span class="day">Fri 11</span><span class="mono">5 covers</span><span class="mono">Fire 5:45</span></div><div><h3 class="tk-dish">Homemade pizza night</h3><p class="tk-line"><b>Chef: Everyone</b> · 5 eating · 45 min</p><p class="tk-note">June stays</p></div></li>
+              <li class="ticket off"><div class="stub"><span class="day">Sat 12</span><span class="mono">0 covers</span><span class="mono">No fire</span></div><div><span class="stamp">Night off · At Grandma Ruth's</span><p class="tk-line">At Grandma Ruth's · <b>Night off</b> · Nothing to buy</p></div></li>
+              <li class="ticket"><div class="stub"><span class="day">Sun 13</span><span class="mono">4 covers</span><span class="mono">Fire 5:40</span></div><div><h3 class="tk-dish">Chicken noodle soup</h3><p class="tk-line"><b>Chef: Isla, Callum helps</b> · 4 eating · 50 min</p><p class="tk-note">Isla's first time cooking it</p></div></li>
+            </ol>
+          </div></div>
+        </figure>
+        <figure>
+          <figcaption>One list, two phones</figcaption>
+          <div class="frame"><div class="inner">
+            <h2 class="m-h1">Shopping list</h2><p class="m-dates">For Mon 7 – Sun 13 Dec</p>
+            <p class="printer"><time>09:10</time><span>Callum ticked turkey mince · just now</span></p>
+            <p class="m-prog">4 of 17 in the basket</p>
+            <div class="m-sheet"><div class="ticket">
+              <p class="tk-head"><span>Order sheet · 17 to buy</span></p>
+              <p class="m-station">Station · Produce</p>
+              <div class="m-row"><span class="box"></span><span><span class="q">3</span><b>Onions</b><small>Mon fajitas · Wed dal · Sun soup</small></span></div>
+              <div class="m-row"><span class="box"></span><span><span class="q">3</span><b>Bell peppers</b><small>Mon fajitas</small></span></div>
+              <div class="m-row"><span class="box"></span><span><span class="q">2</span><b>Limes</b><small>Mon fajitas</small></span></div>
+              <div class="m-row"><span class="box"></span><span><span class="q">400 g</span><b>Green beans</b><small>Thu salmon</small></span></div>
+              <div class="m-row done"><span class="box"><svg class="icon icon-check" width="18" height="18" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="m232.49 80.49l-128 128a12 12 0 0 1-17 0l-56-56a12 12 0 1 1 17-17L96 183L215.51 63.51a12 12 0 0 1 17 17Z"/></svg></span><span><span class="q">4</span><b>Carrots</b><small>Sun soup</small></span><span class="tag n">N</span></div>
+              <p class="m-station">Station · Meat &amp; fish</p>
+              <div class="m-row done"><span class="box"><svg class="icon icon-check" width="18" height="18" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="m232.49 80.49l-128 128a12 12 0 0 1-17 0l-56-56a12 12 0 1 1 17-17L96 183L215.51 63.51a12 12 0 0 1 17 17Z"/></svg></span><span><span class="q">1.2 kg</span><b>Chicken thighs</b><small>Mon fajitas · Sun soup</small></span><span class="tag c">C</span></div>
+              <div class="m-row done"><span class="box"><svg class="icon icon-check" width="18" height="18" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="m232.49 80.49l-128 128a12 12 0 0 1-17 0l-56-56a12 12 0 1 1 17-17L96 183L215.51 63.51a12 12 0 0 1 17 17Z"/></svg></span><span><span class="q">750 g</span><b>Turkey mince</b><small>Tue meatballs</small></span><span class="tag c">C</span></div>
+              <div class="m-row"><span class="box"></span><span><span class="q">4</span><b>Salmon fillets</b><small>Thu salmon</small></span></div>
+            </div></div>
+          </div></div>
+        </figure>
+        <figure>
+          <figcaption>The step is the screen</figcaption>
+          <div class="frame"><div class="inner">
+            <div class="rail-bar"></div>
+            <div class="ticket"><p class="tk-head"><span>Mon 7 · 4 covers</span><span>Step 3 of 6</span></p><h2 class="tk-dish">Sheet-pan chicken fajitas</h2><p class="tk-line"><b>Nadia cooking</b> · 4 eating · Eat at 6:30</p></div>
+            <p class="m-lbl">Calling step 3</p>
+            <p class="m-say">Toss the chicken with the spices and oil, then lay it over the vegetables. Keep a quarter of the pan free of chilli flakes for Theo.</p>
+            <div class="ticket m-uses"><p class="tk-line"><b>800 g chicken thighs · 2 tbsp olive oil · 2 tsp cumin · 1 tsp smoked paprika · ½ tsp chilli flakes</b></p></div>
+            <div class="m-next fire">Next step</div>
+          </div></div>
+        </figure>
+      </div>
+    </div>
+
+    <section class="does">
+      <div class="ticket clip">
+        <p class="tk-head"><span>What it does</span><span>Whose Night</span></p>
+        <ol>
+          <li>Share out the week: who cooks each night, who's home, how many to feed.</li>
+          <li>One shopping list on two phones, merged by aisle, with the dinner each item is for.</li>
+          <li>Cook one step at a time, amounts included, big enough to read from the hob.</li>
+        </ol>
+        <p class="total"><b>Price</b>Free for the whole household. Whose Night Plus is $29.99 a year and adds recipe import from any website.</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

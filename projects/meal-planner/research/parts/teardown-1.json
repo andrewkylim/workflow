@@ -1,0 +1,484 @@
+{
+  "teardown": [
+    {
+      "id": "week-as-day-rows-full-names",
+      "moment": "plan",
+      "aspect": "layout",
+      "title": "The week is a list of day headers with every meal slot, and dinner names get cut or shrunk",
+      "observed": "Paprika's Week view stacks day headers (SUN, OCT 25 … with a TODAY tag) over coloured Breakfast/Lunch/Dinner/Snacks labels; four slots a day means only three and a half days fit on the phone. Plan to Eat gives the top half of the screen to a month grid of coloured dots with no names, and truncates names in the day agenda below (\"Bacon + Leek Buttermilk Quic…\"). Samsung Food lists Today and Tomorrow as cards with breakfast and dinner. Cozi's store shot is the only one whose headline is about dinners alone: \"7 days. 7 dinners.\" (All store images.)",
+      "seenIn": [
+        "paprika",
+        "plan-to-eat",
+        "samsung-food",
+        "cozi"
+      ],
+      "shots": [
+        "images/paprika-4.jpg",
+        "images/plan-to-eat-1.jpg",
+        "images/samsung-food-2.jpg",
+        "images/cozi-3.jpg"
+      ],
+      "verdict": "mixed",
+      "evidence": [
+        {
+          "kind": "convergence",
+          "note": "3 of the 4 apps with a plan screen show the week as a vertical day list with every meal type; none can show seven dinners in one phone view."
+        },
+        {
+          "kind": "review",
+          "quote": "Calendar no longer shows full name of recipe evenings the tiny font. You have to open each day to see the name",
+          "source": "paprika-s3"
+        },
+        {
+          "kind": "review",
+          "quote": "The calendar is so much smaller and the format does not flow as well as it used to.",
+          "source": "plan-to-eat-s3"
+        }
+      ],
+      "takeaway": "Plan screen shows dinners only by default: seven rows, Monday to Sunday, all on one phone screen, each with the day name on the left and the full dinner name in at least 17px text that wraps to two lines rather than truncating. Breakfast and lunch are an opt-in setting, never default rows."
+    },
+    {
+      "id": "no-cook-or-headcount-per-night",
+      "moment": "plan",
+      "aspect": "component",
+      "title": "No plan says who is cooking or who is home that night",
+      "observed": "None of Paprika's week list, Plan to Eat's day agenda, Samsung Food's Today/Tomorrow cards, NYT Cooking's \"Weekly Plan 6/1\" folder or HelloFresh's weekly menu shows a person on a meal. Cozi colours each family member's events with a dot (piano, soccer practice) and puts \"Dinner … Beef and Broccoli Stir-…\" beside them with a neutral grey dot, so you can see it's a busy night but not who cooks. Mealime's only household setting is \"Meal size 4 servings\".",
+      "seenIn": [
+        "paprika",
+        "plan-to-eat",
+        "samsung-food",
+        "nyt-cooking",
+        "hellofresh",
+        "cozi",
+        "mealime"
+      ],
+      "shots": [
+        "images/paprika-4.jpg",
+        "images/plan-to-eat-1.jpg",
+        "images/samsung-food-2.jpg",
+        "images/cozi-2.jpg",
+        "images/mealime-5.jpg"
+      ],
+      "verdict": "fails",
+      "evidence": [
+        {
+          "kind": "convergence",
+          "note": "0 of 7 plan or set-up screens assign a cook or a headcount to a dinner."
+        },
+        {
+          "kind": "review",
+          "quote": "We each have our own Mealime on our phones and I cook 4 days of the week while my husband covers the other three.",
+          "source": "mealime-s3"
+        },
+        {
+          "kind": "review",
+          "quote": "Different colors for different family members.",
+          "source": "cozi-s2"
+        }
+      ],
+      "takeaway": "Every dinner row on the plan carries the cook's avatar (initial on their colour) at the right edge and a small \"4 home\" count; tapping it toggles who's eating, and the servings and shopping quantities follow that count."
+    },
+    {
+      "id": "leftovers-and-prep-on-the-calendar",
+      "moment": "plan",
+      "aspect": "component",
+      "title": "Only Plan to Eat marks a leftover night or a prep-ahead task",
+      "observed": "Plan to Eat's day agenda tags \"Fruity Overnight Oats\" with a small \"Leftover\" label (clock icon) and has a grey Notes row \"Prep for Sep 3rd: Minestrone Soup … Chop onion, celery, and carrots\". No other plan screen in the set shows leftovers or prep; Mealime fixes servings in settings (\"Meal size 4 servings\"). Store image.",
+      "seenIn": [
+        "plan-to-eat",
+        "mealime",
+        "paprika",
+        "samsung-food"
+      ],
+      "shots": [
+        "images/plan-to-eat-1.jpg",
+        "images/mealime-5.jpg"
+      ],
+      "verdict": "works",
+      "evidence": [
+        {
+          "kind": "review",
+          "quote": "it doesn't adjust recipes for families. I have a family of five, and we like to have leftovers.",
+          "source": "mealime-s3"
+        },
+        {
+          "kind": "convergence",
+          "note": "1 of 4 apps with a day-by-day plan shows leftovers or prep; it is the only one with a family-sized household as its headline (\"trusted by 40,000+ families\")."
+        }
+      ],
+      "takeaway": "A dinner can be set to \"Cook double\"; the next free night then fills with a \"Leftovers: Chicken Marsala\" row in a lighter style with no shopping. Prep-ahead steps show as a one-line note under the night before (\"Tonight: marinate Thursday's chicken\")."
+    },
+    {
+      "id": "effort-missing-from-the-plan",
+      "moment": "plan",
+      "aspect": "component",
+      "title": "The plan counts calories, not minutes or pans",
+      "observed": "Samsung Food's Plan tab totals each day as \"Today 1670 Cal\" and shows no cooking time. Paprika's and Plan to Eat's week rows show only a name (and a thumbnail on Plan to Eat). Minutes appear only one level down: \"30 min\" on Samsung Food's marketing checklist, \"Prep Time 13m / Cook Time 32m / Total Time 45m\" on Plan to Eat's recipe page, \"TIME 2 1/2 hours\" on NYT's. Store images.",
+      "seenIn": [
+        "samsung-food",
+        "paprika",
+        "plan-to-eat",
+        "nyt-cooking"
+      ],
+      "shots": [
+        "images/samsung-food-2.jpg",
+        "images/paprika-4.jpg",
+        "images/samsung-food-3.jpg",
+        "images/plan-to-eat-2.jpg"
+      ],
+      "verdict": "fails",
+      "evidence": [
+        {
+          "kind": "review",
+          "quote": "The AI meal plans are kind of a joke unless you like to spend all day every day cooking.",
+          "source": "samsung-food-s2"
+        },
+        {
+          "kind": "review",
+          "quote": "I have a family, last thing I want to do is use a ton of extra pots/pans/bowls",
+          "source": "mealime-s3"
+        },
+        {
+          "kind": "convergence",
+          "note": "0 of 3 week views show time per night; the one daily number shown is calories."
+        }
+      ],
+      "takeaway": "Each dinner row on the plan shows total minutes and pans (\"35 min · 1 pan\") beside the name, and a busy night (from the household calendar) flags any dinner over 30 minutes with a swap suggestion. Calories stay on the recipe page."
+    },
+    {
+      "id": "found-to-planned-in-one-tap",
+      "moment": "recipe",
+      "aspect": "flow",
+      "title": "Getting a recipe onto a night takes a detour through a queue, box or folder",
+      "observed": "Mealime puts a \"+\" on every photo card and collects picks in a bottom tray of thumbnails with a green \"Build plan\" button (website capture). Samsung Food parks recipes in a horizontal \"Queue\" strip above the days. Plan to Eat's recipe page has a \"Queued\" toggle plus separate \"Plan\" and \"Start Cooking\" buttons. Cozi's recipe card offers \"+ Add to recipe box\", not a day. NYT Cooking has a \"SAVE\" bookmark and a \"Weekly Plan 6/1\" folder in the Recipe Box with no days.",
+      "seenIn": [
+        "mealime",
+        "samsung-food",
+        "plan-to-eat",
+        "cozi",
+        "nyt-cooking"
+      ],
+      "shots": [
+        "images/mealime-site-desktop.jpg",
+        "images/samsung-food-2.jpg",
+        "images/plan-to-eat-2.jpg",
+        "images/cozi-3.jpg",
+        "images/nyt-cooking-6.jpg"
+      ],
+      "verdict": "mixed",
+      "evidence": [
+        {
+          "kind": "convergence",
+          "note": "5 of 5 apps with a recipe-to-plan path use an intermediate pile (tray, queue, box, folder); only Mealime's tray ends in a single plan button."
+        },
+        {
+          "kind": "review",
+          "quote": "once we’ve selected a handful of recipes to make next week, we can add the items to the grocery list, which is great, but then we can’t quickly go back to those recipes",
+          "source": "nyt-cooking-s4"
+        },
+        {
+          "kind": "review",
+          "quote": "I really dislike all the added steps to get to where I need to.",
+          "source": "plan-to-eat-s3"
+        }
+      ],
+      "takeaway": "Every recipe card has one \"Add to week\" button; tapping it opens a seven-day strip with empty nights highlighted, and one more tap places it. Planned recipes stay one tap from the plan row and from the shopping list item they produced."
+    },
+    {
+      "id": "premium-badges-on-everyday-actions",
+      "moment": "recipe",
+      "aspect": "flow",
+      "title": "Premium badges sit on recipe cards, filters and import sources",
+      "observed": "Mealime puts a green \"PRO\" pill beside the \"+\" on recipe cards in \"Recently Created\" and on the \"CALORIES UNDER\" filter. Paprika tags three of four import sources \"PREMIUM\" (Social media, Cookbooks, Handwritten cards), plus \"Calendar feeds\" and \"Family accounts\". Cozi's Meals tab opens with a banner \"Unlock Recipe Inspiration! … with Cozi Max!\" above the recipe cards. Store images.",
+      "seenIn": [
+        "mealime",
+        "paprika",
+        "cozi"
+      ],
+      "shots": [
+        "images/mealime-1.jpg",
+        "images/mealime-3.jpg",
+        "images/paprika-1.jpg",
+        "images/paprika-5.jpg",
+        "images/cozi-5.jpg"
+      ],
+      "verdict": "fails",
+      "evidence": [
+        {
+          "kind": "review",
+          "quote": "The add for Cozi Gold is always popping up.",
+          "source": "cozi-s2"
+        },
+        {
+          "kind": "review",
+          "quote": "They removed features from an app that I paid for and stuck it behind a yearly paywall.",
+          "source": "paprika-s3"
+        },
+        {
+          "kind": "review",
+          "quote": "Was free until it wasn't. That's all I have to say. Lost my recipes bc of this.",
+          "source": "plan-to-eat-s3"
+        }
+      ],
+      "takeaway": "No lock, PRO or upgrade badge appears on a recipe card, filter or plan row. If there is a paid tier, it is described once on the store listing and in Settings, and nothing a family already uses (sharing, saved recipes) moves behind it."
+    },
+    {
+      "id": "family-sharing-is-the-paid-feature",
+      "moment": "onboarding",
+      "aspect": "flow",
+      "title": "Sharing with the household is sold as premium, or promised and then breaks",
+      "observed": "Paprika's \"Sync & share\" store image labels \"Family accounts\" and \"Cloud syncing & backup\" PREMIUM. Cozi's site puts \"One account for the whole family\" and \"Cozi is free\" as ticks under \"Get Cozi Free\"; Plan to Eat's one subscription covers the household. No onboarding screen in the set asks you to invite a partner.",
+      "seenIn": [
+        "paprika",
+        "cozi",
+        "plan-to-eat",
+        "samsung-food"
+      ],
+      "shots": [
+        "images/paprika-5.jpg",
+        "images/cozi-site-phone.jpg",
+        "images/cozi-site-desktop.jpg"
+      ],
+      "verdict": "mixed",
+      "evidence": [
+        {
+          "kind": "review",
+          "quote": "I bought this app because it advertised family sharing. That's never worked and apple has no support to help with that.",
+          "source": "paprika-s3"
+        },
+        {
+          "kind": "review",
+          "quote": "My husband and I share this app and the grocery list does not sync between our phones.",
+          "source": "samsung-food-s2"
+        },
+        {
+          "kind": "review",
+          "quote": "I love that any member of my family can put in what is needed from the store or that they bought something from the list and it’s shared & taken care of.",
+          "source": "cozi-s2"
+        }
+      ],
+      "takeaway": "Onboarding's second screen is \"Who else plans dinner?\" with a share link to invite a partner, free; the plan and list then show each person's last edit (\"Sam added milk, 2 min ago\") so a sync failure is visible rather than silent."
+    },
+    {
+      "id": "checkout-before-the-first-meal",
+      "moment": "onboarding",
+      "aspect": "flow",
+      "title": "HelloFresh puts checkout before you pick a meal; others let you plan first",
+      "observed": "HelloFresh's set-up stepper reads \"Your profile → Checkout → Pick meals\" above \"How do you like to eat?\", so payment is step 2 of 3. Its website opens on a region modal over a Harry Potter promo, with a sticky \"Get Free Breakfast for Life + 10 Free Meals!* Pause or cancel anytime.\" bar. By contrast Plan to Eat's hero says \"Free Trial - no card required!\", Mealime's says \"IT'S FREE\", Cozi's \"Cozi is free\".",
+      "seenIn": [
+        "hellofresh",
+        "plan-to-eat",
+        "mealime",
+        "cozi"
+      ],
+      "shots": [
+        "images/hellofresh-3.jpg",
+        "images/hellofresh-site-phone.jpg",
+        "images/plan-to-eat-site-phone.jpg",
+        "images/mealime-site-phone.jpg"
+      ],
+      "verdict": "fails",
+      "evidence": [
+        {
+          "kind": "review",
+          "quote": "Their main strategy is waiting their customers to forget skipping delivery. Sneaky business.",
+          "source": "hellofresh-s2"
+        },
+        {
+          "kind": "review",
+          "quote": "Nonstop pop-ups and obscure instructions: everything feels like an ad.",
+          "source": "hellofresh-s2"
+        },
+        {
+          "kind": "convergence",
+          "note": "3 of 4 planners state 'free' or 'no card' in the first viewport; the one that doesn't is the one with the subscription complaints."
+        }
+      ],
+      "takeaway": "A family has a full week of dinners on screen within three screens of opening the app (who's at the table, dislikes, pick dinners), before any account, card or price. The store listing states the price in one line."
+    },
+    {
+      "id": "one-diet-profile-per-household",
+      "moment": "onboarding",
+      "aspect": "component",
+      "title": "Set-up asks for one diet and one serving size, not the people at the table",
+      "observed": "Mealime's Preferences screen has \"Menu type: Low Carb\", chips for \"Allergies and restrictions: Gluten-Free\" and \"Ingredients you dislike: mushrooms\" with yellow \"+\" buttons, and \"Meal size: 4 servings\". HelloFresh's \"How do you like to eat?\" offers four photo cards (Flexitarian, Mostly meat, Vegetarian, Pescatarian) and picks one for the whole box. Neither has a person in it. Store images.",
+      "seenIn": [
+        "mealime",
+        "hellofresh"
+      ],
+      "shots": [
+        "images/mealime-5.jpg",
+        "images/hellofresh-3.jpg"
+      ],
+      "verdict": "mixed",
+      "evidence": [
+        {
+          "kind": "convergence",
+          "note": "2 of 2 set-up screens in the set ask one household-wide diet; neither names a person."
+        },
+        {
+          "kind": "review",
+          "quote": "it doesn't adjust recipes for families. I have a family of five, and we like to have leftovers.",
+          "source": "mealime-s3"
+        },
+        {
+          "kind": "judgement",
+          "note": "A family dislike belongs to someone (the 7-year-old hates mushrooms); recording it per person lets the plan explain a swap instead of hiding a recipe."
+        }
+      ],
+      "takeaway": "Set-up starts with \"Who's at the table?\": add each person as a chip with name, age band and their own dislike chips (\"Maya: mushrooms\"). Servings default to the head count; recipes that clash show whose dislike it is on the card."
+    },
+    {
+      "id": "photo-first-recipe-cards",
+      "moment": "recipe",
+      "aspect": "visual",
+      "title": "Recipe cards are mostly photo; time and effort rarely make the card",
+      "observed": "Samsung Food's recommendations shot is six overhead food photos with no names at all. NYT's Recipe of the Day photo takes about 260px of the 697px store image, with \"SAVE\" on it and no time on the card; its website's Recipe of the Day is a 4 hour 10 minute cookie. Mealime, Plan to Eat and HelloFresh cards are a square photo with a name under or over it. Only NYT's collection title carries effort: \"Because the Dishwasher Is You: 46 Delicious One-Pot (or Pan) Dinners\".",
+      "seenIn": [
+        "samsung-food",
+        "nyt-cooking",
+        "mealime",
+        "plan-to-eat",
+        "hellofresh"
+      ],
+      "shots": [
+        "images/samsung-food-4.jpg",
+        "images/nyt-cooking-1.jpg",
+        "images/nyt-cooking-2.jpg",
+        "images/plan-to-eat-3.jpg",
+        "images/hellofresh-2.jpg",
+        "images/nyt-cooking-site-phone.jpg"
+      ],
+      "verdict": "mixed",
+      "evidence": [
+        {
+          "kind": "convergence",
+          "note": "5 of 5 recipe browsers lead each card with a photo; 0 of 5 show minutes on the card in their store images."
+        },
+        {
+          "kind": "review",
+          "quote": "I come here for inspiration and almost always gain a new favorite!",
+          "source": "nyt-cooking-s2"
+        },
+        {
+          "kind": "review",
+          "quote": "I have a family, last thing I want to do is use a ton of extra pots/pans/bowls",
+          "source": "mealime-s3"
+        }
+      ],
+      "takeaway": "Recipe cards keep a photo but cap it at 40% of the card's height; under the name, one 15px line reads minutes, pans and who it suits (\"30 min · 1 pan · kid-friendly\"). Browsing defaults to a \"Weeknight\" shelf of dinners under 40 minutes."
+    },
+    {
+      "id": "recipe-page-facts-above-the-fold",
+      "moment": "recipe",
+      "aspect": "component",
+      "title": "Time and servings sit under the title; nutrition and portions are buried",
+      "observed": "NYT Cooking's recipe page puts \"YIELD 10 servings\" and \"TIME 2 1/2 hours\" in small caps directly under the serif title, with a full-width outline \"Start Cooking\" button in the first view. Plan to Eat shows \"Prep Time 13m / Cook Time 32m / Total Time 45m\" and two buttons, \"Plan\" and \"Start Cooking\". HelloFresh's \"Customize your recipe\" sheet doubles protein (\"2 x Tuna 600g\") in one radio tap. Mealime's nutrition sits behind a \"1 Serving\" dropdown on its own screen. Store images.",
+      "seenIn": [
+        "nyt-cooking",
+        "plan-to-eat",
+        "hellofresh",
+        "mealime"
+      ],
+      "shots": [
+        "images/nyt-cooking-4.jpg",
+        "images/plan-to-eat-2.jpg",
+        "images/hellofresh-4.jpg",
+        "images/mealime-6.jpg"
+      ],
+      "verdict": "works",
+      "evidence": [
+        {
+          "kind": "convergence",
+          "note": "3 of 4 recipe pages put total time and yield in the first view."
+        },
+        {
+          "kind": "review",
+          "quote": "Show the nutrition on the front page instead of making me dig into a drop down menu.",
+          "source": "mealime-s3"
+        },
+        {
+          "kind": "review",
+          "quote": "I’ve loved hello fresh because I feel like they actually give a good portion.",
+          "source": "hellofresh-s2"
+        }
+      ],
+      "takeaway": "The recipe page's first view holds, under the title: total minutes, pans, and a servings stepper preset to tonight's head count; then one primary button \"Add to Thursday\" (or \"Add to week\") and a secondary \"Cook now\". Nutrition is a one-line summary below, not a separate screen."
+    },
+    {
+      "id": "food-reds-greens-and-family-blue",
+      "moment": "onboarding",
+      "aspect": "visual",
+      "title": "Food apps wear tomato red, lime green or orange; family organisers wear sky blue",
+      "observed": "Paprika: coral red on light grey with a red \"Buy Premium\". NYT Cooking: bright red frame and red kicker \"RECIPE OF THE DAY\". HelloFresh: dark green with lime. Mealime: lime green with illustrated tomatoes and carrots. Samsung Food: orange with purple shapes. Plan to Eat: slate teal with a serif headline. Cozi: sky-blue gradient with a family photo. Every food-led brand opens on a plated dish or a person cooking; only Cozi opens on a family.",
+      "seenIn": [
+        "paprika",
+        "nyt-cooking",
+        "hellofresh",
+        "mealime",
+        "samsung-food",
+        "plan-to-eat",
+        "cozi"
+      ],
+      "shots": [
+        "images/paprika-site-desktop.jpg",
+        "images/nyt-cooking-site-desktop.jpg",
+        "images/hellofresh-1.jpg",
+        "images/mealime-site-desktop.jpg",
+        "images/samsung-food-site-desktop.jpg",
+        "images/plan-to-eat-site-desktop.jpg",
+        "images/cozi-site-desktop.jpg"
+      ],
+      "verdict": "mixed",
+      "evidence": [
+        {
+          "kind": "convergence",
+          "note": "5 of 7 brands use a food colour (red, green, orange) as their accent; the two blues (Plan to Eat, Cozi) are the two that sell the household."
+        },
+        {
+          "kind": "review",
+          "quote": "I found the interface clunky and not well designed. It felt dated.",
+          "source": "cozi-s2"
+        }
+      ],
+      "takeaway": "Our accent stays clear of tomato red, lime green, orange and sky blue; food photos carry the saturated colour and the interface sits on a warm neutral ground. The first-impression image shows the family at the table on a weeknight, not a styled overhead plate."
+    },
+    {
+      "id": "easy-simple-effortless-headlines",
+      "moment": "onboarding",
+      "aspect": "copy",
+      "title": "Five of seven headlines promise 'easy', 'simple' or 'effortless'; one names the job",
+      "observed": "Headlines read: \"Meal planning made easy\" (Mealime site), \"Simple meal planner\" (Mealime store), \"Delightfully simple recipe management.\" (Paprika), \"Effortless Meal Planning\" (Samsung Food), \"Family life: Now easy to organize.\" (Cozi), \"Food Your Way\" (Samsung site), \"YOUR DAILY FOOD COMPANION\" (HelloFresh). Cozi's \"7 days. 7 dinners.\" and Plan to Eat's \"Plan your week in minutes, and shop from a grocery list that's organized by aisle\" are the only lines that say what you get.",
+      "seenIn": [
+        "mealime",
+        "paprika",
+        "samsung-food",
+        "cozi",
+        "hellofresh",
+        "plan-to-eat"
+      ],
+      "shots": [
+        "images/mealime-site-phone.jpg",
+        "images/paprika-site-phone.jpg",
+        "images/samsung-food-2.jpg",
+        "images/cozi-1.jpg",
+        "images/hellofresh-1.jpg",
+        "images/cozi-3.jpg"
+      ],
+      "verdict": "mixed",
+      "evidence": [
+        {
+          "kind": "convergence",
+          "note": "5 of 7 brands' lead headlines rest on easy/simple/effortless; 2 name a concrete outcome."
+        },
+        {
+          "kind": "review",
+          "quote": "10 minutes and I have my week planned, including grocery list, which makes shopping so easy!!",
+          "source": "mealime-s2"
+        }
+      ],
+      "takeaway": "Our listing and first screen say the outcome in the family's words, with a number: \"Seven dinners and the shopping list, sorted in ten minutes on Sunday.\" The words easy, simple and effortless do not appear in headlines."
+    }
+  ],
+  "sources": []
+}

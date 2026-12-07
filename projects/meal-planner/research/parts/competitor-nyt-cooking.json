@@ -1,0 +1,166 @@
+{
+  "competitor": {
+    "id": "nyt-cooking",
+    "name": "NYT Cooking",
+    "url": "https://cooking.nytimes.com",
+    "kind": "adjacent",
+    "oneLiner": "The New York Times' paid library of tested recipes, with a recipe box, a grocery list and a step-by-step cooking view.",
+    "audience": "Keen home cooks who want trusted, editor-tested recipes and ideas for dinner, baking and entertaining.",
+    "pricing": "Free to download. Subscription in-app purchases include Cooking Monthly at $7.99 and Cooking Annual at $54.99 or $69.99 (App Store, checked 2026-12-06); recipes sit behind a paywall.",
+    "platforms": [
+      "iOS",
+      "Android",
+      "Web"
+    ],
+    "strengths": [
+      "Large library of editor-tested recipes with ratings and cook comments",
+      "Clean ingredient and preparation views that read well while cooking",
+      "Recipe box with folders and a built-in grocery list with check boxes",
+      "Instacart ordering from the grocery list"
+    ],
+    "weaknesses": [
+      "Built for one cook: no shared plan, shared list or household roles",
+      "Weekly planning is thin: a saved-recipes box and a plan entry, not a plan the app builds",
+      "Grocery list is separate from the recipes it came from, so going back to a recipe takes extra taps",
+      "Subscription required, with ads and AI features that some paying users resent"
+    ],
+    "reviews": {
+      "rating": 4.91,
+      "count": "552k",
+      "store": "App Store",
+      "praise": [
+        {
+          "quote": "I come here for inspiration and almost always gain a new favorite!",
+          "source": "nyt-cooking-s2"
+        },
+        {
+          "quote": "The app is so well organized and user friendly",
+          "source": "nyt-cooking-s2"
+        },
+        {
+          "quote": "This app has made both meal planning and cooking meals so much easier.",
+          "source": "nyt-cooking-s5"
+        }
+      ],
+      "complaints": [
+        {
+          "quote": "once we’ve selected a handful of recipes to make next week, we can add the items to the grocery list, which is great, but then we can’t quickly go back to those recipes",
+          "source": "nyt-cooking-s4"
+        },
+        {
+          "quote": "Recently the subfolders switched to “most recent “ organization, and it’s an annoying mess.",
+          "source": "nyt-cooking-s4"
+        },
+        {
+          "quote": "It was pricey at $5 a month. It’s gone at $8.",
+          "source": "nyt-cooking-s2"
+        },
+        {
+          "quote": "why are there ads? I already pay for access to these recipes",
+          "source": "nyt-cooking-s5"
+        },
+        {
+          "quote": "I don’t want AI features ever, certainly not integrated into a recipe app, and especially not ones I can’t turn off.",
+          "source": "nyt-cooking-s5"
+        },
+        {
+          "quote": "The last update broke the save button and I can no longer save anything.",
+          "source": "nyt-cooking-s5"
+        }
+      ]
+    },
+    "position": {
+      "x": 0.1,
+      "y": 0.2
+    },
+    "brand": {
+      "logo": "images/nyt-cooking-logo.jpg",
+      "colors": [],
+      "fonts": []
+    },
+    "screenshots": [
+      {
+        "file": "images/nyt-cooking-1.jpg",
+        "source": "store",
+        "moment": "recipe",
+        "device": "phone",
+        "caption": "“Cooking”: home feed with Recipe of the Day, Roasted Squash With Turmeric-Ginger Chickpeas"
+      },
+      {
+        "file": "images/nyt-cooking-2.jpg",
+        "source": "store",
+        "moment": "recipe",
+        "device": "phone",
+        "caption": "“View curated collections from our editors.”: one-pot dinners grid with save icons"
+      },
+      {
+        "file": "images/nyt-cooking-3.jpg",
+        "source": "store",
+        "moment": "shop",
+        "device": "phone",
+        "caption": "“Create your own grocery list.”: recipes with servings and swipe to delete"
+      },
+      {
+        "file": "images/nyt-cooking-4.jpg",
+        "source": "store",
+        "moment": "recipe",
+        "device": "phone",
+        "caption": "“Access thousands of expert-tested recipes.”: recipe page with yield, time and Start Cooking"
+      },
+      {
+        "file": "images/nyt-cooking-5.jpg",
+        "source": "store",
+        "moment": "cook",
+        "device": "phone",
+        "caption": "“Cook easy-to-follow recipes, every time.”: ingredient checklist with metric and US amounts"
+      },
+      {
+        "file": "images/nyt-cooking-6.jpg",
+        "source": "store",
+        "moment": "plan",
+        "device": "phone",
+        "caption": "“Save and organize your favorite recipes, and access them anywhere.”: Recipe Box with Weekly Plan 6/1 and Saved Recipes"
+      }
+    ],
+    "sources": [
+      "nyt-cooking-s1",
+      "nyt-cooking-s2",
+      "nyt-cooking-s3",
+      "nyt-cooking-s4",
+      "nyt-cooking-s5"
+    ],
+    "checked": "2026-12-06"
+  },
+  "sources": [
+    {
+      "id": "nyt-cooking-s1",
+      "title": "NYT Cooking on the App Store",
+      "url": "https://apps.apple.com/us/app/nyt-cooking-quick-tasty-meals/id911422904",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "nyt-cooking-s2",
+      "title": "NYT Cooking App Store customer reviews (RSS feed)",
+      "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=911422904/sortby=mostrecent/json",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "nyt-cooking-s3",
+      "title": "NYT Cooking website",
+      "url": "https://cooking.nytimes.com",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "nyt-cooking-s4",
+      "title": "NYT Cooking reviews, page 2 (RSS feed)",
+      "url": "https://itunes.apple.com/us/rss/customerreviews/page=2/id=911422904/sortby=mostrecent/json",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "nyt-cooking-s5",
+      "title": "NYT Cooking reviews, page 3 (RSS feed)",
+      "url": "https://itunes.apple.com/us/rss/customerreviews/page=3/id=911422904/sortby=mostrecent/json",
+      "checked": "2026-12-06"
+    }
+  ]
+}

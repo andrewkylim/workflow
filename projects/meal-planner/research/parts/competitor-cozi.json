@@ -1,0 +1,148 @@
+{
+  "competitor": {
+    "id": "cozi",
+    "name": "Cozi Family Organizer",
+    "url": "https://www.cozi.com",
+    "kind": "inspiration",
+    "oneLiner": "A shared family calendar with grocery lists, to-dos and a recipe box and meal planner, one account for the whole household.",
+    "audience": "Busy parents coordinating school, sports and chores across the whole family",
+    "pricing": "Free with ads. Cozi Gold $39 a year (no ads, month view, search, change notifications). Cozi Max $79 a year adds an AI meal planner, AI recipe creator and AI event import.",
+    "platforms": [
+      "iOS",
+      "Android",
+      "Web"
+    ],
+    "strengths": [
+      "One shared account: every family member sees the same calendar, lists and dinners",
+      "Colour per family member makes who-is-where readable at a glance",
+      "Dinners show on the calendar and recipe ingredients go to the shopping list",
+      "Anyone can add to or tick off the shared shopping list"
+    ],
+    "weaknesses": [
+      "Meal planning is a small corner of a calendar app, and the AI planner sits behind the Max tier",
+      "Ads and Gold upsell pop-ups interrupt daily use",
+      "Shared items sometimes fail to sync or disappear, so ingredients get missed",
+      "Interface feels dated, themes and dark mode are limited"
+    ],
+    "reviews": {
+      "rating": 4.8,
+      "count": "405k",
+      "store": "App Store",
+      "praise": [
+        {
+          "quote": "I love that any member of my family can put in what is needed from the store or that they bought something from the list and it’s shared & taken care of.",
+          "source": "cozi-s2"
+        },
+        {
+          "quote": "Great way for the family to share a meal plan, groceries and calendar.",
+          "source": "cozi-s2"
+        },
+        {
+          "quote": "Different colors for different family members.",
+          "source": "cozi-s2"
+        }
+      ],
+      "complaints": [
+        {
+          "quote": "The add for Cozi Gold is always popping up.",
+          "source": "cozi-s2"
+        },
+        {
+          "quote": "Get rid of the annoying ads",
+          "source": "cozi-s2"
+        },
+        {
+          "quote": "Sometimes, even when online and with the app refreshed, some items don’t sync between users and it seems that they sometimes disappear, so you get home missing an ingredient.",
+          "source": "cozi-s2"
+        },
+        {
+          "quote": "I found the interface clunky and not well designed. It felt dated.",
+          "source": "cozi-s2"
+        },
+        {
+          "quote": "Almost all of the themes they do have are behind a paywall.",
+          "source": "cozi-s2"
+        }
+      ]
+    },
+    "position": {
+      "x": 0.3,
+      "y": 0.92
+    },
+    "brand": {
+      "logo": "images/cozi-logo.jpg",
+      "colors": [],
+      "fonts": []
+    },
+    "screenshots": [
+      {
+        "file": "images/cozi-1.jpg",
+        "source": "store",
+        "moment": "onboarding",
+        "device": "phone",
+        "caption": "\"Family life: Now easy to organize.\" (5 tools)"
+      },
+      {
+        "file": "images/cozi-2.jpg",
+        "source": "store",
+        "moment": "plan",
+        "device": "phone",
+        "caption": "\"Everyone’s plans. One calendar.\""
+      },
+      {
+        "file": "images/cozi-3.jpg",
+        "source": "store",
+        "moment": "recipe",
+        "device": "phone",
+        "caption": "\"7 days. 7 dinners.\" Cozi plans the menu and builds your grocery list"
+      },
+      {
+        "file": "images/cozi-4.jpg",
+        "source": "store",
+        "moment": "onboarding",
+        "device": "phone",
+        "caption": "\"Turn emails and pics into events.\""
+      },
+      {
+        "file": "images/cozi-5.jpg",
+        "source": "store",
+        "moment": "shop",
+        "device": "phone",
+        "caption": "\"From your fridge to recipes.\" (Recipes and Meal Planner tabs)"
+      },
+      {
+        "file": "images/cozi-6.jpg",
+        "source": "store",
+        "moment": "plan",
+        "device": "phone",
+        "caption": "\"Let Cozi remind everybody.\""
+      }
+    ],
+    "sources": [
+      "cozi-s1",
+      "cozi-s2",
+      "cozi-s3"
+    ],
+    "checked": "2026-12-06"
+  },
+  "sources": [
+    {
+      "id": "cozi-s1",
+      "title": "Cozi Family Organizer on the App Store (US)",
+      "url": "https://apps.apple.com/us/app/cozi-family-organizer/id407108860",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "cozi-s2",
+      "title": "Cozi Family Organizer reviews on the App Store (US)",
+      "url": "https://apps.apple.com/us/app/cozi-family-organizer/id407108860?see-all=reviews",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "cozi-s3",
+      "title": "Cozi website: plans and pricing",
+      "url": "https://www.cozi.com/",
+      "checked": "2026-12-06"
+    }
+  ]
+}

@@ -1,0 +1,652 @@
+{
+  "teardown": [
+    {
+      "id": "list-grouped-by-aisle",
+      "moment": "shop",
+      "aspect": "layout",
+      "title": "Only two of five lists are in aisle order; the rest follow the recipes",
+      "observed": "Paprika groups the list under red section headers with counts (\"PRODUCE 4\", \"DAIRY & EGGS 3\"). Plan to Eat groups by store, then category (\"PRODUCE (3)\", \"BAKING (4)\") behind tabs \"All Items (53)\", \"Kroger (49)\", \"On Hand Items (4)\". NYT Cooking groups by recipe: a \"Vegetarian Skillet Chili, 4 servings\" header with its ingredients underneath, then the next recipe. Samsung Food's list sits under \"My items\" with the sort set to \"Recipe ▾\". In Plan to Eat the two biggest controls on the list screen are the \"+ Add Item\" and \"Deliver Groceries\" pills, each half the screen wide, while item names are body text.",
+      "seenIn": [
+        "paprika",
+        "plan-to-eat",
+        "nyt-cooking",
+        "samsung-food"
+      ],
+      "shots": [
+        "images/paprika-3.jpg",
+        "images/plan-to-eat-4.jpg",
+        "images/nyt-cooking-3.jpg",
+        "images/samsung-food-6.jpg"
+      ],
+      "verdict": "mixed",
+      "evidence": [
+        {
+          "kind": "convergence",
+          "note": "2 of the 4 in-store list screens group by aisle; the other 2 group or sort by recipe."
+        },
+        {
+          "kind": "review",
+          "quote": "I can’t order the grocery list in the way I want.",
+          "source": "samsung-food-s2"
+        },
+        {
+          "kind": "review",
+          "quote": "he refuses because he hates using it at the grocery store.",
+          "source": "samsung-food-s2"
+        },
+        {
+          "kind": "judgement",
+          "note": "In the shop a person walks the store once, section by section; a list ordered by recipe sends them back to produce for every dinner."
+        }
+      ],
+      "takeaway": "Open the list grouped by aisle (Produce, Meat & fish, Dairy, Bakery, Tins & jars, Frozen, Other) with the section name and a remaining count as a sticky header. Make item names the largest text on the screen, and keep add and delivery controls to a small header button so the items fill the first viewport."
+    },
+    {
+      "id": "ticked-items-stay-in-place",
+      "moment": "shop",
+      "aspect": "component",
+      "title": "Ticked items fade in place, but lists that reshuffle on tick lose the shopper",
+      "observed": "Paprika greys a ticked item (name, amount and recipe all fade) and ticks a blue 16 px checkbox on the left; \"fresh basil\" stays in its slot in Produce. Plan to Eat strikes through and greys the item with a filled teal circle (\"chives\", \"garlic\") and offers \"Clear 2\" in the section header. NYT Cooking has no tick at all: items can only be swiped to a red \"Delete\". Samsung Food shows empty square boxes on the right.",
+      "seenIn": [
+        "paprika",
+        "plan-to-eat",
+        "nyt-cooking",
+        "samsung-food"
+      ],
+      "shots": [
+        "images/paprika-3.jpg",
+        "images/plan-to-eat-4.jpg",
+        "images/nyt-cooking-3.jpg",
+        "images/samsung-food-6.jpg"
+      ],
+      "verdict": "mixed",
+      "evidence": [
+        {
+          "kind": "convergence",
+          "note": "3 of 4 list screens tick items off; NYT Cooking only deletes."
+        },
+        {
+          "kind": "review",
+          "quote": "when I check items off on the grocery list, other items shift between aisles, which is very annoying.",
+          "source": "paprika-s3"
+        },
+        {
+          "kind": "judgement",
+          "note": "Tick targets of 16 px on the left edge are hard to hit with a thumb while holding a basket."
+        }
+      ],
+      "takeaway": "Make the whole row the tick target (at least 56 px tall), with a 28 px tick circle on the right. A ticked item greys and strikes through where it is and never moves; it drops to the bottom of its aisle only when the person taps \"Tidy\" at the top, and a section collapses to \"Produce, all 7 in the basket\" when its last item is ticked."
+    },
+    {
+      "id": "duplicate-items-not-merged",
+      "moment": "shop",
+      "aspect": "component",
+      "title": "The same ingredient appears once per recipe",
+      "observed": "Plan to Eat's own store image lists \"garlic 2 cloves, minced\" and \"garlic 4 cloves\" as two rows in Produce. NYT Cooking copies each recipe's ingredient text into the list under that recipe (\"1 red onion or shallot, thinly sliced\"), so the same onion appears under each dinner. Paprika advertises \"Matching items combined\" in its feature bullets. Plan to Eat's help says items combine only when the title and unit match exactly.",
+      "seenIn": [
+        "plan-to-eat",
+        "nyt-cooking",
+        "samsung-food",
+        "paprika"
+      ],
+      "shots": [
+        "images/plan-to-eat-4.jpg",
+        "images/nyt-cooking-3.jpg",
+        "images/paprika-3.jpg"
+      ],
+      "verdict": "fails",
+      "evidence": [
+        {
+          "kind": "review",
+          "quote": "if I plan for 5 meals and they all require olive oil, it adds olive oil 5 times to my shopping list",
+          "source": "samsung-food-s2"
+        },
+        {
+          "kind": "review",
+          "quote": "Every field is free text so you have to make sure that all of your units/item are uniform",
+          "source": "plan-to-eat-s3"
+        },
+        {
+          "kind": "article",
+          "note": "Plan to Eat's help centre: items with the same title and a matching unit combine into one amount; the same ingredient in different units is grouped under one collapsible line instead.",
+          "source": "td2-s3"
+        },
+        {
+          "kind": "convergence",
+          "note": "Duplicates are visible in 2 of 4 list screens (Plan to Eat, NYT Cooking); only Paprika claims merging."
+        }
+      ],
+      "takeaway": "Merge every ingredient into one row across the week (\"Onions, 3\" not \"2 onions\" + \"1 onion\"), converting units where they can be (tbsp to cups, cloves to heads). Show the breakdown in small text under the row (\"2 for Tuesday's chilli, 1 for Thursday's dal\"). Pantry staples like olive oil appear once, as \"Olive oil (check you have some)\", never per recipe."
+    },
+    {
+      "id": "item-names-its-meal",
+      "moment": "shop",
+      "aspect": "component",
+      "title": "Each item says which dinner it's for, so the list leads back to the recipe",
+      "observed": "Paprika prints the source recipe in grey italic under each item's amount (\"garlic, 2 heads, Oven-Roasted Rack of Lamb\"; \"lemons, 6, Rosemary Roasted Cod\"). Plan to Eat shows a small calendar icon with \"1\" on each row. NYT Cooking does the reverse: recipes are the headers (\"Vegetable Shabu Shabu in Kombu-Ginger Broth, 4 to 6 servings\") and the ingredients sit inside them. Samsung Food and Cozi show no link from an item to a meal.",
+      "seenIn": [
+        "paprika",
+        "plan-to-eat",
+        "nyt-cooking"
+      ],
+      "shots": [
+        "images/paprika-3.jpg",
+        "images/plan-to-eat-4.jpg",
+        "images/nyt-cooking-3.jpg"
+      ],
+      "verdict": "works",
+      "evidence": [
+        {
+          "kind": "convergence",
+          "note": "3 of 5 list screens connect items to their recipes; the two that show the recipe per item (Paprika, Plan to Eat) still keep aisle order."
+        },
+        {
+          "kind": "review",
+          "quote": "once we’ve selected a handful of recipes to make next week, we can add the items to the grocery list, which is great, but then we can’t quickly go back to those recipes",
+          "source": "nyt-cooking-s4"
+        },
+        {
+          "kind": "judgement",
+          "note": "When the shop is out of something, the shopper needs to know which dinner it was for to choose a swap."
+        }
+      ],
+      "takeaway": "Under each merged item, name the day and dinner it's for in small text (\"Tue · Chilli\"), and make that text a link to the recipe. Above the list, show the week's dinners as a row of chips (Mon to Sun) that open the recipe, so the person can get from the list back to any recipe in one tap."
+    },
+    {
+      "id": "shared-list-shows-no-one",
+      "moment": "shop",
+      "aspect": "component",
+      "title": "Lists are sold as shared, but no list screen shows who else is shopping or whether it synced",
+      "observed": "Cozi's website says \"The Whole Family. Finally In Sync.\" over a phone showing \"Grocery List: 1 lb mixed seafood, 2 cups all-purpose flour, Pizza sauce, +33 more items\" with no names on items. Paprika lists \"Family accounts PREMIUM\" and \"Cloud syncing & backup PREMIUM\". None of the list screens (Paprika, Plan to Eat, Samsung Food, NYT Cooking) shows another person, an avatar, who ticked an item, or a last-synced time. Plan to Eat shares by giving family the same login; Cozi gives every member the one family password.",
+      "seenIn": [
+        "cozi",
+        "paprika",
+        "samsung-food",
+        "plan-to-eat",
+        "nyt-cooking"
+      ],
+      "shots": [
+        "images/cozi-site-desktop.jpg",
+        "images/paprika-5.jpg",
+        "images/paprika-3.jpg",
+        "images/plan-to-eat-4.jpg",
+        "images/samsung-food-6.jpg"
+      ],
+      "verdict": "fails",
+      "evidence": [
+        {
+          "kind": "review",
+          "quote": "My husband and I share this app and the grocery list does not sync between our phones.",
+          "source": "samsung-food-s2"
+        },
+        {
+          "kind": "review",
+          "quote": "Sometimes, even when online and with the app refreshed, some items don’t sync between users and it seems that they sometimes disappear, so you get home missing an ingredient.",
+          "source": "cozi-s2"
+        },
+        {
+          "kind": "review",
+          "quote": "I bought this app because it advertised family sharing. That's never worked and apple has no support to help with that.",
+          "source": "paprika-s3"
+        },
+        {
+          "kind": "review",
+          "quote": "I love that any member of my family can put in what is needed from the store or that they bought something from the list and it’s shared & taken care of.",
+          "source": "cozi-s2"
+        },
+        {
+          "kind": "article",
+          "note": "Plan to Eat's household sharing works by sharing one set of login credentials; who did what is tracked by hand with notes or by assigning a store to a person.",
+          "source": "td2-s2"
+        },
+        {
+          "kind": "article",
+          "note": "Cozi members each sign in with their own email but the same family password.",
+          "source": "td2-s7"
+        }
+      ],
+      "takeaway": "Show who is on the list at the top (\"Sam and Priya, synced 2 min ago\") with a visible offline or not-synced state in amber. When someone else ticks an item, show their initial on the ticked row (\"P\"). Invite a partner by link to their own login, free, never by sharing a password."
+    },
+    {
+      "id": "cupboard-items-left-to-the-user",
+      "moment": "shop",
+      "aspect": "flow",
+      "title": "Nobody checks the cupboard; the list buys everything the recipes name",
+      "observed": "Plan to Eat's only answer is a hand-made store tab \"On Hand Items (4)\" (and the same bucket in its delivery sheet, \"On Hand Items (6 items)\"), with \"honey\" and \"yeast\" tagged \"On Hand Ite...\". Its help suggests creating an \"On Hand\" store yourself. Samsung Food has a separate \"Food list\" tab beside \"Shopping list\". Cozi's image promises \"From your fridge to recipes. Tell Cozi what you've got\" but shows recipe collections and a Cozi Max upsell. No list screen asks \"Do you have these already?\" before the shop.",
+      "seenIn": [
+        "plan-to-eat",
+        "samsung-food",
+        "cozi"
+      ],
+      "shots": [
+        "images/plan-to-eat-4.jpg",
+        "images/plan-to-eat-5.jpg",
+        "images/samsung-food-6.jpg",
+        "images/cozi-5.jpg"
+      ],
+      "verdict": "mixed",
+      "evidence": [
+        {
+          "kind": "review",
+          "quote": "it automatically adds every recipe ingredient to the shopping list and there's no way to turn that off.",
+          "source": "plan-to-eat-s3"
+        },
+        {
+          "kind": "convergence",
+          "note": "1 of 5 list screens has any in-the-cupboard state, and it's a manual store bucket."
+        },
+        {
+          "kind": "judgement",
+          "note": "Salt, oil and spices on every list make the real items harder to find and train people to ignore the list."
+        }
+      ],
+      "takeaway": "Before the list opens for the first time each week, show a one-screen check \"Already in the cupboard?\" of the staples the week uses (olive oil, rice, cumin…) as tappable chips; tapped ones move to a collapsed \"At home (6)\" section at the bottom of the list instead of disappearing."
+    },
+    {
+      "id": "list-cannot-leave-the-app",
+      "moment": "shop",
+      "aspect": "flow",
+      "title": "Lists are locked in: no export, no own items, gone when the app goes",
+      "observed": "Plan to Eat's list screen has no share or export control (top right shows a tick and a kebab; the big buttons are \"+ Add Item\" and \"Deliver Groceries\"). NYT Cooking's \"Your Grocery List\" has a share icon, but its help centre says you can't add your own items, despite the store image headline \"Create your own grocery list.\" Mealime shut down on 21 October 2026 with no documented export, and saved plans and lists can no longer be opened.",
+      "seenIn": [
+        "plan-to-eat",
+        "nyt-cooking",
+        "mealime"
+      ],
+      "shots": [
+        "images/plan-to-eat-4.jpg",
+        "images/nyt-cooking-3.jpg"
+      ],
+      "verdict": "fails",
+      "evidence": [
+        {
+          "kind": "review",
+          "quote": "there isn't a way to export the shopping list to something like iOS lists.",
+          "source": "plan-to-eat-s3"
+        },
+        {
+          "kind": "review",
+          "quote": "Was free until it wasn't. That's all I have to say. Lost my recipes bc of this.",
+          "source": "plan-to-eat-s3"
+        },
+        {
+          "kind": "article",
+          "note": "NYT Cooking's help centre: the Grocery List is for Cooking and All Access subscribers only, takes only ingredients from Cooking recipes, and is shared from a share icon (text, Notes) or by email on the web.",
+          "source": "td2-s5"
+        },
+        {
+          "kind": "article",
+          "note": "Mealime never documented a way to export data; favourites, plans and lists became unreachable at the shutdown.",
+          "source": "mealime-s4"
+        }
+      ],
+      "takeaway": "Put a \"Send list\" button in the list header that shares it as plain text in aisle order (to Messages, Notes, Reminders or WhatsApp), let people type any item (\"bin bags\") straight into the right aisle, and keep the plain-text export working on the free tier."
+    },
+    {
+      "id": "list-shows-recipe-text-not-buy-amounts",
+      "moment": "shop",
+      "aspect": "copy",
+      "title": "Lists show recipe amounts, not what to put in the basket",
+      "observed": "NYT Cooking's list rows are the recipe lines verbatim, prep included: \"2 (15-ounce) cans beans, drained\", \"Fresh cilantro, diced avocado and sour cream, for garnish (optional)\". Plan to Eat rows read \"cherry 12 ounces, or grape tomatoes\", \"chives 2 tablespoons, or thyme, chopped (or a combo)\". Samsung Food puts the amount sometimes first (\"2 zucchini\") and sometimes last in grey (\"cloves garlic 2\"). Only Mealime translates: \"18 cloves garlic\" above, a stepper set to 3 with \"you need 2 ¼\" beneath it, for its delivery basket.",
+      "seenIn": [
+        "nyt-cooking",
+        "plan-to-eat",
+        "samsung-food",
+        "mealime"
+      ],
+      "shots": [
+        "images/nyt-cooking-3.jpg",
+        "images/plan-to-eat-4.jpg",
+        "images/samsung-food-6.jpg",
+        "images/mealime-4.jpg"
+      ],
+      "verdict": "mixed",
+      "evidence": [
+        {
+          "kind": "convergence",
+          "note": "3 of 4 list screens copy recipe wording into the list; 1 (Mealime) converts to shop units."
+        },
+        {
+          "kind": "review",
+          "quote": "Every field is free text so you have to make sure that all of your units/item are uniform",
+          "source": "plan-to-eat-s3"
+        },
+        {
+          "kind": "judgement",
+          "note": "In the aisle the shopper picks a pack, not \"2 tablespoons chives\"; prep words like \"drained\" and \"thinly sliced\" are noise there."
+        }
+      ],
+      "takeaway": "Write each row as the thing to pick up, name first, then a shop quantity in bold (\"Garlic, 1 head\", \"Black beans, 2 tins\", \"Chives, 1 bunch\"), with the recipe amount in small grey text beneath (\"you need 6 cloves\"). Strip prep words (sliced, drained, for garnish) from the list."
+    },
+    {
+      "id": "step-text-is-the-biggest-thing",
+      "moment": "cook",
+      "aspect": "layout",
+      "title": "Only one cook mode makes the step the biggest thing on screen",
+      "observed": "Mealime's step card fills half the screen with the step in heavy black sans about 22 px (on a 390 px store image), a giant \"6\" above it and a green \"Next\" button 55% wide at the bottom. Plan to Eat's step (\"Step 2 of 12\") is about 13 px, in a card a quarter of the screen high, above a larger ingredient checklist; it moves with small chevrons around \"Step 2 of 12\" in the upper middle. HelloFresh puts a photo of the cut potatoes and mango in the top half and the 13 px instructions under it, with icon-only arrows at the bottom. Paprika and NYT Cooking show directions on a separate tab from ingredients.",
+      "seenIn": [
+        "mealime",
+        "plan-to-eat",
+        "hellofresh",
+        "paprika",
+        "nyt-cooking"
+      ],
+      "shots": [
+        "images/mealime-2.jpg",
+        "images/plan-to-eat-6.jpg",
+        "images/hellofresh-6.jpg",
+        "images/paprika-2.jpg",
+        "images/nyt-cooking-5.jpg"
+      ],
+      "verdict": "mixed",
+      "evidence": [
+        {
+          "kind": "convergence",
+          "note": "4 of 5 apps have a dedicated cook view; in 1 of them (Mealime) the step text is the largest element."
+        },
+        {
+          "kind": "judgement",
+          "note": "At the stove the phone sits an arm's length away; 13 px text needs a hand on the phone, which is usually wet or floury."
+        }
+      ],
+      "takeaway": "In cook mode, show one step at a time with the step text as the largest element (at least 28 px, 1.3 line height, max 6 lines on a phone), the step number small above it, and a full-width \"Next step\" button at least 64 px high in the bottom third. Keep the screen awake while cook mode is open and say so in a small line (\"Screen stays on\")."
+    },
+    {
+      "id": "step-amounts-away-from-step",
+      "moment": "cook",
+      "aspect": "component",
+      "title": "Amounts live in the ingredient list, not in the step that uses them",
+      "observed": "Plan to Eat bolds ingredient names inside the step (\"whisk the egg and mayonnaise together. Mix in the breadcrumbs, parmesan, parsley…\") but the amounts (\"1 large\", \"2 teaspoon\", \"1/2 cup\") are in teal chips in the list below, with crossed-off rows. Paprika and NYT Cooking split \"Ingredients\" and \"Directions\"/\"PREPARATION\" into tabs; their ingredient tabs let you cross items off (struck through and grey). Only Mealime puts the amount under the step: \"• 1 tbsp extra virgin olive oil\".",
+      "seenIn": [
+        "plan-to-eat",
+        "paprika",
+        "nyt-cooking",
+        "mealime"
+      ],
+      "shots": [
+        "images/plan-to-eat-6.jpg",
+        "images/paprika-2.jpg",
+        "images/nyt-cooking-5.jpg",
+        "images/mealime-2.jpg"
+      ],
+      "verdict": "mixed",
+      "evidence": [
+        {
+          "kind": "convergence",
+          "note": "Cross-off ingredient lists appear in 3 of 5 (Paprika, Plan to Eat, NYT Cooking); amounts inside the step in 1 of 5 (Mealime)."
+        },
+        {
+          "kind": "judgement",
+          "note": "Switching tabs or scrolling to find \"how much breadcrumbs\" mid-step is the moment things burn."
+        }
+      ],
+      "takeaway": "Under each step's text, list the ingredients that step uses with their amounts, scaled to the household (\"½ cup breadcrumbs · 1 egg · 2 tbsp mayonnaise\"), in bold. Keep a full ingredient checklist one tap away behind an \"All ingredients\" button, not as a second tab."
+    },
+    {
+      "id": "hands-free-claimed-not-shown",
+      "moment": "cook",
+      "aspect": "component",
+      "title": "\"Hands-free\" is promised, but most cook modes still need a tap",
+      "observed": "Mealime's headline is \"Hands-free cooking mode\" but the only way forward on screen is the green \"Next\" button. Paprika's image is titled \"Cook hands-free\" with bullets \"Cross off ingredients\", \"Scale servings\", \"Keep screen on while cooking\". HelloFresh is the only one with a visible microphone button, centred at the bottom between the back and forward arrows. Timers sit in the step in Mealime (yellow chip \"3 minutes ▶\") and Paprika (red, tappable \"for 10 minutes\" on Mac and iPad); Plan to Eat has a \"Timers ⏰\" pill at the top.",
+      "seenIn": [
+        "mealime",
+        "paprika",
+        "hellofresh",
+        "plan-to-eat"
+      ],
+      "shots": [
+        "images/mealime-2.jpg",
+        "images/paprika-2.jpg",
+        "images/hellofresh-6.jpg",
+        "images/plan-to-eat-6.jpg",
+        "images/paprika-5.jpg"
+      ],
+      "verdict": "mixed",
+      "evidence": [
+        {
+          "kind": "review",
+          "quote": "I love the new update and being able to tell it to advance to next steps while cooking.",
+          "source": "paprika-s3"
+        },
+        {
+          "kind": "convergence",
+          "note": "2 of 5 store images claim hands-free; 1 shows a voice control. 3 of 5 show timers, 2 of them inside the step."
+        },
+        {
+          "kind": "judgement",
+          "note": "Store images are marketing: what they claim is what the product chooses to show off, not proof the voice control works in a noisy kitchen."
+        }
+      ],
+      "takeaway": "Put a labelled \"Say 'next'\" microphone toggle beside the Next button, and turn every time in a step (\"3-4 minutes\") into a tappable timer chip inside the step that starts with one tap and keeps counting on the lock screen and when the person moves to the next step."
+    }
+  ],
+  "journeys": [
+    {
+      "id": "mealime-to-first-list",
+      "competitor": "mealime",
+      "name": "Download to first grocery list (before the shutdown)",
+      "steps": [
+        "Download the free app",
+        "Set preferences: menu type, allergies, disliked ingredients, meal size in servings, units",
+        "Pick the week's recipes from a plan built around the diet",
+        "Grocery list built automatically, sorted by category",
+        "Shop in store, or send the list to a grocery retailer"
+      ],
+      "friction": [
+        1
+      ],
+      "notes": "Step 2 is marked because meal size is set once in Preferences (\"4 servings\" in the store image) and reviewers with bigger households said recipes didn't adapt to families or leftovers (mealime-s3). Whether an account was needed before the plan, and where Pro appeared, is unknown: the archived store listing couldn't be fetched. The service shut down on 21 October 2026 and lists and plans could not be exported (mealime-s1, mealime-s4).",
+      "sources": [
+        "mealime-s1",
+        "mealime-s3",
+        "mealime-s4",
+        "mealime-s5"
+      ]
+    },
+    {
+      "id": "paprika-to-first-shared-list",
+      "competitor": "paprika",
+      "name": "Download to first planned dinner and shared list",
+      "steps": [
+        "Download free (up to 50 recipes, one device, one grocery list)",
+        "Fill the empty app with recipes: import from a website or type them in",
+        "Put recipes on the day, week or month calendar",
+        "Add a recipe's ingredients to the grocery list (aisle-sorted, matching items combined)",
+        "Buy Premium for cloud sync and family accounts",
+        "Create a sync account and invite family members"
+      ],
+      "friction": [
+        1,
+        4,
+        5
+      ],
+      "notes": "Paprika ships with no recipes, so the first dinner waits on importing; reviewers say imports can be \"completely wrong\" (paprika-s3). Sync and family accounts are Premium (store image paprika-5); reviewers complain both about paying again after buying Paprika 3 and that family sharing \"never worked\" (paprika-s3). The help guide lists \"Creating an Account\" and \"Inviting Family Members\" sections but the step-by-step text could not be read, so the order of steps 5 and 6 relative to planning is not confirmed (td2-s8). The Premium price period isn't stated on the listing (paprika-s1).",
+      "sources": [
+        "paprika-s1",
+        "paprika-s2",
+        "paprika-s3",
+        "td2-s8"
+      ]
+    },
+    {
+      "id": "samsung-food-to-first-list",
+      "competitor": "samsung-food",
+      "name": "Download to first shared shopping list",
+      "steps": [
+        "Download free",
+        "Save recipes from the web or find them in the app",
+        "Add recipes to the weekly meal plan",
+        "Turn the plan into a shopping list",
+        "Invite a partner to the list",
+        "Cook; the step-by-step Smart Cooking Mode for any recipe needs Food+"
+      ],
+      "friction": [
+        4,
+        5
+      ],
+      "notes": "Sharing is free (\"shared grocery lists\" in the free tier), but reviewers report lists that don't sync between joined phones even when the plan does (samsung-food-s2). Step-by-step Smart Cooking Mode for any recipe is listed under Food+ ($6.99 a month or $59.99 a year), while 124,000 recipes are guided for free (samsung-food-s1). Where sign-up or a Samsung account is required in the journey is unknown; the store description doesn't say.",
+      "sources": [
+        "samsung-food-s1",
+        "samsung-food-s2"
+      ]
+    },
+    {
+      "id": "plan-to-eat-to-first-list",
+      "competitor": "plan-to-eat",
+      "name": "Free trial to first planned week and list",
+      "steps": [
+        "Start a 14-day free trial on the website or app, no card",
+        "Fill the empty recipe book: clip from websites, social media or type from cookbooks",
+        "Drag recipes onto the planner calendar",
+        "Shopping list builds itself for a chosen date range, grouped by store and category",
+        "Share with the household by giving them your login",
+        "Subscribe after 14 days ($5.95 a month or $49 a year) or lose access"
+      ],
+      "friction": [
+        1,
+        4,
+        5
+      ],
+      "notes": "No card is asked for at the start (td2-s1), which is good. But the recipe book starts empty, so the first plan waits on clipping recipes. Household sharing is one shared login with who-did-what tracked by hand (td2-s2). After the trial access stops without a subscription; one reviewer: \"Was free until it wasn't... Lost my recipes bc of this.\" (plan-to-eat-s3). The list also adds every ingredient with no way to turn that off (plan-to-eat-s3).",
+      "sources": [
+        "plan-to-eat-s1",
+        "plan-to-eat-s3",
+        "td2-s1",
+        "td2-s2",
+        "td2-s3"
+      ]
+    },
+    {
+      "id": "nyt-cooking-to-first-list",
+      "competitor": "nyt-cooking",
+      "name": "Download to first grocery list",
+      "steps": [
+        "Download free",
+        "Browse recipes; full recipes sit behind the subscription",
+        "Subscribe (Cooking $7.99 a month, or annual)",
+        "Save recipes to the Recipe Box or Weekly Plan",
+        "Add a recipe's ingredients to the Grocery List",
+        "Share the list by text or Notes from the share icon"
+      ],
+      "friction": [
+        1,
+        2,
+        4
+      ],
+      "notes": "The recipes and the Grocery List are both subscriber-only (nyt-cooking-s1, td2-s5). The list takes only ingredients from NYT recipes, no own items, and groups them under each recipe (td2-s5, nyt-cooking-3). Reviewers say once items are on the list they can't get back to the recipes quickly (nyt-cooking-s4) and that the price rise drove them off (nyt-cooking-s2). How many recipes can be read before the paywall is not stated in the sources read.",
+      "sources": [
+        "nyt-cooking-s1",
+        "nyt-cooking-s2",
+        "nyt-cooking-s4",
+        "td2-s5"
+      ]
+    },
+    {
+      "id": "hellofresh-to-first-box",
+      "competitor": "hellofresh",
+      "name": "Website sign-up to first delivered box",
+      "steps": [
+        "Enter zip code",
+        "Choose food preferences and box size (sets the plan)",
+        "Create an account: email and password",
+        "Enter shipping address and payment details",
+        "Choose meals for the first box",
+        "Box arrives on the chosen day, 8 am to 8 pm",
+        "Each later week: pick meals at least 6 days ahead or HelloFresh picks them; skip or pause by 11:59 pm PST 5 days before delivery"
+      ],
+      "friction": [
+        0,
+        3,
+        6
+      ],
+      "notes": "Prices per serving appear only after a zip code (hellofresh-s4). Payment details are taken to reserve the first box before meals are chosen, charged four days before delivery (td2-s6). From then on deliveries continue by default and meals are chosen for you if you miss the deadline (td2-s4); reviewers say skip is buried or removed from the app (hellofresh-s2). The exact screen order of steps 2 and 3 varies between third-party descriptions.",
+      "sources": [
+        "hellofresh-s2",
+        "hellofresh-s3",
+        "hellofresh-s4",
+        "td2-s4",
+        "td2-s6"
+      ]
+    },
+    {
+      "id": "cozi-to-first-shared-list",
+      "competitor": "cozi",
+      "name": "Sign-up to first shared grocery list",
+      "steps": [
+        "Sign up free with an email and one family password",
+        "Add family members by name and email in Settings",
+        "Tell each member the shared family password so they can log in",
+        "Add a recipe to the Recipe Box and the meal planner",
+        "Add the recipe's ingredients to the grocery list (sections: Produce, Dairy, Meat…)",
+        "Everyone adds and ticks items on the one list"
+      ],
+      "friction": [
+        2,
+        5
+      ],
+      "notes": "Cozi's own help says the password is the same for the whole family and you must give it to each member (td2-s7). The list is shared, but reviewers report items that don't sync and disappear, so \"you get home missing an ingredient\" (cozi-s2), and Gold upsells keep popping up in the free version (cozi-s2). Whether planned meals fill the list automatically is not stated on the feature page (td2-s9); AI meal planning is Cozi Max ($79 a year).",
+      "sources": [
+        "cozi-s2",
+        "cozi-s3",
+        "td2-s7",
+        "td2-s9"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "td2-s1",
+      "title": "Plan to Eat: Frequently Asked Questions",
+      "url": "https://www.plantoeat.com/tour/frequently-asked-questions/",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "td2-s2",
+      "title": "Sharing Plan to Eat With Your Household (Plan to Eat blog)",
+      "url": "https://www.plantoeat.com/blog/2019/07/sharing-plan-to-eat-with-your-household/",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "td2-s3",
+      "title": "How Plan to Eat automatically organizes your grocery list (help centre)",
+      "url": "https://learn.plantoeat.com/help/sort-group-and-combine-items-on-your-shopping-list",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "td2-s4",
+      "title": "HelloFresh: I've joined HelloFresh, now what?",
+      "url": "https://hellofresh.com/about/gettingstarted",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "td2-s5",
+      "title": "NYT Cooking help centre: Cooking Recipe Box (Grocery List)",
+      "url": "https://thenewyorktimeshelpcenter.helpjuice.com/360011047512-New-York-Times-Cooking/19698276311700-Cooking-Recipe-Box",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "td2-s6",
+      "title": "HelloFresh coupon and sign-up walkthrough (The Krazy Coupon Lady)",
+      "url": "https://thekrazycouponlady.com/tips/money/hellofresh-coupon",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "td2-s7",
+      "title": "How to Add a Family Member to the Cozi Shared Family Organizer (Cozi blog)",
+      "url": "https://www.cozi.com/blog/how-to-add-family-to-cozi/",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "td2-s8",
+      "title": "Paprika Recipe Manager 4 iOS help guide (contents)",
+      "url": "https://www.paprikaapp.com/help/ios/",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "td2-s9",
+      "title": "Cozi: shared grocery list feature page",
+      "url": "https://www.cozi.com/feature/grocery-list/",
+      "checked": "2026-12-06"
+    }
+  ]
+}
